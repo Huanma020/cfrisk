@@ -1,0 +1,37 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/hmn2q/envs/cfrisk-sim/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+{
+ "exp": "replay_test",
+ "task": "lift",
+ "n": 100,
+ "H": 4,
+ "seed": 0,
+ "result": {
+  "replay_same_instance": {
+   "max": 0.0,
+   "median": 0.0,
+   "n_ge_1e-5": 0
+  },
+  "replay_cross_instance": {
+   "max": 0.0,
+   "median": 0.0,
+   "n_ge_1e-5": 0
+  },
+  "diag_snapshot_of_restored": {
+   "max": 0.0,
+   "median": 0.0,
+   "n_ge_1e-5": 0
+  }
+ },
+ "pass": true,
+ "wall_s": 119.27562379837036,
+ "git": null,
+ "script_sha256": "5addac0208219351117a8350efd0ced8280583bb35efb48a19eef1738f088dcc",
+ "env_sha256": "09d9d945e85d6b9e75b8d096389999d86043c3c95dee57cebbc067032324dd8e",
+ "gpu_name": null,
+ "device": "cpu",
+ "time": "2026-12-15T13:43:13"
+}

@@ -1,0 +1,23 @@
+# data, checkpoints, dumps and anything heavy live in /var/tmp/cfrisk or /scratch, never in the repo
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.pkl
+*.mp4
+data/
+dumps/
+checkpoints/
+/var/
+/scratch/
+# per-run stdout of the launcher (the jsonl lines are the record)
+logs/runs/
+# python / env noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+env/

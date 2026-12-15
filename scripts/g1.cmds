@@ -1,0 +1,60 @@
+--lam 0 --policy uniform --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy uniform --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy uniform --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy uniform --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy uniform --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy uniform --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy narrow --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy narrow --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy narrow --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy narrow --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy narrow --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy narrow --seed 0 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy uniform --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy uniform --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy uniform --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy uniform --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy uniform --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy uniform --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy narrow --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy narrow --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy narrow --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy narrow --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy narrow --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy narrow --seed 1 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy uniform --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy uniform --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy uniform --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy uniform --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy uniform --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy uniform --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy narrow --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy narrow --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy narrow --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy narrow --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy narrow --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy narrow --seed 2 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy uniform --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy uniform --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy uniform --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy uniform --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy uniform --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy uniform --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy narrow --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy narrow --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy narrow --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy narrow --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy narrow --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy narrow --seed 3 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy uniform --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy uniform --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy uniform --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy uniform --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy uniform --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy uniform --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0 --policy narrow --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 0.5 --policy narrow --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--lam 1.0 --policy narrow --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --policy narrow --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--rot 0.5 --policy narrow --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl
+--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5 --policy narrow --seed 4 --backend torch --dump_dir /var/tmp/cfrisk/dump_g1 --tag g1 --out results/g1_torch.jsonl

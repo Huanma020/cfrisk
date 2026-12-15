@@ -1,0 +1,32 @@
+{
+ "exp": "replay_test",
+ "task": "pokecube",
+ "n": 100,
+ "H": 4,
+ "seed": 0,
+ "result": {
+  "replay_same_instance": {
+   "max": 0.0,
+   "median": 0.0,
+   "n_ge_1e-5": 0
+  },
+  "replay_cross_instance": {
+   "max": 0.0,
+   "median": 0.0,
+   "n_ge_1e-5": 0
+  },
+  "diag_snapshot_of_restored": {
+   "max": 0.05049197490991736,
+   "median": 3.742006141477239e-07,
+   "n_ge_1e-5": 6
+  }
+ },
+ "pass": true,
+ "wall_s": 83.30977988243103,
+ "git": null,
+ "script_sha256": "36534178cdd0224daa407daa582e90545c8eb8721090e2430ed426acff9827de",
+ "env_sha256": "654f18889f5971fa8e03cffc90f5861e6756e49aa5548c77b5f38d5344a93d73",
+ "gpu_name": null,
+ "device": "cpu",
+ "time": "2026-12-15T13:47:39"
+}

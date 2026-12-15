@@ -1,0 +1,60 @@
+# ASSUMPTIONS and method-change log (cf_risk)
+
+The rule from huan (2026-12-15): the method may change as long as the overall direction stays the same. Every change is logged here with its reason. Gate thresholds are never changed after seeing results.
+
+## Provenance and files
+- A1 (2026-12-15) The coordinator's relay HTML-escaped `<`, `>` and `&`. I restored them when saving HANDOFF.md and code/*. No other edits. The pristine code is read-only in `code/orig/` with `SHA256SUMS`.
+- A2 The working copies in `code/` differ from orig only in:
+  (i) `cfrisk_synth.py`: `run_meta()` provenance (`git: null`, script_sha256, gpu_name, host, python/numpy versions, OMP threads, timestamp). This replaces `git rev-parse`.
+  (ii) `meta_lomo.py`: the same provenance plus args and wall time in each jsonl line.
+  (iii) `run_day1_synth.sh`: calls the qcpu python (`$PY`, default `~/.conda/envs/qcpu/bin/python`) instead of the system `python3`, and caps BLAS threads at 8 per process (4 procs × 8 = 32 allocated cores).
+  None of these changes affect the numerics.
+- A3 The git hash is recorded as `null` (coordinator, 2026-12-15) until huan gives a git identity. Nothing is committed. `script_sha256` identifies the code version.
+- A4 The pilot was run with an unknown numpy/BLAS build. Ours is qcpu numpy 2.4.6. RFF ridge solves can differ in the last bits across BLAS builds, so "match closely" means the same conclusions and the same numbers to about ±0.01. Bit-identical results are not expected.
+- A5 (Day 1, pilot reproduction) AUROC means match HANDOFF §0 to within 0.01: act_dist 0.860, ens_contrast 0.801, rankavg 0.790, ilo_coord 0.698. The rot ratio check gave 0.474–0.538 (pilot 0.47–0.53). Conformal: support ≥ 0.995, flip min 0.821.
+  Two differences I can't resolve without the pilot's jsonl:
+  - act_dist is best in 99/120 cells (pilot 104/120). It is the near-ties that flip, consistent with BLAS last-bit differences.
+  - Switching: HANDOFF says "1–15% worse than the better fixed choice; perfect switching gains 10–15%". Ours, by family: support +3%, uniform +9%, local +24%, flip −3%. Perfect switching gains 19–27% (2.5% on local). By mechanism: lam0 +9%, wall +13%, lam0.5 −6%, lam1 −19%, rot −10%.
+  The qualitative conclusion holds: the hand-built switch does not reliably beat the better fixed choice, and an oracle switch would gain a lot. I'm treating this as a difference in how the summary aggregates, not in the code, because the AUROCs agree to three decimals.
+- M1 (method change, Day 1 step 4) New mechanism `contact` (`--wall 0.5 --h 0.3 --contact 2.0 --restitution 0.5`). When the pre-contact position crosses the wall, coordinate 0 bounces back (restitution 0.5), and the commanded tangential effect `h·(B a)_{1:}` is reduced by `contact × hit`. With contact = 2 the wall reverses the tangential push (a rebound). Contact depends on eps, so the action response is gated by the disturbance, which creates the interaction.
+  - Probe (seed 0, n_q 1000, results/contact_probe.jsonl): contact = 1.0 (pure stick) gave share_interaction 0.13–0.34. That is below the HANDOFF target of ≥ 0.3 in most cells.
+  - contact = 2.0 gave 0.34–0.58 in every family × policy cell.
+  - Restitution barely matters (1.0 vs 0.5 differ by ≤ 0.01).
+  - Chosen on dev seed 0. This is a mechanism-design parameter, not a gate threshold.
+- M2 (method change, Day 1 step 5 / G0) torch backend `code/torch_models.py`: E = 5 batched MLP members, 3×256 SiLU, predicting the increment, each on its own bootstrap sample. It also replaces the RFF in the K = 3 cross-fit fold models, VarModel and PairContrastModel. AdamW, wd 1e-4.
+  - Schedule chosen on lam1 / uniform / seed 0, by RR and OI error against RFF (results/torch_steps.jsonl, 11 runs): **20k steps, batch 256, lr 3e-3, cosine decay**. OI error 0.0845 vs RFF 0.0815; HANDOFF's 3k steps at lr 1e-3 gave 0.0961.
+  - Larger batches (1024, 4000) were worse, longer training at batch 256 was better, and wd 0 vs 1e-4 made no difference.
+  - Fit ≈ 100 s per run on one A6000, with 4 processes per GPU. RFF stays available as `--backend rff`.
+- F1 (finding, G0) The best single score depends on the backend.
+  - RFF: act_dist is best in 163/200 cells (mean AUROC 0.860).
+  - MLP: act_dist mean is 0.798; rankavg is best in 144/240 cells (0.906), ens_contrast 0.883, contrast_norm 0.855.
+  - The MLP's contrast error is larger and varies with the state, so it dominates R_rr. Only half of the pilot's direction reproduces: the ensemble scores keep their direction, but "act_dist dominates" is specific to RFF.
+  - Consequence: on robots (MLP world models) rankavg is an additional must-beat baseline next to act_dist and contrast_norm.
+- M3 (reporting change, not a gate change) `meta_lomo.py` now also reports `rankavg` (the sum of within-system ranks of ens_contrast, contrast_norm and ilo_coord, as in cfrisk_synth), with `meta_minus_rankavg` and nAURC. G1(a) is still judged against act_dist as pre-registered. results/meta_g1_v1.jsonl is the gate input; results/meta_*_v2.jsonl adds the rankavg columns.
+- A6 (DESIGN_zh.md received after Day 1 finished; saved with `&lt;` decoded, nothing else changed) Checked against what was run:
+  - G1(a) in DESIGN reads "≥ 3/5 mechanisms"; we now have 6 (with `contact`), and the result was 6/6, so it passes either way.
+  - DESIGN §12 says G1 thresholds were set after the pilot, so G1 is a direction check only. The report should say this.
+  - DESIGN §3.1 normalises act_dist per dimension by the data std. On TwinWorld every action dimension is U[-1, 1] (or similar for narrow), so this changes nothing there. It must be implemented for the robots (28-dim chunks).
+  - DESIGN §3.2 already lists rankavg as the zero-training ablation, which matches M3.
+  - DESIGN §10 specifies 3×512 world models for robots (CalVer-P spec), while HANDOFF Day-1 step 5 specifies 3×256 for TwinWorld. I follow both, per setting.
+- M4 (Day 2 start, env wrappers; G2 replay criterion) `envs/robomimic_env.py`, `envs/maniskill_env.py`, `tests/replay_test.py`. What exact replay needed, found by diffing state after restore:
+  - RoboMimic
+    1. MuJoCo `mjSTATE_INTEGRATION` instead of time/qpos/qvel: solver warm-start, ctrl, applied forces.
+    2. Re-apply mj_setState after mj_forward, because forward perturbs the warm-start by ~1e-14, which contact amplified to 1e-5.
+    3. Python state of the env, robot, composite and part controllers, history buffers (`recent_*`) and observables (sampling timers and caches feed `object-state`).
+    4. Delete attributes created lazily after the snapshot (gripper `goal_qvel`, `vels`).
+    5. **Load each demo's own model XML** (`model_file`). Object sizes are randomised per env build, so without it two instances differ by up to 1e-2. rn05's gen_data.py did not do this.
+    6. `reset_to_logged(demo, state)` starts from a canonical python snapshot taken right after loading the model.
+  - ManiSkill
+    1. state_dict, the controllers' tensor state and the elapsed steps.
+    2. PhysX `pack()`/`unpack()` changed nothing.
+    3. State round trips are **not idempotent**: articulation root pose float32 round-off of ~1.5e-8 per trip, with no fixed point within 3 trips.
+    4. PhysX keeps hidden history (contact/broadphase), so restoring the same state after a different history diverged on 2/100 states (up to 5e-2 through contact chaos). Restoring a reference state and stepping once still left 1–2/100.
+    5. Fix: **rebuild the scene** (`reset(seed=0, reconfigure=True)`, the same scene all episodes use, since plain resets never reconfigure) before every restore. Exact on 300/300, at ~0.12 s per restore.
+  - Protocol consequence: as in the spec (§1.2), every label, replay and twin branch = canonical restore(stored chunk-start state) + step. A restored state is never re-snapshotted. The replay test's PRIMARY metric follows this protocol: replay in the same instance after unrelated steps, and in a second instance with a different history. "Snapshot of a restored state" is reported only as a diagnostic: exact on RoboMimic; up to 5e-2 on ManiSkill because of the non-idempotence above. The 1e-5 threshold is unchanged.
+  - Native stochasticity: none. All 6 sims are deterministic given the full state (repeated canonical restores are bit-identical), so the only disturbance is hidden state (velocities, controller state).
+- A7 (2026-12-15, git) huan set up the private repo Huanma020/cfrisk (deploy key ~/.ssh/cfrisk_deploy, host alias `github-cfrisk` in ~/.ssh/config; the original config is backed up at ~/.ssh/config.bak-cfrisk-20261215). Local identity: Huanma020 / huanma921@gmail.com, the same as cfnoise.
+  - From now on, result lines record `git` (the HEAD commit) and `git_dirty` via `code/provenance.py`.
+  - All lines written before the first commit keep `git: null`. Their code version is identified by `script_sha256`.
+  - `scripts/g1_check.py` is deliberately left byte-identical, so its pre-registration hash (ef65f40b…) still matches results/gates.jsonl.
+  - .gitignore keeps data, dumps, checkpoints and per-run stdout out of the repo. The raw jsonl files are small (≤ 1.6 MB) and are committed.

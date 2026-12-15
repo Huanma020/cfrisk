@@ -1,0 +1,50 @@
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy uniform --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy uniform --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy uniform --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy uniform --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy uniform --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy narrow --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy narrow --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy narrow --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy narrow --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy narrow --seed 0 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy uniform --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy uniform --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy uniform --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy uniform --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy uniform --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy narrow --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy narrow --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy narrow --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy narrow --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy narrow --seed 1 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy uniform --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy uniform --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy uniform --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy uniform --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy uniform --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy narrow --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy narrow --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy narrow --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy narrow --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy narrow --seed 2 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy uniform --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy uniform --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy uniform --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy uniform --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy uniform --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy narrow --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy narrow --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy narrow --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy narrow --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy narrow --seed 3 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy uniform --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy uniform --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy uniform --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy uniform --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy uniform --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0 --policy narrow --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 0.5 --policy narrow --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --lam 1.0 --policy narrow --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --wall 0.5 --h 0.3 --policy narrow --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
+/home/hmn2q/.conda/envs/qcpu/bin/python -I code/cfrisk_synth.py --rot 0.5 --policy narrow --seed 4 --dump_dir /var/tmp/cfrisk/dump_np --tag day1_dump --out results/day1_dump.jsonl
