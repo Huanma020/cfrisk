@@ -14,3 +14,11 @@ start --task pullcube --seed 1 15:15:07
 start --task pokecube --seed 1 15:32:32
 {"exp": "data_collect", "task": "pokecube", "seed": 1, "args": {"task": "pokecube", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed1/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
 start --task liftpeg --seed 1 15:48:38
+{"exp": "data_collect", "task": "liftpeg", "seed": 1, "args": {"task": "liftpeg", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed1/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+start --task pullcube --seed 2 16:01:19
+{"exp": "data_collect", "task": "pullcube", "seed": 2, "args": {"task": "pullcube", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed2/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 2 16:17:04
+{"exp": "data_collect", "task": "pokecube", "seed": 2, "args": {"task": "pokecube", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed2/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
+start --task liftpeg --seed 2 16:36:08
+{"exp": "data_collect", "task": "liftpeg", "seed": 2, "args": {"task": "liftpeg", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed2/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+ALL DONE 16:53:14

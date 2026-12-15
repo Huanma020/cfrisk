@@ -1,0 +1,6 @@
+can       chosen mlp/robots/v1  meta 0.859  best contrast_norm 0.857 (+0.002)  rankavg 0.850  nAURC meta 0.221 vs best single 0.251  | G3 vs contrast_norm +0.002 auroc_pass=False naurc_pass=True
+lift      chosen mlp/robots/v1  meta 0.841  best ens_contrast 0.813 (+0.027)  rankavg 0.791  nAURC meta 0.202 vs best single 0.253  | G3 vs ens_contrast +0.027 auroc_pass=False naurc_pass=True
+liftpeg   chosen mlp/robots/v1  meta 0.795  best ens_contrast 0.769 (+0.026)  rankavg 0.769  nAURC meta 0.288 vs best single 0.311  | G3 vs rankavg +0.025 auroc_pass=False naurc_pass=True
+pokecube  chosen mlp/robots/v2_no_act_dist  meta 0.846  best ens_contrast 0.834 (+0.011)  rankavg 0.832  nAURC meta 0.264 vs best single 0.255  | G3 vs ens_contrast +0.011 auroc_pass=False naurc_pass=False
+pullcube  chosen mlp/robots/v1  meta 0.885  best robs 0.877 (+0.009)  rankavg 0.860  nAURC meta 0.169 vs best single 0.175  | G3 vs robs +0.009 auroc_pass=False naurc_pass=True
+square    chosen mlp/robots/v2_no_act_dist  meta 0.862  best ens_contrast 0.832 (+0.029)  rankavg 0.841  nAURC meta 0.206 vs best single 0.238  | G3 vs rankavg +0.020 auroc_pass=False naurc_pass=True
