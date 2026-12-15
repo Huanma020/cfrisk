@@ -1,0 +1,7 @@
+start lift s0 14:25:49
+{"exp": "queries", "task": "lift", "seed": 0, "args": {"task": "lift", "seed": 0, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/lift/seed0/q.npz", "n_events": 8218, "n_test_transitions": 8218, "n_tr
+start can s0 14:30:04
+{"exp": "queries", "task": "can", "seed": 0, "args": {"task": "can", "seed": 0, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/can/seed0/q.npz", "n_events": 17029, "n_test_transitions": 17029, "n_tra
+start square s0 14:38:08
+{"exp": "queries", "task": "square", "seed": 0, "args": {"task": "square", "seed": 0, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/square/seed0/q.npz", "n_events": 20000, "n_test_transitions": 2235
+start pullcube s0 14:42:45

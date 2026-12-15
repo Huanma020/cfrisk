@@ -1,0 +1,6 @@
+start lift s0 gpu0 14:30:24
+lift s0: top20 share 0.940  RR 171.406  OI 175.137  support: rr 18.236 oi 23.908  local: rr 1.493 oi 20.803  uniform: rr 615.883 oi 613.521  flip: rr 50.010 oi 42.318
+start can s0 gpu1 14:38:30
+can s0: top20 share 0.836  RR 28.935  OI 30.017  support: rr 1.884 oi 3.001  local: rr 0.413 oi 2.289  uniform: rr 100.165 oi 101.103  flip: rr 13.279 oi 13.674
+start square s0 gpu2 14:43:05
+square s0: top20 share 0.820  RR 41.965  OI 43.912  support: rr 5.281 oi 6.867  local: rr 1.019 oi 4.851  uniform: rr 126.944 oi 127.916  flip: rr 34.618 oi 36.016

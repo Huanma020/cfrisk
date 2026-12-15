@@ -58,3 +58,14 @@ The rule from huan (2026-12-15): the method may change as long as the overall di
   - All lines written before the first commit keep `git: null`. Their code version is identified by `script_sha256`.
   - `scripts/g1_check.py` is deliberately left byte-identical, so its pre-registration hash (ef65f40b…) still matches results/gates.jsonl.
   - .gitignore keeps data, dumps, checkpoints and per-run stdout out of the repo. The raw jsonl files are small (≤ 1.6 MB) and are committed.
+- M5 (Day 2, robot pipeline) Data and queries (data/collect.py, data/queries.py, PROTOCOL_G2.md).
+  - RoboMimic transition counts and dimensions match the spec exactly (lift 39,293 × 23, can 84,463 × 27, square 109,385 × 27). They are deterministic, so they are generated once and do not depend on the seed.
+  - ManiSkill uses our own episode seeds, 10^6·(seed+1) + 1000k + i (rn05 used 1000k + i). PullCube seed 0: 70,500 × 45, and PPO success by sigma is 1.0 / 1.0 / 0.99 / 0.94 / 0.66.
+  - The test split is 20% of demos/episodes with RandomState(1000 + seed). It now varies with the seed, unlike rn05 (spec problem 2).
+  - The query events are shared by all four families.
+  - RoboMimic `support` is the chunk of the nearest training transition from another demo, since the human behaviour policy can't be re-sampled. ManiSkill `support` is a fresh closed-loop PPO chunk with the event's sigma.
+  - Query set size: 20k events on RoboMimic (all test transitions on Lift, 8,218). ManiSkill was reduced to 10k events: each twin needs a scene rebuild (0.12 s), and PullCube seed 0 at 20k took more than 25 min under CPU contention. PullCube seed 0 keeps its 20k. With n = 10k the AUROC standard error is about 0.005.
+- M6 World model schedule, chosen once on can / seed 0 / training split / 90-10 demo split (results/wm_schedule.jsonl, 4 configs):
+  - 20k steps, batch 512, lr 3e-3, cosine, 3×512, E = 5. Validation MSE 0.0728; the alternatives scored 0.0743–0.0793.
+  - Train MSE is 0.004, an order of magnitude lower: the gap is the hidden-state (velocity) disturbance.
+  - Inputs, including actions, are standardised (code/torch_models.MLPRegs); the spec used raw actions in [-1, 1]. This is a minor difference.

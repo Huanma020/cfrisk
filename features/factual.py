@@ -1,0 +1,42 @@
+"""Factual-only features for a counterfactual query q = (z, a, y_obs, a') (DESIGN 3.1).
+
+Uses only: the world model (trained on factual transitions), the training transitions, and the query itself.
+MUST NOT import truth/ (tests/test_no_truth_import.py enforces this). All model quantities are in standardised
+increment units, so they are comparable across coordinates.
+"""
+import numpy as np
+
+FEATS = ["act_dist", "contrast_norm", "ens_contrast", "ens_pred", "knn", "sig2_ap", "robs", "ilo_scalar", "ilo_coord",
+         "contacts_obs"]
+
+
+def knn_dist(Q, X, chunk=4096):
+    import torch
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    m, s = X.mean(0), X.std(0) + 1e-8
+    Xt = torch.tensor((X - m) / s, dtype=torch.float32, device=dev); out = np.empty(len(Q))
+    for i in range(0, len(Q), chunk):
+        q = torch.tensor((Q[i:i + chunk] - m) / s, dtype=torch.float32, device=dev)
+        out[i:i + chunk] = torch.cdist(q, Xt).min(1).values.cpu().numpy()
+    return out
+
+
+def factual_features(wm, z, a, y_obs, ap, contacts_obs, train_X, act_sd):
+    """Returns (features dict, T_R, T_O) with T_R / T_O as standardised increments relative to z."""
+    P, Pp = wm.all_std(z, a), wm.all_std(z, ap)                  # (E, n, D)
+    mu, mup = P.mean(0), Pp.mean(0)
+    c = mup - mu
+    y_std = wm.to_std(z, y_obs)
+    T_R, T_O = y_std + c, mup                                     # in increment units: compare with to_std(z, Y(a'))
+    v_a, v_b = wm.var_std(z, a), wm.var_std(z, ap)
+    f = {"act_dist": np.sqrt((((ap - a) / act_sd) ** 2).sum(1)),
+         "contrast_norm": (c ** 2).sum(1),
+         "ens_contrast": (((Pp - P) - c[None]) ** 2).sum(-1).mean(0),
+         "ens_pred": ((Pp - mup[None]) ** 2).sum(-1).mean(0),
+         "knn": knn_dist(np.concatenate([z, ap], 1), train_X),
+         "sig2_ap": v_b.sum(1),
+         "robs": ((y_std - mu) ** 2).sum(1),
+         "ilo_scalar": (np.sqrt(v_b.sum(1)) - np.sqrt(v_a.sum(1))) ** 2,
+         "ilo_coord": ((np.sqrt(v_b) - np.sqrt(v_a)) ** 2).sum(1),
+         "contacts_obs": np.asarray(contacts_obs, float)}
+    return f, T_R, T_O

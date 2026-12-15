@@ -42,6 +42,22 @@ def _restore(obj, d):
             setattr(obj, k, v.clone() if isinstance(v, torch.Tensor) else copy.deepcopy(v))
 
 
+def to_np(x):
+    """Full state -> picklable numpy form (tensors tagged), safe to pass through multiprocessing and to store."""
+    import torch
+    if isinstance(x, torch.Tensor): return {"__t__": x.detach().cpu().numpy()}
+    if isinstance(x, dict): return {k: to_np(v) for k, v in x.items()}
+    return x
+
+
+def from_np(x):
+    import torch
+    if isinstance(x, dict):
+        if set(x) == {"__t__"}: return torch.from_numpy(np.array(x["__t__"]))
+        return {k: from_np(v) for k, v in x.items()}
+    return x
+
+
 class ManiSkillEnv:
     def __init__(self, task):
         import gymnasium as gym, mani_skill.envs, torch  # noqa
@@ -88,6 +104,8 @@ class ManiSkillEnv:
                 "elapsed": self.u._elapsed_steps.clone() if hasattr(self.u, "_elapsed_steps") else None}
 
     def set_full_state(self, st):
+        if isinstance(st.get("elapsed"), dict) or any(isinstance(v, dict) and "__t__" in v for d in st["sd"].values() for v in d.values()):
+            st = from_np(st)
         self.u.set_state_dict(st["sd"])
         if st.get("px") is not None and self.use_pack:
             self.u.scene.px.unpack(st["px"])       # PhysX-level state (incl. drive targets), as serialised by SAPIEN
