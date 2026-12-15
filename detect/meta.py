@@ -17,6 +17,10 @@ from cfrisk_synth import auroc, naurc, ranks
 from provenance import git_info
 
 
+G3_LIST = ["act_dist", "contrast_norm", "ens_contrast", "ens_pred", "knn", "sig2_ap", "robs", "ilo_scalar", "ilo_coord",
+           "rankavg"]
+
+
 def unit_rank(x): return ranks(x) / max(len(x) - 1, 1)
 
 
@@ -125,10 +129,17 @@ def main():
         res.update(best_single=best_single, meta_minus_best=res["auroc"]["meta"] - res["auroc"][best_single],
                    meta_minus_rankavg=res["auroc"]["meta"] - res["auroc"]["rankavg"],
                    naurc_meta_lower_than_best=res["naurc"]["meta"] < min(res["naurc"][k] for k in ALL))
+        # PROTOCOL_G3.md must-beat list (HANDOFF singles + rankavg); nAURC compared with the minimum over the list.
+        G3L = [k for k in G3_LIST if k in res["auroc"]]
+        g3b = max(G3L, key=lambda k: res["auroc"][k])
+        res.update(g3_best=g3b, g3_auroc_margin=res["auroc"]["meta"] - res["auroc"][g3b],
+                   g3_auroc_pass=res["auroc"]["meta"] - res["auroc"][g3b] >= 0.03,
+                   g3_naurc_pass=res["naurc"]["meta"] < min(res["naurc"][k] for k in G3L))
         recs.append(res)
         print(f"{T:9s} chosen {cfg['model']}/{cfg['pool']}/{cfg['feats']}  meta {res['auroc']['meta']:.3f}  best {best_single} "
               f"{res['auroc'][best_single]:.3f} ({res['meta_minus_best']:+.3f})  rankavg {res['auroc']['rankavg']:.3f}  "
-              f"nAURC meta {res['naurc']['meta']:.3f} vs best single {min(res['naurc'][k] for k in ALL):.3f}")
+              f"nAURC meta {res['naurc']['meta']:.3f} vs best single {min(res['naurc'][k] for k in ALL):.3f}  "
+              f"| G3 vs {g3b} {res['g3_auroc_margin']:+.3f} auroc_pass={res['g3_auroc_pass']} naurc_pass={res['g3_naurc_pass']}")
     if a.out:
         with open(os.path.join(ROOT, a.out), "a") as fh:
             for r in recs:
