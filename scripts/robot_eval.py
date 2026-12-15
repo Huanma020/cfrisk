@@ -32,13 +32,16 @@ def main():
     t_fit = time.time() - t0
     train_X = np.concatenate([D["obs"][tr], D["act"][tr]], 1); act_sd = D["act"][tr].std(0) + 1e-8
     z, act, y_obs, c_obs = D["obs"][ev], D["act"][ev], D["nxt"][ev], D["contacts"][ev]
+    H = D["act"].shape[1] // 7                                   # previous chunk of the same demo (logged history)
+    pi = np.maximum(ev - H, 0); has_prev = (D["t"][ev] >= H) & (D["demo"][pi] == D["demo"][ev])
+    z_prev = np.where(has_prev[:, None], D["obs"][pi], z)          # no history -> zero displacement
     rng = np.random.default_rng(a.seed)
     res = {"fit_s": t_fit, "n_train": int(len(tr)), "n_events": int(len(ev))}
     pooled_rr, pooled_oi = [], []
     os.makedirs(DUMP, exist_ok=True)
     for f in FAMS:
         ap_ = Q[f"{f}_ap"]
-        feats, T_R, T_O = factual_features(wm, z, act, y_obs, ap_, c_obs, train_X, act_sd)
+        feats, T_R, T_O = factual_features(wm, z, act, y_obs, ap_, c_obs, train_X, act_sd, z_prev=z_prev)
         e_rr, e_oi = event_errors(wm, z, Q[f"{f}_y_cf"], T_R, T_O)
         pooled_rr.append(e_rr); pooled_oi.append(e_oi)
         top = e_rr >= np.quantile(e_rr, 0.8); worse = e_rr > e_oi

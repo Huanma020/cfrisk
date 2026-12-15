@@ -55,15 +55,16 @@ class MLP:
         g = torch.Generator().manual_seed(seed); torch.manual_seed(seed)
         self.net = torch.nn.Sequential(torch.nn.Linear(X.shape[1], 64), torch.nn.SiLU(), torch.nn.Linear(64, 64),
                                        torch.nn.SiLU(), torch.nn.Linear(64, 1))
-        Xt, yt = torch.tensor(X, dtype=torch.float32), torch.tensor(y, dtype=torch.float32)[:, None]
+        self.dev = "cuda" if torch.cuda.is_available() else "cpu"; self.net.to(self.dev)
+        Xt, yt = torch.tensor(X, dtype=torch.float32, device=self.dev), torch.tensor(y, dtype=torch.float32, device=self.dev)[:, None]
         opt = torch.optim.AdamW(self.net.parameters(), lr=1e-3, weight_decay=1e-4)
         for _ in range(steps):
-            i = torch.randint(0, len(Xt), (1024,), generator=g)
+            i = torch.randint(0, len(Xt), (1024,), generator=g).to(self.dev)
             loss = ((self.net(Xt[i]) - yt[i]) ** 2).mean(); opt.zero_grad(); loss.backward(); opt.step()
         return self
     def predict(self, X):
         import torch
-        with torch.no_grad(): return self.net(torch.tensor(X, dtype=torch.float32))[:, 0].numpy()
+        with torch.no_grad(): return self.net(torch.tensor(X, dtype=torch.float32, device=self.dev))[:, 0].cpu().numpy()
 
 
 def train(cfg, files, feats):

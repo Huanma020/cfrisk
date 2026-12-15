@@ -10,3 +10,5 @@ start --task pokecube --seed 0 14:41:33
 start --task liftpeg --seed 0 15:02:01
 {"exp": "data_collect", "task": "liftpeg", "seed": 0, "args": {"task": "liftpeg", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed0/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
 start --task pullcube --seed 1 15:15:07
+{"exp": "data_collect", "task": "pullcube", "seed": 1, "args": {"task": "pullcube", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed1/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 1 15:32:32

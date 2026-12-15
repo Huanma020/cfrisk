@@ -1,0 +1,4 @@
+can       chosen mlp/robots/all  meta 0.866  best contrast_norm 0.857 (+0.009)  rankavg 0.850  nAURC meta 0.216 vs best single 0.249
+lift      chosen mlp/robots/no_act_dist  meta 0.833  best ens_contrast 0.813 (+0.020)  rankavg 0.791  nAURC meta 0.215 vs best single 0.253
+pullcube  chosen mlp/robots/no_act_dist  meta 0.874  best robs 0.877 (-0.003)  rankavg 0.860  nAURC meta 0.191 vs best single 0.177
+square    chosen mlp/robots/all  meta 0.858  best ens_contrast 0.832 (+0.026)  rankavg 0.841  nAURC meta 0.221 vs best single 0.240

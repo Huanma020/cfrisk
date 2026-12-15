@@ -7,7 +7,9 @@ increment units, so they are comparable across coordinates.
 import numpy as np
 
 FEATS = ["act_dist", "contrast_norm", "ens_contrast", "ens_pred", "knn", "sig2_ap", "robs", "ilo_scalar", "ilo_coord",
-         "contacts_obs"]
+         "contacts_obs",
+         # v2 (ASSUMPTIONS M7, DESIGN 3.1 "robot extras"): velocity proxy, gripper change, split action distance, peaks
+         "vel_proxy", "grip_change", "act_dist_pos", "act_dist_rot", "contrast_max", "ens_contrast_max"]
 
 
 def knn_dist(Q, X, chunk=4096):
@@ -21,7 +23,7 @@ def knn_dist(Q, X, chunk=4096):
     return out
 
 
-def factual_features(wm, z, a, y_obs, ap, contacts_obs, train_X, act_sd):
+def factual_features(wm, z, a, y_obs, ap, contacts_obs, train_X, act_sd, z_prev=None):
     """Returns (features dict, T_R, T_O) with T_R / T_O as standardised increments relative to z."""
     P, Pp = wm.all_std(z, a), wm.all_std(z, ap)                  # (E, n, D)
     mu, mup = P.mean(0), Pp.mean(0)
@@ -39,4 +41,16 @@ def factual_features(wm, z, a, y_obs, ap, contacts_obs, train_X, act_sd):
          "ilo_scalar": (np.sqrt(v_b.sum(1)) - np.sqrt(v_a.sum(1))) ** 2,
          "ilo_coord": ((np.sqrt(v_b) - np.sqrt(v_a)) ** 2).sum(1),
          "contacts_obs": np.asarray(contacts_obs, float)}
+    # v2. Actions are H x 7 chunks: [dpos(3), drot(3), gripper(1)] per step.
+    H = a.shape[1] // 7
+    d = ((ap - a) / act_sd).reshape(len(a), H, 7)
+    f["act_dist_pos"] = np.sqrt((d[:, :, :3] ** 2).sum((1, 2)))
+    f["act_dist_rot"] = np.sqrt((d[:, :, 3:6] ** 2).sum((1, 2)))
+    f["grip_change"] = np.abs((ap - a).reshape(len(a), H, 7)[:, :, 6]).mean(1)
+    f["contrast_max"] = np.abs(c).max(1)
+    f["ens_contrast_max"] = (((Pp - P) - c[None]) ** 2).mean(0).max(1)
+    if z_prev is None:
+        f["vel_proxy"] = np.zeros(len(z))
+    else:                                   # standardised previous-chunk displacement (logged history, factual)
+        f["vel_proxy"] = (wm.to_std(z_prev, z) ** 2).sum(1)
     return f, T_R, T_O

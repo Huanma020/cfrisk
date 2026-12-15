@@ -69,3 +69,13 @@ The rule from huan (2026-12-15): the method may change as long as the overall di
   - 20k steps, batch 512, lr 3e-3, cosine, 3×512, E = 5. Validation MSE 0.0728; the alternatives scored 0.0743–0.0793.
   - Train MSE is 0.004, an order of magnitude lower: the gap is the hidden-state (velocity) disturbance.
   - Inputs, including actions, are standardised (code/torch_models.MLPRegs); the spec used raw actions in [-1, 1]. This is a minor difference.
+
+## M7. Robot feature set v2 (2026-12-15, before any 6-task MetaCFR result)
+- Why: partial seed-0 LOTO (4 tasks) gave MetaCFR +0.009/+0.020/−0.003/+0.026 over the best single score, below the G3 bar (+0.03).
+  DESIGN §3.1 lists robot extras (velocity proxy, gripper state) that were not yet implemented.
+- Added factual-only features: vel_proxy (squared standardised displacement over the previous logged chunk of the same demo;
+  0 when no history), grip_change (mean |Δ gripper command|), act_dist_pos / act_dist_rot (action distance split by
+  translation / rotation), contrast_max and ens_contrast_max (peak coordinate instead of sum).
+- No truth/ import; test_no_truth_import passes. Seed-0 dumps of lift/can/square/pullcube are recomputed (WM retrained with
+  the same seed, so base features are reproducible up to GPU nondeterminism). Selection among feature sets stays nested
+  (training tasks only). The G2 criteria do not depend on features and are unchanged.
