@@ -87,8 +87,14 @@ def main():
     R = [d for d in load(a.robot_dump) if d["family"] in a.families]
     TW = [d for d in load(a.tw_dump) if d["family"] in a.families] if a.tw_dump else []
     ALL = R[0]["names"]
-    feat_sets = {"all": ALL, "no_act_dist": [f for f in ALL if f != "act_dist"]}
-    pools = ["robots", "robots+tw"] if TW else ["robots"]
+    V1 = [f for f in ALL if f in ("act_dist", "contrast_norm", "ens_contrast", "ens_pred", "knn", "sig2_ap", "robs",
+                                  "ilo_scalar", "ilo_coord", "contacts_obs")]
+    # M7: v1/v2 feature sets x {with, without act_dist}; TwinWorld dumps lack v2 features, so the tw pool is dropped
+    # when v2 features are present (it was never selected in the 4-task partial run anyway).
+    feat_sets = {"v2": ALL, "v2_no_act_dist": [f for f in ALL if f != "act_dist"],
+                 "v1": V1, "v1_no_act_dist": [f for f in V1 if f != "act_dist"]} if len(V1) < len(ALL) else \
+                {"all": ALL, "no_act_dist": [f for f in ALL if f != "act_dist"]}
+    pools = ["robots", "robots+tw"] if TW and len(feat_sets) == 2 else ["robots"]
     CFGS = [dict(model=m, pool=p, feats=fs) for m, p, fs in itertools.product(["ridge", "mlp"], pools, feat_sets)]
     assert len(CFGS) <= 8
     tasks = sorted(set(d["task"] for d in R)); recs = []

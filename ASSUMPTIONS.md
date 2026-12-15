@@ -79,3 +79,8 @@ The rule from huan (2026-12-15): the method may change as long as the overall di
 - No truth/ import; test_no_truth_import passes. Seed-0 dumps of lift/can/square/pullcube are recomputed (WM retrained with
   the same seed, so base features are reproducible up to GPU nondeterminism). Selection among feature sets stays nested
   (training tasks only). The G2 criteria do not depend on features and are unchanged.
+- MetaCFR grid under v2 (still ≤ 8 configs, nested): model {ridge, mlp} × feats {v2, v2_no_act_dist, v1, v1_no_act_dist},
+  pool = robots only (TwinWorld dumps have no v2 features; robots+tw was never selected in the 4-task partial run).
+- M7 outcome (seed 0, 4 tasks, nested LOTO): v2 changes little. Meta − best single: can +0.009 (v1 chosen), lift +0.020 (v1),
+  pullcube −0.011 (v2, was −0.003), square +0.027 (v2, was +0.026). The new features are weak on their own (vel_proxy
+  0.41–0.76, grip_change 0.34–0.77); ens_contrast and robs stay the strongest. Kept in the grid; nested selection decides.

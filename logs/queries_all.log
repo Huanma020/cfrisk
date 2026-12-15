@@ -7,3 +7,5 @@ start square s0 14:38:08
 start pullcube s0 14:42:45
 {"exp": "queries", "task": "pullcube", "seed": 0, "args": {"task": "pullcube", "seed": 0, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pullcube/seed0/q.npz", "n_events": 14100, "n_test_transitions"
 start pokecube s0 15:16:04
+{"exp": "queries", "task": "pokecube", "seed": 0, "args": {"task": "pokecube", "seed": 0, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pokecube/seed0/q.npz", "n_events": 10000, "n_test_transitions"
+start liftpeg s0 15:39:40

@@ -6,3 +6,5 @@ start square s0 gpu2 14:43:05
 square s0: top20 share 0.820  RR 41.965  OI 43.912  support: rr 5.281 oi 6.867  local: rr 1.019 oi 4.851  uniform: rr 126.944 oi 127.916  flip: rr 34.618 oi 36.016
 start pullcube s0 gpu3 15:16:11
 pullcube s0: top20 share 0.791  RR 13.079  OI 12.694  support: rr 9.970 oi 11.013  local: rr 6.679 oi 11.537  uniform: rr 14.682 oi 11.458  flip: rr 20.984 oi 16.769
+start pokecube s0 gpu0 15:39:47
+pokecube s0: top20 share 0.751  RR 25.377  OI 30.199  support: rr 14.494 oi 18.100  local: rr 5.177 oi 18.412  uniform: rr 32.628 oi 34.085  flip: rr 49.207 oi 50.201
