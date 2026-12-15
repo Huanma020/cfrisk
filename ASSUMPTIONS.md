@@ -84,3 +84,9 @@ The rule from huan (2026-12-15): the method may change as long as the overall di
 - M7 outcome (seed 0, 4 tasks, nested LOTO): v2 changes little. Meta − best single: can +0.009 (v1 chosen), lift +0.020 (v1),
   pullcube −0.011 (v2, was −0.003), square +0.027 (v2, was +0.026). The new features are weak on their own (vel_proxy
   0.41–0.76, grip_change 0.34–0.77); ens_contrast and robs stay the strongest. Kept in the grid; nested selection decides.
+
+## A8. huan decisions relayed 2026-12-15 ("都按你建议的来")
+- Robot env wrappers shared with cfnoise read-only: envs/ stays in ~/cfrisk, verified to import standalone (no cfrisk
+  imports), interface + known limits in envs/README.md.
+- rankavg added to the G3 must-beat list: PROTOCOL_G3.md (with disclosure of the partial results seen beforehand).
+- Slurm 19707 renewal handled by huan (reminder on 12/21).
