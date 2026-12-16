@@ -23,3 +23,15 @@ pokecube s1: top20 share 0.749  RR 24.043  OI 25.233  support: rr 11.969 oi 12.4
 start liftpeg s1 gpu3 17:11:55
 liftpeg s1: top20 share 0.636  RR 13.528  OI 12.833  support: rr 6.824 oi 6.264  local: rr 2.885 oi 6.589  uniform: rr 18.851 oi 16.236  flip: rr 25.550 oi 22.241
 start lift s2 gpu0 17:14:00
+lift s2: top20 share 0.935  RR 173.347  OI 174.477  support: rr 17.012 oi 17.724  local: rr 1.432 oi 17.999  uniform: rr 621.153 oi 619.617  flip: rr 53.792 oi 42.567
+start can s2 gpu1 17:17:05
+can s2: top20 share 0.845  RR 34.208  OI 35.308  support: rr 2.285 oi 3.209  local: rr 0.411 oi 2.623  uniform: rr 117.723 oi 118.935  flip: rr 16.412 oi 16.464
+start square s2 gpu2 17:20:40
+square s2: top20 share 0.817  RR 44.448  OI 46.184  support: rr 5.531 oi 6.566  local: rr 1.128 oi 5.087  uniform: rr 136.094 oi 136.502  flip: rr 35.039 oi 36.582
+start pullcube s2 gpu3 17:33:16
+pullcube s2: top20 share 0.785  RR 12.595  OI 12.176  support: rr 9.838 oi 10.239  local: rr 6.206 oi 10.316  uniform: rr 14.271 oi 11.415  flip: rr 20.064 oi 16.733
+start pokecube s2 gpu0 17:46:21
+pokecube s2: top20 share 0.734  RR 24.270  OI 25.433  support: rr 12.276 oi 12.423  local: rr 4.746 oi 12.965  uniform: rr 30.270 oi 29.170  flip: rr 49.789 oi 47.174
+start liftpeg s2 gpu1 17:58:56
+liftpeg s2: top20 share 0.634  RR 13.624  OI 12.694  support: rr 7.319 oi 5.877  local: rr 2.984 oi 6.840  uniform: rr 18.415 oi 15.827  flip: rr 25.779 oi 22.232
+EVAL DONE 18:00:16
