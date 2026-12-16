@@ -1,0 +1,4 @@
+skip /var/tmp/cfrisk/data/lift/trans.npz
+skip /var/tmp/cfrisk/data/can/trans.npz
+skip /var/tmp/cfrisk/data/square/trans.npz
+start --task pullcube --seed 3 19:05:38
