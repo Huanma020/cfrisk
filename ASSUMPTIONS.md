@@ -142,3 +142,11 @@ C2/C4 need proxy dumps for seeds 5–9 (scripts/proxy_all.sh with SEEDS="5 6 7 8
 - Same pipeline and protocol as the 6 evaluation tasks (data, queries, WM, features), seeds 0–9. These tasks are only
   ever used as MetaCFR TRAINING tasks; evaluation tasks and G3/A10 definitions unchanged. Their dumps go to the same
   dump directory; meta_dev.py gets an explicit evaluation-task list so they are never held out.
+
+## A11. M9 evaluation plan (fixed 2026-12-16, before any extra-task result)
+- Variants (no new tuning): base+extra = {"extra":1}; C2+extra = {"extra":1,"proxy":"mix","nuis":1,"w_proxy":1.0,"loss":"bce"}.
+  Held-out tasks are always the 6 evaluation tasks; extra tasks (tool_hang, pickcube, pushcube, stackcube, rollball)
+  only add training data.
+- Step 1: tune split (seeds 0–4) once both are available for all 5 extra tasks; compare with base +0.0191 / C2 +0.0254.
+- Step 2: check split (seeds 5–9), each variant run once, reported whatever the outcome.
+- If an extra task's pipeline fails, it is dropped and that is reported; no other selection over which extra tasks to use.

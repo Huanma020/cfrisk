@@ -8,6 +8,7 @@ from cfrisk_synth import auroc, naurc
 from provenance import git_info
 
 V1 = ["act_dist", "contrast_norm", "ens_contrast", "ens_pred", "knn", "sig2_ap", "robs", "ilo_scalar", "ilo_coord", "contacts_obs"]
+EVAL_TASKS = ["can", "lift", "liftpeg", "pokecube", "pullcube", "square"]       # M9: extra tasks are training-only
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 
@@ -96,14 +97,15 @@ def main():
             for k in ("e_corr", "k_rank", "dt"):
                 if k in z.files: d[k] = z[k]
             d["ctx"] = np.mean([r["ctx"] for r in R if r["task"] == d["task"] and r["seed"] == d["seed"]], 0)  # task-seed context
-    tasks = sorted(set(d["task"] for d in R)); rng = np.random.default_rng(0)
+    tasks = [t for t in EVAL_TASKS if any(d["task"] == t for d in R)]; rng = np.random.default_rng(0)   # M9: only eval tasks held out
     for v in a.variants:
         cfg = VARIANTS[v]; t0 = time.time(); per = {}
         for T in tasks:
             if a.intask:   # diagnostic upper bound: train on the SAME task's seeds 0-2, test its seeds 3-4 (tune split only)
                 tr = [d for d in R if d["task"] == T and d["seed"] <= 2]; te = [d for d in R if d["task"] == T and d["seed"] > 2]
             else:
-                tr = [d for d in R if d["task"] != T]; te = [d for d in R if d["task"] == T]
+                tr = [d for d in R if d["task"] != T and (cfg.get("extra") or d["task"] in EVAL_TASKS)]
+                te = [d for d in R if d["task"] == T]
             px = cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
             if px:
                 PXs = [proxy_view(d, cfg) for d in PX if d["task"] == T and d["seed"] in seeds]

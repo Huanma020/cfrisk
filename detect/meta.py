@@ -86,7 +86,7 @@ def score_files(m, files, feats, rng):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--robot_dump", required=True); ap.add_argument("--tw_dump", default="")
-    ap.add_argument("--out", default=""); ap.add_argument("--families", nargs="+", default=["support", "local", "uniform", "flip"])
+    ap.add_argument("--out", default=""); ap.add_argument("--extra", type=int, default=0); ap.add_argument("--families", nargs="+", default=["support", "local", "uniform", "flip"])
     a = ap.parse_args(); t0 = time.time(); rng = np.random.default_rng(0)
     R = [d for d in load(a.robot_dump) if d["family"] in a.families]
     TW = [d for d in load(a.tw_dump) if d["family"] in a.families] if a.tw_dump else []
@@ -101,7 +101,9 @@ def main():
     pools = ["robots", "robots+tw"] if TW and len(feat_sets) == 2 else ["robots"]
     CFGS = [dict(model=m, pool=p, feats=fs) for m, p, fs in itertools.product(["ridge", "mlp"], pools, feat_sets)]
     assert len(CFGS) <= 8
-    tasks = sorted(set(d["task"] for d in R)); recs = []
+    EVAL = ["can", "lift", "liftpeg", "pokecube", "pullcube", "square"]          # M9: extra tasks never held out
+    if not a.extra: R = [d for d in R if d["task"] in EVAL]
+    tasks = [t for t in EVAL if any(d["task"] == t for d in R)]; recs = []
     for T in tasks:
         train_tasks = [t for t in tasks if t != T]
         inner = {}
