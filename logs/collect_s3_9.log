@@ -2,3 +2,45 @@ skip /var/tmp/cfrisk/data/lift/trans.npz
 skip /var/tmp/cfrisk/data/can/trans.npz
 skip /var/tmp/cfrisk/data/square/trans.npz
 start --task pullcube --seed 3 19:05:38
+{"exp": "data_collect", "task": "pullcube", "seed": 3, "args": {"task": "pullcube", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed3/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 3 19:21:45
+{"exp": "data_collect", "task": "pokecube", "seed": 3, "args": {"task": "pokecube", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed3/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
+start --task liftpeg --seed 3 19:39:53
+{"exp": "data_collect", "task": "liftpeg", "seed": 3, "args": {"task": "liftpeg", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed3/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+start --task pullcube --seed 4 19:55:49
+{"exp": "data_collect", "task": "pullcube", "seed": 4, "args": {"task": "pullcube", "seed": 4, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed4/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 4 20:07:36
+{"exp": "data_collect", "task": "pokecube", "seed": 4, "args": {"task": "pokecube", "seed": 4, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed4/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
+start --task liftpeg --seed 4 20:26:28
+{"exp": "data_collect", "task": "liftpeg", "seed": 4, "args": {"task": "liftpeg", "seed": 4, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed4/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+start --task pullcube --seed 5 20:42:15
+{"exp": "data_collect", "task": "pullcube", "seed": 5, "args": {"task": "pullcube", "seed": 5, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed5/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 5 20:59:39
+{"exp": "data_collect", "task": "pokecube", "seed": 5, "args": {"task": "pokecube", "seed": 5, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed5/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
+start --task liftpeg --seed 5 21:14:08
+{"exp": "data_collect", "task": "liftpeg", "seed": 5, "args": {"task": "liftpeg", "seed": 5, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed5/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+start --task pullcube --seed 6 21:28:42
+{"exp": "data_collect", "task": "pullcube", "seed": 6, "args": {"task": "pullcube", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed6/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 6 21:45:40
+{"exp": "data_collect", "task": "pokecube", "seed": 6, "args": {"task": "pokecube", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed6/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
+start --task liftpeg --seed 6 22:01:04
+{"exp": "data_collect", "task": "liftpeg", "seed": 6, "args": {"task": "liftpeg", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed6/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+start --task pullcube --seed 7 22:18:12
+{"exp": "data_collect", "task": "pullcube", "seed": 7, "args": {"task": "pullcube", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed7/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 7 22:30:50
+{"exp": "data_collect", "task": "pokecube", "seed": 7, "args": {"task": "pokecube", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed7/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
+start --task liftpeg --seed 7 22:50:03
+{"exp": "data_collect", "task": "liftpeg", "seed": 7, "args": {"task": "liftpeg", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed7/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+start --task pullcube --seed 8 23:05:40
+{"exp": "data_collect", "task": "pullcube", "seed": 8, "args": {"task": "pullcube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed8/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 8 23:18:18
+{"exp": "data_collect", "task": "pokecube", "seed": 8, "args": {"task": "pokecube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed8/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
+start --task liftpeg --seed 8 23:35:52
+{"exp": "data_collect", "task": "liftpeg", "seed": 8, "args": {"task": "liftpeg", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed8/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+start --task pullcube --seed 9 23:52:59
+{"exp": "data_collect", "task": "pullcube", "seed": 9, "args": {"task": "pullcube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pullcube/seed9/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pokecube --seed 9 00:08:12
+{"exp": "data_collect", "task": "pokecube", "seed": 9, "args": {"task": "pokecube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pokecube/seed9/trans.npz", "N": 70500, "obs_dim": 54, "n_demos": 1500, "frac_contact_
+start --task liftpeg --seed 9 00:21:20
+{"exp": "data_collect", "task": "liftpeg", "seed": 9, "args": {"task": "liftpeg", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/liftpeg/seed9/trans.npz", "N": 70500, "obs_dim": 36, "n_demos": 1500, "frac_contact_chu
+ALL DONE 00:37:47

@@ -1,0 +1,85 @@
+start lift s3 gpu0 19:10:15
+lift s3: top20 share 0.931  RR 149.479  OI 151.033  support: rr 16.234 oi 16.242  local: rr 1.513 oi 11.278  uniform: rr 546.770 oi 549.396  flip: rr 33.397 oi 27.215
+start can s3 gpu1 19:17:50
+can s3: top20 share 0.848  RR 30.971  OI 32.421  support: rr 2.108 oi 3.355  local: rr 0.461 oi 2.705  uniform: rr 108.806 oi 110.247  flip: rr 12.511 oi 13.377
+start square s3 gpu2 19:22:55
+square s3: top20 share 0.827  RR 42.271  OI 43.734  support: rr 5.193 oi 6.066  local: rr 0.963 oi 4.335  uniform: rr 129.161 oi 129.511  flip: rr 33.766 oi 35.025
+start pullcube s3 gpu3 19:45:01
+pullcube s3: top20 share 0.786  RR 11.779  OI 10.528  support: rr 8.580 oi 8.391  local: rr 5.898 oi 8.806  uniform: rr 13.679 oi 10.113  flip: rr 18.959 oi 14.801
+start pokecube s3 gpu0 20:07:37
+pokecube s3: top20 share 0.752  RR 26.886  OI 30.429  support: rr 15.426 oi 17.802  local: rr 5.481 oi 18.330  uniform: rr 33.355 oi 33.675  flip: rr 53.284 oi 51.910
+start liftpeg s3 gpu1 20:30:13
+liftpeg s3: top20 share 0.657  RR 13.817  OI 12.734  support: rr 7.794 oi 6.215  local: rr 3.146 oi 6.895  uniform: rr 18.513 oi 15.887  flip: rr 25.815 oi 21.938
+start lift s4 gpu2 20:34:48
+lift s4: top20 share 0.935  RR 131.377  OI 131.681  support: rr 5.436 oi 4.912  local: rr 0.957 oi 6.301  uniform: rr 494.824 oi 494.787  flip: rr 24.293 oi 20.721
+start can s4 gpu3 20:41:23
+can s4: top20 share 0.851  RR 33.095  OI 34.123  support: rr 2.636 oi 3.381  local: rr 0.469 oi 2.870  uniform: rr 114.427 oi 115.445  flip: rr 14.850 oi 14.796
+start square s4 gpu0 20:47:28
+square s4: top20 share 0.830  RR 42.314  OI 43.010  support: rr 3.635 oi 4.040  local: rr 0.787 oi 2.876  uniform: rr 132.511 oi 132.909  flip: rr 32.322 oi 32.217
+start pullcube s4 gpu1 21:08:04
+pullcube s4: top20 share 0.825  RR 14.908  OI 23.274  support: rr 10.842 oi 18.716  local: rr 6.753 oi 19.768  uniform: rr 16.809 oi 23.260  flip: rr 25.226 oi 31.351
+start pokecube s4 gpu2 21:30:10
+pokecube s4: top20 share 0.730  RR 24.209  OI 25.043  support: rr 11.528 oi 12.022  local: rr 5.261 oi 13.153  uniform: rr 29.682 oi 28.068  flip: rr 50.367 oi 46.929
+start liftpeg s4 gpu3 21:51:46
+liftpeg s4: top20 share 0.645  RR 12.701  OI 11.690  support: rr 6.659 oi 5.100  local: rr 2.915 oi 6.001  uniform: rr 17.473 oi 15.009  flip: rr 23.756 oi 20.651
+start lift s5 gpu0 21:56:21
+lift s5: top20 share 0.937  RR 150.774  OI 152.245  support: rr 12.675 oi 12.390  local: rr 1.019 oi 11.781  uniform: rr 550.428 oi 552.853  flip: rr 38.974 oi 31.958
+start can s5 gpu1 22:01:56
+can s5: top20 share 0.856  RR 33.412  OI 34.566  support: rr 2.572 oi 3.589  local: rr 0.418 oi 3.120  uniform: rr 115.822 oi 116.885  flip: rr 14.837 oi 14.671
+start square s5 gpu2 22:11:02
+square s5: top20 share 0.840  RR 46.631  OI 48.592  support: rr 4.675 oi 6.704  local: rr 0.859 oi 4.788  uniform: rr 148.163 oi 149.038  flip: rr 32.829 oi 33.837
+start pullcube s5 gpu3 22:31:08
+pullcube s5: top20 share 0.826  RR 13.903  OI 20.524  support: rr 10.308 oi 20.260  local: rr 6.571 oi 19.748  uniform: rr 15.752 oi 18.669  flip: rr 22.982 oi 23.418
+start pokecube s5 gpu0 22:55:13
+pokecube s5: top20 share 0.730  RR 24.667  OI 25.769  support: rr 11.907 oi 12.283  local: rr 4.772 oi 13.442  uniform: rr 31.567 oi 29.866  flip: rr 50.424 oi 47.484
+start liftpeg s5 gpu1 23:15:49
+liftpeg s5: top20 share 0.631  RR 13.268  OI 12.647  support: rr 6.624 oi 5.523  local: rr 2.902 oi 6.172  uniform: rr 18.382 oi 16.505  flip: rr 25.164 oi 22.389
+start lift s6 gpu2 23:18:54
+lift s6: top20 share 0.932  RR 125.495  OI 126.047  support: rr 4.252 oi 4.731  local: rr 0.863 oi 4.567  uniform: rr 474.955 oi 475.510  flip: rr 21.908 oi 19.380
+start can s6 gpu3 23:27:00
+can s6: top20 share 0.834  RR 31.433  OI 34.321  support: rr 3.247 oi 5.811  local: rr 0.464 oi 4.656  uniform: rr 107.082 oi 110.011  flip: rr 14.938 oi 16.807
+start square s6 gpu0 23:35:05
+square s6: top20 share 0.833  RR 43.045  OI 44.357  support: rr 4.741 oi 5.479  local: rr 0.868 oi 3.891  uniform: rr 132.727 oi 133.299  flip: rr 33.844 oi 34.758
+start pullcube s6 gpu1 23:57:41
+pullcube s6: top20 share 0.787  RR 11.203  OI 10.039  support: rr 8.621 oi 8.004  local: rr 5.851 oi 8.934  uniform: rr 12.751 oi 9.511  flip: rr 17.589 oi 13.708
+start pokecube s6 gpu2 00:19:17
+pokecube s6: top20 share 0.734  RR 25.992  OI 28.707  support: rr 13.946 oi 15.469  local: rr 5.082 oi 16.371  uniform: rr 32.811 oi 32.438  flip: rr 52.128 oi 50.551
+start liftpeg s6 gpu3 00:38:52
+liftpeg s6: top20 share 0.655  RR 13.113  OI 12.005  support: rr 7.783 oi 6.466  local: rr 3.137 oi 7.026  uniform: rr 17.465 oi 14.521  flip: rr 24.068 oi 20.005
+start lift s7 gpu0 00:40:58
+lift s7: top20 share 0.933  RR 136.232  OI 137.127  support: rr 5.109 oi 5.264  local: rr 1.024 oi 4.636  uniform: rr 516.732 oi 518.750  flip: rr 22.064 oi 19.860
+start can s7 gpu1 00:44:03
+can s7: top20 share 0.834  RR 30.078  OI 31.484  support: rr 2.090 oi 3.460  local: rr 0.460 oi 2.807  uniform: rr 103.316 oi 104.615  flip: rr 14.445 oi 15.055
+start square s7 gpu2 00:48:08
+square s7: top20 share 0.842  RR 45.398  OI 46.791  support: rr 4.604 oi 5.960  local: rr 1.014 oi 4.070  uniform: rr 143.969 oi 144.182  flip: rr 32.004 oi 32.953
+start pullcube s7 gpu3 01:00:13
+pullcube s7: top20 share 0.777  RR 12.021  OI 10.884  support: rr 9.195 oi 8.719  local: rr 6.115 oi 9.397  uniform: rr 13.748 oi 10.345  flip: rr 19.026 oi 15.075
+start pokecube s7 gpu0 01:13:18
+pokecube s7: top20 share 0.721  RR 26.460  OI 32.459  support: rr 14.030 oi 18.907  local: rr 5.412 oi 19.531  uniform: rr 31.909 oi 34.779  flip: rr 54.489 oi 56.620
+start liftpeg s7 gpu1 01:25:24
+liftpeg s7: top20 share 0.646  RR 14.512  OI 13.441  support: rr 8.008 oi 6.435  local: rr 3.194 oi 7.070  uniform: rr 19.448 oi 16.681  flip: rr 27.398 oi 23.579
+start lift s8 gpu2 01:27:29
+lift s8: top20 share 0.929  RR 132.972  OI 136.091  support: rr 6.764 oi 12.068  local: rr 0.974 oi 8.264  uniform: rr 497.066 oi 496.943  flip: rr 27.086 oi 27.089
+start can s8 gpu3 01:30:34
+can s8: top20 share 0.841  RR 30.992  OI 32.016  support: rr 2.208 oi 3.190  local: rr 0.440 oi 2.185  uniform: rr 107.370 oi 108.379  flip: rr 13.950 oi 14.308
+start square s8 gpu0 01:34:39
+square s8: top20 share 0.829  RR 44.188  OI 46.709  support: rr 6.383 oi 8.169  local: rr 1.059 oi 6.086  uniform: rr 134.381 oi 135.918  flip: rr 34.930 oi 36.665
+start pullcube s8 gpu1 01:46:44
+pullcube s8: top20 share 0.784  RR 11.553  OI 11.114  support: rr 8.681 oi 8.956  local: rr 5.613 oi 8.926  uniform: rr 12.538 oi 10.136  flip: rr 19.379 oi 16.440
+start pokecube s8 gpu2 01:59:50
+pokecube s8: top20 share 0.740  RR 25.799  OI 28.479  support: rr 14.320 oi 15.800  local: rr 5.215 oi 16.393  uniform: rr 32.279 oi 31.940  flip: rr 51.382 oi 49.784
+start liftpeg s8 gpu3 02:12:55
+liftpeg s8: top20 share 0.650  RR 14.336  OI 13.376  support: rr 7.459 oi 6.224  local: rr 3.033 oi 6.325  uniform: rr 18.618 oi 16.138  flip: rr 28.236 oi 24.818
+start lift s9 gpu0 02:15:00
+lift s9: top20 share 0.932  RR 165.954  OI 167.645  support: rr 10.716 oi 12.977  local: rr 1.546 oi 11.168  uniform: rr 614.659 oi 615.120  flip: rr 36.895 oi 31.315
+start can s9 gpu1 02:18:05
+can s9: top20 share 0.849  RR 34.055  OI 35.444  support: rr 2.164 oi 3.790  local: rr 0.458 oi 3.048  uniform: rr 118.949 oi 119.903  flip: rr 14.647 oi 15.035
+start square s9 gpu2 02:21:40
+square s9: top20 share 0.838  RR 49.494  OI 52.305  support: rr 6.171 oi 8.207  local: rr 1.172 oi 6.183  uniform: rr 154.238 oi 155.788  flip: rr 36.397 oi 39.043
+start pullcube s9 gpu3 02:33:45
+pullcube s9: top20 share 0.794  RR 12.009  OI 11.456  support: rr 8.086 oi 9.030  local: rr 5.950 oi 9.344  uniform: rr 13.784 oi 10.822  flip: rr 20.217 oi 16.628
+start pokecube s9 gpu0 02:47:21
+pokecube s9: top20 share 0.752  RR 23.559  OI 25.710  support: rr 11.518 oi 13.106  local: rr 4.568 oi 14.524  uniform: rr 30.788 oi 29.957  flip: rr 47.361 oi 45.251
+start liftpeg s9 gpu1 02:59:56
+liftpeg s9: top20 share 0.622  RR 12.607  OI 11.823  support: rr 6.533 oi 5.378  local: rr 2.855 oi 5.636  uniform: rr 17.568 oi 15.464  flip: rr 23.475 oi 20.814
+EVAL DONE 03:01:15

@@ -1,0 +1,1 @@
+{"exp": "g3", "time": "2026-12-16 03:58:37", "seeds": "0-9", "auroc_pass": 1, "naurc_pass": 5, "gate": false, "margins": {"can": 0.018, "lift": 0.038, "liftpeg": 0.026, "pokecube": 0.007, "pullcube": 0.011, "square": 0.024}, "git": "98f01987d04161332c3d1bb6fdea4955a6b211b9", "git_dirty": true}
