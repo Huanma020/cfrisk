@@ -1,0 +1,33 @@
+{
+ "exp": "replay_test",
+ "task": "pushcube",
+ "n": 100,
+ "H": 4,
+ "seed": 0,
+ "result": {
+  "replay_same_instance": {
+   "max": 0.0,
+   "median": 0.0,
+   "n_ge_1e-5": 0
+  },
+  "replay_cross_instance": {
+   "max": 0.0,
+   "median": 0.0,
+   "n_ge_1e-5": 0
+  },
+  "diag_snapshot_of_restored": {
+   "max": 0.00019422029244187122,
+   "median": 3.702494712952637e-07,
+   "n_ge_1e-5": 3
+  }
+ },
+ "pass": true,
+ "wall_s": 69.02349257469177,
+ "git": "96d76c39c61eb4be748d8dd868b87f53bbadf66e",
+ "git_dirty": true,
+ "script_sha256": "12f49298fd73905577fabd1aff1624426c4e3824c266e92a7e5d1db5dfabfb11",
+ "env_sha256": "f32369c1ee8890004d8a239536ff20433126aac7f352b6fd284d8771590ff59c",
+ "gpu_name": null,
+ "device": "cpu",
+ "time": "2026-12-16T13:57:16"
+}

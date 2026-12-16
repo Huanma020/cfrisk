@@ -20,7 +20,7 @@ def main():
     ap.add_argument("--out", default="results/replay.jsonl"); a = ap.parse_args()
     assert not (20 <= a.seed <= 29), "held-out seed"
     t0 = time.time(); rng = np.random.default_rng(a.seed)
-    if a.task in ("lift", "can", "square"):
+    if a.task in ("lift", "can", "square", "tool_hang"):
         import h5py
         from envs.robomimic_env import RoboMimicEnv, ROOT
         E1, E2 = RoboMimicEnv(a.task), RoboMimicEnv(a.task)

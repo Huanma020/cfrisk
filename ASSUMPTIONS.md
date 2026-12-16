@@ -134,3 +134,11 @@ C2/C4 need proxy dumps for seeds 5–9 (scripts/proxy_all.sh with SEEDS="5 6 7 8
   C2 +0.0277 (2/6, 6/6); C3 +0.0245 (2/6, 6/6); C4 +0.0269 (2/6, 6/6). The tune-split gain of C2 over base (+0.006)
   replicates on the check split (+0.0055). No variant reaches >= +0.03 on 4/6. C2 (cross-task twin + in-task factual
   proxy events with state-distance nuisance, BCE on top-20%) is the current best MetaCFR variant.
+
+## M9. Extra TRAINING-only tasks (huan approved DOWNLOAD_REQUEST.md, 2026-12-16)
+- Downloaded (~390 MB, node-local): ManiSkill RL demos + PPO ckpts for PickCube, PushCube, StackCube, RollBall;
+  RoboMimic tool_hang ph low_dim_v15.hdf5 (ph only; collect.py skips a missing mh file).
+- Replay test: 5/5 new tasks exact (0.0 same- and cross-instance, 100 states each).
+- Same pipeline and protocol as the 6 evaluation tasks (data, queries, WM, features), seeds 0–9. These tasks are only
+  ever used as MetaCFR TRAINING tasks; evaluation tasks and G3/A10 definitions unchanged. Their dumps go to the same
+  dump directory; meta_dev.py gets an explicit evaluation-task list so they are never held out.

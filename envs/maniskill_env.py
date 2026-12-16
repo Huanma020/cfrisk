@@ -10,7 +10,8 @@ import copy, os
 import numpy as np
 
 os.environ.setdefault("MS_ASSET_DIR", "/var/tmp/cfrisk/maniskill")
-TASKS = {"pullcube": "PullCube-v1", "pokecube": "PokeCube-v1", "liftpeg": "LiftPegUpright-v1"}
+TASKS = {"pullcube": "PullCube-v1", "pokecube": "PokeCube-v1", "liftpeg": "LiftPegUpright-v1",
+         "pickcube": "PickCube-v1", "pushcube": "PushCube-v1", "stackcube": "StackCube-v1", "rollball": "RollBall-v1"}
 
 
 def rot6_wxyz(q):

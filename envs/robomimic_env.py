@@ -47,7 +47,7 @@ def rot6_xyzw(q):
 
 
 class RoboMimicEnv:
-    TASKS = ("lift", "can", "square")
+    TASKS = ("lift", "can", "square", "tool_hang")
 
     def __init__(self, task, q="ph"):
         import robosuite, h5py, mujoco
