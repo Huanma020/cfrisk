@@ -1,0 +1,33 @@
+"""Factual proxy events for in-task calibration of MetaCFR (ASSUMPTIONS M8). Uses ONLY logged transitions (no twin labels).
+
+Anchor i = a logged transition (z_i, a_i, y_i). Partner j = a logged transition from ANOTHER demo whose state is among
+the k nearest to z_i (standardised obs; k drawn per anchor so that action distances vary). The proxy query is
+(z_i, a_i, y_i, a' = a_j) and its proxy label is the residual-reuse error against j's own logged increment:
+    e_proxy = || to_std(z_j, y_j) - T_R ||^2,   T_R = to_std(z_i, y_i) + mu(z_i, a_j) - mu(z_i, a_i).
+The state mismatch z_j != z_i adds error; the label is a proxy, not the twin counterfactual.
+"""
+import numpy as np
+
+
+def partners(obs, demo, rng, n_anchor, kmax=32, chunk=2048):
+    import torch
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    m, s = obs.mean(0), obs.std(0) + 1e-8
+    Z = torch.tensor((obs - m) / s, dtype=torch.float32, device=dev)
+    anc = rng.choice(len(obs), size=min(n_anchor, len(obs)), replace=False)
+    dcode = np.unique(demo, return_inverse=True)[1]; dt = torch.tensor(dcode, device=dev)
+    kk = rng.integers(1, kmax + 1, size=len(anc))                     # rank of the partner among the neighbours
+    out = np.empty(len(anc), int); dist = np.empty(len(anc))
+    for b in range(0, len(anc), chunk):
+        a = torch.tensor(anc[b:b + chunk], device=dev)
+        D = torch.cdist(Z[a], Z); D[dt[a][:, None] == dt[None, :]] = float("inf")
+        v, ix = D.topk(kmax, largest=False)
+        sel = torch.tensor(kk[b:b + chunk] - 1, device=dev)
+        out[b:b + chunk] = ix.gather(1, sel[:, None])[:, 0].cpu().numpy(); dist[b:b + chunk] = v.gather(1, sel[:, None])[:, 0].cpu().numpy()
+    return anc, out, dist
+
+
+def proxy_label(wm, z_i, y_i, a_i, z_j, y_j, a_j):
+    mu_a, mu_b = wm.all_std(z_i, a_i).mean(0), wm.all_std(z_i, a_j).mean(0)
+    T_R = wm.to_std(z_i, y_i) + mu_b - mu_a
+    return ((wm.to_std(z_j, y_j) - T_R) ** 2).sum(1)

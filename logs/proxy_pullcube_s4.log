@@ -1,0 +1,1 @@
+{"exp": "proxy_dump", "task": "pullcube", "seed": 4, "n": 14100, "mean_e": 25.406308635062064, "med_state_dist": 1.9906341433525085, "wall_s": 74.42399644851685, "gpu_name": "NVIDIA RTX A6000", "git": "c57567380352906b615961a134d0c862a460f249", "git_dirty": true}

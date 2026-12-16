@@ -100,3 +100,19 @@ The rule from huan (2026-12-15): the method may change as long as the overall di
 - Final claim only on held-out seeds 20–29 under a new pre-registration written before those seeds are generated.
 - Fairness note: single scores have no tuning knobs; the tuning budget spent on MetaCFR is logged per variant so it can
   be reported.
+
+## M8. In-task calibration from factual proxy events (2026-12-16, tune split only)
+- Diagnostic (meta_dev --intask, tune seeds): training MetaCFR on the SAME task's twin labels (seeds 0–2 -> test 3–4)
+  gives +0.041 mean margin, 6/6 tasks >= +0.03 (wide MLP +0.048), vs +0.019 for cross-task LOTO. Seed noise of the
+  mean margin is ~±0.001. So features suffice; cross-task transfer is the bottleneck.
+- Twin labels are not available on a new task, but its factual logs are. features/proxy.py builds proxy events from the
+  held-out task's own TEST-split logged transitions (anchor i, partner j from another demo among the k<=32 nearest
+  states; a' = a_j; label = || inc_j − T_R ||^2). No twin data, no truth/ import (test passes).
+- The proxy label is dominated by state mismatch (Spearman with state distance 0.735 on can s0), so state distance
+  (normalised by its task median) is a nuisance input; twin queries have exactly 0 and predictions use 0.
+- Variants are judged on the tune split as in A9.
+- M8 outcome so far (tune split, mean margin over PROTOCOL_G3 best; base +0.019, 1/6): proxy-only (no twin labels at
+  all) −0.002..+0.003 overall but +0.023..+0.027 on the three ManiSkill tasks and −0.04..−0.07 on can/square;
+  cross-task twin + in-task proxy (nuis) +0.022 (w=1), +0.023 (w=3), +0.025 with bce loss; ctx + 10k steps +0.025.
+  Combinations do not stack (~+0.025 plateau). ~25 variants tried on the tune split: risk of tune-split overfitting;
+  the check split (seeds 5–9) is still untouched.

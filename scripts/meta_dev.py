@@ -43,6 +43,8 @@ def fit_predict(cfg, Xtr, ytr, gtr, Xte_list, seed):
 def featurize(d, cfg):
     feats = V1 if cfg.get("feats", "v1") == "v1" else d["names"]
     X = cols(d, feats)
+    if cfg.get("nuis"):                                    # M8: proxy state-mismatch nuisance; twin queries have exactly 0
+        X = np.concatenate([X, d.get("nuis", np.zeros(len(X)))[:, None]], 1)
     if cfg.get("ctx"):                                     # file-level context: mean of log features over the query set
         X = np.concatenate([X, np.repeat(d["ctx"][None, :len(feats)], len(X), 0)], 1)
     return X
@@ -66,6 +68,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--variants", nargs="+", default=["base"])
     ap.add_argument("--split", default="tune"); ap.add_argument("--dump", default="/var/tmp/cfrisk/dump_robot")
     ap.add_argument("--extra", default="", help="JSON dict for an ad-hoc variant named 'extra'")
+    ap.add_argument("--intask", type=int, default=0); ap.add_argument("--proxy_dump", default="/var/tmp/cfrisk/dump_proxy"); ap.add_argument("--seed0", type=int, default=0)
     a = ap.parse_args(); seeds = range(0, 5) if a.split == "tune" else range(5, 10)
     if a.extra: VARIANTS["extra"] = json.loads(a.extra)
     R = [d for d in load(a.dump) if d["seed"] in seeds]
@@ -73,15 +76,34 @@ def main():
         z = np.load(f"{a.dump}/{d['task']}_s{d['seed']}_{d['family']}.npz"); d["ctx_raw"] = np.log(np.maximum(z["X"], 1e-12)).mean(0)
     C = np.stack([d["ctx_raw"] for d in R]); mu, sd = C.mean(0), C.std(0) + 1e-8
     for d in R: d["ctx"] = (d["ctx_raw"] - mu) / sd
+    PX = []
+    if os.path.isdir(a.proxy_dump):
+        PX = [d for d in load(a.proxy_dump) if d["seed"] in seeds]
+        for d in PX:
+            z = np.load(f"{a.proxy_dump}/{d['task']}_s{d['seed']}.npz"); sdist = z["state_dist"]
+            d["nuis"] = sdist / np.median(sdist)
+            d["ctx"] = np.mean([r["ctx"] for r in R if r["task"] == d["task"] and r["seed"] == d["seed"]], 0)  # task-seed context
     tasks = sorted(set(d["task"] for d in R)); rng = np.random.default_rng(0)
     for v in a.variants:
         cfg = VARIANTS[v]; t0 = time.time(); per = {}
         for T in tasks:
-            tr = [d for d in R if d["task"] != T]; te = [d for d in R if d["task"] == T]
+            if a.intask:   # diagnostic upper bound: train on the SAME task's seeds 0-2, test its seeds 3-4 (tune split only)
+                tr = [d for d in R if d["task"] == T and d["seed"] <= 2]; te = [d for d in R if d["task"] == T and d["seed"] > 2]
+            else:
+                tr = [d for d in R if d["task"] != T]; te = [d for d in R if d["task"] == T]
+            px = cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
+            if px:
+                PXs = [d for d in PX if d["task"] == T and d["seed"] in seeds]
+                if px == "only": tr = []
+                w_px = cfg.get("w_proxy", 1.0)
+                rep = max(1, int(round(w_px * sum(len(d["y"]) for d in tr) / max(sum(len(d["y"]) for d in PXs), 1)))) if tr else 1
+                tr = tr + PXs * rep
+                if cfg.get("proxy_other"):                 # also proxy events of the training tasks
+                    tr = tr + [d for d in PX if d["task"] != T and d["seed"] in seeds]
             Xtr = np.concatenate([featurize(d, cfg) for d in tr]); ytr = np.concatenate([d["y"] for d in tr])
             gtr = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in tr])
             Xte = [featurize(d, cfg) for d in te]
-            P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=s) for s in range(cfg.get("ens", 1))]
+            P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=a.seed0 + s) for s in range(cfg.get("ens", 1))]
             S = [np.mean([p[k] for p in P], 0) for k in range(len(te))]
             au = {"meta": np.mean([auroc(s, d["e_rr"] >= np.quantile(d["e_rr"], 0.8)) for s, d in zip(S, te)])}
             na = {"meta": np.mean([naurc(s, d["e_rr"], rng) for s, d in zip(S, te)])}
@@ -96,10 +118,10 @@ def main():
         mar = [p["margin"] for p in per.values()]
         summ = dict(mean_margin=float(np.mean(mar)), n_ge_003=int(sum(m >= 0.03 for m in mar)),
                     n_naurc=int(sum(p["naurc_meta"] < p["naurc_min"] for p in per.values())))
-        print(f"{v:12s} {a.split}  mean margin {summ['mean_margin']:+.4f}  >=0.03 on {summ['n_ge_003']}/6  nAURC {summ['n_naurc']}/6  | "
+        print(f"{v:12s} {a.split}{'/intask' if a.intask else ''}/s{a.seed0}  mean margin {summ['mean_margin']:+.4f}  >=0.03 on {summ['n_ge_003']}/6  nAURC {summ['n_naurc']}/6  | "
               + " ".join(f"{T[:5]} {p['margin']:+.3f}" for T, p in per.items()) + f"  ({time.time() - t0:.0f}s)", flush=True)
         with open(os.path.join(ROOT, "results/meta_dev.jsonl"), "a") as fh:
-            fh.write(json.dumps(dict(exp="meta_dev", split=a.split, variant=v, cfg=cfg, per_task=per, **summ,
+            fh.write(json.dumps(dict(exp="meta_dev", split=a.split, intask=a.intask, seed0=a.seed0, variant=v, cfg=cfg, per_task=per, **summ,
                                      time_s=time.time() - t0, gpu=torch.cuda.get_device_name() if DEV == "cuda" else "cpu", **git_info())) + "\n")
 
 

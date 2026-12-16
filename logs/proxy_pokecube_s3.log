@@ -1,0 +1,1 @@
+{"exp": "proxy_dump", "task": "pokecube", "seed": 3, "n": 14100, "mean_e": 34.01481600146091, "med_state_dist": 1.7209787964820862, "wall_s": 74.67545485496521, "gpu_name": "NVIDIA RTX A6000", "git": "c57567380352906b615961a134d0c862a460f249", "git_dirty": true}
