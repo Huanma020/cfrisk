@@ -1,0 +1,107 @@
+"""Dev tuning harness for MetaCFR (ASSUMPTIONS A9). Fixed-config LOTO on a seed split; logs to results/meta_dev.jsonl.
+Usage: python scripts/meta_dev.py --variants base bce ... [--split tune|check]"""
+import argparse, json, os, sys, time
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "code"))
+import numpy as np, torch
+from detect.meta import load, cols, G3_LIST
+from cfrisk_synth import auroc, naurc
+from provenance import git_info
+
+V1 = ["act_dist", "contrast_norm", "ens_contrast", "ens_pred", "knn", "sig2_ap", "robs", "ilo_scalar", "ilo_coord", "contacts_obs"]
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def net(d_in, width, depth, drop):
+    L, d = [], d_in
+    for _ in range(depth): L += [torch.nn.Linear(d, width), torch.nn.SiLU()] + ([torch.nn.Dropout(drop)] if drop else []); d = width
+    return torch.nn.Sequential(*L, torch.nn.Linear(d, 1)).to(DEV)
+
+
+def fit_predict(cfg, Xtr, ytr, gtr, Xte_list, seed):
+    torch.manual_seed(seed); g = torch.Generator(device="cpu").manual_seed(seed)
+    m = net(Xtr.shape[1], cfg.get("width", 64), cfg.get("depth", 2), cfg.get("drop", 0.0))
+    X = torch.tensor(Xtr, dtype=torch.float32, device=DEV); y = torch.tensor(ytr, dtype=torch.float32, device=DEV)
+    top = torch.tensor(gtr, dtype=torch.float32, device=DEV)
+    steps = cfg.get("steps", 3000); opt = torch.optim.AdamW(m.parameters(), lr=cfg.get("lr", 1e-3), weight_decay=cfg.get("wd", 1e-4))
+    sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps) if cfg.get("cosine") else None
+    loss_kind = cfg.get("loss", "mse")
+    for _ in range(steps):
+        i = torch.randint(0, len(X), (cfg.get("batch", 1024),), generator=g).to(DEV); out = m(X[i])[:, 0]
+        if loss_kind == "mse": loss = ((out - y[i]) ** 2).mean()
+        elif loss_kind == "bce": loss = torch.nn.functional.binary_cross_entropy_with_logits(out, top[i])
+        elif loss_kind == "mse+bce":
+            loss = ((out - y[i]) ** 2).mean() + 0.1 * torch.nn.functional.binary_cross_entropy_with_logits(out * 8 - 4, top[i])
+        elif loss_kind == "pair":                                    # pairwise logistic ranking on the rank target
+            j = torch.randint(0, len(X), (len(i),), generator=g).to(DEV); oj = m(X[j])[:, 0]
+            s = torch.sign(y[i] - y[j]); loss = torch.nn.functional.softplus(-s * (out - oj)).mean()
+        opt.zero_grad(); loss.backward(); opt.step()
+        if sch: sch.step()
+    m.eval()
+    with torch.no_grad(): return [m(torch.tensor(x, dtype=torch.float32, device=DEV))[:, 0].cpu().numpy() for x in Xte_list]
+
+
+def featurize(d, cfg):
+    feats = V1 if cfg.get("feats", "v1") == "v1" else d["names"]
+    X = cols(d, feats)
+    if cfg.get("ctx"):                                     # file-level context: mean of log features over the query set
+        X = np.concatenate([X, np.repeat(d["ctx"][None, :len(feats)], len(X), 0)], 1)
+    return X
+
+
+VARIANTS = {
+    "base": dict(),                                                    # = current chosen config (mlp 2x64, v1, mse, 3k)
+    "base_s10k": dict(steps=10000, cosine=1),
+    "wide": dict(width=256, depth=3, steps=10000, cosine=1),
+    "bce": dict(loss="bce"),
+    "pair": dict(loss="pair"),
+    "msebce": dict(loss="mse+bce"),
+    "ens5": dict(ens=5),
+    "v2": dict(feats="v2"),
+    "ctx": dict(ctx=1),
+    "wide_drop": dict(width=256, depth=3, steps=10000, cosine=1, drop=0.1, wd=1e-3),
+}
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--variants", nargs="+", default=["base"])
+    ap.add_argument("--split", default="tune"); ap.add_argument("--dump", default="/var/tmp/cfrisk/dump_robot")
+    ap.add_argument("--extra", default="", help="JSON dict for an ad-hoc variant named 'extra'")
+    a = ap.parse_args(); seeds = range(0, 5) if a.split == "tune" else range(5, 10)
+    if a.extra: VARIANTS["extra"] = json.loads(a.extra)
+    R = [d for d in load(a.dump) if d["seed"] in seeds]
+    for d in R:                                            # log-feature file means (factual, unlabeled), rank-scaled across files later
+        z = np.load(f"{a.dump}/{d['task']}_s{d['seed']}_{d['family']}.npz"); d["ctx_raw"] = np.log(np.maximum(z["X"], 1e-12)).mean(0)
+    C = np.stack([d["ctx_raw"] for d in R]); mu, sd = C.mean(0), C.std(0) + 1e-8
+    for d in R: d["ctx"] = (d["ctx_raw"] - mu) / sd
+    tasks = sorted(set(d["task"] for d in R)); rng = np.random.default_rng(0)
+    for v in a.variants:
+        cfg = VARIANTS[v]; t0 = time.time(); per = {}
+        for T in tasks:
+            tr = [d for d in R if d["task"] != T]; te = [d for d in R if d["task"] == T]
+            Xtr = np.concatenate([featurize(d, cfg) for d in tr]); ytr = np.concatenate([d["y"] for d in tr])
+            gtr = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in tr])
+            Xte = [featurize(d, cfg) for d in te]
+            P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=s) for s in range(cfg.get("ens", 1))]
+            S = [np.mean([p[k] for p in P], 0) for k in range(len(te))]
+            au = {"meta": np.mean([auroc(s, d["e_rr"] >= np.quantile(d["e_rr"], 0.8)) for s, d in zip(S, te)])}
+            na = {"meta": np.mean([naurc(s, d["e_rr"], rng) for s, d in zip(S, te)])}
+            for k in G3_LIST:
+                sc = [(sum(d["X"][:, d["names"].index(f)] for f in ["ens_contrast", "contrast_norm", "ilo_coord"]) if k == "rankavg"
+                       else d["X"][:, d["names"].index(k)]) for d in te]
+                au[k] = np.mean([auroc(s, d["e_rr"] >= np.quantile(d["e_rr"], 0.8)) for s, d in zip(sc, te)])
+                na[k] = np.mean([naurc(s, d["e_rr"], rng) for s, d in zip(sc, te)])
+            b = max(G3_LIST, key=lambda k: au[k])
+            per[T] = dict(meta=float(au["meta"]), best=b, margin=float(au["meta"] - au[b]),
+                          naurc_meta=float(na["meta"]), naurc_min=float(min(na[k] for k in G3_LIST)))
+        mar = [p["margin"] for p in per.values()]
+        summ = dict(mean_margin=float(np.mean(mar)), n_ge_003=int(sum(m >= 0.03 for m in mar)),
+                    n_naurc=int(sum(p["naurc_meta"] < p["naurc_min"] for p in per.values())))
+        print(f"{v:12s} {a.split}  mean margin {summ['mean_margin']:+.4f}  >=0.03 on {summ['n_ge_003']}/6  nAURC {summ['n_naurc']}/6  | "
+              + " ".join(f"{T[:5]} {p['margin']:+.3f}" for T, p in per.items()) + f"  ({time.time() - t0:.0f}s)", flush=True)
+        with open(os.path.join(ROOT, "results/meta_dev.jsonl"), "a") as fh:
+            fh.write(json.dumps(dict(exp="meta_dev", split=a.split, variant=v, cfg=cfg, per_task=per, **summ,
+                                     time_s=time.time() - t0, gpu=torch.cuda.get_device_name() if DEV == "cuda" else "cpu", **git_info())) + "\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -90,3 +90,13 @@ The rule from huan (2026-12-15): the method may change as long as the overall di
   imports), interface + known limits in envs/README.md.
 - rankavg added to the G3 must-beat list: PROTOCOL_G3.md (with disclosure of the partial results seen beforehand).
 - Slurm 19707 renewal handled by huan (reminder on 12/21).
+
+## A9. Continue improving MetaCFR after G3 FAIL (huan, 2026-12-16: "我们能稳定的好一点已经是正面的了，下面需要我们对这个方法进行调参，改进等等继续深入")
+- G3 stays recorded as FAIL (reports/g3.md); thresholds are not changed retroactively.
+- Tuning protocol (fixed before any tuning run): every variant is judged by leave-one-task-out on dev seeds 0–4 only
+  ("tune" split: train on the other 5 tasks' seeds 0–4, test on the held-out task's seeds 0–4). The winner is then
+  checked once on dev seeds 5–9 ("check" split, same LOTO). Metric: per-task AUROC(top-20% event error) margin over
+  the best score on the PROTOCOL_G3 list, plus nAURC. Results: results/meta_dev.jsonl (scripts/meta_dev.py).
+- Final claim only on held-out seeds 20–29 under a new pre-registration written before those seeds are generated.
+- Fairness note: single scores have no tuning knobs; the tuning budget spent on MetaCFR is logged per variant so it can
+  be reported.
