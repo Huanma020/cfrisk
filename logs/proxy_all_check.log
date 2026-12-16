@@ -1,0 +1,61 @@
+start lift s5 gpu0 11:33:56
+start can s5 gpu1 11:33:56
+start square s5 gpu2 11:33:56
+start pullcube s5 gpu3 11:33:56
+{"exp": "proxy_dump", "task": "can", "seed": 5, "n": 17996, "mean_e": 8.961775121176942, "mean_e_corr": 4.019539535169474, "med_state_dist": 1.5841755270957947,
+{"exp": "proxy_dump", "task": "square", "seed": 5, "n": 20000, "mean_e": 10.156414013299958, "mean_e_corr": 6.420318015006492, "med_state_dist": 1.5862101912498
+{"exp": "proxy_dump", "task": "lift", "seed": 5, "n": 8474, "mean_e": 16.391510247287954, "mean_e_corr": 16.27086377043582, "med_state_dist": 2.163737654685974,
+{"exp": "proxy_dump", "task": "pullcube", "seed": 5, "n": 14100, "mean_e": 23.698727425040413, "mean_e_corr": 23.901710822473945, "med_state_dist": 2.0007411241
+start pokecube s5 gpu0 11:35:16
+start liftpeg s5 gpu1 11:35:16
+start lift s6 gpu2 11:35:16
+start can s6 gpu3 11:35:16
+{"exp": "proxy_dump", "task": "can", "seed": 6, "n": 18650, "mean_e": 13.243811317402749, "mean_e_corr": 7.120503934586014, "med_state_dist": 1.5744338035583496
+{"exp": "proxy_dump", "task": "liftpeg", "seed": 5, "n": 14100, "mean_e": 12.546085326250747, "mean_e_corr": 9.025860640000058, "med_state_dist": 1.301706194877
+{"exp": "proxy_dump", "task": "lift", "seed": 6, "n": 8116, "mean_e": 7.887199906669887, "mean_e_corr": 6.503189010256284, "med_state_dist": 2.2597626447677612,
+{"exp": "proxy_dump", "task": "pokecube", "seed": 5, "n": 14100, "mean_e": 28.25048528136725, "mean_e_corr": 21.10077868629473, "med_state_dist": 1.728725552558
+start square s6 gpu0 11:36:36
+start pullcube s6 gpu1 11:36:36
+start pokecube s6 gpu2 11:36:36
+start liftpeg s6 gpu3 11:36:36
+{"exp": "proxy_dump", "task": "square", "seed": 6, "n": 20000, "mean_e": 9.125106882299498, "mean_e_corr": 5.597086857046845, "med_state_dist": 1.55881303548812
+{"exp": "proxy_dump", "task": "pokecube", "seed": 6, "n": 14100, "mean_e": 33.48960474442841, "mean_e_corr": 25.557930482592212, "med_state_dist": 1.80147516727
+{"exp": "proxy_dump", "task": "pullcube", "seed": 6, "n": 14100, "mean_e": 17.739325945310302, "mean_e_corr": 13.264346790282113, "med_state_dist": 2.0672897100
+start lift s7 gpu0 11:37:56
+start can s7 gpu1 11:37:56
+start square s7 gpu2 11:37:56
+{"exp": "proxy_dump", "task": "liftpeg", "seed": 6, "n": 14100, "mean_e": 14.094477780125706, "mean_e_corr": 10.837483204015152, "med_state_dist": 1.16253089904
+start pullcube s7 gpu3 11:38:02
+{"exp": "proxy_dump", "task": "lift", "seed": 7, "n": 7406, "mean_e": 8.089007555323063, "mean_e_corr": 6.534348019360338, "med_state_dist": 2.290565013885498, 
+{"exp": "proxy_dump", "task": "square", "seed": 7, "n": 20000, "mean_e": 10.648478549178455, "mean_e_corr": 6.589316720090239, "med_state_dist": 1.5850936174392
+{"exp": "proxy_dump", "task": "can", "seed": 7, "n": 16489, "mean_e": 8.324916550602875, "mean_e_corr": 3.633554809371358, "med_state_dist": 1.5468792915344238,
+start pokecube s7 gpu0 11:39:17
+start liftpeg s7 gpu1 11:39:17
+start lift s8 gpu2 11:39:17
+{"exp": "proxy_dump", "task": "pullcube", "seed": 7, "n": 14100, "mean_e": 20.48661982570113, "mean_e_corr": 15.220075095877728, "med_state_dist": 2.14885199069
+start can s8 gpu3 11:39:22
+{"exp": "proxy_dump", "task": "lift", "seed": 8, "n": 7529, "mean_e": 10.586384619335949, "mean_e_corr": 11.5319301713369, "med_state_dist": 2.300605297088623, 
+{"exp": "proxy_dump", "task": "liftpeg", "seed": 7, "n": 14100, "mean_e": 14.605201138896724, "mean_e_corr": 10.920210767569497, "med_state_dist": 1.22241324186
+start square s8 gpu0 11:40:37
+start pullcube s8 gpu1 11:40:37
+{"exp": "proxy_dump", "task": "can", "seed": 8, "n": 16746, "mean_e": 7.86925526091235, "mean_e_corr": 3.081821257133201, "med_state_dist": 1.5495796203613281, 
+{"exp": "proxy_dump", "task": "pokecube", "seed": 7, "n": 14100, "mean_e": 39.34469709362856, "mean_e_corr": 30.336064897163897, "med_state_dist": 1.76487070322
+start pokecube s8 gpu2 11:40:42
+start liftpeg s8 gpu3 11:40:42
+{"exp": "proxy_dump", "task": "square", "seed": 8, "n": 20000, "mean_e": 12.001299189872269, "mean_e_corr": 8.111888569147013, "med_state_dist": 1.4559934735298
+{"exp": "proxy_dump", "task": "pullcube", "seed": 8, "n": 14100, "mean_e": 19.519818812799688, "mean_e_corr": 14.396065205267806, "med_state_dist": 2.0893143415
+start lift s9 gpu0 11:41:57
+start can s9 gpu1 11:41:57
+{"exp": "proxy_dump", "task": "liftpeg", "seed": 8, "n": 14100, "mean_e": 13.658106044178897, "mean_e_corr": 10.2505272981468, "med_state_dist": 1.2322503924369
+{"exp": "proxy_dump", "task": "pokecube", "seed": 8, "n": 14100, "mean_e": 32.41935434349445, "mean_e_corr": 25.34149152332514, "med_state_dist": 1.807983636856
+start square s9 gpu2 11:42:02
+start pullcube s9 gpu3 11:42:02
+{"exp": "proxy_dump", "task": "lift", "seed": 9, "n": 8047, "mean_e": 18.3782624787355, "mean_e_corr": 16.690581239387843, "med_state_dist": 2.365877866744995, 
+{"exp": "proxy_dump", "task": "can", "seed": 9, "n": 16974, "mean_e": 8.325481095159175, "mean_e_corr": 3.868696799686518, "med_state_dist": 1.6063868403434753,
+start pokecube s9 gpu0 11:43:17
+start liftpeg s9 gpu1 11:43:17
+{"exp": "proxy_dump", "task": "pullcube", "seed": 9, "n": 14100, "mean_e": 21.571823719515315, "mean_e_corr": 15.446335476305745, "med_state_dist": 2.0080600976
+{"exp": "proxy_dump", "task": "square", "seed": 9, "n": 20000, "mean_e": 14.198794693113921, "mean_e_corr": 9.368385749030168, "med_state_dist": 1.5615896582603
+{"exp": "proxy_dump", "task": "liftpeg", "seed": 9, "n": 14100, "mean_e": 11.864257328469469, "mean_e_corr": 8.736390591781355, "med_state_dist": 1.169004201889
+{"exp": "proxy_dump", "task": "pokecube", "seed": 9, "n": 14100, "mean_e": 30.71510075248862, "mean_e_corr": 23.151090116822864, "med_state_dist": 1.69024688005
+PROXY DONE 11:44:34

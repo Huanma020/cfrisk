@@ -130,3 +130,7 @@ on the check split; whatever comes out is reported.
 - C3     = {"ctx":1}                                                           tune +0.0247, 1/6, nAURC 6/6
 - C4     = {"proxy":"mix","nuis":1,"proxy_label":"corr","loss":"bce"}          tune +0.0249, 2/6, nAURC 5/6
 C2/C4 need proxy dumps for seeds 5–9 (scripts/proxy_all.sh with SEEDS="5 6 7 8 9"; same code, no tuning).
+- A10 outcome (check split, seeds 5–9, run once each): base +0.0222 (1/6, nAURC 5/6); C1 +0.0228 (1/6, 6/6);
+  C2 +0.0277 (2/6, 6/6); C3 +0.0245 (2/6, 6/6); C4 +0.0269 (2/6, 6/6). The tune-split gain of C2 over base (+0.006)
+  replicates on the check split (+0.0055). No variant reaches >= +0.03 on 4/6. C2 (cross-task twin + in-task factual
+  proxy events with state-distance nuisance, BCE on top-20%) is the current best MetaCFR variant.
