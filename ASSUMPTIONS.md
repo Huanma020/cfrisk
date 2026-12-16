@@ -116,3 +116,17 @@ The rule from huan (2026-12-15): the method may change as long as the overall di
   cross-task twin + in-task proxy (nuis) +0.022 (w=1), +0.023 (w=3), +0.025 with bce loss; ctx + 10k steps +0.025.
   Combinations do not stack (~+0.025 plateau). ~25 variants tried on the tune split: risk of tune-split overfitting;
   the check split (seeds 5–9) is still untouched.
+- M8b (model-corrected proxy label e_corr = ||inc_j + mu(z_i,a_j) − mu(z_j,a_j) − T_R||^2; filters on neighbour rank
+  and time gap): proxy-only improves can/square a little (square −0.042 -> −0.002 with corr+kmax 8) but mix variants do
+  not improve (+0.020..+0.025). Negative; proxy direction plateaued on the tune split.
+
+## A10. Check-split candidates (fixed 2026-12-16 BEFORE any seed 5–9 MetaCFR-variant run)
+Rule: the top variants by tune-split mean margin with nAURC >= 5/6, plus the base config for reference. Each is run
+ONCE on the check split (LOTO on seeds 5–9, scripts/meta_dev.py --split check, training seed 0). No further selection
+on the check split; whatever comes out is reported.
+- base   = {} (current MetaCFR choice: MLP 2x64, v1, mse, 3k steps)            tune +0.0191, 1/6, nAURC 6/6
+- C1     = {"ctx":1,"steps":10000,"cosine":1}                                  tune +0.0254, 2/6, nAURC 6/6
+- C2     = {"proxy":"mix","nuis":1,"w_proxy":1.0,"loss":"bce"}                 tune +0.0254, 2/6, nAURC 5/6
+- C3     = {"ctx":1}                                                           tune +0.0247, 1/6, nAURC 6/6
+- C4     = {"proxy":"mix","nuis":1,"proxy_label":"corr","loss":"bce"}          tune +0.0249, 2/6, nAURC 5/6
+C2/C4 need proxy dumps for seeds 5–9 (scripts/proxy_all.sh with SEEDS="5 6 7 8 9"; same code, no tuning).

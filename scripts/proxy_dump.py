@@ -7,7 +7,7 @@ import numpy as np, torch
 from data.queries import trans_path, split, QDIR
 from models.world_model import WorldModel
 from features.factual import factual_features, FEATS
-from features.proxy import partners, proxy_label
+from features.proxy import partners, proxy_label, proxy_label_corr
 from provenance import git_info
 
 
@@ -24,16 +24,18 @@ def main():
         pickle.dump(wm, open(wpath, "wb"))
     train_X = np.concatenate([D["obs"][tr], D["act"][tr]], 1); act_sd = D["act"][tr].std(0) + 1e-8
     T = np.where(te)[0]; rng = np.random.default_rng(3000 + a.seed)
-    ai, aj, dist = partners(D["obs"][T], D["demo"][T], rng, a.n)
+    ai, aj, dist, krank = partners(D["obs"][T], D["demo"][T], rng, a.n)
     i, j = T[ai], T[aj]
     H = D["act"].shape[1] // 7; pi = np.maximum(i - H, 0); has_prev = (D["t"][i] >= H) & (D["demo"][pi] == D["demo"][i])
     z_prev = np.where(has_prev[:, None], D["obs"][pi], D["obs"][i])
     feats, _, _ = factual_features(wm, D["obs"][i], D["act"][i], D["nxt"][i], D["act"][j], D["contacts"][i], train_X, act_sd, z_prev=z_prev)
     e = proxy_label(wm, D["obs"][i], D["nxt"][i], D["act"][i], D["obs"][j], D["nxt"][j], D["act"][j])
+    e_corr = proxy_label_corr(wm, D["obs"][i], D["nxt"][i], D["act"][i], D["obs"][j], D["nxt"][j], D["act"][j])
+    dt = np.abs(D["t"][i] - D["t"][j])
     os.makedirs("/var/tmp/cfrisk/dump_proxy", exist_ok=True)
     np.savez_compressed(f"/var/tmp/cfrisk/dump_proxy/{a.task}_s{a.seed}.npz", mech=a.task, seed=a.seed, family="proxy",
-                        feat_names=np.array(FEATS), X=np.stack([feats[k] for k in FEATS], 1), e_rr=e, e_oi=e, state_dist=dist)
-    rec = dict(exp="proxy_dump", task=a.task, seed=a.seed, n=int(len(i)), mean_e=float(e.mean()), med_state_dist=float(np.median(dist)),
+                        feat_names=np.array(FEATS), X=np.stack([feats[k] for k in FEATS], 1), e_rr=e, e_oi=e, e_corr=e_corr, k_rank=krank, dt=dt, state_dist=dist)
+    rec = dict(exp="proxy_dump", task=a.task, seed=a.seed, n=int(len(i)), mean_e=float(e.mean()), mean_e_corr=float(e_corr.mean()), med_state_dist=float(np.median(dist)),
                wall_s=time.time() - t0, gpu_name=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, **git_info())
     open(os.path.join(ROOT, "results/proxy_dump.jsonl"), "a").write(json.dumps(rec) + "\n"); print(json.dumps(rec))
 

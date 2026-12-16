@@ -24,10 +24,19 @@ def partners(obs, demo, rng, n_anchor, kmax=32, chunk=2048):
         v, ix = D.topk(kmax, largest=False)
         sel = torch.tensor(kk[b:b + chunk] - 1, device=dev)
         out[b:b + chunk] = ix.gather(1, sel[:, None])[:, 0].cpu().numpy(); dist[b:b + chunk] = v.gather(1, sel[:, None])[:, 0].cpu().numpy()
-    return anc, out, dist
+    return anc, out, dist, kk
 
 
 def proxy_label(wm, z_i, y_i, a_i, z_j, y_j, a_j):
     mu_a, mu_b = wm.all_std(z_i, a_i).mean(0), wm.all_std(z_i, a_j).mean(0)
     T_R = wm.to_std(z_i, y_i) + mu_b - mu_a
     return ((wm.to_std(z_j, y_j) - T_R) ** 2).sum(1)
+
+
+def proxy_label_corr(wm, z_i, y_i, a_i, z_j, y_j, a_j):
+    """M8b: model-corrected partner outcome. j's increment is moved to state z_i with the world model,
+    inc_j + mu(z_i, a_j) - mu(z_j, a_j), removing the first-order state-mismatch term."""
+    mu_a, mu_b = wm.all_std(z_i, a_i).mean(0), wm.all_std(z_i, a_j).mean(0)
+    mu_jj = wm.all_std(z_j, a_j).mean(0)
+    T_R = wm.to_std(z_i, y_i) + mu_b - mu_a
+    return ((wm.to_std(z_j, y_j) + mu_b - mu_jj - T_R) ** 2).sum(1)

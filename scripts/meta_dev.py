@@ -50,6 +50,17 @@ def featurize(d, cfg):
     return X
 
 
+def proxy_view(d, cfg):
+    """M8b: choose the proxy label (raw | corr) and filter by neighbour rank / time gap; re-rank the target."""
+    from detect.meta import unit_rank
+    keep = np.ones(len(d["y"]), bool)
+    if cfg.get("proxy_kmax"): keep &= d["k_rank"] <= cfg["proxy_kmax"]
+    if cfg.get("proxy_dtmax") is not None and "dt" in d: keep &= d["dt"] <= cfg["proxy_dtmax"]
+    e = d["e_corr"] if cfg.get("proxy_label") == "corr" else d["e_rr"]
+    v = dict(d, X=d["X"][keep], e_rr=e[keep], nuis=d["nuis"][keep])
+    v["y"] = unit_rank(np.log(np.maximum(v["e_rr"], 1e-12))); return v
+
+
 VARIANTS = {
     "base": dict(),                                                    # = current chosen config (mlp 2x64, v1, mse, 3k)
     "base_s10k": dict(steps=10000, cosine=1),
@@ -82,6 +93,8 @@ def main():
         for d in PX:
             z = np.load(f"{a.proxy_dump}/{d['task']}_s{d['seed']}.npz"); sdist = z["state_dist"]
             d["nuis"] = sdist / np.median(sdist)
+            for k in ("e_corr", "k_rank", "dt"):
+                if k in z.files: d[k] = z[k]
             d["ctx"] = np.mean([r["ctx"] for r in R if r["task"] == d["task"] and r["seed"] == d["seed"]], 0)  # task-seed context
     tasks = sorted(set(d["task"] for d in R)); rng = np.random.default_rng(0)
     for v in a.variants:
@@ -93,13 +106,13 @@ def main():
                 tr = [d for d in R if d["task"] != T]; te = [d for d in R if d["task"] == T]
             px = cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
             if px:
-                PXs = [d for d in PX if d["task"] == T and d["seed"] in seeds]
+                PXs = [proxy_view(d, cfg) for d in PX if d["task"] == T and d["seed"] in seeds]
                 if px == "only": tr = []
                 w_px = cfg.get("w_proxy", 1.0)
                 rep = max(1, int(round(w_px * sum(len(d["y"]) for d in tr) / max(sum(len(d["y"]) for d in PXs), 1)))) if tr else 1
                 tr = tr + PXs * rep
                 if cfg.get("proxy_other"):                 # also proxy events of the training tasks
-                    tr = tr + [d for d in PX if d["task"] != T and d["seed"] in seeds]
+                    tr = tr + [proxy_view(d, cfg) for d in PX if d["task"] != T and d["seed"] in seeds]
             Xtr = np.concatenate([featurize(d, cfg) for d in tr]); ytr = np.concatenate([d["y"] for d in tr])
             gtr = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in tr])
             Xte = [featurize(d, cfg) for d in te]

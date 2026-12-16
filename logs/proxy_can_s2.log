@@ -1,1 +1,1 @@
-{"exp": "proxy_dump", "task": "can", "seed": 2, "n": 15365, "mean_e": 7.8669045148541885, "med_state_dist": 1.600333571434021, "wall_s": 79.4632465839386, "gpu_name": "NVIDIA RTX A6000", "git": "c57567380352906b615961a134d0c862a460f249", "git_dirty": true}
+{"exp": "proxy_dump", "task": "can", "seed": 2, "n": 15365, "mean_e": 7.8669045148541885, "mean_e_corr": 3.438643781238599, "med_state_dist": 1.600333571434021, "wall_s": 1.3771135807037354, "gpu_name": "NVIDIA RTX A6000", "git": "8fd5ddf24c539501d7fa2048085cf58c1f13c893", "git_dirty": true}
