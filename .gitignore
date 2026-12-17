@@ -8,7 +8,9 @@
 *.hdf5
 *.pkl
 *.mp4
-data/
+# data/ holds code (collect.py, queries.py); data files live in /var/tmp/cfrisk
+data/*
+!data/*.py
 dumps/
 checkpoints/
 /var/

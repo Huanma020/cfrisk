@@ -202,3 +202,8 @@ Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models;
   tag (~/cfrisk_final) so ongoing development in ~/cfrisk cannot change it (guard: code/heldout_guard.py).
 - Development continues on dev seeds 0–9 (tune split for selection). Versions after the tag are reported on dev seeds
   only; seeds 20–29 are used once, for the frozen MetaCFR-S.
+- A14 fix (2026-12-17 06:15): the first held-out launch from the worktree failed immediately because data/collect.py,
+  data/queries.py and data/__init__.py were never in git (.gitignore had `data/`). No seed 20–29 data, query, dump
+  or result was produced (checked: no seed2x directories). Fix: .gitignore now ignores data/* except data/*.py; the
+  three files are committed unchanged. Tag `final-protocol` (already pushed) is void and left in place; the frozen code
+  is tag `final-protocol-2`, and the guard checks that tag. The method, thresholds and protocol are unchanged.

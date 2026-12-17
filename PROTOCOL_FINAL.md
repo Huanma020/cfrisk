@@ -1,4 +1,4 @@
-# Final held-out protocol (approved by huan 2026-12-17 "好"; frozen at git tag `final-protocol`)
+# Final held-out protocol (approved by huan 2026-12-17 "好"; frozen at git tag `final-protocol-2`)
 
 ## Frozen method: MetaCFR-S = rank average (equal weights) of two members
 - C2:  MLP 2x64 on v1 factual features; training rows = the other 5 evaluation tasks' twin-labelled queries + the
@@ -6,7 +6,7 @@
   BCE loss on the top-20% indicator, 3000 steps, seed 0.
 - C3v3: MLP 2x64 on v1 + v3 per-coordinate features + file-level context (ctx), MSE on within-file error rank,
   3000 steps, seed 0.
-- Code frozen at the git tag `final-protocol` (to be created on approval); world-model schedule unchanged
+- Code frozen at the git tag `final-protocol-2`; world-model schedule unchanged
   (20k steps, batch 512, lr 3e-3, E=5); data / query / feature code unchanged. Extra training-only tasks NOT used.
 
 ## Data
@@ -18,6 +18,8 @@
   No twin label of any seed 20–29 is used in training.
 - Execution: scripts/final_pipeline.sh then scripts/final_score.sh, run from a git worktree at the tag
   (~/cfrisk_final); code/heldout_guard.py refuses seeds 20–29 unless CFRISK_HELDOUT=1 and the code equals the tag.
+  (Tag `final-protocol` is VOID: it lacked data/collect.py and data/queries.py, which .gitignore had excluded since day 1;
+  the first launch failed at its first step and generated no held-out data.)
   Report: scripts/final_report.py (dry-run on the check split reproduced A13 exactly).
 - Method development continues on dev seeds 0–9 in ~/cfrisk; later versions are NOT evaluated on seeds 20–29.
 
