@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 import numpy as np, torch
 from data.queries import trans_path, split, QDIR
 from models.world_model import WorldModel
-from features.factual import factual_features, FEATS
+from features.factual import factual_features, FEATS, coord_features, FEATS_V3
 from features.proxy import partners, proxy_label, proxy_label_corr
 from provenance import git_info
 
@@ -30,11 +30,15 @@ def main():
     z_prev = np.where(has_prev[:, None], D["obs"][pi], D["obs"][i])
     feats, _, _ = factual_features(wm, D["obs"][i], D["act"][i], D["nxt"][i], D["act"][j], D["contacts"][i], train_X, act_sd, z_prev=z_prev)
     e = proxy_label(wm, D["obs"][i], D["nxt"][i], D["act"][i], D["obs"][j], D["nxt"][j], D["act"][j])
+    if os.environ.get("CFRISK_PROXY_V3"):              # v2 dev: append v3 per-coordinate features to proxy events
+        cf = coord_features(wm, D["obs"][i], D["act"][i], D["nxt"][i], D["act"][j])
+        feats.update(cf); NAMES = FEATS + FEATS_V3
+    else: NAMES = FEATS
     e_corr = proxy_label_corr(wm, D["obs"][i], D["nxt"][i], D["act"][i], D["obs"][j], D["nxt"][j], D["act"][j])
     dt = np.abs(D["t"][i] - D["t"][j])
     PXD = os.environ.get("CFRISK_PROXY_DUMP", "/var/tmp/cfrisk/dump_proxy"); os.makedirs(PXD, exist_ok=True)
     np.savez_compressed(f"{PXD}/{a.task}_s{a.seed}.npz", mech=a.task, seed=a.seed, family="proxy",
-                        feat_names=np.array(FEATS), X=np.stack([feats[k] for k in FEATS], 1), e_rr=e, e_oi=e, e_corr=e_corr, k_rank=krank, dt=dt, state_dist=dist)
+                        feat_names=np.array(NAMES), X=np.stack([feats[k] for k in NAMES], 1), e_rr=e, e_oi=e, e_corr=e_corr, k_rank=krank, dt=dt, state_dist=dist)
     rec = dict(exp="proxy_dump", task=a.task, seed=a.seed, n=int(len(i)), mean_e=float(e.mean()), mean_e_corr=float(e_corr.mean()), med_state_dist=float(np.median(dist)),
                wall_s=time.time() - t0, gpu_name=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, **git_info())
     open(os.path.join(ROOT, "results/proxy_dump.jsonl"), "a").write(json.dumps(rec) + "\n"); print(json.dumps(rec))

@@ -211,3 +211,12 @@ Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models;
   C2+extra +0.0272 (2/6, nAURC 5/6) vs C2 +0.0277. The small tune-split gain from the extra training tasks does not
   replicate; extra tasks are not part of the method (the frozen MetaCFR-S does not use them).
 - Held-out pipeline launched 2026-12-17 06:15 from worktree ~/cfrisk_final at tag final-protocol-2.
+
+## A15. Post-freeze development round 1 (dev seeds, tune split only; huan: "不要停止迭代")
+- C2 with v3 features (proxy events recomputed with v3 via CFRISK_PROXY_V3; labels identical): C2v3 +0.0243 alone;
+  stack C2v3+C3v3 +0.0324 < C2+C3v3 +0.0332; C2v3+ctx hurts can (−0.046). Negative.
+- Third stack member: C3v3 with pair loss +0.0304 alone, BCE +0.0256, other seed +0.0291, wide (3x256, 10k cosine)
+  +0.0304 alone with >= +0.03 on 4/6. Stacks: C2+C3v3+C3v3wide +0.0354 (3/6, every task >= +0.026, nAURC 6/6);
+  +C3v3pair +0.0338; +C3v3bce +0.0336; other-seed +0.0333. Gains now ~+0.002, close to the ~±0.001 seed noise.
+- Dev candidate v2 = C2 + C3v3 + C3v3wide (not evaluated on the check split yet; held-out seeds are reserved for the
+  frozen v1).
