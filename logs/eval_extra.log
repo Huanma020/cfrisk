@@ -88,3 +88,14 @@ start stackcube s8 gpu3 02:27:29
 stackcube s8: top20 share 0.684  RR 25.049  OI 25.576  support: rr 16.618 oi 18.200  local: rr 10.141 oi 19.785  uniform: rr 38.129 oi 34.591  flip: rr 35.310 oi 29.729
 start rollball s8 gpu0 02:40:05
 rollball s8: top20 share 0.679  RR 11.977  OI 13.009  support: rr 4.900 oi 7.645  local: rr 2.943 oi 8.105  uniform: rr 12.227 oi 10.798  flip: rr 27.840 oi 25.487
+start tool_hang s9 gpu1 02:44:10
+tool_hang s9: top20 share 0.996  RR 6373.202  OI 4441.078  support: rr 6431.446 oi 2469.451  local: rr 174.738 oi 6291.816  uniform: rr 8327.102 oi 4497.035  flip: rr 10559.523 oi 4506.012
+start pickcube s9 gpu2 02:56:45
+pickcube s9: top20 share 0.720  RR 26.905  OI 26.299  support: rr 22.520 oi 21.669  local: rr 4.685 oi 9.773  uniform: rr 35.977 oi 33.259  flip: rr 44.440 oi 40.494
+start pushcube s9 gpu3 03:09:20
+pushcube s9: top20 share 0.674  RR 12.843  OI 12.058  support: rr 7.761 oi 7.381  local: rr 5.086 oi 8.144  uniform: rr 15.542 oi 12.896  flip: rr 22.982 oi 19.812
+start stackcube s9 gpu0 03:22:25
+stackcube s9: top20 share 0.687  RR 25.996  OI 24.347  support: rr 16.505 oi 15.029  local: rr 11.028 oi 17.082  uniform: rr 40.934 oi 35.867  flip: rr 35.515 oi 29.412
+start rollball s9 gpu1 03:35:01
+rollball s9: top20 share 0.687  RR 11.477  OI 12.678  support: rr 4.475 oi 7.633  local: rr 2.889 oi 7.984  uniform: rr 12.390 oi 11.008  flip: rr 26.154 oi 24.088
+EVAL DONE 03:36:20

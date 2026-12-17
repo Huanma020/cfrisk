@@ -184,3 +184,11 @@ seeds 10–19 and (B) tune split only + final held-out 20–29. All five are jud
      error with coverage 0.83–0.97 (under-covers on lift 0.83 and can 0.84); absolute and Mondrian bounds are 18–66x
      the mean error and still under-cover on can/lift. Tasks are not exchangeable, so there is no coverage guarantee
      across tasks.
+
+## A13. Check of the A12 winner (huan 2026-12-17: "种子不用换" -> no seeds 10–19; keep dev seeds 0–9)
+Fixed BEFORE the run: one primary candidate, stack C2+C3v3 (equal-weight rank average of
+C2 = {"proxy":"mix","nuis":1,"w_proxy":1.0,"loss":"bce"} on v1 features and C3v3 = {"feats":"v1v3","ctx":1}).
+Run once on the check split (seeds 5–9), reported whatever the outcome. Components C2 and C3v3 alone are reported too,
+not used for selection. Disclosure: this is the third use of the check split (A10, A11, A13), so it is no longer a
+clean hold-out; the final claim stays with held-out seeds 20–29 under a new pre-registration.
+Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models; same code).
