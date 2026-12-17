@@ -231,3 +231,8 @@ Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models;
 - C3aux (v1+v3+aux, ctx) +0.0323 alone (C3v3 +0.0304); C3auxwide +0.0290; v1+aux without ctx +0.0197.
   Stacks: C2+C3aux +0.0349; C2+C3aux+C3auxwide +0.0365 (3/6); C2+C3v3+C3v3wide+C3aux+C3auxwide +0.0364 (5/6 >= +0.03,
   but can/pokecube at +0.031/+0.030 are at the boundary). Gain over A15 (+0.0354) is ~+0.001, i.e. within noise.
+
+## A17. Dev round 3: nested stacking weights (tune split)
+- scripts/nested_stack.py: weights on the simplex (step 0.1) chosen per held-out T by inner LOTO over the other tasks
+  (T's labels never used). Members C2, C3v3, C3aux: nested +0.0347 vs equal weights +0.0348 (both 3/6). Learned
+  weights put more on C3aux (0.4–0.6) but do not help. Negative: equal-weight rank averaging stays.

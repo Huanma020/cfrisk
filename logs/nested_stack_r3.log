@@ -1,0 +1,7 @@
+can       w={'C2': 0.4, 'C3v3': 0.4, 'C3aux': 0.2}  nested +0.024  equal +0.026
+lift      w={'C2': 0.3, 'C3v3': 0.2, 'C3aux': 0.5}  nested +0.053  equal +0.053
+liftpeg   w={'C2': 0.4, 'C3v3': 0.0, 'C3aux': 0.6}  nested +0.048  equal +0.046
+pokecube  w={'C2': 0.4, 'C3v3': 0.1, 'C3aux': 0.5}  nested +0.026  equal +0.026
+pullcube  w={'C2': 0.3, 'C3v3': 0.3, 'C3aux': 0.4}  nested +0.031  equal +0.032
+square    w={'C2': 0.3, 'C3v3': 0.2, 'C3aux': 0.5}  nested +0.026  equal +0.026
+mean margin: {'nested': 0.0347, 'equal': 0.0348}  >=0.03: {'nested': 3, 'equal': 3} (632s)
