@@ -150,3 +150,6 @@ C2/C4 need proxy dumps for seeds 5–9 (scripts/proxy_all.sh with SEEDS="5 6 7 8
 - Step 1: tune split (seeds 0–4) once both are available for all 5 extra tasks; compare with base +0.0191 / C2 +0.0254.
 - Step 2: check split (seeds 5–9), each variant run once, reported whatever the outcome.
 - If an extra task's pipeline fails, it is dropped and that is reported; no other selection over which extra tasks to use.
+- A11 step 1 (tune split, seeds 0–4, run once each, 2026-12-16 22:10): base+extra +0.0207 (2/6, nAURC 6/6) vs base
+  +0.0191 (1/6); C2+extra +0.0263 (2/6, nAURC 5/6) vs C2 +0.0254 (2/6). Gains are small (+0.001..+0.002 mean);
+  pokecube/pullcube/liftpeg improve (+0.006..+0.013 for C2), can drops (C2 +0.002 -> −0.012). No pipeline failures.

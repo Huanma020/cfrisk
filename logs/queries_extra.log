@@ -1,0 +1,51 @@
+start tool_hang s0 14:03:55
+{"exp": "queries", "task": "tool_hang", "seed": 0, "args": {"task": "tool_hang", "seed": 0, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/tool_hang/seed0/q.npz", "n_events": 17976, "n_test_transitio
+start pickcube s0 14:17:36
+{"exp": "queries", "task": "pickcube", "seed": 0, "args": {"task": "pickcube", "seed": 0, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pickcube/seed0/q.npz", "n_events": 10000, "n_test_transitions"
+start pushcube s0 14:40:35
+{"exp": "queries", "task": "pushcube", "seed": 0, "args": {"task": "pushcube", "seed": 0, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pushcube/seed0/q.npz", "n_events": 10000, "n_test_transitions"
+start stackcube s0 15:01:43
+{"exp": "queries", "task": "stackcube", "seed": 0, "args": {"task": "stackcube", "seed": 0, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/stackcube/seed0/q.npz", "n_events": 10000, "n_test_transitio
+start rollball s0 15:23:01
+{"exp": "queries", "task": "rollball", "seed": 0, "args": {"task": "rollball", "seed": 0, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/rollball/seed0/q.npz", "n_events": 10000, "n_test_transitions"
+start tool_hang s1 15:43:54
+{"exp": "queries", "task": "tool_hang", "seed": 1, "args": {"task": "tool_hang", "seed": 1, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/tool_hang/seed1/q.npz", "n_events": 19140, "n_test_transitio
+start pickcube s1 15:51:39
+{"exp": "queries", "task": "pickcube", "seed": 1, "args": {"task": "pickcube", "seed": 1, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pickcube/seed1/q.npz", "n_events": 10000, "n_test_transitions"
+start pushcube s1 16:14:24
+{"exp": "queries", "task": "pushcube", "seed": 1, "args": {"task": "pushcube", "seed": 1, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pushcube/seed1/q.npz", "n_events": 10000, "n_test_transitions"
+start stackcube s1 16:35:39
+{"exp": "queries", "task": "stackcube", "seed": 1, "args": {"task": "stackcube", "seed": 1, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/stackcube/seed1/q.npz", "n_events": 10000, "n_test_transitio
+start rollball s1 17:00:38
+{"exp": "queries", "task": "rollball", "seed": 1, "args": {"task": "rollball", "seed": 1, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/rollball/seed1/q.npz", "n_events": 10000, "n_test_transitions"
+start tool_hang s2 17:20:45
+{"exp": "queries", "task": "tool_hang", "seed": 2, "args": {"task": "tool_hang", "seed": 2, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/tool_hang/seed2/q.npz", "n_events": 18972, "n_test_transitio
+start pickcube s2 17:27:08
+{"exp": "queries", "task": "pickcube", "seed": 2, "args": {"task": "pickcube", "seed": 2, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pickcube/seed2/q.npz", "n_events": 10000, "n_test_transitions"
+start pushcube s2 17:48:31
+{"exp": "queries", "task": "pushcube", "seed": 2, "args": {"task": "pushcube", "seed": 2, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pushcube/seed2/q.npz", "n_events": 10000, "n_test_transitions"
+start stackcube s2 18:09:00
+{"exp": "queries", "task": "stackcube", "seed": 2, "args": {"task": "stackcube", "seed": 2, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/stackcube/seed2/q.npz", "n_events": 10000, "n_test_transitio
+start rollball s2 18:32:06
+{"exp": "queries", "task": "rollball", "seed": 2, "args": {"task": "rollball", "seed": 2, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/rollball/seed2/q.npz", "n_events": 10000, "n_test_transitions"
+start tool_hang s3 18:52:20
+{"exp": "queries", "task": "tool_hang", "seed": 3, "args": {"task": "tool_hang", "seed": 3, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/tool_hang/seed3/q.npz", "n_events": 19363, "n_test_transitio
+start pickcube s3 19:00:36
+{"exp": "queries", "task": "pickcube", "seed": 3, "args": {"task": "pickcube", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pickcube/seed3/q.npz", "n_events": 10000, "n_test_transitions"
+start pushcube s3 19:22:20
+{"exp": "queries", "task": "pushcube", "seed": 3, "args": {"task": "pushcube", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pushcube/seed3/q.npz", "n_events": 10000, "n_test_transitions"
+start stackcube s3 19:44:19
+{"exp": "queries", "task": "stackcube", "seed": 3, "args": {"task": "stackcube", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/stackcube/seed3/q.npz", "n_events": 10000, "n_test_transitio
+start rollball s3 20:07:08
+{"exp": "queries", "task": "rollball", "seed": 3, "args": {"task": "rollball", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/rollball/seed3/q.npz", "n_events": 10000, "n_test_transitions"
+start tool_hang s4 20:29:18
+{"exp": "queries", "task": "tool_hang", "seed": 4, "args": {"task": "tool_hang", "seed": 4, "n_events": 20000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/tool_hang/seed4/q.npz", "n_events": 18729, "n_test_transitio
+start pickcube s4 20:37:15
+{"exp": "queries", "task": "pickcube", "seed": 4, "args": {"task": "pickcube", "seed": 4, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pickcube/seed4/q.npz", "n_events": 10000, "n_test_transitions"
+start pushcube s4 20:57:04
+{"exp": "queries", "task": "pushcube", "seed": 4, "args": {"task": "pushcube", "seed": 4, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pushcube/seed4/q.npz", "n_events": 10000, "n_test_transitions"
+start stackcube s4 21:19:09
+{"exp": "queries", "task": "stackcube", "seed": 4, "args": {"task": "stackcube", "seed": 4, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/stackcube/seed4/q.npz", "n_events": 10000, "n_test_transitio
+start rollball s4 21:41:04
+{"exp": "queries", "task": "rollball", "seed": 4, "args": {"task": "rollball", "seed": 4, "n_events": 10000, "procs": 32, "log": "results/queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/rollball/seed4/q.npz", "n_events": 10000, "n_test_transitions"
+start tool_hang s5 22:03:07
