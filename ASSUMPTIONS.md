@@ -192,3 +192,7 @@ Run once on the check split (seeds 5–9), reported whatever the outcome. Compon
 not used for selection. Disclosure: this is the third use of the check split (A10, A11, A13), so it is no longer a
 clean hold-out; the final claim stays with held-out seeds 20–29 under a new pre-registration.
 Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models; same code).
+- A13 outcome (check split, run once): stack C2+C3v3 +0.0340, >= +0.03 on 4/6 (can +0.034, lift +0.061, liftpeg
+  +0.037, pullcube +0.032; pokecube +0.019, square +0.021), nAURC lower on 6/6. Components: C2 +0.0277 (2/6),
+  C3v3 +0.0300 (3/6). On this split the G3-style thresholds are met, but G3 itself stays FAIL (selection happened after
+  G3 and the check split has been used three times). Next: freeze this method and pre-register the held-out run.
