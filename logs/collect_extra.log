@@ -63,3 +63,21 @@ start --task pushcube --seed 7 21:27:05
 start --task stackcube --seed 7 21:40:07
 {"exp": "data_collect", "task": "stackcube", "seed": 7, "args": {"task": "stackcube", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/stackcube/seed7/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_conta
 start --task rollball --seed 7 21:59:06
+{"exp": "data_collect", "task": "rollball", "seed": 7, "args": {"task": "rollball", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/rollball/seed7/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pickcube --seed 8 22:13:07
+{"exp": "data_collect", "task": "pickcube", "seed": 8, "args": {"task": "pickcube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pickcube/seed8/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pushcube --seed 8 22:30:14
+{"exp": "data_collect", "task": "pushcube", "seed": 8, "args": {"task": "pushcube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pushcube/seed8/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task stackcube --seed 8 22:46:15
+{"exp": "data_collect", "task": "stackcube", "seed": 8, "args": {"task": "stackcube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/stackcube/seed8/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_conta
+start --task rollball --seed 8 23:00:35
+{"exp": "data_collect", "task": "rollball", "seed": 8, "args": {"task": "rollball", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/rollball/seed8/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pickcube --seed 9 23:14:16
+{"exp": "data_collect", "task": "pickcube", "seed": 9, "args": {"task": "pickcube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pickcube/seed9/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task pushcube --seed 9 23:31:35
+{"exp": "data_collect", "task": "pushcube", "seed": 9, "args": {"task": "pushcube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/pushcube/seed9/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+start --task stackcube --seed 9 23:44:49
+{"exp": "data_collect", "task": "stackcube", "seed": 9, "args": {"task": "stackcube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/stackcube/seed9/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_conta
+start --task rollball --seed 9 00:03:51
+{"exp": "data_collect", "task": "rollball", "seed": 9, "args": {"task": "rollball", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/data_collect.jsonl"}, "path": "/var/tmp/cfrisk/data/rollball/seed9/trans.npz", "N": 70500, "obs_dim": 45, "n_demos": 1500, "frac_contact_
+ALL DONE 00:19:16

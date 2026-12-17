@@ -153,3 +153,34 @@ C2/C4 need proxy dumps for seeds 5–9 (scripts/proxy_all.sh with SEEDS="5 6 7 8
 - A11 step 1 (tune split, seeds 0–4, run once each, 2026-12-16 22:10): base+extra +0.0207 (2/6, nAURC 6/6) vs base
   +0.0191 (1/6); C2+extra +0.0263 (2/6, nAURC 5/6) vs C2 +0.0254 (2/6). Gains are small (+0.001..+0.002 mean);
   pokecube/pullcube/liftpeg improve (+0.006..+0.013 for C2), can drops (C2 +0.002 -> −0.012). No pipeline failures.
+
+## A12. Five improvement directions (huan 2026-12-17: "五个都要尝试"); tune split only
+The check split (seeds 5–9) has been used twice (A10, A11) and is frozen until huan decides between (A) new check
+seeds 10–19 and (B) tune split only + final held-out 20–29. All five are judged on the tune split (seeds 0–4, LOTO over the
+6 evaluation tasks), each variant run once and logged; no threshold changes.
+1. Decision layer (scripts/decision_dev.py): per query choose residual reuse (RR) or the model prediction (OI).
+   Rules learned on training tasks only: (a) switch classifier P(e_rr > e_oi) with threshold chosen on the training
+   tasks; (b) risk-score rule (C2 score; use OI above a training-chosen quantile). Metric: per file mean error of the
+   chosen estimate relative to always-RR (lower is better), plus always-OI and oracle min(e_rr, e_oi) for reference.
+2. Proxy importance weighting: a discriminator between the held-out task's proxy events and its query features
+   (factual features only) gives weights w = p/(1−p) (clipped); proxy events are resampled by w.
+3. Task-agnostic per-coordinate summaries (feature set v3): max, top-3 share and median of the per-coordinate
+   contributions of ens_contrast, contrast, robs, sig2(a') and ilo. Recomputed from cached world models
+   (/var/tmp/cfrisk/wm), base features checked against the existing dumps.
+4. Stacking: rank-average of the predictions of C2 and C3 ({"ctx":1}).
+5. Conformal upper bound on e_rr: calibrated on training tasks (LOTO) with task-scale normalisation by a factual
+   quantity; report coverage at alpha = 0.1 and bound size on the held-out task; variants absolute / risk-normalised.
+- A12 outcomes (tune split, seeds 0–4; each variant run once):
+  1. Decision layer: learned RR/OI switch reduces mean error by at most ~1% (relative error 0.989–0.998 with the
+     threshold chosen by inner LOTO; best costw=sqrt) vs the oracle 0.768 and always-OI 1.853. Negative: the switch is
+     hard to learn from factual features (consistent with the interaction term being unidentifiable).
+  2. Proxy importance weighting: C2 +0.0254 -> +0.0260 (C2iw); proxy-only +0.003 -> +0.009 (can −0.059 -> −0.031).
+     Small.
+  3. v3 per-coordinate summaries (15 features; recomputed base features identical to the dumps, max |log diff| 0):
+     v1+v3 alone +0.0197; with ctx (C3v3) +0.0304 (vs C3 +0.0256), all six tasks >= +0.023.
+  4. Stacking (equal-weight rank average, weights fixed a priori): C2+C3 +0.0308 (2/6); C2iw+C3 +0.0310 (3/6);
+     C2+C3v3 +0.0332 (3/6, every task >= +0.021, nAURC 6/6); C2iw+C3v3 +0.0335 (3/6); adding C3 to it +0.0328.
+  5. Cross-task split conformal (alpha 0.1): normalising by (median robs + ens_contrast) gives bounds 1.2–4.1x the mean
+     error with coverage 0.83–0.97 (under-covers on lift 0.83 and can 0.84); absolute and Mondrian bounds are 18–66x
+     the mean error and still under-cover on can/lift. Tasks are not exchangeable, so there is no coverage guarantee
+     across tasks.

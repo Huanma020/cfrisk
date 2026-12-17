@@ -3,7 +3,8 @@ Usage: python scripts/meta_dev.py --variants base bce ... [--split tune|check]""
 import argparse, json, os, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "code"))
 import numpy as np, torch
-from detect.meta import load, cols, G3_LIST
+from detect.meta import load, cols, G3_LIST, unit_rank
+from features.factual import FEATS_V3
 from cfrisk_synth import auroc, naurc
 from provenance import git_info
 
@@ -18,18 +19,20 @@ def net(d_in, width, depth, drop):
     return torch.nn.Sequential(*L, torch.nn.Linear(d, 1)).to(DEV)
 
 
-def fit_predict(cfg, Xtr, ytr, gtr, Xte_list, seed):
+def fit_predict(cfg, Xtr, ytr, gtr, Xte_list, seed, wtr=None):
     torch.manual_seed(seed); g = torch.Generator(device="cpu").manual_seed(seed)
     m = net(Xtr.shape[1], cfg.get("width", 64), cfg.get("depth", 2), cfg.get("drop", 0.0))
     X = torch.tensor(Xtr, dtype=torch.float32, device=DEV); y = torch.tensor(ytr, dtype=torch.float32, device=DEV)
     top = torch.tensor(gtr, dtype=torch.float32, device=DEV)
+    W = torch.tensor(wtr / wtr.mean(), dtype=torch.float32, device=DEV) if wtr is not None else None
     steps = cfg.get("steps", 3000); opt = torch.optim.AdamW(m.parameters(), lr=cfg.get("lr", 1e-3), weight_decay=cfg.get("wd", 1e-4))
     sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps) if cfg.get("cosine") else None
     loss_kind = cfg.get("loss", "mse")
     for _ in range(steps):
         i = torch.randint(0, len(X), (cfg.get("batch", 1024),), generator=g).to(DEV); out = m(X[i])[:, 0]
         if loss_kind == "mse": loss = ((out - y[i]) ** 2).mean()
-        elif loss_kind == "bce": loss = torch.nn.functional.binary_cross_entropy_with_logits(out, top[i])
+        elif loss_kind == "bce":
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(out, top[i], weight=W[i] if W is not None else None)
         elif loss_kind == "mse+bce":
             loss = ((out - y[i]) ** 2).mean() + 0.1 * torch.nn.functional.binary_cross_entropy_with_logits(out * 8 - 4, top[i])
         elif loss_kind == "pair":                                    # pairwise logistic ranking on the rank target
@@ -42,13 +45,27 @@ def fit_predict(cfg, Xtr, ytr, gtr, Xte_list, seed):
 
 
 def featurize(d, cfg):
-    feats = V1 if cfg.get("feats", "v1") == "v1" else d["names"]
+    fs = cfg.get("feats", "v1")
+    feats = V1 if fs == "v1" else V1 + FEATS_V3 if fs == "v1v3" else FEATS_V3 + ["robs", "ens_contrast", "contrast_norm"] if fs == "v3core" else d["names"]
     X = cols(d, feats)
     if cfg.get("nuis"):                                    # M8: proxy state-mismatch nuisance; twin queries have exactly 0
         X = np.concatenate([X, d.get("nuis", np.zeros(len(X)))[:, None]], 1)
     if cfg.get("ctx"):                                     # file-level context: mean of log features over the query set
         X = np.concatenate([X, np.repeat(d["ctx"][None, :len(feats)], len(X), 0)], 1)
     return X
+
+
+def iw_resample(d, queries, cfg):
+    """Discriminator proxy(0) vs query(1) on the v1 factual features; w = p/(1-p) clipped to [1/clip, clip];
+    proxy rows resampled with replacement by w (same size). Uses only factual features of T's queries."""
+    Xp = cols(d, V1); Xq = np.concatenate([cols(q, V1) for q in queries])
+    X = np.concatenate([Xp, Xq]); g = np.concatenate([np.zeros(len(Xp)), np.ones(len(Xq))])
+    lw = len(Xp) / len(Xq) * np.ones(len(Xq)); wtr = np.concatenate([np.ones(len(Xp)), lw])   # balance classes
+    z = fit_predict(dict(loss="bce", steps=2000), X, g, g, [Xp], seed=123, wtr=wtr)[0]
+    clip = cfg.get("iw_clip", 20.0); w = np.clip(np.exp(z), 1 / clip, clip)
+    idx = np.random.default_rng(int(d["seed"])).choice(len(Xp), size=len(Xp), replace=True, p=w / w.sum())
+    v = dict(d, X=d["X"][idx], e_rr=d["e_rr"][idx], nuis=d["nuis"][idx], y=None)
+    v["y"] = unit_rank(np.log(np.maximum(v["e_rr"], 1e-12))); v["ess"] = float(w.sum() ** 2 / (w ** 2).sum() / len(w)); return v
 
 
 def proxy_view(d, cfg):
@@ -80,7 +97,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--variants", nargs="+", default=["base"])
     ap.add_argument("--split", default="tune"); ap.add_argument("--dump", default="/var/tmp/cfrisk/dump_robot")
     ap.add_argument("--extra", default="", help="JSON dict for an ad-hoc variant named 'extra'")
-    ap.add_argument("--intask", type=int, default=0); ap.add_argument("--proxy_dump", default="/var/tmp/cfrisk/dump_proxy"); ap.add_argument("--seed0", type=int, default=0)
+    ap.add_argument("--intask", type=int, default=0); ap.add_argument("--save_preds", default=""); ap.add_argument("--proxy_dump", default="/var/tmp/cfrisk/dump_proxy"); ap.add_argument("--seed0", type=int, default=0)
     a = ap.parse_args(); seeds = range(0, 5) if a.split == "tune" else range(5, 10)
     if a.extra: VARIANTS["extra"] = json.loads(a.extra)
     R = [d for d in load(a.dump) if d["seed"] in seeds]
@@ -109,6 +126,8 @@ def main():
             px = cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
             if px:
                 PXs = [proxy_view(d, cfg) for d in PX if d["task"] == T and d["seed"] in seeds]
+                if cfg.get("proxy_iw"):                    # A12 item 2: match proxy events to the query features of T
+                    PXs = [iw_resample(d, [q for q in te if q["seed"] == d["seed"]], cfg) for d in PXs]
                 if px == "only": tr = []
                 w_px = cfg.get("w_proxy", 1.0)
                 rep = max(1, int(round(w_px * sum(len(d["y"]) for d in tr) / max(sum(len(d["y"]) for d in PXs), 1)))) if tr else 1
@@ -120,6 +139,9 @@ def main():
             Xte = [featurize(d, cfg) for d in te]
             P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=a.seed0 + s) for s in range(cfg.get("ens", 1))]
             S = [np.mean([p[k] for p in P], 0) for k in range(len(te))]
+            if a.save_preds:                               # A12: per-query predictions for decision / stacking / conformal
+                od = f"/var/tmp/cfrisk/preds/{a.save_preds}_{a.split}"; os.makedirs(od, exist_ok=True)
+                for s_, d in zip(S, te): np.save(f"{od}/{d['task']}_s{d['seed']}_{d['family']}.npy", s_)
             au = {"meta": np.mean([auroc(s, d["e_rr"] >= np.quantile(d["e_rr"], 0.8)) for s, d in zip(S, te)])}
             na = {"meta": np.mean([naurc(s, d["e_rr"], rng) for s, d in zip(S, te)])}
             for k in G3_LIST:

@@ -54,3 +54,23 @@ def factual_features(wm, z, a, y_obs, ap, contacts_obs, train_X, act_sd, z_prev=
     else:                                   # standardised previous-chunk displacement (logged history, factual)
         f["vel_proxy"] = (wm.to_std(z_prev, z) ** 2).sum(1)
     return f, T_R, T_O
+
+
+COORD_SIGNALS = ["ens_contrast", "contrast", "robs", "sig2_ap", "ilo"]
+COORD_STATS = ["max", "top3share", "median"]
+FEATS_V3 = [f"{s}_{t}" for s in COORD_SIGNALS for t in COORD_STATS]
+
+
+def coord_features(wm, z, a, y_obs, ap):
+    """A12 item 3 (feature set v3): task-agnostic summaries of the per-coordinate contributions of each signal.
+    For a non-negative vector v over the D coordinates: max, top-3 share (sum of 3 largest / sum), median."""
+    P, Pp = wm.all_std(z, a), wm.all_std(z, ap)
+    mu, mup = P.mean(0), Pp.mean(0); c = mup - mu
+    v_a, v_b = wm.var_std(z, a), wm.var_std(z, ap)
+    V = {"ens_contrast": (((Pp - P) - c[None]) ** 2).mean(0), "contrast": c ** 2,
+         "robs": (wm.to_std(z, y_obs) - mu) ** 2, "sig2_ap": v_b, "ilo": (np.sqrt(v_b) - np.sqrt(v_a)) ** 2}
+    out = {}
+    for s, v in V.items():
+        srt = np.sort(v, 1)[:, ::-1]; tot = srt.sum(1) + 1e-12
+        out[f"{s}_max"] = srt[:, 0]; out[f"{s}_top3share"] = srt[:, :3].sum(1) / tot; out[f"{s}_median"] = np.median(v, 1)
+    return out
