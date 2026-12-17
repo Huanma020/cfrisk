@@ -207,3 +207,7 @@ Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models;
   or result was produced (checked: no seed2x directories). Fix: .gitignore now ignores data/* except data/*.py; the
   three files are committed unchanged. Tag `final-protocol` (already pushed) is void and left in place; the frozen code
   is tag `final-protocol-2`, and the guard checks that tag. The method, thresholds and protocol are unchanged.
+- A11 step 2 (check split, run once each, 2026-12-17): base+extra +0.0229 (1/6, nAURC 6/6) vs base +0.0222;
+  C2+extra +0.0272 (2/6, nAURC 5/6) vs C2 +0.0277. The small tune-split gain from the extra training tasks does not
+  replicate; extra tasks are not part of the method (the frozen MetaCFR-S does not use them).
+- Held-out pipeline launched 2026-12-17 06:15 from worktree ~/cfrisk_final at tag final-protocol-2.
