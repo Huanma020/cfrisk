@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sequential data collection (each uses all 32 cores). Skips outputs that already exist (resumable).
-cd ~/cfrisk
+cd "$(dirname "$0")/.."
 PY=~/envs/cfrisk-sim/bin/python; export OMP_NUM_THREADS=1
 run() { local out=$1; shift; if [ -f "$out" ]; then echo "skip $out"; else echo "start $* $(date +%T)"; $PY data/collect.py "$@" 2>&1 | grep -v "WARNING\|vulkan\|warn(" | tail -1 | cut -c1-300; fi; }
 for t in ${RM_TASKS:-lift can square}; do run /var/tmp/cfrisk/data/$t/trans.npz --task $t; done

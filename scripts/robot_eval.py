@@ -22,7 +22,7 @@ DUMP = os.environ.get("CFRISK_DUMP", "/var/tmp/cfrisk/dump_robot")
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--task", required=True); ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--out", default="results/robot_eval.jsonl"); a = ap.parse_args()
-    assert not (20 <= a.seed <= 29), "held-out seed"
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "code")); import heldout_guard; heldout_guard.check(a.seed)
     import torch
     torch.manual_seed(a.seed); t0 = time.time()
     D = dict(np.load(trans_path(a.task, a.seed))); Q = dict(np.load(f"{QDIR}/{a.task}/seed{a.seed}/q.npz"))

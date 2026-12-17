@@ -196,3 +196,9 @@ Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models;
   +0.037, pullcube +0.032; pokecube +0.019, square +0.021), nAURC lower on 6/6. Components: C2 +0.0277 (2/6),
   C3v3 +0.0300 (3/6). On this split the G3-style thresholds are met, but G3 itself stays FAIL (selection happened after
   G3 and the check split has been used three times). Next: freeze this method and pre-register the held-out run.
+
+## A14. Final run frozen (huan 2026-12-17: "好"; and "你不要停止迭代，不断进化我们的方法")
+- PROTOCOL_FINAL.md approved; code frozen at tag final-protocol; the held-out pipeline runs from a worktree at the
+  tag (~/cfrisk_final) so ongoing development in ~/cfrisk cannot change it (guard: code/heldout_guard.py).
+- Development continues on dev seeds 0–9 (tune split for selection). Versions after the tag are reported on dev seeds
+  only; seeds 20–29 are used once, for the frozen MetaCFR-S.

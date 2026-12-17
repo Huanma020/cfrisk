@@ -14,7 +14,7 @@ from provenance import git_info
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--task", required=True); ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--n", type=int, default=20000); a = ap.parse_args()
-    assert not (20 <= a.seed <= 29), "held-out seed"
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "code")); import heldout_guard; heldout_guard.check(a.seed)
     torch.manual_seed(a.seed); t0 = time.time()
     D = dict(np.load(trans_path(a.task, a.seed))); te = split(D, a.seed); tr = np.where(~te)[0]
     wpath = f"/var/tmp/cfrisk/wm/{a.task}_s{a.seed}.pt"; os.makedirs(os.path.dirname(wpath), exist_ok=True)
@@ -32,8 +32,8 @@ def main():
     e = proxy_label(wm, D["obs"][i], D["nxt"][i], D["act"][i], D["obs"][j], D["nxt"][j], D["act"][j])
     e_corr = proxy_label_corr(wm, D["obs"][i], D["nxt"][i], D["act"][i], D["obs"][j], D["nxt"][j], D["act"][j])
     dt = np.abs(D["t"][i] - D["t"][j])
-    os.makedirs("/var/tmp/cfrisk/dump_proxy", exist_ok=True)
-    np.savez_compressed(f"/var/tmp/cfrisk/dump_proxy/{a.task}_s{a.seed}.npz", mech=a.task, seed=a.seed, family="proxy",
+    PXD = os.environ.get("CFRISK_PROXY_DUMP", "/var/tmp/cfrisk/dump_proxy"); os.makedirs(PXD, exist_ok=True)
+    np.savez_compressed(f"{PXD}/{a.task}_s{a.seed}.npz", mech=a.task, seed=a.seed, family="proxy",
                         feat_names=np.array(FEATS), X=np.stack([feats[k] for k in FEATS], 1), e_rr=e, e_oi=e, e_corr=e_corr, k_rank=krank, dt=dt, state_dist=dist)
     rec = dict(exp="proxy_dump", task=a.task, seed=a.seed, n=int(len(i)), mean_e=float(e.mean()), mean_e_corr=float(e_corr.mean()), med_state_dist=float(np.median(dist)),
                wall_s=time.time() - t0, gpu_name=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, **git_info())

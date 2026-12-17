@@ -98,18 +98,28 @@ def main():
     ap.add_argument("--split", default="tune"); ap.add_argument("--dump", default="/var/tmp/cfrisk/dump_robot")
     ap.add_argument("--extra", default="", help="JSON dict for an ad-hoc variant named 'extra'")
     ap.add_argument("--intask", type=int, default=0); ap.add_argument("--save_preds", default=""); ap.add_argument("--proxy_dump", default="/var/tmp/cfrisk/dump_proxy"); ap.add_argument("--seed0", type=int, default=0)
+    ap.add_argument("--train_seeds", default=""); ap.add_argument("--test_seeds", default="")
+    ap.add_argument("--test_dump", default="", help="extra dump dir holding the test files (final run)")
+    ap.add_argument("--test_proxy_dump", default="")
     a = ap.parse_args(); seeds = range(0, 5) if a.split == "tune" else range(5, 10)
+    TR_S = [int(x) for x in a.train_seeds.split(",")] if a.train_seeds else list(seeds)
+    TE_S = [int(x) for x in a.test_seeds.split(",")] if a.test_seeds else list(seeds)
+    seeds = sorted(set(TR_S) | set(TE_S))
     if a.extra: VARIANTS["extra"] = json.loads(a.extra)
     R = [d for d in load(a.dump) if d["seed"] in seeds]
+    if a.test_dump:
+        R += [d for d in load(a.test_dump) if d["seed"] in TE_S]
+        for d in R: d.setdefault("src", a.test_dump if d["seed"] in TE_S and d["seed"] >= 20 else a.dump)
     for d in R:                                            # log-feature file means (factual, unlabeled), rank-scaled across files later
-        z = np.load(f"{a.dump}/{d['task']}_s{d['seed']}_{d['family']}.npz"); d["ctx_raw"] = np.log(np.maximum(z["X"], 1e-12)).mean(0)
+        z = np.load(f"{d.get('src', a.dump)}/{d['task']}_s{d['seed']}_{d['family']}.npz"); d["ctx_raw"] = np.log(np.maximum(z["X"], 1e-12)).mean(0)
     C = np.stack([d["ctx_raw"] for d in R]); mu, sd = C.mean(0), C.std(0) + 1e-8
     for d in R: d["ctx"] = (d["ctx_raw"] - mu) / sd
     PX = []
     if os.path.isdir(a.proxy_dump):
-        PX = [d for d in load(a.proxy_dump) if d["seed"] in seeds]
+        PX = [dict(d, src=a.proxy_dump) for d in load(a.proxy_dump) if d["seed"] in TE_S]
+        if a.test_proxy_dump: PX += [dict(d, src=a.test_proxy_dump) for d in load(a.test_proxy_dump) if d["seed"] in TE_S]
         for d in PX:
-            z = np.load(f"{a.proxy_dump}/{d['task']}_s{d['seed']}.npz"); sdist = z["state_dist"]
+            z = np.load(f"{d['src']}/{d['task']}_s{d['seed']}.npz"); sdist = z["state_dist"]
             d["nuis"] = sdist / np.median(sdist)
             for k in ("e_corr", "k_rank", "dt"):
                 if k in z.files: d[k] = z[k]
@@ -121,11 +131,11 @@ def main():
             if a.intask:   # diagnostic upper bound: train on the SAME task's seeds 0-2, test its seeds 3-4 (tune split only)
                 tr = [d for d in R if d["task"] == T and d["seed"] <= 2]; te = [d for d in R if d["task"] == T and d["seed"] > 2]
             else:
-                tr = [d for d in R if d["task"] != T and (cfg.get("extra") or d["task"] in EVAL_TASKS)]
-                te = [d for d in R if d["task"] == T]
+                tr = [d for d in R if d["task"] != T and d["seed"] in TR_S and (cfg.get("extra") or d["task"] in EVAL_TASKS)]
+                te = [d for d in R if d["task"] == T and d["seed"] in TE_S]
             px = cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
             if px:
-                PXs = [proxy_view(d, cfg) for d in PX if d["task"] == T and d["seed"] in seeds]
+                PXs = [proxy_view(d, cfg) for d in PX if d["task"] == T and d["seed"] in TE_S]
                 if cfg.get("proxy_iw"):                    # A12 item 2: match proxy events to the query features of T
                     PXs = [iw_resample(d, [q for q in te if q["seed"] == d["seed"]], cfg) for d in PXs]
                 if px == "only": tr = []
@@ -140,7 +150,7 @@ def main():
             P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=a.seed0 + s) for s in range(cfg.get("ens", 1))]
             S = [np.mean([p[k] for p in P], 0) for k in range(len(te))]
             if a.save_preds:                               # A12: per-query predictions for decision / stacking / conformal
-                od = f"/var/tmp/cfrisk/preds/{a.save_preds}_{a.split}"; os.makedirs(od, exist_ok=True)
+                od = f"/var/tmp/cfrisk/preds/{a.save_preds}_{a.split if not a.test_seeds else 'final'}"; os.makedirs(od, exist_ok=True)
                 for s_, d in zip(S, te): np.save(f"{od}/{d['task']}_s{d['seed']}_{d['family']}.npy", s_)
             au = {"meta": np.mean([auroc(s, d["e_rr"] >= np.quantile(d["e_rr"], 0.8)) for s, d in zip(S, te)])}
             na = {"meta": np.mean([naurc(s, d["e_rr"], rng) for s, d in zip(S, te)])}
