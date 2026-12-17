@@ -74,3 +74,21 @@ def coord_features(wm, z, a, y_obs, ap):
         srt = np.sort(v, 1)[:, ::-1]; tot = srt.sum(1) + 1e-12
         out[f"{s}_max"] = srt[:, 0]; out[f"{s}_top3share"] = srt[:, :3].sum(1) / tot; out[f"{s}_median"] = np.median(v, 1)
     return out
+
+
+FEATS_AUX = ["aux_dev", "aux_dev_max", "aux_ens_contrast", "ens10_contrast", "aux_dev_rel"]
+
+
+def aux_features(wm, aux, z, a, ap):
+    """A16: features from an independently trained auxiliary ensemble `aux` (factual data only, same training split).
+    The residual-reuse estimate still uses wm; aux only scores it. aux_dev = ||c_aux - c_wm||^2 approximates the
+    contrast error of wm's contrast (the e_Delta term); aux_ens_contrast = aux's own contrast spread; ens10_contrast =
+    contrast spread over all 10 members; aux_dev_rel = aux_dev / (aux_ens_contrast + wm ens_contrast)."""
+    P, Pp = wm.all_std(z, a), wm.all_std(z, ap)
+    Q, Qp = aux.predict_all(np.concatenate([z, a], 1)), aux.predict_all(np.concatenate([z, ap], 1))
+    c, ca = (Pp - P).mean(0), (Qp - Q).mean(0)
+    d = (ca - c) ** 2
+    e_wm = (((Pp - P) - c[None]) ** 2).sum(-1).mean(0); e_aux = (((Qp - Q) - ca[None]) ** 2).sum(-1).mean(0)
+    C10 = np.concatenate([Pp - P, Qp - Q], 0)
+    return {"aux_dev": d.sum(1), "aux_dev_max": d.max(1), "aux_ens_contrast": e_aux,
+            "ens10_contrast": ((C10 - C10.mean(0)[None]) ** 2).sum(-1).mean(0), "aux_dev_rel": d.sum(1) / (e_aux + e_wm + 1e-12)}

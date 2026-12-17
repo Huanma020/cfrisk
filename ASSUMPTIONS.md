@@ -220,3 +220,14 @@ Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models;
   +C3v3pair +0.0338; +C3v3bce +0.0336; other-seed +0.0333. Gains now ~+0.002, close to the ~±0.001 seed noise.
 - Dev candidate v2 = C2 + C3v3 + C3v3wide (not evaluated on the check split yet; held-out seeds are reserved for the
   frozen v1).
+
+## A16. Post-freeze development round 2: auxiliary ensemble features (dev seeds, tune split)
+- An independently trained auxiliary E=5 ensemble (seed+500, same training split and schedule; factual data only)
+  scores the residual-reuse estimate of the original world model (the estimate itself is unchanged). New features
+  (features/factual.py FEATS_AUX): aux_dev = ||c_aux − c_wm||^2 (proxy for the contrast-error term e_Delta), its max
+  coordinate, aux ensemble contrast spread, 10-member contrast spread, aux_dev relative to the spreads.
+  scripts/aux_dump.py -> /var/tmp/cfrisk/dump_aux (tune seeds); ~1 min per task x seed.
+- Alone, aux_dev ~ ens_contrast (can s0: 0.746–0.854 vs 0.768–0.872); aux_dev_rel ~0.5 (uninformative).
+- C3aux (v1+v3+aux, ctx) +0.0323 alone (C3v3 +0.0304); C3auxwide +0.0290; v1+aux without ctx +0.0197.
+  Stacks: C2+C3aux +0.0349; C2+C3aux+C3auxwide +0.0365 (3/6); C2+C3v3+C3v3wide+C3aux+C3auxwide +0.0364 (5/6 >= +0.03,
+  but can/pokecube at +0.031/+0.030 are at the boundary). Gain over A15 (+0.0354) is ~+0.001, i.e. within noise.
