@@ -278,3 +278,15 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   (2) after PROTOCOL_FINAL2.md is written and tagged `final-protocol-3`: world models, features, scoring.
   Guard: code/heldout_guard.py (data_only=True only for data/collect.py and data/queries.py).
 - Development continues on dev seeds 0–9 only.
+
+## A22. Harm-constrained safe improvement (tune split)
+- Metric: max realized gain over operating points with harmful-adoption rate <= B (B = 0.02/0.04/0.06), same sweep
+  resolution for all methods (curve summary; operating points are not chosen on training tasks).
+- 1-D: a plain margin on the predicted gain (adopt iff g^ > kappa) dominates every risk-rank filter, including both
+  oracles: at B=0.02 kappa 0.054 vs decision-error oracle 0.035, state-error oracle 0.024, MetaCFR-S 0.015.
+  Decision errors concentrate where g^ is near 0.
+- 2-D (kappa AND risk rank <= q): risk adds little on top of kappa: at B=0.02 kappa 0.054 -> ens_contrast 0.057,
+  rankavg 0.056, MetaCFR-S 0.056, decision-aware MetaCFR 0.056, |g^| 0.054; oracles 0.065 (state) / 0.071 (decision).
+  The 2-D sweep has more operating points than the 1-D kappa sweep, so its +0.002 is optimistic.
+- Reading: there is headroom (+20–30% with oracle risk) but factual risk scores capture only a small part of it in this
+  decision; the gains in error-ranking AUROC do not carry over to this downstream use. Reported as an analysis result.

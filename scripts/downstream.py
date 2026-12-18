@@ -21,7 +21,7 @@ ap.add_argument("--pred_tag", default=""); ap.add_argument("--dec_preds", defaul
 SEEDS = {"tune": range(0, 5), "check": range(5, 10), "final": range(20, 30)}[a.split]; tag = a.pred_tag or a.split
 EVAL = ["can", "lift", "liftpeg", "pokecube", "pullcube", "square"]
 rk = lambda x: np.argsort(np.argsort(x)) / max(len(x) - 1, 1)
-QS = np.round(np.arange(0.1, 1.01, 0.1), 1); QO = np.round(np.arange(0.5, 1.01, 0.1), 1)
+BUD = [0.02, 0.04, 0.06]; QS = np.round(np.arange(0.1, 1.01, 0.1), 1); QO = np.round(np.arange(0.5, 1.01, 0.1), 1)
 SC = ["none", "act_dist", "ens_contrast", "robs", "rankavg", "metacfr", "gh_abs", "metacfr_dec", "oracle", "oracle_dec"]
 res = {}
 for T in EVAL:
@@ -44,13 +44,23 @@ for T in EVAL:
                     "metacfr": rk(sum(rk(np.load(f"/var/tmp/cfrisk/preds/{m}_{tag}/{T}_s{seed}_{f}.npy")) for m in ["C2", "C3v3"])), "oracle": rk(e), "oracle_dec": rk(np.abs(gh - g)), "gh_abs": rk(np.abs(gh)),
                     "metacfr_dec": rk(np.load(f"/var/tmp/cfrisk/preds/{a.dec_preds}_{tag}/{T}_s{seed}_{f}.npy")) if a.dec_preds else np.zeros(len(g))}
             base["adopt_all_gain"].append(np.mean((gh > 0) * g)); base["best_gain"].append(np.mean(np.maximum(g, 0)))
+            # harm-constrained gain (A22): operating points from a fine threshold sweep; max realized gain with harm <= B
+            for s in SC + ["kappa"]:
+                if s == "kappa":
+                    pts = [(np.mean((gh > k) * (g < 0)), np.mean((gh > k) * g)) for k in np.quantile(gh, np.linspace(0, 0.995, 100))]
+                elif s == "none": continue
+                else:                                            # 2-D sweep: margin kappa on g^ AND risk rank <= q
+                    r = risk[s]; pts = [(np.mean((gh > k) * (r <= q) * (g < 0)), np.mean((gh > k) * (r <= q) * g))
+                                        for k in np.quantile(gh, np.linspace(0, 0.99, 34)) for q in np.linspace(0.05, 1, 20)]
+                for B in BUD:
+                    acc.setdefault(s, {}).setdefault(f"gain@harm<={B}", []).append(max([gg for hh, gg in pts if hh <= B] + [0.0]))
             for s in SC:
                 r = risk[s]
                 gains = [np.mean((gh > 0) * (r <= q) * g) if s != "none" else np.mean((gh > 0) * g) for q in QS]
                 harm = [np.mean((gh > 0) * (r <= q) * (g < 0)) if s != "none" else np.mean((gh > 0) * (g < 0)) for q in QS]
                 ope = [abs(gh[r <= q].mean() - g[r <= q].mean()) if s != "none" else abs(gh.mean() - g.mean()) for q in QO]
                 acc[s]["auc_gain"].append(np.mean(gains)); acc[s]["harm"].append(np.mean(harm)); acc[s]["ope"].append(np.mean(ope))
-    res[T] = {s: {k: float(np.mean(v)) for k, v in acc[s].items()} for s in SC}
+    res[T] = {s: {k: float(np.mean(v)) for k, v in acc[s].items()} for s in acc}
     res[T]["_base"] = {k: float(np.mean(v)) for k, v in base.items()}
 print("(1) safe improvement: area under realized-gain curve (higher better) | harmful-adoption rate (lower better)")
 print("task      " + " ".join(f"{s:>13s}" for s in SC))
@@ -60,3 +70,8 @@ print("(2) selective OPE: |value error| on kept states, mean over keep-fraction 
 for T in EVAL: print(f"{T:9s} " + " ".join(f"{res[T][s]['ope']:13.3f}" for s in SC))
 print("mean      " + " ".join(f"{np.mean([res[T][s]['ope'] for T in EVAL]):13.3f}" for s in SC))
 open(os.path.join(ROOT, a.out), "a").write(json.dumps(dict(exp="downstream", split=a.split, res=res, **git_info())) + "\n")
+
+print("(3) harm-constrained gain: max realized gain with harmful-adoption rate <= B (higher better)")
+H = ["kappa"] + [s for s in SC if s != "none"]
+print("B      " + " ".join(f"{s:>12s}" for s in H))
+for B in BUD: print(f"{B:<6} " + " ".join(f"{np.mean([res[T][s][f'gain@harm<={B}'] for T in EVAL]):12.4f}" for s in H))
