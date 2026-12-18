@@ -236,3 +236,9 @@ Needs v3 dumps for seeds 5–9 (scripts/feat_v3.py from the cached world models;
 - scripts/nested_stack.py: weights on the simplex (step 0.1) chosen per held-out T by inner LOTO over the other tasks
   (T's labels never used). Members C2, C3v3, C3aux: nested +0.0347 vs equal weights +0.0348 (both 3/6). Learned
   weights put more on C3aux (0.4–0.6) but do not help. Negative: equal-weight rank averaging stays.
+
+## A18. Final held-out result (PROTOCOL_FINAL, seeds 20–29, tag final-protocol-2)
+PRIMARY PASS: margin >= +0.03 over the oracle-best single score on 4/6 (can +0.032, lift +0.055, liftpeg +0.039,
+pullcube +0.035; pokecube +0.024, square +0.019), nAURC lower on 6/6. G4 PASS: significantly positive 6/6 after Holm
+(p <= 5e-7), none negative. Mean AUROC 0.867 vs oracle-best 0.833, ens_contrast 0.829, train-selected 0.825,
+act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later versions are dev-only.
