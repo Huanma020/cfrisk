@@ -270,3 +270,11 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   score |g^|: higher on 4/6 (lift 0.877 vs 0.893, can 0.847 vs 0.829). Selective OPE error 0.213 (best non-oracle; ens_contrast
   0.255, |g^| 0.224, MetaCFR-S 0.262). Safe improvement area +0.017 (no filter beats adopting all on this metric; the
   area metric rewards coverage; a harm-constrained formulation is needed).
+
+## A21. Second held-out set: seeds 30–39 (huan 2026-12-18: "可以")
+- For the zero-twin-label and decision-aware variants (and any other post-freeze version). Two phases:
+  (1) now: data only (collection, queries with twin outcomes) under CFRISK_HELDOUT2=1, run from a worktree at a fixed
+  commit; no world model, feature, score or metric is computed and nothing is printed besides file counts;
+  (2) after PROTOCOL_FINAL2.md is written and tagged `final-protocol-3`: world models, features, scoring.
+  Guard: code/heldout_guard.py (data_only=True only for data/collect.py and data/queries.py).
+- Development continues on dev seeds 0–9 only.

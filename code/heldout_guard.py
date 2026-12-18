@@ -1,14 +1,24 @@
-"""Held-out seeds 20-29 may only be processed when CFRISK_HELDOUT=1 AND the code equals the git tag `final-protocol-2`
-(PROTOCOL_FINAL.md). Otherwise any seed in 20-29 is refused."""
+"""Held-out seed guards.
+Seeds 20-29 (PROTOCOL_FINAL, used once): only with CFRISK_HELDOUT=1 and code equal to tag `final-protocol-2`.
+Seeds 30-39 (second held-out set, approved by huan 2026-12-18): data generation (data/collect.py, data/queries.py)
+with CFRISK_HELDOUT2=1; everything else (world models, features, scoring) only with CFRISK_HELDOUT2=1 and code equal
+to tag `final-protocol-3`, which is created only after PROTOCOL_FINAL2.md is written."""
 import os, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = ["code", "data", "envs", "features", "models", "detect", "scripts", "truth"]
 
 
-def check(seed):
-    if not (20 <= seed <= 29): return
-    assert os.environ.get("CFRISK_HELDOUT") == "1", "held-out seed: set CFRISK_HELDOUT=1 (only after the final-protocol tag)"
-    r = subprocess.run(["git", "-C", ROOT, "rev-parse", "-q", "--verify", "refs/tags/final-protocol-2"], capture_output=True)
-    assert r.returncode == 0, "held-out seed: tag final-protocol-2 missing"
-    d = subprocess.run(["git", "-C", ROOT, "diff", "--quiet", "final-protocol-2", "--"] + CODE)
-    assert d.returncode == 0, "held-out seed: code differs from tag final-protocol-2"
+def _tag_ok(tag):
+    r = subprocess.run(["git", "-C", ROOT, "rev-parse", "-q", "--verify", f"refs/tags/{tag}"], capture_output=True)
+    assert r.returncode == 0, f"held-out seed: tag {tag} missing"
+    d = subprocess.run(["git", "-C", ROOT, "diff", "--quiet", tag, "--"] + CODE)
+    assert d.returncode == 0, f"held-out seed: code differs from tag {tag}"
+
+
+def check(seed, data_only=False):
+    if 20 <= seed <= 29:
+        assert os.environ.get("CFRISK_HELDOUT") == "1", "held-out seed: set CFRISK_HELDOUT=1 (only after the final-protocol tag)"
+        _tag_ok("final-protocol-2")
+    elif 30 <= seed <= 39:
+        assert os.environ.get("CFRISK_HELDOUT2") == "1", "held-out seed 30-39: set CFRISK_HELDOUT2=1"
+        if not data_only: _tag_ok("final-protocol-3")

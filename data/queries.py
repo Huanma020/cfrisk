@@ -102,7 +102,7 @@ def main():
     ap_.add_argument("--n_events", type=int, default=None); ap_.add_argument("--procs", type=int, default=32)
     ap_.add_argument("--log", default="results/queries.jsonl")
     a = ap_.parse_args()
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "code")); import heldout_guard; heldout_guard.check(a.seed)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "code")); import heldout_guard; heldout_guard.check(a.seed, data_only=True)
     if a.n_events is None:   # HANDOFF: 20k is a guess, reduce if sims are slow. ManiSkill restore needs a scene rebuild
         a.n_events = 20000 if a.task in RM else 10000
     t0 = time.time()

@@ -116,7 +116,7 @@ def main():
     ap.add_argument("--eps_per_sigma", type=int, default=300); ap.add_argument("--procs", type=int, default=32)
     ap.add_argument("--log", default="results/data_collect.jsonl")
     a = ap.parse_args()
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "code")); import heldout_guard; heldout_guard.check(a.seed)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "code")); import heldout_guard; heldout_guard.check(a.seed, data_only=True)
     t0 = time.time()
     path, out, states = collect_rm(a) if a.task in RM else collect_ms(a)
     os.makedirs(os.path.dirname(path), exist_ok=True)
