@@ -7,7 +7,7 @@ import numpy as np, torch
 from data.queries import trans_path, split, QDIR
 from models.world_model import WorldModel
 from features.factual import factual_features, FEATS, coord_features, FEATS_V3
-from features.proxy import partners, proxy_label, proxy_label_corr
+from features.proxy import partners, proxy_label, proxy_label_corr, temporal_partners
 from provenance import git_info
 
 
@@ -24,8 +24,13 @@ def main():
         pickle.dump(wm, open(wpath, "wb"))
     train_X = np.concatenate([D["obs"][tr], D["act"][tr]], 1); act_sd = D["act"][tr].std(0) + 1e-8
     T = np.where(te)[0]; rng = np.random.default_rng(3000 + a.seed)
-    ai, aj, dist, krank = partners(D["obs"][T], D["demo"][T], rng, a.n)
-    i, j = T[ai], T[aj]
+    if os.environ.get("CFRISK_PROXY_MODE") == "temporal":      # A19 dev: same-demo time-shifted partners
+        i, j, krank = temporal_partners(D["demo"], D["t"], rng, a.n, idx_pool=T)
+        m, s_ = D["obs"][T].mean(0), D["obs"][T].std(0) + 1e-8
+        dist = np.linalg.norm((D["obs"][i] - D["obs"][j]) / s_, axis=1)
+    else:
+        ai, aj, dist, krank = partners(D["obs"][T], D["demo"][T], rng, a.n)
+        i, j = T[ai], T[aj]
     H = D["act"].shape[1] // 7; pi = np.maximum(i - H, 0); has_prev = (D["t"][i] >= H) & (D["demo"][pi] == D["demo"][i])
     z_prev = np.where(has_prev[:, None], D["obs"][pi], D["obs"][i])
     feats, _, _ = factual_features(wm, D["obs"][i], D["act"][i], D["nxt"][i], D["act"][j], D["contacts"][i], train_X, act_sd, z_prev=z_prev)

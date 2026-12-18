@@ -40,3 +40,14 @@ def proxy_label_corr(wm, z_i, y_i, a_i, z_j, y_j, a_j):
     mu_jj = wm.all_std(z_j, a_j).mean(0)
     T_R = wm.to_std(z_i, y_i) + mu_b - mu_a
     return ((wm.to_std(z_j, y_j) + mu_b - mu_jj - T_R) ** 2).sum(1)
+
+
+def temporal_partners(demo, t, rng, n_anchor, kmax=8, idx_pool=None):
+    """A19: partner j = i + k (k in 1..kmax) in the SAME demo (logged order); tiny state mismatch, local-type a'."""
+    pool = np.arange(len(demo)) if idx_pool is None else idx_pool
+    k = rng.integers(1, kmax + 1, size=len(pool) * 2)
+    cand = np.repeat(pool, 2); j = cand + k
+    ok = (j < len(demo)) & (demo[np.minimum(j, len(demo) - 1)] == demo[cand]) & (t[np.minimum(j, len(demo) - 1)] == t[cand] + k)
+    cand, j, k = cand[ok], j[ok], k[ok]
+    sel = rng.choice(len(cand), size=min(n_anchor, len(cand)), replace=False)
+    return cand[sel], j[sel], k[sel]

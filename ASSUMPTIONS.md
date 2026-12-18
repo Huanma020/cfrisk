@@ -242,3 +242,16 @@ PRIMARY PASS: margin >= +0.03 over the oracle-best single score on 4/6 (can +0.0
 pullcube +0.035; pokecube +0.024, square +0.019), nAURC lower on 6/6. G4 PASS: significantly positive 6/6 after Holm
 (p <= 5e-7), none negative. Mean AUROC 0.867 vs oracle-best 0.833, ens_contrast 0.829, train-selected 0.825,
 act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later versions are dev-only.
+
+## A19. Dev round 4: temporal proxy events (tune split)
+- Diagnostic: Spearman between single-score AUROCs on proxy labels and on twin labels, per task. Neighbour proxies
+  (other demo): can 0.10, square 0.55, lift 0.73, liftpeg 0.83, pokecube 0.85, pullcube 0.97.
+- New temporal proxies (features/proxy.py temporal_partners; CFRISK_PROXY_MODE=temporal): partner j = i + k, k in 1..8,
+  same demo (tiny state mismatch, local-type a'). Spearman: can 0.83, square 0.88, lift 0.82, pullcube 0.90,
+  liftpeg 0.68, pokecube 0.35. Complementary to neighbour proxies.
+- In C2 they do not help: C2temp +0.0240, C2both +0.0249 (C2 +0.0254); stacks C2both+C3aux+C3auxwide +0.0360,
+  C2temp+... +0.0356 (dev best stays ~+0.0365).
+- Fully factual detector (proxy-only, NO twin labels from any task): neighbour proxies +0.003 -> temporal +0.0228 ->
+  both +0.0238 (2/6, nAURC 5/6; lift +0.054, liftpeg +0.039, pullcube +0.027, pokecube +0.023, square +0.005,
+  can −0.005). BCE and wide variants are worse (+0.0133, +0.0205). A zero-twin-label detector already beats the
+  oracle-best single score on average (base cross-task MetaCFR was +0.019).
