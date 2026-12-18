@@ -46,7 +46,7 @@ def fit_predict(cfg, Xtr, ytr, gtr, Xte_list, seed, wtr=None):
 
 def featurize(d, cfg):
     fs = cfg.get("feats", "v1")
-    feats = V1 if fs == "v1" else V1 + FEATS_V3 if fs == "v1v3" else V1 + FEATS_V3 + FEATS_AUX if fs == "v1v3aux" else V1 + FEATS_AUX if fs == "v1aux" else FEATS_V3 + ["robs", "ens_contrast", "contrast_norm"] if fs == "v3core" else d["names"]
+    feats = V1 if fs == "v1" else V1 + FEATS_V3 if fs == "v1v3" else V1 + FEATS_V3 + FEATS_AUX if fs == "v1v3aux" else V1 + FEATS_AUX if fs == "v1aux" else V1 + FEATS_V3 + ["gh_abs", "cost_obs"] if fs == "v1v3dec" else FEATS_V3 + ["robs", "ens_contrast", "contrast_norm"] if fs == "v3core" else d["names"]
     X = cols(d, feats)
     if cfg.get("nuis"):                                    # M8: proxy state-mismatch nuisance; twin queries have exactly 0
         X = np.concatenate([X, d.get("nuis", np.zeros(len(X)))[:, None]], 1)

@@ -255,3 +255,18 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   both +0.0238 (2/6, nAURC 5/6; lift +0.054, liftpeg +0.039, pullcube +0.027, pokecube +0.023, square +0.005,
   can −0.005). BCE and wide variants are worse (+0.0133, +0.0205). A zero-twin-label detector already beats the
   oracle-best single score on average (base cross-task MetaCFR was +0.019).
+
+## A20. Downstream experiments (huan 2026-12-18: "两个都尝试一下" = planning-style improvement and OPE); tune split
+- scripts/downstream.py. Progress cost c(s) = ||(s − goal)/sd_obs||, goal = last logged state of the demo. Per event
+  and family: true gain g = c(y_obs) − c(Y(a')), predicted g^ = c(y_obs) − c(T_R). (1) Safe improvement: adopt a' iff
+  g^ > 0 and risk rank <= q; area under the realized-gain curve over q and harmful-adoption rate. (2) Selective OPE:
+  |mean g^ − mean g| on the states kept after dropping the riskiest, keep fraction 0.5..1.0.
+- State-error risk (current MetaCFR-S target) does not transfer to decisions: (1) every filter, including the
+  state-error oracle, lowers the realized-gain area vs adopting all (+0.036 -> +0.019 MetaCFR-S, +0.032 oracle) while
+  halving harmful adoptions (0.115 -> 0.059); (2) selective OPE error 0.262 for MetaCFR-S vs 0.255 ens_contrast,
+  0.231 state-error oracle, 0.150 decision-error oracle |g^ − g|.
+- Decision-aware MetaCFR (scripts/dec_dump.py, dump_dec): same factual features + |g^| and c(y_obs); target = rank of
+  |g^ − g| (twin labels of training tasks only). AUROC margin over the PROTOCOL_G3 list +0.0495 (4/6); vs the new single
+  score |g^|: higher on 4/6 (lift 0.877 vs 0.893, can 0.847 vs 0.829). Selective OPE error 0.213 (best non-oracle; ens_contrast
+  0.255, |g^| 0.224, MetaCFR-S 0.262). Safe improvement area +0.017 (no filter beats adopting all on this metric; the
+  area metric rewards coverage; a harm-constrained formulation is needed).
