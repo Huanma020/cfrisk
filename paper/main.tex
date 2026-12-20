@@ -49,10 +49,17 @@ This paper studies a weaker requirement that matters in deployment: \emph{rankin
 
 Simulation provides the required ground truth. In RoboMimic~\citep{mandlekar2021robomimic} and ManiSkill3~\citep{tao2024maniskill3}, the full simulator state determines the next state, so restoring the logged state and executing the alternative action yields the exact twin outcome $Y(\ap)$ for the same hidden disturbance. On six manipulation tasks the event-level error of residual reuse is concentrated: the 20\% of queries with the largest error carry 64--93\% of the total error, so a good ranking can remove most of it.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_overview.pdf}
+\caption{MetaCFR-S. On training tasks, restoring the full simulator state gives the twin outcome $Y(\ap)$ under the same hidden disturbance, which labels the residual-reuse error of each query. A detector learns to predict these labels from factual features that are ranked within each file, so that the learned map applies to a new task. On the target task only factual logs exist: its queries are scored from their features, and one member (C2) also trains on proxy events built from the target's own trajectories. The output is a ranking used to keep, defer or discard counterfactual predictions.}
+\label{fig:overview}
+\end{figure}
+
 Our contributions are as follows.
 \begin{itemize}
 \item We formulate factual-only counterfactual risk ranking and make explicit which parts of the residual-reuse error factual laws bound: the interaction term is bracketed by per-coordinate standard deviations, and both bounds are attained by admissible couplings (Section~\ref{sec:problem}).
-\item We propose MetaCFR-S, a cross-system detector that combines twin-labelled training systems with proxy events constructed from the target system's own factual trajectories (Section~\ref{sec:method}).
+\item We propose MetaCFR-S, a cross-system detector that combines twin-labelled training systems with proxy events constructed from the target system's own factual trajectories (Figure~\ref{fig:overview}, Section~\ref{sec:method}).
 \item We build a counterfactual benchmark on six RoboMimic and ManiSkill tasks with exact twin outcomes for four families of alternative actions, and evaluate under a protocol frozen at a version-control tag before the held-out data existed. MetaCFR-S improves over the per-task oracle choice among ten single scores on all six tasks, with significance after Holm correction on each (Section~\ref{sec:results}).
 \item We report two downstream uses and the directions that did not help. Risk ranking improves selective off-policy evaluation, while for accepting an alternative action it adds little beyond a margin on the predicted gain (Section~\ref{sec:downstream}).
 \end{itemize}
@@ -141,40 +148,27 @@ LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/heldout.pdf}
-\caption{Held-out AUROC for detecting the top 20\% residual-reuse errors (seeds 20--29, ten seeds $\times$ four query families per task). The grey dot is the best of ten single factual scores chosen per task after seeing the results; numbers give the margin of MetaCFR-S over it.}
+\includegraphics[width=\linewidth]{figures/fig_heldout.pdf}
+\caption{Held-out results (seeds 20--29). (a) AUROC for detecting the top 20\% residual-reuse errors, averaged over ten seeds and four query families; the grey dot is the best of ten single factual scores chosen per task after seeing the results. (b) Margin of MetaCFR-S over that score for each seed (dots) and its mean (bar). The margin is positive on all 60 task--seed pairs.}
 \label{fig:heldout}
 \end{figure}
 
-\paragraph{Held-out seeds.} Figure~\ref{fig:heldout} and Table~\ref{tab:main} give the frozen evaluation. MetaCFR-S improves over the oracle-selected single score on all six tasks, by $+0.019$ (Square) to $+0.055$ (Lift). The margin reaches 0.03 on Can, Lift, LiftPeg and PullCube, and nAURC is lower than for every single score on all six tasks, so the primary criterion is met. The improvement is significant on each task after Holm correction, both against the oracle-selected score ($p\le5\times10^{-7}$) and against \texttt{ens\_contrast}. Averaged over tasks, AUROC rises from 0.829 for \texttt{ens\_contrast} and 0.825 for the score selected on training tasks to 0.867, and nAURC falls from 0.250 to 0.208. The action distance, the score that dominates on a linear toy system, reaches only 0.665: on manipulation tasks the size of the action change says little about how far residual reuse misses.
+\paragraph{Held-out seeds.} Figure~\ref{fig:heldout} gives the frozen evaluation, and Table~\ref{tab:main} in Appendix~\ref{app:full} lists the values. MetaCFR-S improves over the oracle-selected single score on all six tasks, by $+0.019$ (Square) to $+0.055$ (Lift), and on every one of the ten seeds of every task (Figure~\ref{fig:heldout}b). The margin reaches 0.03 on Can, Lift, LiftPeg and PullCube, and nAURC is lower than for every single score on all six tasks, so the primary criterion is met. The improvement is significant on each task after Holm correction, both against the oracle-selected score ($p\le5\times10^{-7}$) and against \texttt{ens\_contrast}. Averaged over tasks, AUROC rises from 0.829 for \texttt{ens\_contrast} and 0.825 for the score selected on training tasks to 0.867, and nAURC falls from 0.250 to 0.208. The action distance, the score that dominates on a linear toy system, reaches only 0.665: on manipulation tasks the size of the action change says little about how far residual reuse misses.
 
-\begin{table}[t]
-\caption{Held-out results (seeds 20--29). AUROC for the top 20\% errors and nAURC (lower is better). ``Oracle best'' is the best of ten single scores per task chosen after seeing these results; ``train-sel.'' is the score with the best mean AUROC on the other five tasks' development seeds.}
-\label{tab:main}
-\centering
-\small
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{lcccccccc}
-\toprule
- & \multicolumn{5}{c}{AUROC $\uparrow$} & & \multicolumn{2}{c}{nAURC $\downarrow$} \\
-\cmidrule{2-6}\cmidrule{8-9}
-Task & \texttt{act\_dist} & \texttt{ens\_contrast} & train-sel. & oracle best & MetaCFR-S & & best single & MetaCFR-S \\
-\midrule
-Can & 0.710 & 0.844 & 0.844 & 0.854 & \textbf{0.886} & & 0.243 & \textbf{0.206} \\
-Lift & 0.642 & 0.797 & 0.789 & 0.797 & \textbf{0.852} & & 0.286 & \textbf{0.210} \\
-Square & 0.652 & 0.840 & 0.840 & 0.850 & \textbf{0.869} & & 0.229 & \textbf{0.212} \\
-LiftPeg & 0.651 & 0.784 & 0.784 & 0.786 & \textbf{0.825} & & 0.293 & \textbf{0.246} \\
-PokeCube & 0.697 & 0.835 & 0.827 & 0.835 & \textbf{0.859} & & 0.262 & \textbf{0.236} \\
-PullCube & 0.637 & 0.873 & 0.864 & 0.874 & \textbf{0.910} & & 0.188 & \textbf{0.138} \\
-\midrule
-Mean & 0.665 & 0.829 & 0.825 & 0.833 & \textbf{0.867} & & 0.250 & \textbf{0.208} \\
-\bottomrule
-\end{tabular}
-\end{table}
+
 
 The two members are weaker alone: C2 has a mean margin of $+0.028$ (two tasks above 0.03) and C3v3 $+0.030$ (three tasks). Their errors are partly complementary, which is consistent with their different inputs: C2 sees the target's proxy events, and C3v3 sees per-coordinate structure and task-level context.
 
 \paragraph{Which single scores carry the signal.} Among the nine single features, ensemble disagreement about the action effect is the strongest on every task except Can, where the predicted effect size is higher, and PullCube, where the logged residual is higher by 0.001 (Appendix~\ref{app:full}). This agrees with Proposition~\ref{prop:decomp}: \texttt{ens\_contrast} targets the contrast term. The factual lower bounds on the interaction are weak detectors (mean AUROC 0.641 and 0.705), which is expected because they bound the interaction from below and do not track its size. The residual of the logged outcome is informative on the ManiSkill tasks (0.874 on PullCube) and weak on RoboMimic (0.686 on Can), so the best single score differs across tasks; a learned combination avoids choosing it per task.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_concentration.pdf}
+\caption{Held-out seeds 20--29. (a) Share of the total residual-reuse error carried by the largest errors, per file (one seed and query family) and averaged over files of each task; the dashed line marks the top 20\%. (b) Selective risk: mean error of the queries a score keeps, relative to the mean over all queries, as a function of the fraction kept, averaged over all 240 files.}
+\label{fig:concentration}
+\end{figure}
+
+\paragraph{What the ranking buys.} Figure~\ref{fig:concentration}a shows why ranking is useful: within a file, the 20\% largest errors carry 65\% (Can) to 81\% (Lift) of the total error. Keeping the half of the queries that MetaCFR-S rates least risky leaves a mean error of 0.32 times the overall mean, against 0.36 for ensemble contrast, 0.67 for the action distance and 0.18 for an oracle that knows the true errors (Figure~\ref{fig:concentration}b). The gain over ensemble contrast is spread over the whole coverage range rather than concentrated at one operating point.
 
 \subsection{Development history and ablations}
 \label{sec:ablations}
@@ -215,29 +209,16 @@ On the tuning seeds, a proxy-only detector with neighbour partners gains only $+
 
 We test whether better error ranking translates into better decisions, using a progress cost $c(s)=\|(s-s_{\mathrm{goal}})/\sigma\|$, where $s_{\mathrm{goal}}$ is the last logged state of the demonstration. The true gain of an alternative action is $g=c(y_{\mathrm{obs}})-c(Y(\ap))$ and its predicted gain is $\hat g=c(y_{\mathrm{obs}})-c(\TR)$. All numbers in this section are averages over the six tasks on the tuning seeds.
 
-\paragraph{Selective off-policy evaluation.} The goal is to estimate the mean gain of the alternative actions over a set of states. A risk score discards the most suspicious states, and we measure $|\mathrm{mean}\,\hat g-\mathrm{mean}\,g|$ on the rest, averaged over keep fractions from 0.5 to 1.0 (Table~\ref{tab:ope}). MetaCFR-S, which targets the state error $\err$, does not beat \texttt{ens\_contrast} here (0.262 vs.\ 0.255): the decision depends on the error of $\hat g$, not on the error of the predicted state. A \emph{decision-aware} variant uses the same training scheme with target $|\hat g-g|$ and two additional features, $|\hat g|$ and $c(y_{\mathrm{obs}})$. It reduces the error to 0.213, the best among realisable scores, and ranks decision errors with a margin of $+0.050$ AUROC over the single scores. An oracle that ranks by the true decision error reaches 0.150, so most of the possible reduction remains.
+\paragraph{Selective off-policy evaluation.} The goal is to estimate the mean gain of the alternative actions over a set of states. A risk score discards the most suspicious states, and we measure $|\mathrm{mean}\,\hat g-\mathrm{mean}\,g|$ on the rest, averaged over keep fractions from 0.5 to 1.0 (Figure~\ref{fig:downstream}a, Table~\ref{tab:ope}). MetaCFR-S, which targets the state error $\err$, does not beat \texttt{ens\_contrast} here (0.262 vs.\ 0.255): the decision depends on the error of $\hat g$, not on the error of the predicted state. A \emph{decision-aware} variant uses the same training scheme with target $|\hat g-g|$ and two additional features, $|\hat g|$ and $c(y_{\mathrm{obs}})$. It reduces the error to 0.213, the best among realisable scores, and ranks decision errors with a margin of $+0.050$ AUROC over the single scores. An oracle that ranks by the true decision error reaches 0.150, so most of the possible reduction remains.
 
-\begin{table}[t]
-\caption{Downstream use (tuning seeds, mean over six tasks). Left: selective off-policy evaluation error (lower is better). Right: realised gain when adopting alternative actions with harmful-adoption rate at most 0.02 (higher is better). Oracle rows rank by the true error and are not realisable.}
-\label{tab:ope}
+\begin{figure}[t]
 \centering
-\small
-\begin{tabular}{lc@{\hspace{2.2em}}lc}
-\toprule
-\multicolumn{2}{c}{Selective OPE error $\downarrow$} & \multicolumn{2}{c}{Gain at harm $\le 0.02$ $\uparrow$} \\
-\cmidrule(r){1-2}\cmidrule(l){3-4}
-No filtering & 0.313 & Risk filter only, MetaCFR-S & 0.015 \\
-MetaCFR-S & 0.262 & Risk filter only, oracle decision error & 0.035 \\
-\texttt{ens\_contrast} & 0.255 & Margin $\hat g>\kappa$ & 0.054 \\
-$|\hat g|$ & 0.224 & Learned classifier $P(g>0)$ & 0.047 \\
-Decision-aware MetaCFR & \textbf{0.213} & $\kappa$ + \texttt{ens\_contrast} & \textbf{0.057} \\
-Oracle, state error & 0.231 & $\kappa$ + decision-aware MetaCFR & 0.056 \\
-Oracle, decision error & 0.150 & $\kappa$ + oracle decision error & 0.071 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=\linewidth]{figures/fig_downstream.pdf}
+\caption{Downstream use (tuning seeds 0--4, mean over six tasks and four query families). (a) Selective off-policy evaluation: error of the estimated mean gain on the states a score keeps. (b) Realised mean gain of adopting alternative actions, maximised over operating points whose harmful-adoption rate stays below the allowed value; ``$\kappa$ +'' rules combine a margin on the predicted gain with a risk threshold. Oracles rank by the true decision error and are not realisable. Table~\ref{tab:ope} lists the values.}
+\label{fig:downstream}
+\end{figure}
 
-\paragraph{Accepting an alternative action.} A planner adopts $\ap$ when it expects improvement, and a harmful adoption is one with $g<0$. We report the largest realised mean gain over operating points whose harmful-adoption rate is at most $B$ (Table~\ref{tab:ope}, $B=0.02$). A margin on the predicted gain, adopting when $\hat g>\kappa$, beats every rule that filters by risk alone, including both oracle risks, because decision errors concentrate where $\hat g$ is close to zero. Combining the margin with a risk threshold improves the gain by about 4\% (0.054 to 0.056--0.057) for all realisable risk scores, while an oracle risk would add 20--30\%; the two-dimensional rules also have more operating points, so the 4\% is optimistic. A classifier trained across tasks to predict $P(g>0)$ is worse than the margin at all three budgets (0.047, 0.053, 0.056 vs.\ 0.054, 0.058, 0.059 for $B=0.02,0.04,0.06$). For this decision, better error ranking does not yet carry over.
+\paragraph{Accepting an alternative action.} A planner adopts $\ap$ when it expects improvement, and a harmful adoption is one with $g<0$. We report the largest realised mean gain over operating points whose harmful-adoption rate is at most $B$ (Figure~\ref{fig:downstream}b; Table~\ref{tab:ope} for $B=0.02$). A margin on the predicted gain, adopting when $\hat g>\kappa$, beats every rule that filters by risk alone, including both oracle risks, because decision errors concentrate where $\hat g$ is close to zero. Combining the margin with a risk threshold improves the gain by about 4\% (0.054 to 0.056--0.057) for all realisable risk scores, while an oracle risk would add 20--30\%; the two-dimensional rules also have more operating points, so the 4\% is optimistic. A classifier trained across tasks to predict $P(g>0)$ is worse than the margin at all three budgets (0.047, 0.053, 0.056 vs.\ 0.054, 0.058, 0.059 for $B=0.02,0.04,0.06$). For this decision, better error ranking does not yet carry over.
 
 \section{Related work}
 
@@ -304,8 +285,55 @@ v3 (15 features) & max, top-3 share, median over $j$ of the per-coordinate terms
 
 Before any detector was trained, a pre-registered check required that the 20\% largest errors carry at least half the total error and that residual reuse beat the model prediction $\TO$ on average, on at least three of six tasks; it passed on seeds 0--2 with four tasks. On seeds 0--9 the top-20\% share was 0.64--0.93 on every task. Mean $\err$ against the mean error of $\TO$ was 146.6 vs.\ 148.0 (Lift), 31.9 vs.\ 33.2 (Can), 44.2 vs.\ 46.0 (Square), 25.1 vs.\ 27.8 (PokeCube), 12.4 vs.\ 13.3 (PullCube, driven by two outlier seeds; residual reuse wins on 2/10 seeds) and 13.7 vs.\ 12.8 (LiftPeg, where the model prediction wins on all seeds).
 
+\section{Downstream values}
+\label{app:downstream}
+
+\begin{table}[h]
+\caption{Downstream use (tuning seeds, mean over six tasks). Left: selective off-policy evaluation error (lower is better). Right: realised gain when adopting alternative actions with harmful-adoption rate at most 0.02 (higher is better). Oracle rows rank by the true error and are not realisable.}
+\label{tab:ope}
+\centering
+\small
+\begin{tabular}{lc@{\hspace{2.2em}}lc}
+\toprule
+\multicolumn{2}{c}{Selective OPE error $\downarrow$} & \multicolumn{2}{c}{Gain at harm $\le 0.02$ $\uparrow$} \\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+No filtering & 0.313 & Risk filter only, MetaCFR-S & 0.015 \\
+MetaCFR-S & 0.262 & Risk filter only, oracle decision error & 0.035 \\
+\texttt{ens\_contrast} & 0.255 & Margin $\hat g>\kappa$ & 0.054 \\
+$|\hat g|$ & 0.224 & Learned classifier $P(g>0)$ & 0.047 \\
+Decision-aware MetaCFR & \textbf{0.213} & $\kappa$ + \texttt{ens\_contrast} & \textbf{0.057} \\
+Oracle, state error & 0.231 & $\kappa$ + decision-aware MetaCFR & 0.056 \\
+Oracle, decision error & 0.150 & $\kappa$ + oracle decision error & 0.071 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{All single scores on the held-out seeds}
 \label{app:full}
+
+\begin{table}[h]
+\caption{Held-out results (seeds 20--29). AUROC for the top 20\% errors and nAURC (lower is better). ``Oracle best'' is the best of ten single scores per task chosen after seeing these results; ``train-sel.'' is the score with the best mean AUROC on the other five tasks' development seeds.}
+\label{tab:main}
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{5}{c}{AUROC $\uparrow$} & & \multicolumn{2}{c}{nAURC $\downarrow$} \\
+\cmidrule{2-6}\cmidrule{8-9}
+Task & \texttt{act\_dist} & \texttt{ens\_contrast} & train-sel. & oracle best & MetaCFR-S & & best single & MetaCFR-S \\
+\midrule
+Can & 0.710 & 0.844 & 0.844 & 0.854 & \textbf{0.886} & & 0.243 & \textbf{0.206} \\
+Lift & 0.642 & 0.797 & 0.789 & 0.797 & \textbf{0.852} & & 0.286 & \textbf{0.210} \\
+Square & 0.652 & 0.840 & 0.840 & 0.850 & \textbf{0.869} & & 0.229 & \textbf{0.212} \\
+LiftPeg & 0.651 & 0.784 & 0.784 & 0.786 & \textbf{0.825} & & 0.293 & \textbf{0.246} \\
+PokeCube & 0.697 & 0.835 & 0.827 & 0.835 & \textbf{0.859} & & 0.262 & \textbf{0.236} \\
+PullCube & 0.637 & 0.873 & 0.864 & 0.874 & \textbf{0.910} & & 0.188 & \textbf{0.138} \\
+\midrule
+Mean & 0.665 & 0.829 & 0.825 & 0.833 & \textbf{0.867} & & 0.250 & \textbf{0.208} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{center}
 \small
