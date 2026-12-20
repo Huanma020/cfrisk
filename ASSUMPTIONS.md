@@ -303,3 +303,15 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   Classifier wins only on square (0.014 vs 0.010 at B=0.02). Negative: the learned rule does not transfer across tasks
   better than the plain margin. Not pursued further; the downstream claim stays "risk ranking adds little to a gain
   margin in this decision" (A22).
+
+## A24. Zero-twin-label detector with v3 features (tune split, 2026-12-20)
+- New proxy dump: temporal partners + v3 per-coordinate features (CFRISK_PROXY_MODE=temporal CFRISK_PROXY_V3=1,
+  /var/tmp/cfrisk/dump_proxy_temp_v3, seeds 0–4). Proxy-only training (no twin labels from any task), nuis=1.
+- Mean AUROC margin over the PROTOCOL_G3 list (tune): v1 +0.0228 (reproduces A19), v1+ctx +0.0141, v1v3 +0.0250,
+  v1v3+ctx +0.0118. File-level context hurts here: it is fitted on proxy-event files whose feature distribution differs
+  from the query files. v3 helps a little (+0.002).
+- Equal-weight stacks: ZL_v1v3+PXboth +0.0259 (2/6), ZL_v1v3+PXboth+PXtempwide +0.0263 (2/6, can +0.000), nAURC 6/6.
+  Best zero-label so far is +0.026 (previous +0.024); the twin-label MetaCFR-S reaches +0.033 on the same split.
+  can stays at about 0 for every zero-label version.
+- (A first launch omitted --variants extra and ran the default variant three times; those meta_dev.jsonl lines are
+  labelled variant=base and their pred dirs were deleted.)
