@@ -315,3 +315,8 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   can stays at about 0 for every zero-label version.
 - (A first launch omitted --variants extra and ran the default variant three times; those meta_dev.jsonl lines are
   labelled variant=base and their pred dirs were deleted.)
+
+## A25. Paper build environment (huan 2026-12-20: "全部同意")
+- Installed tectonic from conda-forge into a separate env /var/tmp/cfrisk/texenv (`conda create -p /var/tmp/cfrisk/texenv
+  -c conda-forge tectonic`); TeX bundle cache /var/tmp/cfrisk/texcache. qcpu, drivers and CUDA untouched.
+- Paper: paper/main.tex + refs.bib + checklist.tex, built by paper/build.sh -> paper/main.pdf (main text ends on page 8).

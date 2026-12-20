@@ -80,7 +80,10 @@ The proof is one line: $\TR-Y(\ap)=\muh(z,\ap)-\muh(z,a)-\Delta$, whose mean is 
 \label{prop:bounds}
 Let $s_j(a)$ be the standard deviation of coordinate $j$ of $Y(a)$ given $z$ and $\sigma(a)^2=\sum_j s_j(a)^2$. For every coupling of the two marginals,
 \begin{equation}
-(\sigma(\ap)-\sigma(a))^2 \;\le\; \sum_j \big(s_j(\ap)-s_j(a)\big)^2 \;\le\; \tr\Var(\Delta) \;\le\; \sum_j \big(s_j(\ap)+s_j(a)\big)^2 \;\le\; (\sigma(\ap)+\sigma(a))^2 .
+\begin{aligned}
+(\sigma(\ap)-\sigma(a))^2 \;\le\; \sum\nolimits_j \big(s_j(\ap)-s_j(a)\big)^2 &\;\le\; \tr\Var(\Delta)\\
+&\;\le\; \sum\nolimits_j \big(s_j(\ap)+s_j(a)\big)^2 \;\le\; (\sigma(\ap)+\sigma(a))^2 .
+\end{aligned}
 \end{equation}
 If $Y(a)=m(a)+D(a)\xi$ and $Y(\ap)=m(\ap)+D(\ap)\xi'$ in law, with diagonal $D(\cdot)$ and $\xi,\xi'$ identically distributed, the coupling $\xi'=\xi$ attains the per-coordinate lower bound, and $\xi'=-\xi$ attains the per-coordinate upper bound when the law of $\xi$ is symmetric.
 \end{proposition}
@@ -107,7 +110,7 @@ MetaCFR-S averages the within-file ranks of the two members' outputs with equal 
 \paragraph{Tasks and data.} Table~\ref{tab:tasks} lists the six evaluation tasks. RoboMimic Lift, Can and Square run in robosuite~\citep{zhu2020robosuite} on MuJoCo~\citep{todorov2012mujoco} and use the 200 proficient and 300 multi-human demonstrations of the low-dimensional v1.5 datasets; these data are deterministic and identical across seeds. ManiSkill PullCube, PokeCube and LiftPeg use 300 episodes of the released PPO expert under each of five Gaussian action-noise levels $\sigma\in\{0,0.1,0.25,0.5,1\}$, with episode seeds that depend on the experiment seed. Actions are chunks of four 7-dimensional commands. For every seed, 20\% of demonstrations or episodes form the test split; world models train on the rest. Replay is exact: restoring a logged state and executing the logged chunk reproduces the logged next observation to below $10^{-5}$ on 100 states per task, after restoring the MuJoCo integration state and the controller's Python state in RoboMimic and rebuilding the scene before each restore in ManiSkill. None of the six simulators is stochastic given the full state, so the hidden disturbance consists of velocities and controller states.
 
 \begin{table}[t]
-\caption{Evaluation tasks. Transitions are chunks of four steps; events are test transitions used as queries per seed, shared by the four families of alternative actions. Top-20\% share is the fraction of total residual-reuse error carried by the 20\% largest errors (development seeds 0--9).}
+\caption{Evaluation tasks. Transitions are chunks of four steps; events are the test transitions used as queries in one seed (range over seeds), shared by the four families of alternative actions. Top-20\% share is the fraction of total residual-reuse error carried by the 20\% largest errors (development seeds 0--9).}
 \label{tab:tasks}
 \centering
 \small
@@ -115,9 +118,9 @@ MetaCFR-S averages the within-file ranks of the two members' outputs with equal 
 \toprule
 Task & Simulator & State dim. & Transitions & Events per seed & Top-20\% share \\
 \midrule
-Lift & RoboMimic / MuJoCo & 23 & 39{,}293 & 8{,}218 & 0.93 \\
-Can & RoboMimic / MuJoCo & 27 & 84{,}463 & 17{,}029 & 0.85 \\
-Square & RoboMimic / MuJoCo & 27 & 109{,}385 & 20{,}000 & 0.83 \\
+Lift & RoboMimic / MuJoCo & 23 & 39{,}293 & 7{,}201--8{,}671 & 0.93 \\
+Can & RoboMimic / MuJoCo & 27 & 84{,}463 & 15{,}365--19{,}158 & 0.85 \\
+Square & RoboMimic / MuJoCo & 27 & 109{,}385 & 19{,}457--20{,}000 & 0.83 \\
 PullCube & ManiSkill3 / PhysX & 45 & 70{,}500 & 10{,}000--14{,}100 & 0.79 \\
 PokeCube & ManiSkill3 / PhysX & 54 & 70{,}500 & 10{,}000 & 0.74 \\
 LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
@@ -146,16 +149,16 @@ LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
 \paragraph{Held-out seeds.} Figure~\ref{fig:heldout} and Table~\ref{tab:main} give the frozen evaluation. MetaCFR-S improves over the oracle-selected single score on all six tasks, by $+0.019$ (Square) to $+0.055$ (Lift). The margin reaches 0.03 on Can, Lift, LiftPeg and PullCube, and nAURC is lower than for every single score on all six tasks, so the primary criterion is met. The improvement is significant on each task after Holm correction, both against the oracle-selected score ($p\le5\times10^{-7}$) and against \texttt{ens\_contrast}. Averaged over tasks, AUROC rises from 0.829 for \texttt{ens\_contrast} and 0.825 for the score selected on training tasks to 0.867, and nAURC falls from 0.250 to 0.208. The action distance, the score that dominates on a linear toy system, reaches only 0.665: on manipulation tasks the size of the action change says little about how far residual reuse misses.
 
 \begin{table}[t]
-\caption{Held-out results (seeds 20--29). AUROC for the top 20\% errors and nAURC (lower is better). ``Oracle best'' is the best of ten single scores per task chosen after seeing these results; ``train-selected'' is the score with the best mean AUROC on the other five tasks' development seeds.}
+\caption{Held-out results (seeds 20--29). AUROC for the top 20\% errors and nAURC (lower is better). ``Oracle best'' is the best of ten single scores per task chosen after seeing these results; ``train-sel.'' is the score with the best mean AUROC on the other five tasks' development seeds.}
 \label{tab:main}
 \centering
 \small
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{5}{c}{AUROC $\uparrow$} & & \multicolumn{2}{c}{nAURC $\downarrow$} \\
 \cmidrule{2-6}\cmidrule{8-9}
-Task & \texttt{act\_dist} & \texttt{ens\_contrast} & train-selected & oracle best & MetaCFR-S & & best single & MetaCFR-S \\
+Task & \texttt{act\_dist} & \texttt{ens\_contrast} & train-sel. & oracle best & MetaCFR-S & & best single & MetaCFR-S \\
 \midrule
 Can & 0.710 & 0.844 & 0.844 & 0.854 & \textbf{0.886} & & 0.243 & \textbf{0.206} \\
 Lift & 0.642 & 0.797 & 0.789 & 0.797 & \textbf{0.852} & & 0.286 & \textbf{0.210} \\
@@ -250,12 +253,13 @@ Oracle, decision error & 0.150 & $\kappa$ + oracle decision error & 0.071 \\
 
 \section{Limitations}
 
-All six tasks are simulated arm manipulation with low-dimensional state, and transfer is measured between tasks of the same kind; whether a detector trained in simulation transfers to physical hardware, image observations or other domains is open. The oracle single-score baseline is favourable to the baselines but includes no other learned failure predictor or calibration method. On PokeCube and Square the held-out margin stays below 0.03. The zero-label and decision-aware variants and all post-freeze changes have been compared only on development seeds. The detector ranks errors and gives no per-query guarantee, as Proposition~\ref{prop:bounds} implies it cannot from factual data alone; our attempts to learn when to switch from residual reuse to the model prediction reduced the error by only about 1\%. In the decision of whether to adopt an alternative action, error ranking added about 4\% to a simple gain margin.
+All six tasks are simulated arm manipulation with low-dimensional state, and transfer is measured between tasks of the same kind; whether a detector trained in simulation transfers to physical hardware, image observations or other domains is open. The oracle single-score baseline is favourable to the baselines but includes no other learned failure predictor or calibration method. On PokeCube and Square the held-out margin stays below 0.03. The zero-label and decision-aware variants and all post-freeze changes have been compared only on development seeds. A detector that ranks counterfactual errors could give false confidence if it is applied to systems unlike those it was trained on, so its scores should gate, not replace, validation on the target system. The detector ranks errors and gives no per-query guarantee, as Proposition~\ref{prop:bounds} implies it cannot from factual data alone; our attempts to learn when to switch from residual reuse to the model prediction reduced the error by only about 1\%. In the decision of whether to adopt an alternative action, error ranking added about 4\% to a simple gain margin.
 
 \section{Conclusion}
 
 Factual logs cannot certify an individual counterfactual prediction, but they can rank residual-reuse errors when the ranking is learned on other systems with exact twin outcomes. On six manipulation tasks and under a protocol frozen before the held-out data existed, MetaCFR-S ranks the largest errors better than the best single factual score chosen in hindsight on every task. The gain comes from combining cross-task twin supervision with the target task's own factual trajectories and with per-coordinate descriptions of model disagreement. Error ranking already improves selective off-policy evaluation; for accepting alternative actions, the remaining oracle headroom of 20--30\% shows where a better decision-aware detector would pay off.
 
+\label{endmain}
 \bibliographystyle{plainnat}
 \bibliography{refs}
 
@@ -337,5 +341,8 @@ All on development seeds.
 \item \emph{Learned combination weights.} Simplex weights chosen by inner leave-one-task-out gave $+0.0347$ vs.\ $+0.0348$ for equal weights.
 \item \emph{Importance weighting of proxy events.} Reweighting proxy events towards the query distribution changed C2 from $+0.0254$ to $+0.0260$.
 \end{itemize}
+
+\newpage
+\input{checklist.tex}
 
 \end{document}
