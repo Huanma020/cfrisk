@@ -22,6 +22,6 @@ for f in FAMS:
     old = dict(np.load(f"/var/tmp/cfrisk/dump_v3/{a.task}_s{a.seed}_{f}.npz"))
     old.update(feat_names=np.array([str(x) for x in old["feat_names"]] + ["gh_abs", "cost_obs"]),
                X=np.concatenate([old["X"], np.abs(gh)[:, None] + 1e-9, cost(y)[:, None]], 1),
-               e_rr=np.abs(gh - g) + 1e-12, e_state=old["e_rr"])
+               e_rr=np.abs(gh - g) + 1e-12, e_state=old["e_rr"], g=g, gh=gh)
     np.savez_compressed(f"/var/tmp/cfrisk/dump_dec/{a.task}_s{a.seed}_{f}.npz", **old)
 print(a.task, a.seed, "ok")

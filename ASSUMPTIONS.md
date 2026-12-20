@@ -290,3 +290,16 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   The 2-D sweep has more operating points than the 1-D kappa sweep, so its +0.002 is optimistic.
 - Reading: there is headroom (+20–30% with oracle risk) but factual risk scores capture only a small part of it in this
   decision; the gains in error-ranking AUROC do not carry over to this downstream use. Reported as an analysis result.
+
+## A23. Learned adoption rule vs gain margin (tune split, 2026-12-19)
+- Idea: replace the margin rule (adopt iff g^ > kappa) by a classifier P(g > 0) trained with BCE on the other
+  evaluation tasks' twin outcomes (LOTO), inputs = v1 + v3 + |g^| + c(y_obs) + rank(g^+), rank(g^-), 1[g^>0]
+  (scripts/gain_clf.py; dec_dump.py now also stores g and g^). Same 100-point sweep for both 1-D rules; 10x10 for the
+  combined rule (kappa AND P > tau).
+- Result, mean realized gain at harm <= B:
+  B=0.02: kappa 0.0542, classifier 0.0466, kappa+classifier 0.0506
+  B=0.04: kappa 0.0578, classifier 0.0534, kappa+classifier 0.0564
+  B=0.06: kappa 0.0589, classifier 0.0562, kappa+classifier 0.0583
+  Classifier wins only on square (0.014 vs 0.010 at B=0.02). Negative: the learned rule does not transfer across tasks
+  better than the plain margin. Not pursued further; the downstream claim stays "risk ranking adds little to a gain
+  margin in this decision" (A22).
