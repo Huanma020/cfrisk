@@ -52,7 +52,7 @@ Simulation provides the required ground truth. In RoboMimic~\citep{mandlekar2021
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_overview.pdf}
-\caption{MetaCFR-S. On training tasks, restoring the full simulator state gives the twin outcome $Y(\ap)$ under the same hidden disturbance, which labels the residual-reuse error of each query. A detector learns these labels from factual features ranked within each batch, and the fitted map is applied to a target task that has only factual logs; one member (C2) also trains on proxy events from the target's own trajectories. The output ranks the target batch to keep, defer or discard counterfactual predictions.}
+\caption{Overview (schematic). (1) Residual reuse adds the residual of the logged action, $y_{\mathrm{obs}}-\muh(z,a)$, to the model prediction under the alternative; its error against the twin outcome $Y(\ap)$ can be measured only in simulation. (2) On training tasks the twin outcomes label each query's error, and MetaCFR-S learns to rank errors from factual features ranked within each batch. (3) On a target task with factual logs only, it ranks a batch of queries so that the least risky $\TR$ are kept; one member (C2) also trains on proxy events from the target's own trajectories.}
 \label{fig:overview}
 \end{figure}
 

@@ -1,61 +1,96 @@
 """Method overview diagram (paper Figure 1), drawn with matplotlib so it can be previewed as PNG.
-Two lanes: training tasks, where twin outcomes label the error, and the target task, where only factual logs exist.
-The feature map is shared by both lanes; the learned map is fitted on the top lane and applied on the bottom lane."""
+Three illustrated steps: (1) what residual reuse does and where its error comes from, (2) learning an error ranking on
+training tasks that have twin outcomes, (3) ranking a batch of target queries that have factual logs only.
+The glyphs are schematic: no data value in this figure is a measurement."""
 import os
+import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch, Circle, FancyArrowPatch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INK, INK2, LINE, FILL, ACC, ACCF, LANE = "#191919", "#666666", "#b5b5b5", "#ffffff", "#257de0", "#e3eefb", "#f3f3f3"
-P = "′"                                                    # prime inside mathtext renders without the STIX gap
-plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix", "font.size": 7.2, "pdf.fonttype": 42})
-fig = plt.figure(figsize=(5.5, 2.35)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 110); ax.set_ylim(0, 47); ax.axis("off")
+INK, INK2, INK3, GRID = "#191919", "#666666", "#9a9a9a", "#e6e6e6"
+BLUE, BLUEF, ORANGE, PANEL = "#257de0", "#dbe9fa", "#f47230", "#f6f6f6"
+P = "′"
+plt.rcParams.update({"font.family": "Nimbus Sans", "mathtext.fontset": "custom", "mathtext.rm": "Nimbus Sans",
+                     "mathtext.it": "Nimbus Sans:italic", "mathtext.bf": "Nimbus Sans:bold", "font.size": 6.8, "pdf.fonttype": 42})
+fig = plt.figure(figsize=(5.5, 2.05)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 110); ax.set_ylim(0, 41); ax.axis("off")
 
 
-def box(x, y, w, h, text, fc=FILL, ec=LINE, lw=0.8, fs=7.0, color=INK, head=None):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.2,rounding_size=1.0", fc=fc, ec=ec, lw=lw, zorder=2))
-    if head:
-        ax.text(x + w / 2, y + h - 2.3, head, ha="center", va="center", fontsize=fs, color=color, weight="bold", zorder=3)
-        ax.text(x + w / 2, y + (h - 3.6) / 2, text, ha="center", va="center", fontsize=fs - 0.4, color=color, linespacing=1.3, zorder=3)
-    else:
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=color, linespacing=1.3, zorder=3)
+def panel(x, w, num, title):
+    ax.add_patch(FancyBboxPatch((x, 1), w, 38.5, boxstyle="round,pad=0,rounding_size=1.6", fc=PANEL, ec="none", zorder=0))
+    ax.add_patch(Circle((x + 3.0, 36.0), 1.55, fc=INK, ec="none", zorder=2))
+    ax.text(x + 3.0, 35.95, num, color="white", fontsize=6.4, weight="bold", ha="center", va="center", zorder=3)
+    ax.text(x + 5.4, 36.0, title, fontsize=7.2, weight="bold", color=INK, va="center")
 
 
-def arrow(x0, y0, x1, y1, ls="-", color=INK2, lw=0.9, rad=0.0):
-    ax.annotate("", xy=(x1, y1), xytext=(x0, y0), zorder=1,
-                arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, ls=ls, shrinkA=0, shrinkB=0, mutation_scale=7,
-                                connectionstyle=f"arc3,rad={rad}"))
+def arr(p0, p1, color=INK2, lw=0.9, ls="-", ms=6, rad=0.0, z=2):
+    ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=ms, color=color, lw=lw, ls=ls, zorder=z,
+                                 shrinkA=0, shrinkB=0, connectionstyle=f"arc3,rad={rad}"))
 
 
-# lanes: title and subtitle sit above the first column only, so the shared feature box can cross the lane gap
-for y0, title, sub in [(24.5, "Training tasks", "twin outcomes available"), (1, "Target task", "factual logs only")]:
-    ax.add_patch(FancyBboxPatch((0.8, y0), 108.4, 21.0, boxstyle="round,pad=0,rounding_size=1.5", fc=LANE, ec="none", zorder=0))
-    ax.text(2.5, y0 + 19.0, title, fontsize=7.6, weight="bold", color=INK, va="center")
-    ax.text(2.5, y0 + 16.2, sub, fontsize=6.6, color=INK2, va="center", style="italic")
+def dot(x, y, fc, ec=None, r=0.85, lw=0.9, z=4):
+    ax.add_patch(Circle((x, y), r, fc=fc, ec=ec or fc, lw=lw, zorder=z))
 
-# column 1: queries
-box(2.5, 26.5, 22, 12, f"$(z, a, y_{{\\mathrm{{obs}}}})$, alternative $a{P}$\n$T_R = y_{{\\mathrm{{obs}}}} + \\hat\\mu(z,a{P}) - \\hat\\mu(z,a)$", head="logged queries")
-box(2.5, 2.5, 22, 12, f"$q = (z, a, y_{{\\mathrm{{obs}}}}, a{P})$\nresidual reuse $T_R$, no $Y(a{P})$", head="batch of queries")
-# column 2: shared features
-box(29, 6, 18, 30, "ensemble contrast,\nlogged residual,\nper-coordinate\nsummaries\n\neach ranked\nwithin its batch", head="features $\\phi(q)$")
-# column 3: labels
-box(51, 31, 22, 12.5, f"restore the state, execute $a{P}$\nerror $e=\\|T_R - Y(a{P})\\|^2$", head="twin outcome")
-box(51, 2.5, 22, 9.5, f"another demo's nearby state\nsupplies $a{P}$ and a noisy $e$", head="proxy events")
-# column 4: detector
-box(80, 26.5, 27, 13.5, "learn features $\\to$ error rank;\nrank average of C2 and C3v3", head="fit MetaCFR-S", fc=ACCF, ec=ACC, lw=1.0)
-box(80, 2.5, 27, 13.5, "rank the batch by risk:\nkeep $T_R$ for the safest,\ndefer or discard the rest", head="apply to the target", fc=ACCF, ec=ACC, lw=1.0)
 
-arrow(24.5, 32.5, 29, 32.5)                                   # queries -> features
-arrow(24.5, 8.5, 29, 8.5)                                     # batch -> features
-arrow(24.5, 37.5, 51, 39.0)                                   # queries -> twin outcome, passes above the feature box
-arrow(73, 37.2, 80, 37.2)                                     # error label -> fit
-ax.text(76.5, 38.2, "$e$", fontsize=6.8, color=INK2, ha="center")
-arrow(47, 29.0, 80, 29.5)                                     # features -> fit
-arrow(47, 16.5, 80, 13.0)                                     # features -> apply
-arrow(66, 12, 83, 26.5, ls=(0, (3, 2)))                       # proxy events -> fit (C2 only)
-ax.text(72.2, 20.0, "C2 only", fontsize=6.3, color=INK2, ha="right")
-arrow(98, 26.5, 98, 16.0, color=ACC, lw=1.2)                  # transfer
-ax.text(99.2, 21.25, "transfer", fontsize=6.4, color=ACC, va="center", ha="left")
+# ---------------- panel 1: residual reuse --------------------------------------------------------------------
+panel(1, 34, "1", "Residual reuse")
+z0, yo, ma, mb = (6.0, 17.5), (17.0, 29.0), (21.0, 25.5), (24.0, 9.0)
+TR = (mb[0] + yo[0] - ma[0], mb[1] + yo[1] - ma[1]); Y = (31.0, 17.2)
+arr(z0, (yo[0] - 0.75, yo[1] - 0.75), color=INK, lw=1.0)                    # logged action
+arr(z0, (Y[0] - 1.0, Y[1]), color=INK, lw=1.0, ls=(0, (2.5, 1.6)))     # alternative action
+arr(ma, (yo[0] + 0.65, yo[1] - 0.75), color=INK3, lw=0.8)                   # residual of the logged action
+arr(mb, (TR[0] + 0.65, TR[1] - 0.75), color=INK3, lw=0.8)                   # the same residual, reused
+dot(*z0, INK, r=0.95); dot(*yo, INK); dot(*ma, "white", INK3); dot(*mb, "white", INK3)
+ax.plot([TR[0], Y[0]], [TR[1], Y[1]], color=ORANGE, lw=1.1, ls=(0, (1.2, 1.2)), zorder=3)
+dot(*TR, BLUE, r=0.95); dot(*Y, ORANGE, r=0.95)
+ax.text(z0[0] - 1.6, z0[1], "$z$", fontsize=7, ha="right", va="center")
+ax.text(yo[0] - 1.4, yo[1] + 0.6, "$y_{obs}$", fontsize=6.8, ha="right", va="center")
+ax.text(ma[0] + 1.4, ma[1], r"$\hat\mu(z,a)$", fontsize=6.4, ha="left", va="center", color=INK2)
+ax.text(mb[0] + 1.4, mb[1], rf"$\hat\mu(z,a{P})$", fontsize=6.4, ha="left", va="center", color=INK2)
+ax.text(TR[0] - 1.4, TR[1] + 0.3, "$T_R$", fontsize=6.8, ha="right", va="center", color=BLUE)
+ax.text(Y[0], Y[1] + 2.4, rf"$Y(a{P})$", fontsize=6.8, ha="center", va="center", color=ORANGE)
+ax.text(27.6, 13.4, "error", fontsize=6.2, color=ORANGE, ha="left", va="top")
+ax.text(10.0, 24.6, "$a$", fontsize=6.8, color=INK, ha="right"); ax.text(13.0, 16.4, f"$a{P}$", fontsize=6.8, color=INK, ha="center", va="top")
+ax.text(18, 3.6, "the twin outcome exists only in simulation", fontsize=6.0, color=INK2, ha="center", style="italic")
+
+# ---------------- panel 2: learn the ranking ------------------------------------------------------------------
+panel(37, 34, "2", "Learn on training tasks")
+for k, name in enumerate(["Lift", "Can", "Square"]):                   # stacked task cards, names stay visible
+    x0, y0 = 39.5 + 1.6 * k, 24.0 - 3.6 * k
+    ax.add_patch(FancyBboxPatch((x0, y0), 12.0, 7.4, boxstyle="round,pad=0,rounding_size=0.8", fc="white", ec=INK3, lw=0.7, zorder=2 + k))
+    ax.text(x0 + 1.0, y0 + 5.7, name, fontsize=6.0, ha="left", va="center", color=INK2, zorder=3 + k)
+    if k == 2:
+        ax.text(x0 + 6.0, y0 + 2.4, rf"$e=\|T_R-Y(a{P})\|^2$", fontsize=5.8, ha="center", va="center", color=ORANGE, zorder=6)
+ax.text(46.8, 13.0, "twin outcomes\nlabel each error", fontsize=6.0, ha="center", va="top", color=INK2, linespacing=1.15)
+arr((55.0, 17.0), (57.6, 17.0), color=INK2)
+# mini scatter: ranked factual features vs error rank
+gx0, gy0, gw, gh = 58.5, 9.0, 11.0, 22.0
+ax.plot([gx0, gx0, gx0 + gw], [gy0 + gh, gy0, gy0], color=INK3, lw=0.7, zorder=2)
+rs = np.random.RandomState(3); u = np.sort(rs.uniform(0.05, 0.95, 14)); v = np.clip(u + rs.normal(0, 0.12, 14), 0.04, 0.96)
+ax.scatter(gx0 + gw * u, gy0 + gh * v, s=5, color=BLUE, zorder=3, lw=0)
+ax.plot([gx0 + 0.5, gx0 + gw - 0.5], [gy0 + 1.0, gy0 + gh - 1.0], color=BLUE, lw=1.0, zorder=3)
+ax.text(gx0 + gw / 2, gy0 - 1.6, r"features $\phi$, ranked", fontsize=5.9, ha="center", va="top", color=INK2)
+ax.text(gx0 + 0.6, gy0 + gh + 0.4, "error rank", fontsize=5.9, ha="left", va="bottom", color=INK2)
+ax.text(54.0, 3.6, "MetaCFR-S: rank average of C2 and C3v3", fontsize=6.0, ha="center", color=INK2, style="italic")
+
+# ---------------- panel 3: rank the target batch --------------------------------------------------------------
+panel(73, 36, "3", "Rank the target batch")
+risk = np.array([0.18, 0.24, 0.31, 0.38, 0.47, 0.60, 0.78, 0.95])
+for k, r in enumerate(risk):
+    y = 29.0 - 2.75 * k; keep = k < 5
+    ax.add_patch(FancyBboxPatch((88.0, y), 17.0 * r, 1.7, boxstyle="round,pad=0,rounding_size=0.5",
+                                fc=BLUE if keep else "white", ec=BLUE if keep else INK3, lw=0.0 if keep else 0.7, zorder=3,
+                                hatch=None if keep else "//////"))
+ax.plot([86.8, 86.8], [29.0 - 2.75 * 4, 30.7], color=BLUE, lw=0.8); ax.plot([86.8, 86.8], [29.0 - 2.75 * 7, 30.7 - 2.75 * 5], color=INK3, lw=0.8)
+ax.text(85.8, 29.0 - 2.75 * 2 + 0.85, "keep $T_R$", fontsize=6.3, color=BLUE, ha="right", va="center")
+ax.text(85.8, 29.0 - 2.75 * 6 + 0.85, "defer", fontsize=6.3, color=INK2, ha="right", va="center")
+ax.text(96.5, 7.6, "predicted risk", fontsize=5.9, color=INK2, ha="center")
+arr((88.0, 6.3), (105.5, 6.3), color=INK3, lw=0.7, ms=5)
+ax.text(91, 3.0, "factual logs only; C2 adds proxy events", fontsize=6.0, color=INK2, ha="center", style="italic")
+
+# ---------------- connectors between panels -------------------------------------------------------------------
+for x in (35.0, 71.0):
+    arr((x - 0.6, 20.0), (x + 2.6, 20.0), color=INK, lw=1.2, ms=8, z=5)
 
 out = os.path.join(ROOT, "paper", "figures", "fig_overview.pdf"); fig.savefig(out)
 prev = os.environ.get("CFRISK_FIG_PREVIEW")
