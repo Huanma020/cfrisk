@@ -329,3 +329,13 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
 - Pre-tag changes: dec_dump.py (env dirs + guard), meta_dev.py (`_final2` prediction dirs), scripts final2_*.
   Dry runs on the tune split reproduce dev numbers exactly. Method A code identical to final-protocol-2 except additive
   proxy/v3 options and the guard.
+
+## A27. Diagnostic: why zero-label stays at ~0 on Can (dev seeds 0–4 only; no method change)
+- Can tune AUROC: contrast_norm 0.859 (best single); ZL_v1v3 0.867, PXboth 0.854, PXtempwide 0.849, ZL-S 0.860;
+  C2 0.862; C3v3 0.885. Proxy-trained members all sit at the single-score level on Can; only the twin-label member
+  clears it, so ZL-S lacks the component that carries the Can gain.
+- ZL-S minus best single on Can by family: support +0.038, local -0.007, flip -0.003, uniform -0.025.
+- Rejected explanations: (i) uniform action changes exceed the proxy action range (100% above proxy q90) on every
+  task, yet ZL-S wins uniform on Lift (+0.109); (ii) Spearman agreement between proxy-label and query-error feature
+  correlations is not lower on Can (uniform 0.64 vs Lift 0.39). Script: scratch zlcan.py (analysis only, not kept).
+- Paper Sec. 5.2 sentence "cause remains to be determined" replaced by these facts.
