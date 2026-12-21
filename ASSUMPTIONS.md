@@ -365,3 +365,9 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   standard protocol K=10, M=3, evaluator host:claude-opus-5-5 (isolated Claude Code subagents, no third-party API).
 - The tool's own validation: ICLR 2025 held-out AUC 0.72; rejects vs posters differ by 3.3 pp on average. Its number
   is a third-party estimate, not a result of this project.
+- Outcome: no P(Accept) produced. The runtime peer-tier sanity check failed twice (protocol guard, exit 2):
+  run 1 Spotlight vs Poster concordance 1/16 pairs (Somers' D -0.88, p_lower 0.044); run 2, after clearing the
+  14 Stage B cache records and rerunning with verified full reading (per-part verification codes, 14/14 correct),
+  0/16 pairs (D -1.00, exact perm p_lower 0.022). The evaluator ranks the 2 reference spotlights below the posters,
+  so the reference ranking is not trustworthy. huan (2026-12-21, option "1") chose to stop: no override flag
+  (--allow-nonstandard-protocol) was used and no acceptance number is reported. Cache kept in ~/.cache/p-accept.
