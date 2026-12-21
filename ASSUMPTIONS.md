@@ -339,3 +339,19 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   task, yet ZL-S wins uniform on Lift (+0.109); (ii) Spearman agreement between proxy-label and query-error feature
   correlations is not lower on Can (uniform 0.64 vs Lift 0.39). Script: scratch zlcan.py (analysis only, not kept).
 - Paper Sec. 5.2 sentence "cause remains to be determined" replaced by these facts.
+
+## A28. Second held-out result, seeds 30–39 (PROTOCOL_FINAL2, tag final-protocol-3; scored once 2026-12-21)
+- Pipeline from worktree ~/cfrisk_final2 at the tag (code clean; only results/ and logs/ differ, hence git_dirty=True in
+  the result lines). Outputs complete: 240 query dumps, 240 v3, 60+60+60 proxy dumps, 240 decision dumps.
+- A (MetaCFR-S replication): PASS. Margins can +0.032, lift +0.056, liftpeg +0.036, pokecube +0.025, pullcube +0.035,
+  square +0.021 (>= 0.03 on 4/6), nAURC 6/6, Holm-significant positive 6/6 (p <= 6.1e-6). Mean AUROC 0.867 vs 0.833.
+- B (ZL-S, no twin outcome): PASS. Margins can +0.017, lift +0.054, liftpeg +0.027, pokecube +0.028, pullcube +0.028,
+  square +0.012; mean +0.028 > 0; Holm-significant positive 6/6 (p <= 0.004), none negative. (A's 0.03-on-4/6
+  threshold, reported but not B's criterion: 1/6.)
+- C (decision-aware OPE): PASS. Mean selective OPE error dec 0.198 < |g^| 0.208 and < ens_contrast 0.238 (none 0.289,
+  MetaCFR-S 0.242, oracle 0.137); below ens_contrast on 5/6 (fails on liftpeg 0.124 vs 0.116); below |g^| on 4/6.
+  Reported only: decision-error AUROC margin can +0.021, lift -0.012 (Holm-significant), liftpeg +0.007 (ns),
+  pokecube +0.038, pullcube +0.021, square +0.033.
+- Seeds 30–39 are now used. Reports: reports/final2.md; lines in results/final2.jsonl, meta_dev, proxy_dump, robot_eval.
+- Paper updated: abstract, contributions, Sec 5 (second held-out paragraph), 5.2, 6, limitations, conclusion; trimmed
+  duplicated text (conformal numbers stay in App. F, classifier numbers in Table tab:ope) to keep the main text on p. 9.
