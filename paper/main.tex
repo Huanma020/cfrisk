@@ -52,7 +52,7 @@ Simulation provides the required ground truth. In RoboMimic~\citep{mandlekar2021
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_overview.pdf}
-\caption{MetaCFR-S. On training tasks, restoring the full simulator state gives the twin outcome $Y(\ap)$ under the same hidden disturbance, which labels the residual-reuse error of each query. A detector learns to predict these labels from factual features that are ranked within each file, so that the learned map applies to a new task. On the target task only factual logs exist: its queries are scored from their features, and one member (C2) also trains on proxy events built from the target's own trajectories. The output is a ranking used to keep, defer or discard counterfactual predictions.}
+\caption{MetaCFR-S. On training tasks, restoring the full simulator state gives the twin outcome $Y(\ap)$ under the same hidden disturbance, which labels the residual-reuse error of each query. A detector learns these labels from factual features ranked within each batch, and the fitted map is applied to a target task that has only factual logs; one member (C2) also trains on proxy events from the target's own trajectories. The output ranks the target batch to keep, defer or discard counterfactual predictions.}
 \label{fig:overview}
 \end{figure}
 
@@ -149,7 +149,7 @@ LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_heldout.pdf}
-\caption{Held-out results (seeds 20--29). (a) AUROC for detecting the top 20\% residual-reuse errors, averaged over ten seeds and four query families; the grey dot is the best of ten single factual scores chosen per task after seeing the results. (b) Margin of MetaCFR-S over that score for each seed (dots) and its mean (bar). The margin is positive on all 60 task--seed pairs.}
+\caption{Held-out results (seeds 20--29). (a) AUROC for detecting the top 20\% residual-reuse errors, averaged over ten seeds and four query families; the grey dot is the best of ten single factual scores chosen per task after seeing the results; numbers on the left give the action distance, the simplest score. (b) Margin of MetaCFR-S over that score for each seed (dots) and its mean (bar). The margin is positive on all 60 task--seed pairs.}
 \label{fig:heldout}
 \end{figure}
 
@@ -164,7 +164,7 @@ The two members are weaker alone: C2 has a mean margin of $+0.028$ (two tasks ab
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_concentration.pdf}
-\caption{Held-out seeds 20--29. (a) Share of the total residual-reuse error carried by the largest errors, per file (one seed and query family) and averaged over files of each task; the dashed line marks the top 20\%. (b) Selective risk: mean error of the queries a score keeps, relative to the mean over all queries, as a function of the fraction kept, averaged over all 240 files.}
+\caption{Held-out seeds 20--29. (a) Share of the total residual-reuse error carried by the largest errors, per file and averaged over the files of each task; line: mean over tasks, band: their range. (b) Selective risk: mean error of the queries a score keeps, relative to the mean over all queries, as a function of the fraction kept, averaged over all 240 files.}
 \label{fig:concentration}
 \end{figure}
 
@@ -214,7 +214,7 @@ We test whether better error ranking translates into better decisions, using a p
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_downstream.pdf}
-\caption{Downstream use (tuning seeds 0--4, mean over six tasks and four query families). (a) Selective off-policy evaluation: error of the estimated mean gain on the states a score keeps. (b) Realised mean gain of adopting alternative actions, maximised over operating points whose harmful-adoption rate stays below the allowed value; ``$\kappa$ +'' rules combine a margin on the predicted gain with a risk threshold. Oracles rank by the true decision error and are not realisable. Table~\ref{tab:ope} lists the values.}
+\caption{Downstream use (tuning seeds 0--4, mean over six tasks and four query families). (a) Selective off-policy evaluation: error of the estimated mean gain on the states a score keeps. (b) Realised mean gain of adopting alternative actions, maximised over operating points whose harmful-adoption rate stays below the allowed value; solid lines adopt when the predicted gain exceeds a margin $\kappa$ and, except the grey line, the risk is below a threshold; the dotted line uses risk alone. Oracles rank by the true decision error and are not realisable. Table~\ref{tab:ope} lists the values.}
 \label{fig:downstream}
 \end{figure}
 
