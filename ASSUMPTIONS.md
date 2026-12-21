@@ -320,3 +320,12 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
 - Installed tectonic from conda-forge into a separate env /var/tmp/cfrisk/texenv (`conda create -p /var/tmp/cfrisk/texenv
   -c conda-forge tectonic`); TeX bundle cache /var/tmp/cfrisk/texcache. qcpu, drivers and CUDA untouched.
 - Paper: paper/main.tex + refs.bib + checklist.tex, built by paper/build.sh -> paper/main.pdf (main text ends on page 8).
+
+## A26. Second held-out run frozen (huan 2026-12-21: "帮我继续迭代论文和实验")
+- PROTOCOL_FINAL2.md: seeds 30–39, A = MetaCFR-S replication (same criterion as PROTOCOL_FINAL), B = zero-twin-label
+  ZL-S (mean margin > 0 and Holm-significant positive on >= 3/6, none negative), C = decision-aware MetaCFR (selective
+  OPE error below ens_contrast and |g^| on average and below ens_contrast on >= 4/6). Thresholds fixed before any
+  seed 30–39 world model, feature or score exists. Code frozen at tag final-protocol-3; run from ~/cfrisk_final2.
+- Pre-tag changes: dec_dump.py (env dirs + guard), meta_dev.py (`_final2` prediction dirs), scripts final2_*.
+  Dry runs on the tune split reproduce dev numbers exactly. Method A code identical to final-protocol-2 except additive
+  proxy/v3 options and the guard.

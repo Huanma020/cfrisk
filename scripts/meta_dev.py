@@ -150,7 +150,7 @@ def main():
             P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=a.seed0 + s) for s in range(cfg.get("ens", 1))]
             S = [np.mean([p[k] for p in P], 0) for k in range(len(te))]
             if a.save_preds:                               # A12: per-query predictions for decision / stacking / conformal
-                od = f"/var/tmp/cfrisk/preds/{a.save_preds}_{a.split if not a.test_seeds else 'final'}"; os.makedirs(od, exist_ok=True)
+                od = f"/var/tmp/cfrisk/preds/{a.save_preds}_{a.split if not a.test_seeds else ('final2' if min(TE_S) >= 30 else 'final')}"; os.makedirs(od, exist_ok=True)
                 for s_, d in zip(S, te): np.save(f"{od}/{d['task']}_s{d['seed']}_{d['family']}.npy", s_)
             au = {"meta": np.mean([auroc(s, d["e_rr"] >= np.quantile(d["e_rr"], 0.8)) for s, d in zip(S, te)])}
             na = {"meta": np.mean([naurc(s, d["e_rr"], rng) for s, d in zip(S, te)])}
