@@ -355,3 +355,13 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
 - Seeds 30–39 are now used. Reports: reports/final2.md; lines in results/final2.jsonl, meta_dev, proxy_dump, robot_eval.
 - Paper updated: abstract, contributions, Sec 5 (second held-out paragraph), 5.2, 6, limitations, conclusion; trimmed
   duplicated text (conformal numbers stay in App. F, classifier numbers in Table tab:ope) to keep the main text on p. 9.
+
+## A29. P-Accept acceptance estimate (huan 2026-12-21: "ok")
+- Installed P-Accept (github.com/mikutyan4/P-Accept, branch feat/dev4.0, commit a6c76c2, MIT) into a separate venv
+  /var/tmp/cfrisk/paccept-venv (created from qcpu's python; qcpu, drivers, CUDA untouched) with `pip install -e .`:
+  pymupdf, pillow, numpy, scipy, scikit-learn, pandas, matplotlib, seaborn, requests, pyyaml, tqdm, openai, httpx.
+- Run dir /var/tmp/cfrisk/paccept_run: candidate = paper/main.pdf (commit 872a894), target NeurIPS 2027, references =
+  12 same-field NeurIPS 2025 accepted papers fetched by `p-accept search-peers` (bundled presets stop at 2025),
+  standard protocol K=10, M=3, evaluator host:claude-opus-5-5 (isolated Claude Code subagents, no third-party API).
+- The tool's own validation: ICLR 2025 held-out AUC 0.72; rejects vs posters differ by 3.3 pp on average. Its number
+  is a third-party estimate, not a result of this project.
