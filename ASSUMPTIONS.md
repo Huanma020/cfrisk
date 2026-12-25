@@ -371,3 +371,21 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   0/16 pairs (D -1.00, exact perm p_lower 0.022). The evaluator ranks the 2 reference spotlights below the posters,
   so the reference ranking is not trustworthy. huan (2026-12-21, option "1") chose to stop: no override flag
   (--allow-nonstandard-protocol) was used and no acceptance number is reported. Cache kept in ~/.cache/p-accept.
+
+## A30. New compute node, data rebuilt (huan 2026-12-25: "使用rn04的gpu", then "你自己决定吧，帮我不断迭代")
+- Session runs on rn00 (job 19816; its GPUs are fully used by WAV). Compute on rn04 inside job 19831 (4x L40S,
+  32 CPU, ends 2027-01-01 06:08 CST) via `srun --jobid=19831 --overlap`. rn03's /var/tmp/cfrisk is gone.
+- Re-downloaded the same approved assets (scripts/fetch_assets.py: RoboMimic lift/can/square ph+mh low_dim_v15,
+  ManiSkill PullCube/PokeCube/LiftPegUpright RL demos + PPO ckpts) to rn04 /var/tmp/cfrisk. No installs.
+- scripts/regen_pipeline.sh rebuilds data/queries/dumps/proxy/v3 with unchanged code and settings; result lines go
+  to results/regen_*.jsonl. scripts/proxy_dump.py: result log path now settable (CFRISK_PROXY_LOG).
+- GPU differs (L40S vs A6000), so numbers may differ in the last digits; checked against the originals before use.
+
+## A31. Round-1 experiment support (dev only; no change to MetaCFR-S)
+- models/world_model.py: fit_wm() + CFRISK_WM_VARIANT in {"" (default, identical to before), small, e3, frac25,
+  steps5k}; robot_eval/proxy_dump/feat_v3 use it; WM checkpoints get the variant suffix.
+- proxy_dump.py: e_oi now holds a proxy label for the model prediction T_O (||y_j - mu(z_i,a_j)||^2); before it
+  duplicated e_rr and was unused.
+- meta_dev.py: --target rr|oi, --log; variants lin_bce, lin_mse, raw_mlp, raw_lin (learned baselines), C2, C3v3
+  (named copies of the frozen members). preds_eval.py: --dump, --target, --log.
+- Plan and self-review: reports/iter_r1_plan.md.

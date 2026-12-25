@@ -1,0 +1,1 @@
+{"exp": "data_collect", "task": "lift", "seed": null, "args": {"task": "lift", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "/var/

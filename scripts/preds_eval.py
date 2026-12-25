@@ -8,9 +8,12 @@ from cfrisk_synth import auroc, naurc
 from provenance import git_info
 EVAL = ["can", "lift", "liftpeg", "pokecube", "pullcube", "square"]
 ap = argparse.ArgumentParser(); ap.add_argument("--split", default="tune"); ap.add_argument("--preds", nargs="+", required=True)
-ap.add_argument("--w", nargs="+", type=float, default=None); a = ap.parse_args()
+ap.add_argument("--w", nargs="+", type=float, default=None); ap.add_argument("--dump", default="/var/tmp/cfrisk/dump_robot")
+ap.add_argument("--target", default="rr", choices=["rr", "oi"]); ap.add_argument("--log", default="results/meta_dev.jsonl"); a = ap.parse_args()
 seeds = range(0, 5) if a.split == "tune" else range(5, 10); w = a.w or [1.0] * len(a.preds)
-R = [d for d in load("/var/tmp/cfrisk/dump_robot") if d["seed"] in seeds and d["task"] in EVAL]; rng = np.random.default_rng(0)
+R = [d for d in load(a.dump) if d["seed"] in seeds and d["task"] in EVAL]; rng = np.random.default_rng(0)
+if a.target == "oi":
+    for d in R: d["e_rr"] = d["e_oi"]
 per = {}
 for T in EVAL:
     te = [d for d in R if d["task"] == T]; au, na = {"meta": []}, {"meta": []}
@@ -27,4 +30,4 @@ mar = [p["margin"] for p in per.values()]
 summ = dict(mean_margin=float(np.mean(mar)), n_ge_003=int(sum(m >= 0.03 for m in mar)), n_naurc=int(sum(p["naurc_meta"] < p["naurc_min"] for p in per.values())))
 print(f"stack {'+'.join(a.preds)} w={w} {a.split}  mean margin {summ['mean_margin']:+.4f}  >=0.03 on {summ['n_ge_003']}/6  nAURC {summ['n_naurc']}/6  | "
       + " ".join(f"{T[:5]} {p['margin']:+.3f}" for T, p in per.items()))
-open(os.path.join(ROOT, "results/meta_dev.jsonl"), "a").write(json.dumps(dict(exp="meta_dev_stack", split=a.split, preds=a.preds, w=w, per_task=per, **summ, **git_info())) + "\n")
+open(os.path.join(ROOT, a.log), "a").write(json.dumps(dict(exp="meta_dev_stack", split=a.split, target=a.target, dump=a.dump, preds=a.preds, w=w, per_task=per, **summ, **git_info())) + "\n")

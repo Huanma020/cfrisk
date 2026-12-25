@@ -11,6 +11,11 @@ from provenance import git_info
 V1 = ["act_dist", "contrast_norm", "ens_contrast", "ens_pred", "knn", "sig2_ap", "robs", "ilo_scalar", "ilo_coord", "contacts_obs"]
 EVAL_TASKS = ["can", "lift", "liftpeg", "pokecube", "pullcube", "square"]       # M9: extra tasks are training-only
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
+RAW_MU, RAW_SD = None, None
+
+
+class _Stat(dict):
+    def __getitem__(self, k): return np.array([dict.__getitem__(self, f) for f in k]) if isinstance(k, list) else dict.__getitem__(self, k)
 
 
 def net(d_in, width, depth, drop):
@@ -48,6 +53,8 @@ def featurize(d, cfg):
     fs = cfg.get("feats", "v1")
     feats = V1 if fs == "v1" else V1 + FEATS_V3 if fs == "v1v3" else V1 + FEATS_V3 + FEATS_AUX if fs == "v1v3aux" else V1 + FEATS_AUX if fs == "v1aux" else V1 + FEATS_V3 + ["gh_abs", "cost_obs"] if fs == "v1v3dec" else FEATS_V3 + ["robs", "ens_contrast", "contrast_norm"] if fs == "v3core" else d["names"]
     X = cols(d, feats)
+    if cfg.get("raw"):                                     # A31 baseline: globally standardised log features, no within-file ranks
+        X = (d["Xlog"][:, [d["names"].index(f) for f in feats]] - RAW_MU[feats]) / RAW_SD[feats]
     if cfg.get("nuis"):                                    # M8: proxy state-mismatch nuisance; twin queries have exactly 0
         X = np.concatenate([X, d.get("nuis", np.zeros(len(X)))[:, None]], 1)
     if cfg.get("ctx"):                                     # file-level context: mean of log features over the query set
@@ -90,6 +97,14 @@ VARIANTS = {
     "v2": dict(feats="v2"),
     "ctx": dict(ctx=1),
     "wide_drop": dict(width=256, depth=3, steps=10000, cosine=1, drop=0.1, wd=1e-3),
+    # A31 learned baselines (cross-task, same ten features, no target data)
+    "lin_bce": dict(depth=0, loss="bce"),                              # logistic regression on within-file ranks
+    "lin_mse": dict(depth=0),                                          # linear rank regression
+    "raw_mlp": dict(raw=1),                                            # MLP on standardised log features, log-error target
+    "raw_lin": dict(raw=1, depth=0),
+    # MetaCFR-S members (PROTOCOL_FINAL): C2 on dump_robot, C3v3 on dump_v3
+    "C2": dict(proxy="mix", nuis=1, w_proxy=1.0, loss="bce"),
+    "C3v3": dict(feats="v1v3", ctx=1),
 }
 
 
@@ -101,6 +116,7 @@ def main():
     ap.add_argument("--train_seeds", default=""); ap.add_argument("--test_seeds", default="")
     ap.add_argument("--test_dump", default="", help="extra dump dir holding the test files (final run)")
     ap.add_argument("--test_proxy_dump", default="")
+    ap.add_argument("--log", default="results/meta_dev.jsonl"); ap.add_argument("--target", default="rr", choices=["rr", "oi"])
     a = ap.parse_args(); seeds = range(0, 5) if a.split == "tune" else range(5, 10)
     TR_S = [int(x) for x in a.train_seeds.split(",")] if a.train_seeds else list(seeds)
     TE_S = [int(x) for x in a.test_seeds.split(",")] if a.test_seeds else list(seeds)
@@ -112,6 +128,10 @@ def main():
         for d in R: d.setdefault("src", a.test_dump if d["seed"] in TE_S and d["seed"] >= 20 else a.dump)
     for d in R:                                            # log-feature file means (factual, unlabeled), rank-scaled across files later
         z = np.load(f"{d.get('src', a.dump)}/{d['task']}_s{d['seed']}_{d['family']}.npz"); d["ctx_raw"] = np.log(np.maximum(z["X"], 1e-12)).mean(0)
+    for d in R:
+        z = np.load(f"{d.get('src', a.dump)}/{d['task']}_s{d['seed']}_{d['family']}.npz"); d["Xlog"] = np.log(np.maximum(z["X"], 1e-12))
+    global RAW_MU, RAW_SD
+    L = np.concatenate([d["Xlog"] for d in R]); RAW_MU, RAW_SD = _Stat(zip(R[0]["names"], L.mean(0))), _Stat(zip(R[0]["names"], L.std(0) + 1e-8))
     C = np.stack([d["ctx_raw"] for d in R]); mu, sd = C.mean(0), C.std(0) + 1e-8
     for d in R: d["ctx"] = (d["ctx_raw"] - mu) / sd
     PX = []
@@ -124,6 +144,9 @@ def main():
             for k in ("e_corr", "k_rank", "dt"):
                 if k in z.files: d[k] = z[k]
             d["ctx"] = np.mean([r["ctx"] for r in R if r["task"] == d["task"] and r["seed"] == d["seed"]], 0)  # task-seed context
+    if a.target == "oi":                                   # A31: rank errors of the model prediction T_O instead of residual reuse
+        for d in R + PX:
+            d["e_rr"] = d["e_oi"]; d["y"] = unit_rank(np.log(np.maximum(d["e_oi"], 1e-12)))
     tasks = [t for t in EVAL_TASKS if any(d["task"] == t for d in R)]; rng = np.random.default_rng(0)   # M9: only eval tasks held out
     for v in a.variants:
         cfg = VARIANTS[v]; t0 = time.time(); per = {}
@@ -145,6 +168,8 @@ def main():
                 if cfg.get("proxy_other"):                 # also proxy events of the training tasks
                     tr = tr + [proxy_view(d, cfg) for d in PX if d["task"] != T and d["seed"] in seeds]
             Xtr = np.concatenate([featurize(d, cfg) for d in tr]); ytr = np.concatenate([d["y"] for d in tr])
+            if cfg.get("raw"):                             # raw baseline regresses the standardised log error itself
+                ytr = np.log(np.maximum(np.concatenate([d["e_rr"] for d in tr]), 1e-12)); ytr = (ytr - ytr.mean()) / ytr.std()
             gtr = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in tr])
             Xte = [featurize(d, cfg) for d in te]
             P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=a.seed0 + s) for s in range(cfg.get("ens", 1))]
@@ -167,8 +192,8 @@ def main():
                     n_naurc=int(sum(p["naurc_meta"] < p["naurc_min"] for p in per.values())))
         print(f"{v:12s} {a.split}{'/intask' if a.intask else ''}/s{a.seed0}  mean margin {summ['mean_margin']:+.4f}  >=0.03 on {summ['n_ge_003']}/6  nAURC {summ['n_naurc']}/6  | "
               + " ".join(f"{T[:5]} {p['margin']:+.3f}" for T, p in per.items()) + f"  ({time.time() - t0:.0f}s)", flush=True)
-        with open(os.path.join(ROOT, "results/meta_dev.jsonl"), "a") as fh:
-            fh.write(json.dumps(dict(exp="meta_dev", split=a.split, intask=a.intask, seed0=a.seed0, variant=v, cfg=cfg, per_task=per, **summ,
+        with open(os.path.join(ROOT, a.log), "a") as fh:
+            fh.write(json.dumps(dict(exp="meta_dev", split=a.split, target=a.target, dump=a.dump, save_preds=a.save_preds, intask=a.intask, seed0=a.seed0, variant=v, cfg=cfg, per_task=per, **summ,
                                      time_s=time.time() - t0, gpu=torch.cuda.get_device_name() if DEV == "cuda" else "cpu", **git_info())) + "\n")
 
 

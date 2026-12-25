@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "code"))
 import numpy as np
 from data.queries import trans_path, split, QDIR, FAMS
-from models.world_model import WorldModel
+from models.world_model import WorldModel, fit_wm, wm_variant, wm_suffix
 from features.factual import factual_features, FEATS
 from truth.targets import event_errors
 from cfrisk_synth import auroc, naurc, spearman
@@ -28,7 +28,7 @@ def main():
     D = dict(np.load(trans_path(a.task, a.seed))); Q = dict(np.load(f"{QDIR}/{a.task}/seed{a.seed}/q.npz"))
     te = split(D, a.seed); assert np.array_equal(te, Q["split_test"])
     tr = np.where(~te)[0]; ev = Q["ev"]
-    wm = WorldModel(seed=a.seed, steps=20000, batch=512, lr=3e-3).fit(D["obs"][tr], D["act"][tr], D["nxt"][tr])
+    wm = fit_wm(a.seed, D["obs"][tr], D["act"][tr], D["nxt"][tr])   # default variant = WorldModel(seed, 20000, 512, 3e-3)
     t_fit = time.time() - t0
     train_X = np.concatenate([D["obs"][tr], D["act"][tr]], 1); act_sd = D["act"][tr].std(0) + 1e-8
     z, act, y_obs, c_obs = D["obs"][ev], D["act"][ev], D["nxt"][ev], D["contacts"][ev]
@@ -61,7 +61,7 @@ def main():
     prr, poi = np.concatenate(pooled_rr), np.concatenate(pooled_oi)
     res["g2_pooled"] = {"share_err_top20": float(prr[prr >= np.quantile(prr, 0.8)].sum() / prr.sum()),
                         "mean_e_rr": float(prr.mean()), "mean_e_oi": float(poi.mean())}
-    rec = {"exp": "robot_eval", "task": a.task, "seed": a.seed, "result": res, "wall_s": time.time() - t0, **git_info(),
+    rec = {"exp": "robot_eval", "task": a.task, "seed": a.seed, "wm_variant": wm_variant(), "result": res, "wall_s": time.time() - t0, **git_info(),
            "script_sha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
            "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
            "device": "cuda" if torch.cuda.is_available() else "cpu", "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
