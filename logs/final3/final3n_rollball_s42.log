@@ -1,0 +1,3 @@
+rollball s42: top20 share 0.688  RR 11.019  OI 12.190  support: rr 4.451 oi 7.680  local: rr 2.951 oi 8.001  uniform: rr 11.979 oi 10.531  flip: rr 24.692 oi 22.546
+{"exp": "proxy_dump", "task": "rollball", "seed": 42, "n": 14100, "mean_e": 21.59389310970561, "mean_e_corr": 13.91911751138943, "med_state_dist": 2.9805493354797363, "wall_s": 42.76230835914612, "gpu_name": "NVIDIA L40S", "git": "6e920c637b76e59eaa0253d18969d3445ea4ae96", "git_dirty": true}
+rollball s42: max |log diff| of recomputed base features vs dump = 0.00e+00

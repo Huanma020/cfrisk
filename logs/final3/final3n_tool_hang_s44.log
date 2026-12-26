@@ -1,0 +1,3 @@
+tool_hang s44: top20 share 0.853  RR 172.074  OI 175.281  support: rr 21.572 oi 22.380  local: rr 3.523 oi 11.373  uniform: rr 416.969 oi 420.600  flip: rr 246.231 oi 246.770
+{"exp": "proxy_dump", "task": "tool_hang", "seed": 44, "n": 19196, "mean_e": 20.55724536790493, "mean_e_corr": 16.27042918254527, "med_state_dist": 1.7117204666137695, "wall_s": 43.57996916770935, "gpu_name": "NVIDIA L40S", "git": "6e920c637b76e59eaa0253d18969d3445ea4ae96", "git_dirty": true}
+tool_hang s44: max |log diff| of recomputed base features vs dump = 0.00e+00

@@ -1,0 +1,3 @@
+E_newtasks [rr] vs best           mean +0.0275 | >=0.03 1/5 | Holm+ 5/5 Holm- 0/5 | tool_ +0.019 pickc +0.013 pushc +0.052 stack +0.030 rollb +0.024
+E_newtasks [rr] vs vs:Bbasen      mean +0.0140 | >=0.03 0/5 | Holm+ 5/5 Holm- 0/5 | tool_ +0.003 pickc +0.011 pushc +0.019 stack +0.027 rollb +0.011
+  mean AUROC meta 0.818  oracle-best 0.791  ens_contrast 0.780  nAURC pass 5/6

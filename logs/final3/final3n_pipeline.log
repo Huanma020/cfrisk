@@ -1,0 +1,51 @@
+final3n tool_hang s40 gpu0 15:36:46
+final3n pickcube s40 gpu1 15:36:46
+final3n pushcube s40 gpu2 15:36:46
+final3n stackcube s40 gpu3 15:36:46
+done stackcube s40 15:38:19
+done pushcube s40 15:38:20
+done pickcube s40 15:38:20
+done tool_hang s40 15:38:23
+final3n rollball s40 gpu0 15:38:26
+final3n tool_hang s41 gpu1 15:38:26
+final3n pickcube s41 gpu2 15:38:26
+final3n pushcube s41 gpu3 15:38:26
+done pickcube s41 15:39:59
+done pushcube s41 15:40:00
+done rollball s40 15:40:00
+final3n stackcube s41 gpu0 15:40:06
+final3n rollball s41 gpu1 15:40:06
+final3n tool_hang s42 gpu2 15:40:06
+done tool_hang s41 15:40:06
+final3n pickcube s42 gpu3 15:40:16
+done rollball s41 15:41:40
+done stackcube s41 15:41:41
+done tool_hang s42 15:41:44
+final3n pushcube s42 gpu0 15:41:46
+final3n stackcube s42 gpu1 15:41:46
+final3n rollball s42 gpu2 15:41:46
+done pickcube s42 15:41:49
+final3n tool_hang s43 gpu3 15:41:56
+done rollball s42 15:43:19
+done stackcube s42 15:43:20
+done pushcube s42 15:43:20
+final3n pickcube s43 gpu0 15:43:26
+final3n pushcube s43 gpu1 15:43:26
+final3n stackcube s43 gpu2 15:43:26
+done tool_hang s43 15:43:32
+final3n rollball s43 gpu3 15:43:36
+done pushcube s43 15:44:58
+done pickcube s43 15:44:59
+done stackcube s43 15:45:00
+final3n tool_hang s44 gpu0 15:45:06
+final3n pickcube s44 gpu1 15:45:06
+final3n pushcube s44 gpu2 15:45:06
+done rollball s43 15:45:07
+final3n stackcube s44 gpu3 15:45:16
+done pushcube s44 15:46:38
+done pickcube s44 15:46:40
+done tool_hang s44 15:46:43
+final3n rollball s44 gpu0 15:46:46
+done stackcube s44 15:46:48
+done rollball s44 15:48:18
+FINAL3N PIPELINE DONE 15:48:18

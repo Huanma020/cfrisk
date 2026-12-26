@@ -1,0 +1,2 @@
+Gn_ZL_newtasks [rr] vs best           mean +0.0215 | >=0.03 0/5 | Holm+ 5/5 Holm- 0/5 | tool_ +0.023 pickc +0.010 pushc +0.027 stack +0.030 rollb +0.017
+  mean AUROC meta 0.812  oracle-best 0.791  ens_contrast 0.780  nAURC pass 5/6

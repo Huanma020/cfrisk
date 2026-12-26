@@ -580,3 +580,15 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   / 5/6 (Square +0.005 / +0.000). XGBoost on the v4 arrays alone is within 0.002 of ens6 on check.
 - Reading: the feature set is saturated for cross-task learning (in-task twin training reaches +0.048); gains so far
   come from ensembling (+0.003). Next lever to test: more twin-labelled source tasks with the per-coordinate features.
+
+## A49. Third held-out set, five new target tasks (seeds 40–44), scored once 2026-12-26 15:51 CST
+- **E (MetaCFR-S trained on dev seeds 0–9 of the six evaluation tasks): met.** Margin over the oracle-best single
+  score: Tool Hang +0.019, PickCube +0.013, PushCube +0.052, StackCube +0.030, RollBall +0.024; mean +0.0275; Holm+
+  5/5, none negative (criterion: mean >= 0.02, Holm+ >= 3/5, no negative). Mean AUROC 0.818 vs 0.791. Over `base`
+  trained the same way: +0.0140, Holm+ 5/5. Members: MetaCFR-P +0.016, MetaCFR-C +0.029.
+- **G′ (zero twin labels): met.** +0.023, +0.010, +0.027, +0.030, +0.017; mean +0.0215; Holm+ 5/5 (criterion: mean
+  >= 0.015, Holm+ >= 3/5, no negative).
+- Caveat for the paper: these tasks were never evaluation targets and no zero-label model ever saw them, but their
+  dev seeds 0–9 had served as extra training tasks in one abandoned development variant (M9); the features and
+  members were designed on the six evaluation tasks only.
+- No query file failed (0 EOFError); repair step ran.

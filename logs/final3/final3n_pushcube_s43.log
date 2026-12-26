@@ -1,0 +1,3 @@
+pushcube s43: top20 share 0.667  RR 12.496  OI 12.179  support: rr 7.128 oi 7.461  local: rr 5.197 oi 8.501  uniform: rr 15.244 oi 13.038  flip: rr 22.416 oi 19.718
+{"exp": "proxy_dump", "task": "pushcube", "seed": 43, "n": 14100, "mean_e": 17.540938228381968, "mean_e_corr": 13.629833367170706, "med_state_dist": 2.297780156135559, "wall_s": 42.261245012283325, "gpu_name": "NVIDIA L40S", "git": "6e920c637b76e59eaa0253d18969d3445ea4ae96", "git_dirty": true}
+pushcube s43: max |log diff| of recomputed base features vs dump = 0.00e+00

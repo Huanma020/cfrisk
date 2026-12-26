@@ -24,6 +24,14 @@ for k, lab in (("vs:Gxgb_reg", "XGBoost, regression"), ("vs:Gxgb_cls", "XGBoost,
     L.append(row("H_MetaCFR-S_vs_trees", k, lab))
 L += [r"\bottomrule", r"\end{tabular}"]
 open("paper/tab_h3.tex", "w").write("\n".join(L) + "\n")
+T2 = ["tool_hang", "pickcube", "pushcube", "stackcube", "rollball"]
+def row2(name, key, lab):
+    pt = R[name]; v = [pt[t][f"margin_{key}"] for t in T2]; p_ = [pt[t][f"p_holm_{key}"] for t in T2]
+    return f"{lab} & " + " & ".join(f"${x:+.3f}$" + ("$^{*}$" if q < 0.05 else "") for x, q in zip(v, p_)) + f" & ${sum(v)/5:+.3f}$ \\\\"
+L = [r"\begin{tabular}{lcccccc}", r"\toprule", r"Detector & Tool Hang & PickCube & PushCube & StackCube & RollBall & Mean \\", r"\midrule",
+     row2("E_newtasks", "best", "MetaCFR-S, margin over best single score"), row2("E_newtasks", "vs:Bbasen", "MetaCFR-S minus MLP on ranks"),
+     row2("Gn_ZL_newtasks", "best", "no twin labels, margin over best single score"), r"\bottomrule", r"\end{tabular}"]
+open("paper/tab_h3new.tex", "w").write("\n".join(L) + "\n")
 P = [json.loads(l) for l in open("results/proxy_mechanism.jsonl")][-1]["res"]
 L = [r"\begin{tabular}{lcccccc}", r"\toprule", " & " + " & ".join(H) + r" \\", r"\midrule"]
 for k, lab in (("temp", "temporal partners"), ("temp_strat", "temporal, within state-distance strata"), ("nbr", "neighbour partners"), ("nbr_strat", "neighbour, within strata")):

@@ -1,0 +1,3 @@
+pickcube s41: top20 share 0.710  RR 29.182  OI 27.667  support: rr 25.198 oi 23.286  local: rr 5.987 oi 11.889  uniform: rr 37.172 oi 32.674  flip: rr 48.372 oi 42.819
+{"exp": "proxy_dump", "task": "pickcube", "seed": 41, "n": 14100, "mean_e": 23.79366822500231, "mean_e_corr": 20.40532276679264, "med_state_dist": 2.043226957321167, "wall_s": 43.39056849479675, "gpu_name": "NVIDIA L40S", "git": "6e920c637b76e59eaa0253d18969d3445ea4ae96", "git_dirty": true}
+pickcube s41: max |log diff| of recomputed base features vs dump = 0.00e+00
