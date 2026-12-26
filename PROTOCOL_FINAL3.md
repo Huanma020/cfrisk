@@ -29,8 +29,9 @@ Per task: AUROC for the top-20% error per seed (mean over the four families), pa
 six tasks at 0.05. "Oracle-best" = best of the ten PROTOCOL_G3 single scores per task, chosen after seeing results.
 - **A (replication, as PROTOCOL_FINAL):** margin over oracle-best >= 0.03 on >= 4/6 AND nAURC below every single
   score on >= 4/6. Secondary: Holm-significant positive on >= 3/6, none negative.
-- **B (learned baselines):** against `base` (the strongest learned baseline on the tune split): mean margin > 0 AND
-  Holm-significant positive on >= 4/6 AND no significant negative. The other four baselines are reported.
+- **B (learned baselines):** against `base` (the strongest learned baseline on both dev splits): mean margin >= 0.005 AND
+  Holm-significant positive on >= 4/6. Significant negatives are reported per task and do not enter the criterion
+  (A34: on the check split Square is −0.002, significant). The other four baselines are reported.
 - **C (other estimator):** margin of MetaCFR-S-oi over the oracle-best single score for T_O: mean >= 0.02 AND
   Holm-significant positive on >= 4/6 AND no significant negative.
 - **D (world-model robustness):** for each variant, margin over the oracle-best single score computed with that

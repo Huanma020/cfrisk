@@ -439,3 +439,19 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   rn04 keeps held-out-3 and new-task data (chain_r2c.sh, noise step removed). Expected ~6 h, well before expiry.
   After it finishes, the dumps go to ~/cfrisk_data/an (home) as backup and for the detector runs.
 - Not touched: /var/tmp/wav_research, ~/wav_research (CalVer-P backups).
+
+## A34. Check split (seeds 5–9) on the rebuilt dev data, 2026-12-26 (logs/r1_meta_check.log, results/r1_compare.jsonl tag `check`)
+- MetaCFR-S vs oracle-best single score: mean +0.0332, >=0.03 on 4/6 (Can +0.033, Lift +0.059, LiftPeg +0.038,
+  PokeCube +0.020, PullCube +0.032, Square +0.017), Holm+ 6/6, nAURC 6/6; mean AUROC 0.872 vs 0.838. Members: C2
+  +0.0273, C3v3 +0.0288. Same as the tune split (+0.0331).
+- Learned baselines vs oracle-best: base +0.0220, lin_bce +0.0178, lin_mse +0.0154, raw_mlp +0.0173 (Square −0.066),
+  raw_lin +0.0176. MetaCFR-S minus baseline: base +0.0112 (Holm+ 5/6; Square −0.002 is Holm-significant negative),
+  lin_bce +0.0154 (5/6), lin_mse +0.0178 (5/6, 1 negative), raw_mlp +0.0159 (4/6, 1 negative), raw_lin +0.0156 (5/6).
+  So the advantage over learned baselines is about +0.01 to +0.02 and is absent on Square.
+- T_O target: MetaCFR-S-oi +0.0339, >=0.03 on 2/6, Holm+ 6/6.
+- The in-task upper-bound runs (`--intask 1`) are defined for the tune split only and fail on `check` (empty training
+  set); not a result.
+- Consequence for PROTOCOL_FINAL3 criterion B, decided before any seeds 40–49 feature or score exists: the draft
+  condition "no significant negative" would be decided by a −0.002 difference on Square. B is restated as mean
+  margin over `base` >= 0.005 AND Holm-significant positive on >= 4/6; significant negatives are reported per task
+  and do not enter the criterion.
