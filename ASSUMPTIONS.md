@@ -466,3 +466,21 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   directories under /var/tmp/cfrisk (dump_final3*, preds/*_final) were deleted afterwards.
 - For this, final3_pipeline.sh got the WMV override and final3_score.sh the TR/TE overrides; defaults unchanged.
 - No world model, feature or score of seeds 40–49 existed at this point (data collection only).
+
+## A39. External review (huan, 2026-12-26: 3/6 borderline reject) — response log
+- Theory fixed in paper/main.tex: Prop 1 now conditions on the query and names the no-hidden-confounding assumption
+  needed for delta = mu(z,a') − mu(z,a) (detectors do not rely on it); Prop 2 adds the sharp per-coordinate interval
+  for arbitrary marginals (Hoeffding / Fréchet–Hoeffding) and drops the claim that the closed-form bounds are always
+  attained; Prop 3 assumes continuous marginals and (iii) is now an existence statement with an explicit two-feature
+  example (the old "no fixed function of raw features" was false, reviewer's one-feature counterexample).
+- Text: removed the stale "Can only twin-label member" sentence (held-out 2: zero-label Can +0.017); introduction now
+  quotes the per-task averages 65–81% as Figure 3 does (64–93% was the range over single files); abstract and Section 6
+  no longer say "by about a third" and state the gain over |g_hat| (0.208 → 0.198) and the changed estimand.
+- Cross-simulator transfer, tune split (scripts/aux/xsim_dev.sh, results/xsim_*.jsonl, `--train_tasks`): sources
+  from the other simulator only (three tasks). RoboMimic → ManiSkill: LiftPeg +0.030, PokeCube +0.013, PullCube
+  +0.022. ManiSkill → RoboMimic: Lift +0.050, Can −0.028, Square −0.009 (both Holm-significant negative). Mean
+  +0.013 vs +0.033 for leave-one-task-out; `base` +0.006. So transfer across simulators is partial.
+- Held-out-3 scoring (seeds 40–49) is paused (final3_chain.sh stopped by PID) so that further analyses asked by the
+  review can be pre-registered before any score exists. The feature pipeline keeps running.
+- h3 data: queries for pullcube seed 40 failed once (EOFError while trans.npz was being written); rerun by hand,
+  log logs/h3_queries_fix_pullcube_s40.log.

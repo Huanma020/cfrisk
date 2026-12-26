@@ -41,3 +41,5 @@ queries can s3 04:03:29
 queries square s3 04:06:51
 {"exp": "queries", "task": "square", "seed": 3, "act_noise": 0.2, "args": {"task": "square", "seed": 3, "n_events": 20000, "procs": 32, "log": "results/an_queries.jsonl"}, "path": "/var/tmp/cfrisk/que
 queries pullcube s3 04:10:55
+{"exp": "queries", "task": "pullcube", "seed": 3, "act_noise": 0.2, "args": {"task": "pullcube", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/an_queries.jsonl"}, "path": "/var/tmp/cfrisk
+queries pokecube s3 04:24:02

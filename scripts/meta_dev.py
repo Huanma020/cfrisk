@@ -117,6 +117,7 @@ def main():
     ap.add_argument("--train_seeds", default=""); ap.add_argument("--test_seeds", default="")
     ap.add_argument("--test_dump", default="", help="extra dump dir holding the test files (final run)")
     ap.add_argument("--test_proxy_dump", default="")
+    ap.add_argument("--train_tasks", default="", help="A39: restrict the twin-labelled source tasks (cross-simulator transfer); targets = the other eval tasks")
     ap.add_argument("--target_dump", default="", help="A31: test files of the held-out task come from this dump (WM variant)")
     ap.add_argument("--target_proxy_dump", default="")
     ap.add_argument("--new_targets", default="", help="A36: comma list of non-evaluation target tasks; train on all six evaluation tasks")
@@ -160,6 +161,8 @@ def main():
     tasks = [t for t in EVAL_TASKS if any(d["task"] == t for d in R)]; rng = np.random.default_rng(0)   # M9: only eval tasks held out
     NEW = [t for t in a.new_targets.split(",") if t]
     if NEW: tasks = [t for t in NEW if any(d["task"] == t for d in R)]
+    TRT = [t for t in a.train_tasks.split(",") if t]
+    if TRT: tasks = [t for t in tasks if t not in TRT]
     for v in a.variants:
         cfg = VARIANTS[v]; t0 = time.time(); per = {}
         for T in tasks:
@@ -168,6 +171,7 @@ def main():
             else:
                 tr = [d for d in R if d["task"] != T and d["seed"] in TR_S and (cfg.get("extra") or d["task"] in EVAL_TASKS) and not d.get("src") == a.target_dump]
                 if NEW: tr = [d for d in R if d["task"] in EVAL_TASKS and d["seed"] in TR_S and not d.get("src") == a.target_dump]
+                if TRT: tr = [d for d in tr if d["task"] in TRT]
                 te = [d for d in (RT or R) if d["task"] == T and d["seed"] in TE_S]
             px = cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
             if px:

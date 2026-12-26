@@ -40,3 +40,5 @@ gpu can s3 gpu3 04:07:20
 done can s3 04:10:45
 gpu square s3 gpu0 04:11:25
 done square s3 04:15:00
+gpu pullcube s3 gpu1 04:24:30
+done pullcube s3 04:27:42
