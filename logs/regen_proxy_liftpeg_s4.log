@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "liftpeg", "seed": 4, "n": 14100, "mean_e": 11.961884612379409, "mean_e_corr": 8.951033785655689, "med_state_dist": 1.221510112285614, "wall_s": 61.85160827636719, "gpu_name": "NVIDIA L40S", "git": "6cd2e587d164e99b6ec97c1721314500954a64ac", "git_dirty": true}
+liftpeg s4: max |log diff| of recomputed base features vs dump = 0.00e+00

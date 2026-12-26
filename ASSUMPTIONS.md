@@ -396,3 +396,16 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   to tag `final-protocol-4`, created only after PROTOCOL_FINAL3.md. Seeds >= 50 refused.
 - scripts/heldout3_data.sh generates collection + queries (twin outcomes) only, after dev seeds 5-9 are rebuilt
   (scripts/chain_r1.sh). No world model, feature, score or metric is computed on 40-49 before the tag.
+
+## A33. Round-1 results on the rebuilt tune split (seeds 0-4; scripts/r1_meta.sh base; results/r1_meta.jsonl, r1_compare.jsonl)
+- Rebuilt data reproduce the originals: C2 +0.0258 (orig +0.0254), C3v3 +0.0303 (+0.0304), base +0.0188 (+0.019),
+  MetaCFR-S stack +0.0331 (+0.033), Holm-significant positive vs oracle-best on 6/6, nAURC 6/6, mean AUROC 0.866.
+- Learned baselines trained the same cross-task way (same ten features, no target data), margin over oracle-best:
+  base MLP on ranks +0.0188, logistic on ranks +0.0152, linear rank regression +0.0130, linear on raw log features
+  +0.0162, MLP on raw log features +0.0146 (fails on Square -0.071). Linear models need lr 1e-2 and 10k steps to
+  converge (at 3k steps/1e-3 logistic gave -0.026); set before comparing with MetaCFR-S.
+  MetaCFR-S minus baseline: +0.014 (base, Holm+ 6/6), +0.018 (lin_bce, 6/6), +0.020 (lin_mse, 5/6), +0.019 (raw_mlp,
+  4/6 positive, 1/6 negative), +0.017 (raw_lin, 6/6).
+- In-task upper bound (train seeds 0-2 of the same task, test 3-4): base +0.040, C3v3 config +0.048.
+- Other estimator (target = error of T_O; C2 uses T_O proxy labels): C2 +0.032, C3v3 +0.034, stack +0.037 (>=0.03 on
+  5/6, Holm+ 6/6, nAURC 6/6, mean AUROC 0.872 vs oracle-best 0.835).

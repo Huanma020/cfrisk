@@ -1,0 +1,3 @@
+queries lift s5 21:22:11
+{"exp": "queries", "task": "lift", "seed": 5, "args": {"task": "lift", "seed": 5, "n_events": 20000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/lift/seed5/q.n
+queries can s5 21:25:29
