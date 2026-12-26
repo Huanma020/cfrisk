@@ -15,3 +15,5 @@ queries lift s6 22:28:10
 queries can s6 22:31:30
 {"exp": "queries", "task": "can", "seed": 6, "act_noise": 0.0, "args": {"task": "can", "seed": 6, "n_events": 20000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/querie
 queries square s6 22:35:49
+{"exp": "queries", "task": "square", "seed": 6, "act_noise": 0.0, "args": {"task": "square", "seed": 6, "n_events": 20000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/
+queries pullcube s6 22:41:16

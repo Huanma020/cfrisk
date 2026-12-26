@@ -14,3 +14,5 @@ gpu lift s6 gpu2 22:31:49
 done lift s6 22:34:08
 gpu can s6 gpu3 22:35:54
 done can s6 22:39:03
+gpu square s6 gpu0 22:41:29
+done square s6 22:45:23

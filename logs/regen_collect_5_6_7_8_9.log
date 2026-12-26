@@ -11,3 +11,5 @@ collect pokecube s6 22:10:15
 collect liftpeg s6 22:24:15
 {"exp": "data_collect", "task": "liftpeg", "seed": 6, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.js
 collect pullcube s7 22:35:59
+{"exp": "data_collect", "task": "pullcube", "seed": 7, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.
+collect pokecube s7 22:49:16
