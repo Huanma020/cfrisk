@@ -5,6 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 import numpy as np, torch
 from detect.meta import load, cols, G3_LIST, unit_rank
 from features.factual import FEATS_V3, FEATS_AUX
+FEATS_V4 = ["csens_01", "csens_05", "csens_05_max", "csens_prev", "csens_prev_max", "csens_rel"]   # scripts/feat_v4.py
 from cfrisk_synth import auroc, naurc
 from provenance import git_info
 
@@ -50,15 +51,18 @@ def fit_predict(cfg, Xtr, ytr, gtr, Xte_list, seed, wtr=None):
 
 
 def featurize(d, cfg):
-    fs = cfg.get("feats", "v1")
+    fs = cfg.get("feats", "v1"); v4 = fs.endswith("v4"); fs = fs[:-2] if v4 else fs
     feats = V1 if fs == "v1" else V1 + FEATS_V3 if fs == "v1v3" else V1 + FEATS_V3 + FEATS_AUX if fs == "v1v3aux" else V1 + FEATS_AUX if fs == "v1aux" else V1 + FEATS_V3 + ["gh_abs", "cost_obs"] if fs == "v1v3dec" else FEATS_V3 + ["robs", "ens_contrast", "contrast_norm"] if fs == "v3core" else d["names"]
+    if v4: feats = feats + FEATS_V4                        # A48
     X = cols(d, feats)
+    if cfg.get("zl"): X = np.concatenate([X, d["zl"]], 1)   # A47: target-trained zero-label scores as inputs (within-file ranks)
     if cfg.get("raw"):                                     # A31 baseline: globally standardised log features, no within-file ranks
         X = (d["Xlog"][:, [d["names"].index(f) for f in feats]] - RAW_MU[feats]) / RAW_SD[feats]
     if cfg.get("nuis"):                                    # M8: proxy state-mismatch nuisance; twin queries have exactly 0
         X = np.concatenate([X, d.get("nuis", np.zeros(len(X)))[:, None]], 1)
     if cfg.get("ctx"):                                     # file-level context: mean of log features over the query set
-        X = np.concatenate([X, np.repeat(d["ctx"][None, :len(feats)], len(X), 0)], 1)
+        cx = d["ctx"][[d["names"].index(f) for f in feats if f in d["names"]]] if cfg.get("ctx") == 2 else d["ctx"][:len(feats)]
+        X = np.concatenate([X, np.repeat(cx[None], len(X), 0)], 1)
     return X
 
 
@@ -106,6 +110,11 @@ VARIANTS = {
     # MetaCFR-S members (PROTOCOL_FINAL): C2 on dump_robot, C3v3 on dump_v3
     "C2": dict(proxy="mix", nuis=1, w_proxy=1.0, loss="bce"),
     "C3v3": dict(feats="v1v3", ctx=1),
+    "C3v4": dict(feats="v1v3v4", ctx=2),                                    # A48: MetaCFR-C + interaction surrogates
+    "C3ctx2": dict(feats="v1v3", ctx=2),
+    "basev4": dict(feats="v1v4"),
+    "C3zl": dict(feats="v1v3", ctx=1, zl=1),                                # A47: MetaCFR-C + zero-label scores as inputs
+    "basezl": dict(zl=1),
     "stack": dict(stack=1),                                                 # A42 proxy-validated transfer
     "stack_src": dict(stack="src_only"),
 }
@@ -120,6 +129,8 @@ def main():
     ap.add_argument("--test_dump", default="", help="extra dump dir holding the test files (final run)")
     ap.add_argument("--test_proxy_dump", default="")
     ap.add_argument("--export", default="", help="A40: write the training/test arrays of each variant and target to this dir (for tree baselines) and skip fitting")
+    ap.add_argument("--zl_feats", default="", help="A47: comma list of preds dirs (without tag) whose per-file predictions become input features")
+    ap.add_argument("--zl_tag", default="")
     ap.add_argument("--train_tasks", default="", help="A39: restrict the twin-labelled source tasks (cross-simulator transfer); targets = the other eval tasks")
     ap.add_argument("--target_dump", default="", help="A31: test files of the held-out task come from this dump (WM variant)")
     ap.add_argument("--target_proxy_dump", default="")
@@ -146,6 +157,11 @@ def main():
     L = np.concatenate([d["Xlog"] for d in R]); RAW_MU, RAW_SD = _Stat(zip(R[0]["names"], L.mean(0))), _Stat(zip(R[0]["names"], L.std(0) + 1e-8))
     C = np.stack([d["ctx_raw"] for d in R]); mu, sd = C.mean(0), C.std(0) + 1e-8
     for d in R: d["ctx"] = (d["ctx_raw"] - mu) / sd
+    if a.zl_feats:                                         # A47
+        for d in R:
+            tag = a.zl_tag or ("tune" if d["seed"] < 5 else "check")
+            P = [unit_rank(np.load(f"/var/tmp/cfrisk/preds/{n}_{tag}/{d['task']}_s{d['seed']}_{d['family']}.npy")) for n in a.zl_feats.split(",")]
+            d["zl"] = np.stack(P + [unit_rank(np.sum(P, 0))], 1)
     PX = []
     if os.path.isdir(a.proxy_dump):
         PX = [dict(d, src=a.proxy_dump) for d in load(a.proxy_dump) if d["seed"] in TE_S]

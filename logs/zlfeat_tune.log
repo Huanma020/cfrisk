@@ -1,0 +1,35 @@
+exported C3zl
+C3zl         tune/s0  mean margin +0.0131  >=0.03 on 0/6  nAURC 2/6  | liftp +0.027 pokec +0.001 pullc +0.011  (20s)
+C3zl         tune/s0  mean margin +0.0083  >=0.03 on 1/6  nAURC 2/6  | can -0.006 lift +0.032 squar -0.001  (21s)
+C3zl         tune/s0  mean margin +0.0303  >=0.03 on 2/6  nAURC 6/6  | can +0.026 lift +0.049 liftp +0.036 pokec +0.025 pullc +0.029 squar +0.017  (40s)
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [15:29:20] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+xgb_reg C3zl can 5s n=1156192
+xgb_reg C3zl lift 3s n=1332728
+xgb_reg C3zl liftpeg 2s n=1288920
+xgb_reg C3zl pokecube 3s n=1288920
+xgb_reg C3zl pullcube 2s n=1288920
+xgb_reg C3zl square 2s n=1088920
+C3zl [rr] vs best           mean +0.0303 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.026 lift +0.049 liftp +0.036 pokec +0.025 pullc +0.029 squar +0.017
+C3zl [rr] vs vs:C3v3r1      mean +0.0000 | >=0.03 0/6 | Holm+ 2/6 Holm- 1/6 | can +0.001 lift +0.003 liftp -0.002 pokec +0.001 pullc +0.003 squar -0.004
+C3zl [rr] vs vs:Gxgb_rank   mean +0.0068 | >=0.03 0/6 | Holm+ 3/6 Holm- 1/6 | can +0.012 lift +0.002 liftp +0.002 pokec +0.014 pullc +0.014 squar -0.004
+  mean AUROC meta 0.863  oracle-best 0.833  ens_contrast 0.826  nAURC pass 6/6
+C2+C3zl [rr] vs best           mean +0.0324 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.020 lift +0.057 liftp +0.042 pokec +0.024 pullc +0.028 squar +0.023
+C2+C3zl [rr] vs vs:Gxgb_rank   mean +0.0089 | >=0.03 0/6 | Holm+ 6/6 Holm- 0/6 | can +0.007 lift +0.010 liftp +0.008 pokec +0.013 pullc +0.014 squar +0.002
+  mean AUROC meta 0.866  oracle-best 0.833  ens_contrast 0.826  nAURC pass 6/6
+xgb_Czl [rr] vs best           mean +0.0311 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.028 lift +0.044 liftp +0.041 pokec +0.025 pullc +0.028 squar +0.020
+xgb_Czl [rr] vs vs:Gxgb_reg_C  mean -0.0011 | >=0.03 0/6 | Holm+ 1/6 Holm- 2/6 | can +0.003 lift +0.003 liftp -0.005 pokec -0.001 pullc -0.004 squar -0.002
+xgb_Czl [rr] vs vs:Gxgb_rank   mean +0.0076 | >=0.03 0/6 | Holm+ 3/6 Holm- 0/6 | can +0.014 lift -0.003 liftp +0.008 pokec +0.014 pullc +0.014 squar -0.001
+  mean AUROC meta 0.864  oracle-best 0.833  ens_contrast 0.826  nAURC pass 6/6
+C3zl+xgb_Czl [rr] vs best           mean +0.0330 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.029 lift +0.050 liftp +0.041 pokec +0.027 pullc +0.031 squar +0.021
+C3zl+xgb_Czl [rr] vs vs:Gxgb_rank   mean +0.0095 | >=0.03 0/6 | Holm+ 3/6 Holm- 0/6 | can +0.015 lift +0.003 liftp +0.007 pokec +0.016 pullc +0.017 squar -0.000
+  mean AUROC meta 0.866  oracle-best 0.833  ens_contrast 0.826  nAURC pass 6/6
+C3zl_XSIM [rr] vs best           mean +0.0107 | >=0.03 1/6 | Holm+ 3/6 Holm- 0/6 | can -0.006 lift +0.032 liftp +0.027 pokec +0.001 pullc +0.011 squar -0.001
+  mean AUROC meta 0.844  oracle-best 0.833  ens_contrast 0.826  nAURC pass 4/6
+ZLFEAT tune DONE

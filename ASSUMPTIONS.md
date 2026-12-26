@@ -558,3 +558,25 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   Holm+ 5–6/6. Expectation confirmed: XGBoost on the two members' arrays +0.0331 (MetaCFR-S +0.0328); XGBoost on the
   MetaCFR-C arrays alone is level with MetaCFR-S (−0.0003; MetaCFR-S significantly lower on 4 tasks, higher on 1).
 - E and G′ (five new tasks) pending: data collection running.
+
+## A47. Method iteration after held-out 3 (huan 2026-12-26: iterate on seeds 0–9; seeds 50–59 usable once under five rules, see A48 when frozen)
+- Rules for seeds 50–59 (huan, verbatim intent): only after method, baselines and criteria are final and tagged; if it
+  fails no further seeds; criterion A unchanged; vs learned baselines mean >= 0.010 and positive on >= 5/6 against the
+  strongest basic-feature baseline (trees count), selected on seeds 0–9; XGBoost on our improved inputs and labels rerun
+  and reported separately whatever the outcome; 50–59 is confirmation on the old tasks only.
+- Negative (tune): zero-label scores as input features of the cross-system detector (`C3zl`, scripts/aux/zlfeat_dev.sh):
+  +0.0303, identical to MetaCFR-C (+0.0000); XGBoost on the same arrays +0.0311 (−0.0011 vs without). The zero-label
+  scores carry no information beyond the per-coordinate features. Cross-simulator +0.0107.
+
+## A48. Method iteration, round 1 on seeds 0–9 (2026-12-26): interaction-surrogate features and mixed ensembles
+- v4 features (scripts/feat_v4.py → dump_v4): variance of the predicted action effect under Gaussian state
+  perturbations (0.1 and 0.5 of the increment scale; sum and max over coordinates), its change when the previous
+  logged state is used, and the ratio to the effect size. Single-score AUROC 0.69–0.80 (below ens_contrast on every
+  task). In the detector they are redundant: MetaCFR-C + v4 (`C3v4`, ctx=2) +0.0288 tune / check −0.0021 vs
+  MetaCFR-C; XGBoost on the same arrays +0.0326 / +0.0351 (+0.0003 / +0.0017 vs without v4).
+- Mixed ensembles (rank average; tune / check): MetaCFR-S +0.0331 / +0.0332; ens4 = MetaCFR-P, MetaCFR-C, XGBoost on
+  each member's arrays: +0.0343 / +0.0352; ens6 = ens4 + C3v4 + XGBoost on the v4 arrays: +0.0361 / +0.0365, >= 0.03
+  on 3/6 / 4/6; minus xgb_rank (strongest basic-feature baseline on both splits) +0.0126 / +0.0110, positive on 6/6
+  / 5/6 (Square +0.005 / +0.000). XGBoost on the v4 arrays alone is within 0.002 of ens6 on check.
+- Reading: the feature set is saturated for cross-task learning (in-task twin training reaches +0.048); gains so far
+  come from ensembling (+0.003). Next lever to test: more twin-labelled source tasks with the per-coordinate features.
