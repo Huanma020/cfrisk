@@ -389,3 +389,10 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
 - meta_dev.py: --target rr|oi, --log; variants lin_bce, lin_mse, raw_mlp, raw_lin (learned baselines), C2, C3v3
   (named copies of the frozen members). preds_eval.py: --dump, --target, --log.
 - Plan and self-review: reports/iter_r1_plan.md.
+
+## A32. Third held-out set, seeds 40-49 (decided autonomously under huan's 2026-12-25 "你自己决定吧")
+- Purpose: test the round-1 claims (learned baselines, other estimator, world-model robustness) on fresh seeds.
+- code/heldout_guard.py: seeds 40-49 need CFRISK_HELDOUT3=1; anything beyond data generation also needs code equal
+  to tag `final-protocol-4`, created only after PROTOCOL_FINAL3.md. Seeds >= 50 refused.
+- scripts/heldout3_data.sh generates collection + queries (twin outcomes) only, after dev seeds 5-9 are rebuilt
+  (scripts/chain_r1.sh). No world model, feature, score or metric is computed on 40-49 before the tag.

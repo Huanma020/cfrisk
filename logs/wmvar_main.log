@@ -1,0 +1,26 @@
+wmvar small lift s0 gpu0 17:03:43
+wmvar small can s0 gpu1 17:03:43
+done small lift s0 17:05:38
+done small can s0 17:05:39
+wmvar small square s0 gpu2 17:05:43
+done small square s0 17:07:35
+wmvar small pullcube s0 gpu3 17:23:43
+done small pullcube s0 17:25:45
+wmvar small pokecube s0 gpu0 17:40:43
+done small pokecube s0 17:42:51
+wmvar small liftpeg s0 gpu1 17:56:43
+wmvar e3 lift s0 gpu2 17:56:43
+done e3 lift s0 17:58:36
+wmvar e3 can s0 gpu3 17:58:43
+done small liftpeg s0 17:59:06
+wmvar e3 square s0 gpu0 17:59:13
+done e3 can s0 18:01:00
+wmvar e3 pullcube s0 gpu1 18:01:04
+done e3 square s0 18:01:15
+wmvar e3 pokecube s0 gpu2 18:01:24
+done e3 pullcube s0 18:03:00
+wmvar e3 liftpeg s0 gpu3 18:03:04
+done e3 pokecube s0 18:03:24
+wmvar frac25 lift s0 gpu0 18:03:34
+done e3 liftpeg s0 18:05:00
+wmvar frac25 can s0 gpu1 18:05:04

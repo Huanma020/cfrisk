@@ -1,0 +1,14 @@
+gpu lift s0 gpu0 16:51:24
+done lift s0 16:54:14
+gpu can s0 gpu1 16:56:29
+done can s0 17:00:44
+gpu square s0 gpu2 17:05:05
+done square s0 17:07:32
+gpu pullcube s0 gpu3 17:23:40
+done pullcube s0 17:27:05
+gpu pokecube s0 gpu0 17:40:46
+done pokecube s0 17:43:31
+gpu liftpeg s0 gpu1 17:56:51
+gpu lift s1 gpu2 18:00:26
+done liftpeg s0 18:00:27
+done lift s1 18:04:38

@@ -1,1 +1,14 @@
 {"exp": "data_collect", "task": "lift", "seed": null, "args": {"task": "lift", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "/var/
+{"exp": "data_collect", "task": "can", "seed": null, "args": {"task": "can", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "/var/tm
+{"exp": "data_collect", "task": "square", "seed": null, "args": {"task": "square", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "/
+collect pullcube s0 16:56:26
+{"exp": "data_collect", "task": "pullcube", "seed": 0, "args": {"task": "pullcube", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect pokecube s0 17:06:34
+{"exp": "data_collect", "task": "pokecube", "seed": 0, "args": {"task": "pokecube", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect liftpeg s0 17:20:50
+{"exp": "data_collect", "task": "liftpeg", "seed": 0, "args": {"task": "liftpeg", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "/v
+collect pullcube s1 17:33:32
+{"exp": "data_collect", "task": "pullcube", "seed": 1, "args": {"task": "pullcube", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect pokecube s1 17:42:28
+{"exp": "data_collect", "task": "pokecube", "seed": 1, "args": {"task": "pokecube", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect liftpeg s1 17:55:01

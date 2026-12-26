@@ -1,0 +1,9 @@
+% Draft (round 1): rank invariance, to be merged into Section 3 after the E1 results.
+\paragraph{Why rank within a batch.} Write $x\in\mathbb{R}^p$ for the factual features of a query and $e$ for its error, drawn from the query distribution $P_k$ of system $k$. Let $U_j=F_{k,j}(x_j)$ and $V=F_{k,e}(e)$ be the probability-integral transforms under $P_k$, the population version of within-batch ranks. The top-$q$ event is $\{V>1-q\}$.
+
+\begin{proposition}[Rank invariance]
+\label{prop:rank}
+(i) $(U,V)$, and hence the AUROC of any score $s(U)$ for the top-$q$ event, are unchanged when system $k$ applies a strictly increasing map to any feature or to the error. (ii) If $(x,e)$ has the same copula under every $P_k$, then $(U,V)$ has the same law under every $P_k$, and $s^\star(u)=P(V>1-q\mid U=u)$, estimable from the training systems, maximises the AUROC on the target among all functions of $U$. (iii) Without equal marginals, no fixed function of the raw features $x$ has this property.
+\end{proposition}
+
+Part (i) holds because $F_{k,j}(\phi(x_j))=F_{k,j}^{x}(x_j)$ for strictly increasing $\phi$; (ii) follows from Sklar's theorem and the Neyman--Pearson lemma, since the AUROC of a score is maximised by any increasing function of the likelihood ratio, which here is increasing in $s^\star$; (iii) take two systems whose features differ by a constant factor. The copula assumption is a cross-system regularity, not identification, and it can fail: the file-level context of C3v3 lets the map depend on how hard the task is. On our tasks the medians of the features and of the error differ across tasks by up to X orders of magnitude, whereas the Spearman correlations between each feature and the error have a mean cross-task profile correlation of Y (Appendix~\ref{app:copula}). A detector on standardised raw features reaches a margin of Z.

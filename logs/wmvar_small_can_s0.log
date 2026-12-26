@@ -1,0 +1,3 @@
+can s0: top20 share 0.869  RR 44.544  OI 45.495  support: rr 2.094 oi 3.201  local: rr 0.500 oi 2.509  uniform: rr 161.461 oi 161.955  flip: rr 14.120 oi 14.315
+{"exp": "proxy_dump", "task": "can", "seed": 0, "n": 17029, "mean_e": 7.0178099909332685, "mean_e_corr": 3.1910938100945447, "med_state_dist": 1.6929036378860474, "wall_s": 50.27920746803284, "gpu_name": "NVIDIA L40S", "git": "1f2a4d4b8aff77de15365f462702fd5a89a9cad3", "git_dirty": true}
+can s0: max |log diff| of recomputed base features vs dump = 0.00e+00

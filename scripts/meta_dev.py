@@ -116,6 +116,8 @@ def main():
     ap.add_argument("--train_seeds", default=""); ap.add_argument("--test_seeds", default="")
     ap.add_argument("--test_dump", default="", help="extra dump dir holding the test files (final run)")
     ap.add_argument("--test_proxy_dump", default="")
+    ap.add_argument("--target_dump", default="", help="A31: test files of the held-out task come from this dump (WM variant)")
+    ap.add_argument("--target_proxy_dump", default="")
     ap.add_argument("--log", default="results/meta_dev.jsonl"); ap.add_argument("--target", default="rr", choices=["rr", "oi"])
     a = ap.parse_args(); seeds = range(0, 5) if a.split == "tune" else range(5, 10)
     TR_S = [int(x) for x in a.train_seeds.split(",")] if a.train_seeds else list(seeds)
@@ -126,6 +128,10 @@ def main():
     if a.test_dump:
         R += [d for d in load(a.test_dump) if d["seed"] in TE_S]
         for d in R: d.setdefault("src", a.test_dump if d["seed"] in TE_S and d["seed"] >= 20 else a.dump)
+    RT = []
+    if a.target_dump:                                      # A31: target-task files computed with a different world model
+        RT = [dict(d, src=a.target_dump) for d in load(a.target_dump) if d["seed"] in TE_S]
+        R = R + RT
     for d in R:                                            # log-feature file means (factual, unlabeled), rank-scaled across files later
         z = np.load(f"{d.get('src', a.dump)}/{d['task']}_s{d['seed']}_{d['family']}.npz"); d["ctx_raw"] = np.log(np.maximum(z["X"], 1e-12)).mean(0)
     for d in R:
@@ -138,12 +144,14 @@ def main():
     if os.path.isdir(a.proxy_dump):
         PX = [dict(d, src=a.proxy_dump) for d in load(a.proxy_dump) if d["seed"] in TE_S]
         if a.test_proxy_dump: PX += [dict(d, src=a.test_proxy_dump) for d in load(a.test_proxy_dump) if d["seed"] in TE_S]
+        if a.target_proxy_dump:                            # A31: replace proxy events by those of the variant world model
+            PX = [dict(d, src=a.target_proxy_dump) for d in load(a.target_proxy_dump) if d["seed"] in TE_S]
         for d in PX:
             z = np.load(f"{d['src']}/{d['task']}_s{d['seed']}.npz"); sdist = z["state_dist"]
             d["nuis"] = sdist / np.median(sdist)
             for k in ("e_corr", "k_rank", "dt"):
                 if k in z.files: d[k] = z[k]
-            d["ctx"] = np.mean([r["ctx"] for r in R if r["task"] == d["task"] and r["seed"] == d["seed"]], 0)  # task-seed context
+            d["ctx"] = np.mean([r["ctx"] for r in (RT or R) if r["task"] == d["task"] and r["seed"] == d["seed"]], 0)  # task-seed context
     if a.target == "oi":                                   # A31: rank errors of the model prediction T_O instead of residual reuse
         for d in R + PX:
             d["e_rr"] = d["e_oi"]; d["y"] = unit_rank(np.log(np.maximum(d["e_oi"], 1e-12)))
@@ -154,8 +162,8 @@ def main():
             if a.intask:   # diagnostic upper bound: train on the SAME task's seeds 0-2, test its seeds 3-4 (tune split only)
                 tr = [d for d in R if d["task"] == T and d["seed"] <= 2]; te = [d for d in R if d["task"] == T and d["seed"] > 2]
             else:
-                tr = [d for d in R if d["task"] != T and d["seed"] in TR_S and (cfg.get("extra") or d["task"] in EVAL_TASKS)]
-                te = [d for d in R if d["task"] == T and d["seed"] in TE_S]
+                tr = [d for d in R if d["task"] != T and d["seed"] in TR_S and (cfg.get("extra") or d["task"] in EVAL_TASKS) and not d.get("src") == a.target_dump]
+                te = [d for d in (RT or R) if d["task"] == T and d["seed"] in TE_S]
             px = cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
             if px:
                 PXs = [proxy_view(d, cfg) for d in PX if d["task"] == T and d["seed"] in TE_S]
@@ -193,7 +201,7 @@ def main():
         print(f"{v:12s} {a.split}{'/intask' if a.intask else ''}/s{a.seed0}  mean margin {summ['mean_margin']:+.4f}  >=0.03 on {summ['n_ge_003']}/6  nAURC {summ['n_naurc']}/6  | "
               + " ".join(f"{T[:5]} {p['margin']:+.3f}" for T, p in per.items()) + f"  ({time.time() - t0:.0f}s)", flush=True)
         with open(os.path.join(ROOT, a.log), "a") as fh:
-            fh.write(json.dumps(dict(exp="meta_dev", split=a.split, target=a.target, dump=a.dump, save_preds=a.save_preds, intask=a.intask, seed0=a.seed0, variant=v, cfg=cfg, per_task=per, **summ,
+            fh.write(json.dumps(dict(exp="meta_dev", split=a.split, target=a.target, target_dump=a.target_dump, dump=a.dump, save_preds=a.save_preds, intask=a.intask, seed0=a.seed0, variant=v, cfg=cfg, per_task=per, **summ,
                                      time_s=time.time() - t0, gpu=torch.cuda.get_device_name() if DEV == "cuda" else "cpu", **git_info())) + "\n")
 
 

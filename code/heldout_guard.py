@@ -2,7 +2,9 @@
 Seeds 20-29 (PROTOCOL_FINAL, used once): only with CFRISK_HELDOUT=1 and code equal to tag `final-protocol-2`.
 Seeds 30-39 (second held-out set, approved by huan 2026-12-18): data generation (data/collect.py, data/queries.py)
 with CFRISK_HELDOUT2=1; everything else (world models, features, scoring) only with CFRISK_HELDOUT2=1 and code equal
-to tag `final-protocol-3`, which is created only after PROTOCOL_FINAL2.md is written."""
+to tag `final-protocol-3`, which is created only after PROTOCOL_FINAL2.md is written.
+Seeds 40-49 (third held-out set, A32): data generation with CFRISK_HELDOUT3=1; everything else only with
+CFRISK_HELDOUT3=1 and code equal to tag `final-protocol-4`, created only after PROTOCOL_FINAL3.md is written."""
 import os, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = ["code", "data", "envs", "features", "models", "detect", "scripts", "truth"]
@@ -22,3 +24,8 @@ def check(seed, data_only=False):
     elif 30 <= seed <= 39:
         assert os.environ.get("CFRISK_HELDOUT2") == "1", "held-out seed 30-39: set CFRISK_HELDOUT2=1"
         if not data_only: _tag_ok("final-protocol-3")
+    elif 40 <= seed <= 49:
+        assert os.environ.get("CFRISK_HELDOUT3") == "1", "held-out seed 40-49: set CFRISK_HELDOUT3=1"
+        if not data_only: _tag_ok("final-protocol-4")
+    elif seed >= 50:
+        raise AssertionError("seeds >= 50 are reserved")
