@@ -8,7 +8,7 @@
 \item {\bf Claims}
     \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: The abstract and introduction state the held-out result with its exact margins, the tasks on which the pre-registered 0.03 margin was not reached, and which zero-label and downstream results come from development seeds and which from the second held-out set (Sections 5--6).
+    \item[] Justification: The abstract and introduction state the held-out result with its exact margins, the tasks on which the pre-registered 0.03 margin was not reached, which zero-label and downstream results come from development seeds and which from held-out sets, that the pre-registered margin criterion was missed on the third held-out set, that tree ensembles on our inputs match our detector, and that transfer across simulators fails on two tasks (Sections 5--6).
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
@@ -98,7 +98,7 @@
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Section 5 reports paired t-tests over ten held-out seeds with Holm correction across six tasks; development differences are compared with the measured seed-to-seed variation of about 0.001.
+    \item[] Justification: Section 5 and Appendix H report paired t-tests over ten held-out seeds with Holm correction across six tasks for each of three held-out sets; development differences are compared with the measured seed-to-seed variation of about 0.001.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.

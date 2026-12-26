@@ -1,0 +1,2 @@
+{"exp": "data_collect", "task": "tool_hang", "seed": null, "act_noise": 0.0, "args": {"task": "tool_hang", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_co
+collect pickcube s0 15:49:29
