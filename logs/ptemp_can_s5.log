@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "can", "seed": 5, "n": 20000, "mean_e": 3.8518025373448763, "mean_e_corr": 2.077838339025636, "med_state_dist": 0.5432306633084101, "wall_s": 0.8833298683166504, "gpu_name": "NVIDIA L40S", "git": "143a44de01ed6f91901725296c15b6a93b524f32", "git_dirty": true}
+{"exp": "proxy_dump", "task": "can", "seed": 5, "n": 20000, "mean_e": 3.8518025373448763, "mean_e_corr": 2.077838339025636, "med_state_dist": 0.5432306633084101, "wall_s": 1.0421738624572754, "gpu_name": "NVIDIA L40S", "git": "143a44de01ed6f91901725296c15b6a93b524f32", "git_dirty": true}

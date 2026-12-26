@@ -49,3 +49,5 @@ queries liftpeg s3 04:38:10
 queries lift s4 04:51:51
 {"exp": "queries", "task": "lift", "seed": 4, "act_noise": 0.2, "args": {"task": "lift", "seed": 4, "n_events": 20000, "procs": 32, "log": "results/an_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries
 queries can s4 04:53:40
+{"exp": "queries", "task": "can", "seed": 4, "act_noise": 0.2, "args": {"task": "can", "seed": 4, "n_events": 20000, "procs": 32, "log": "results/an_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries_a
+queries square s4 04:57:07

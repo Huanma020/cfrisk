@@ -46,3 +46,6 @@ gpu pokecube s3 gpu2 04:38:36
 done pokecube s3 04:41:53
 gpu liftpeg s3 gpu3 04:52:11
 gpu lift s4 gpu0 04:53:46
+done liftpeg s3 04:55:16
+done lift s4 04:56:54
+gpu can s4 gpu1 04:57:21
