@@ -1,0 +1,1 @@
+{"exp": "data_collect", "task": "lift", "seed": null, "act_noise": 0.2, "args": {"task": "lift", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/an_data_collect.jsonl"},

@@ -432,3 +432,10 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   oracle-best (chosen per threshold) for the top 5/10/20/30% errors: +0.008 (5/6 tasks positive), +0.023 (6/6),
   +0.033 (6/6), +0.030 (6/6); Spearman with the error +0.040 (6/6). The gain shrinks for the most extreme 5%,
   for which no member was trained (C2's BCE uses the top 20%).
+
+## A37. rn00 GPUs given to MetaCFR-S (huan 2026-12-26 via the CalVer-P session: "备份，卡给 MetaCFR-S")
+- rn00 job 19816 (4x A6000, 32 CPU) ends 2026-12-28 16:13 CST; checked free (0% util, 1 MiB) before use.
+- The actuation-noise dev pipeline (A35) runs entirely on rn00 (/var/tmp/cfrisk on rn00, assets re-fetched there);
+  rn04 keeps held-out-3 and new-task data (chain_r2c.sh, noise step removed). Expected ~6 h, well before expiry.
+  After it finishes, the dumps go to ~/cfrisk_data/an (home) as backup and for the detector runs.
+- Not touched: /var/tmp/wav_research, ~/wav_research (CalVer-P backups).

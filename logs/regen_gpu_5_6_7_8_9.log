@@ -16,3 +16,13 @@ gpu can s6 gpu3 22:35:54
 done can s6 22:39:03
 gpu square s6 gpu0 22:41:29
 done square s6 22:45:23
+gpu pullcube s6 gpu1 22:58:35
+done pullcube s6 23:00:49
+gpu pokecube s6 gpu2 23:15:10
+done pokecube s6 23:18:42
+gpu liftpeg s6 gpu3 23:31:16
+done liftpeg s6 23:33:42
+gpu lift s7 gpu0 23:34:21
+done lift s7 23:37:03
+gpu can s7 gpu1 23:37:26
+done can s7 23:40:08

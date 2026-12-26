@@ -40,3 +40,37 @@ done steps5k can s5 22:49:10
 done frac25 liftpeg s5 22:49:11
 wmvar steps5k square s5 gpu0 22:49:20
 wmvar steps5k pullcube s5 gpu1 22:49:20
+done steps5k pullcube s5 22:50:45
+wmvar steps5k pokecube s5 gpu2 22:50:50
+done steps5k square s5 22:51:11
+wmvar steps5k liftpeg s5 gpu3 22:51:20
+done steps5k pokecube s5 22:52:04
+wmvar small lift s6 gpu0 22:52:11
+done steps5k liftpeg s5 22:52:31
+wmvar small can s6 gpu1 22:52:41
+done small lift s6 22:54:16
+wmvar small square s6 gpu2 22:54:22
+done small can s6 22:54:50
+done small square s6 22:56:26
+wmvar small pullcube s6 gpu3 22:58:22
+done small pullcube s6 23:00:17
+wmvar small pokecube s6 gpu0 23:15:22
+done small pokecube s6 23:18:47
+wmvar small liftpeg s6 gpu1 23:31:22
+wmvar e3 lift s6 gpu2 23:31:22
+done e3 lift s6 23:33:41
+wmvar e3 can s6 gpu3 23:33:43
+done small liftpeg s6 23:33:56
+wmvar e3 square s6 gpu0 23:34:03
+done e3 can s6 23:35:48
+wmvar e3 pullcube s6 gpu1 23:35:54
+done e3 square s6 23:36:41
+wmvar e3 pokecube s6 gpu2 23:36:44
+done e3 pokecube s6 23:39:14
+wmvar e3 liftpeg s6 gpu3 23:39:15
+done e3 pullcube s6 23:40:06
+wmvar frac25 lift s6 gpu0 23:40:15
+done e3 liftpeg s6 23:41:32
+wmvar frac25 can s6 gpu1 23:41:36
+done frac25 lift s6 23:42:30
+wmvar frac25 square s6 gpu2 23:42:36
