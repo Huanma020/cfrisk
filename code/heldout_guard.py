@@ -17,6 +17,13 @@ def _tag_ok(tag):
     assert d.returncode == 0, f"held-out seed: code differs from tag {tag}"
 
 
+def _tag_any(tags):
+    for t in tags:
+        try: _tag_ok(t); return
+        except AssertionError: pass
+    raise AssertionError(f"held-out seed: code equals none of the tags {tags}")
+
+
 def check(seed, data_only=False):
     if 20 <= seed <= 29:
         assert os.environ.get("CFRISK_HELDOUT") == "1", "held-out seed: set CFRISK_HELDOUT=1 (only after the final-protocol tag)"
@@ -26,6 +33,6 @@ def check(seed, data_only=False):
         if not data_only: _tag_ok("final-protocol-3")
     elif 40 <= seed <= 49:
         assert os.environ.get("CFRISK_HELDOUT3") == "1", "held-out seed 40-49: set CFRISK_HELDOUT3=1"
-        if not data_only: _tag_ok("final-protocol-4")
+        if not data_only: _tag_any(["final-protocol-4", "final-protocol-5"])   # 5 = addendum F-H (A43)
     elif seed >= 50:
         raise AssertionError("seeds >= 50 are reserved")

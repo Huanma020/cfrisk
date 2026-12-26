@@ -1,0 +1,12 @@
+lgbm_reg base can 57s n=2082292
+rf base can 31s n=2082292
+lgbm_reg base lift 18s n=2412252
+rf base lift 31s n=2412252
+lgbm_reg base liftpeg 13s n=2334544
+rf base liftpeg 30s n=2334544
+lgbm_reg base pokecube 14s n=2334544
+rf base pokecube 30s n=2334544
+lgbm_reg base pullcube 13s n=2334544
+rf base pullcube 29s n=2334544
+lgbm_reg base square 12s n=1974544
+rf base square 29s n=1974544

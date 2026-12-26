@@ -516,3 +516,10 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   model trained only on the target's temporal proxy events with the stage-1 rank as an extra input.
   Leave-one-task-out sources: +0.0260 (C3v3 alone +0.0303; significantly worse on 3 tasks). Cross-simulator
   sources: +0.0233. Both equal ZL within 0.003: the proxy labels do not reward the stage-1 score. Not pursued.
+
+## A43. Addendum F–H to PROTOCOL_FINAL3 and its rehearsal (2026-12-26)
+- scripts/final3b_pipeline.sh, scripts/final3b_score.sh; code/heldout_guard.py accepts tag final-protocol-4 or -5 for
+  seeds 40–49. Rehearsed on dev seed 9 (scripts/aux/reh3b.sh, dirs *_reh, outputs results/reh_final3b_*, logs/reh/;
+  rehearsal dirs deleted): F +0.017, G +0.027, trees +0.023–0.025, trees on our arrays +0.034; the new-task path was
+  rehearsed with Can as a stand-in target (+0.017).
+- No seeds 40–49 score existed when the addendum was tagged.

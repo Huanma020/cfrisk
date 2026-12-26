@@ -52,3 +52,4 @@ gpu can s4 gpu1 04:57:21
 done can s4 05:00:21
 gpu square s4 gpu2 05:01:26
 done square s4 05:05:12
+gpu pullcube s4 gpu3 05:14:31

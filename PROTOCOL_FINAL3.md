@@ -39,3 +39,29 @@ six tasks at 0.05. "Oracle-best" = best of the ten PROTOCOL_G3 single scores per
   4 variants pass; every variant is reported.
 - **E (new target tasks):** margin over the oracle-best single score: mean >= 0.02 AND Holm-significant positive on
   >= 3/5 AND no significant negative (paired t over five seeds, Holm over five tasks).
+
+# Addendum F–H (binding from tag `final-protocol-5`, created 2026-12-26 before any seeds 40–49 score exists)
+
+Reason: external review (ASSUMPTIONS A39). At this point the held-out-3 feature pipeline is running, `final3_score.sh`
+has not been started (its chain was stopped), and no detector score or comparison on seeds 40–49 has been computed or
+seen. A–E above are unchanged and run from the worktree at `final-protocol-4`; F–H run from a worktree at
+`final-protocol-5` (scripts/final3b_pipeline.sh, scripts/final3b_score.sh; results/final3b_compare.jsonl).
+Development evidence: A39 (cross-simulator), A40 (trees), A41 (zero-label), A43 (rehearsal on dev seed 9).
+
+- **F (cross-simulator transfer).** MetaCFR-S members trained on dev seeds 0–9 of the three tasks of the *other*
+  simulator only (MetaCFR-P still adds the target's neighbour proxy events). Criterion, RoboMimic → ManiSkill targets
+  (LiftPeg, PokeCube, PullCube): mean margin over the oracle-best single score >= 0.01 AND no Holm-significant
+  negative among the three. ManiSkill → RoboMimic (Lift, Can, Square) has no pass criterion; registered expectation
+  from the tune split: positive on Lift, negative on Can. Both directions are reported.
+- **G (zero twin labels, six tasks).** Rank average of ZL_v1v3, PXboth, PXtempwide (configs as in PROTOCOL_FINAL2),
+  trained only on proxy events of the target task and seed set. Criterion: mean margin >= 0.02 AND Holm-significant
+  positive on >= 4/6 AND no significant negative. Reported: the rank average of the F members with the G members.
+- **G′ (zero twin labels, five new tasks, seeds 40–44).** Same members on Tool Hang, PickCube, PushCube, StackCube,
+  RollBall, tasks on which no zero-label model was ever trained or evaluated. Criterion: mean margin >= 0.015 AND
+  Holm-significant positive on >= 3/5 AND no significant negative.
+- **H (tree ensembles, fixed default hyper-parameters, scripts/gbdt_baseline.py).** XGBoost (regression,
+  classification, pairwise ranking), LightGBM, CatBoost, random forest on the `base` arrays. Criterion: MetaCFR-S
+  minus each of the six: mean >= 0.005 AND Holm-significant positive on >= 4/6. Registered expectation, no
+  criterion: XGBoost on the MetaCFR-C arrays, and the rank average of XGBoost on the MetaCFR-P and MetaCFR-C arrays,
+  are level with MetaCFR-S (|mean difference| <= 0.005).
+All of F–H are reported whatever the outcome.

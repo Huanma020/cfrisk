@@ -1,0 +1,23 @@
+C2           check/s0  mean margin +0.0142  >=0.03 on 0/6  nAURC 2/6  | liftp +0.027 pokec +0.000 pullc +0.015  (28s)
+C3v3         check/s0  mean margin +0.0097  >=0.03 on 0/6  nAURC 2/6  | liftp +0.012 pokec +0.004 pullc +0.014  (22s)
+C2           check/s0  mean margin +0.0104  >=0.03 on 1/6  nAURC 1/6  | can -0.008 lift +0.048 squar -0.008  (29s)
+C3v3         check/s0  mean margin +0.0010  >=0.03 on 0/6  nAURC 1/6  | can -0.007 lift +0.023 squar -0.013  (25s)
+base         check/s0  mean margin +0.0045  >=0.03 on 0/6  nAURC 0/6  | liftp +0.015 pokec -0.003 pullc +0.002  (21s)
+base         check/s0  mean margin +0.0153  >=0.03 on 1/6  nAURC 3/6  | can -0.001 lift +0.045 squar +0.001  (23s)
+xsim_MetaCFR-S [rr] vs best           mean +0.0139 | >=0.03 1/6 | Holm+ 3/6 Holm- 0/6 | can -0.003 lift +0.044 liftp +0.022 pokec +0.005 pullc +0.022 squar -0.007
+xsim_MetaCFR-S [rr] vs vs:C2r1        mean -0.0134 | >=0.03 0/6 | Holm+ 0/6 Holm- 6/6 | can -0.023 lift -0.017 liftp -0.015 pokec -0.005 pullc -0.003 squar -0.017
+  mean AUROC meta 0.846  oracle-best 0.832  ens_contrast 0.828  nAURC pass 4/6
+xsim_base [rr] vs best           mean +0.0099 | >=0.03 1/6 | Holm+ 2/6 Holm- 0/6 | can -0.001 lift +0.045 liftp +0.015 pokec -0.003 pullc +0.002 squar +0.001
+  mean AUROC meta 0.842  oracle-best 0.832  ens_contrast 0.828  nAURC pass 4/6
+XSIM check DONE
+extra        check/s0  mean margin +0.0244  >=0.03 on 2/6  nAURC 6/6  | can +0.007 lift +0.054 liftp +0.034 pokec +0.021 pullc +0.027 squar +0.004  (37s)
+extra        check/s0  mean margin +0.0249  >=0.03 on 1/6  nAURC 6/6  | can +0.016 lift +0.051 liftp +0.024 pokec +0.020 pullc +0.026 squar +0.013  (39s)
+extra        check/s0  mean margin +0.0242  >=0.03 on 1/6  nAURC 6/6  | can +0.018 lift +0.053 liftp +0.021 pokec +0.021 pullc +0.022 squar +0.010  (88s)
+ZL [rr] vs best           mean +0.0283 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.016 lift +0.057 liftp +0.034 pokec +0.025 pullc +0.027 squar +0.012
+  mean AUROC meta 0.860  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+LOTO+ZL [rr] vs best           mean +0.0331 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.027 lift +0.061 liftp +0.038 pokec +0.024 pullc +0.031 squar +0.017
+LOTO+ZL [rr] vs vs:C2r1        mean +0.0058 | >=0.03 0/6 | Holm+ 4/6 Holm- 0/6 | can +0.007 lift -0.000 liftp +0.001 pokec +0.014 pullc +0.006 squar +0.008
+  mean AUROC meta 0.865  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+C+ZL [rr] vs best           mean +0.0325 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.027 lift +0.059 liftp +0.036 pokec +0.025 pullc +0.031 squar +0.017
+  mean AUROC meta 0.865  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+ZL check DONE

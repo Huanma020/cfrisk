@@ -1,0 +1,2 @@
+Gn_ZL_newtasks [rr] vs best           mean +0.0171 | >=0.03 0/1 | Holm+ 0/1 Holm- 0/1 | can +0.017
+  mean AUROC meta 0.863  oracle-best 0.846  ens_contrast 0.836  nAURC pass 1/6
