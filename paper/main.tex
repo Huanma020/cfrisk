@@ -254,7 +254,7 @@ We test whether better error ranking translates into better decisions, using a p
 
 \section{Limitations}\label{sec:limits}
 
-All six tasks are simulated arm manipulation with low-dimensional state; transfer to physical hardware, image observations or other domains is open. On PokeCube and Square the held-out margin stays below 0.03, and with training tasks from the other simulator only it is negative on Can and Square. Standard tree ensembles on our inputs match our detector. MetaCFR-S needs a batch of queries from the target task, because its features are ranked within the batch. A detector that ranks counterfactual errors could give false confidence if it is applied to systems unlike those it was trained on, so its scores should gate, not replace, validation on the target system.
+All six tasks are simulated arm manipulation with low-dimensional state; transfer to physical hardware, image observations or other domains is open, and exogenous noise was tested only on development seeds (Appendix~\ref{app:noise}). On PokeCube and Square the held-out margin stays below 0.03, and with training tasks from the other simulator only it is negative on Can and Square. Standard tree ensembles on our inputs match our detector. MetaCFR-S needs a batch of queries from the target task, because its features are ranked within the batch. A detector that ranks counterfactual errors could give false confidence if it is applied to systems unlike those it was trained on, so its scores should gate, not replace, validation on the target system.
 
 \section{Conclusion}
 
@@ -467,6 +467,11 @@ For each task we compute the AUROC of the nine single scores twice: for the top 
 \footnotesize\setlength{\tabcolsep}{3pt}
 \input{tab_proxy}
 \end{table}
+
+\section{Exogenous actuation noise}
+\label{app:noise}
+
+The simulators are deterministic given the full state, so the hidden disturbance in the main benchmark is unobserved state. To test an exogenous disturbance, we added Gaussian noise with standard deviation 0.2 to every low-level command of each executed chunk (commands lie in $[-1,1]$; the level was fixed before any data were generated). The noise is a fixed function of the demonstration and time step and is shared by the factual outcome and all twin outcomes of a transition, as in an additive-noise structural model on the actuators. Data, world models, queries and features were regenerated for seeds 0--4 of the six tasks, and the detector was evaluated leave-one-task-out within the noisy data. MetaCFR-S gains $+0.029$ over the best single score chosen per task in hindsight (AUROC 0.874 against 0.845), reaches 0.03 on three tasks and is significant on five; on Can the gain is $+0.004$ and not significant. It is $+0.019$ above the MLP on the ten base features, significantly on all six tasks. These are development seeds, and no criterion was registered for this experiment.
 
 \section{Development history}
 \label{app:dev}
