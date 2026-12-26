@@ -190,3 +190,5 @@ done steps5k pullcube s8 02:31:35
 wmvar steps5k liftpeg s8 gpu3 02:31:44
 done steps5k pokecube s8 02:32:15
 wmvar small lift s9 gpu0 02:32:25
+done steps5k liftpeg s8 02:33:51
+wmvar small can s9 gpu1 02:33:55
