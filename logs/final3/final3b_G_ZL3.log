@@ -1,0 +1,1 @@
+extra        tune/s0  mean margin +0.0225  >=0.03 on 1/6  nAURC 6/6  | can +0.004 lift +0.054 liftp +0.021 pokec +0.024 pullc +0.022 squar +0.009  (102s)

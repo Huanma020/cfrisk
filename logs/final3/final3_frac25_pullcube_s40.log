@@ -1,0 +1,3 @@
+pullcube s40: top20 share 0.768  RR 13.688  OI 17.624  support: rr 10.698 oi 15.855  local: rr 6.463 oi 15.522  uniform: rr 15.824 oi 16.922  flip: rr 21.768 oi 22.197
+{"exp": "proxy_dump", "task": "pullcube", "seed": 40, "n": 14100, "mean_e": 30.343651637080864, "mean_e_corr": 25.745403640743035, "med_state_dist": 2.017711877822876, "wall_s": 49.38723564147949, "gpu_name": "NVIDIA L40S", "git": "6e920c637b76e59eaa0253d18969d3445ea4ae96", "git_dirty": true}
+pullcube s40: max |log diff| of recomputed base features vs dump = 0.00e+00

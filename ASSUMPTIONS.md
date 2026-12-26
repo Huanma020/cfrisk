@@ -538,3 +538,23 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
 - Leave-one-task-out within the noisy data (logs/an_meta_*.log, results/an_compare.jsonl): MetaCFR-S +0.0289 over the
   oracle-best single score, >=0.03 on 3/6, Holm+ 5/6 (Can +0.004 n.s.), nAURC 5/6; mean AUROC 0.874 vs 0.845; over
   `base` +0.0191 (Holm+ 6/6). With exogenous disturbances shared by factual and twin outcomes the result holds.
+
+## A46. Third held-out set (seeds 40–49), scored once on 2026-12-26 (tags final-protocol-4 and -5)
+Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six evaluation tasks, ten seeds.
+- **A (replication, primary as PROTOCOL_FINAL): NOT MET.** Margin over the oracle-best single score: Can +0.028,
+  Lift +0.056, LiftPeg +0.039, PokeCube +0.023, PullCube +0.032, Square +0.019; mean +0.0328; >= 0.03 on 3/6 (needs
+  4/6; Can misses by 0.002). nAURC lower than every single score on 6/6. Secondary met: Holm+ 6/6, none negative.
+  Mean AUROC 0.866 vs 0.833.
+- **B (vs `base`): met.** +0.0124, Holm+ 5/6, Square −0.001 n.s. Other baselines: lin_bce +0.0157, lin_mse +0.0177,
+  raw_mlp +0.0167 (2 significant negatives: LiftPeg, PokeCube), raw_lin +0.0156.
+- **C (T_O target): met.** +0.0350, Holm+ 6/6.
+- **D (world-model variants): met, 4/4.** small +0.0261, e3 +0.0314, frac25 +0.0294, steps5k +0.0282; each Holm+ 6/6.
+- **F (cross-simulator): criterion met; expectation confirmed.** RoboMimic → ManiSkill: LiftPeg +0.026, PokeCube
+  +0.013, PullCube +0.026 (mean +0.022, none negative). ManiSkill → RoboMimic: Lift +0.046, Can −0.014, Square
+  −0.010, the last two Holm-significant negative. Mean over six +0.0147.
+- **G (zero twin labels, six tasks): met.** +0.0265, Holm+ 5/6 (Can +0.007, Square +0.009), none negative. Cross-simulator
+  members + zero-label members: +0.0255.
+- **H (tree ensembles): met.** Trees on `base` arrays +0.0226 to +0.0252; MetaCFR-S minus each +0.0077 to +0.0103,
+  Holm+ 5–6/6. Expectation confirmed: XGBoost on the two members' arrays +0.0331 (MetaCFR-S +0.0328); XGBoost on the
+  MetaCFR-C arrays alone is level with MetaCFR-S (−0.0003; MetaCFR-S significantly lower on 4 tasks, higher on 1).
+- E and G′ (five new tasks) pending: data collection running.

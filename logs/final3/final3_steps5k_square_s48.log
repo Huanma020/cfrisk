@@ -1,0 +1,3 @@
+square s48: top20 share 0.829  RR 41.565  OI 42.229  support: rr 3.680 oi 4.188  local: rr 0.798 oi 3.074  uniform: rr 127.013 oi 126.477  flip: rr 34.769 oi 35.177
+{"exp": "proxy_dump", "task": "square", "seed": 48, "n": 20000, "mean_e": 7.098221755427934, "mean_e_corr": 4.355128090093116, "med_state_dist": 1.588271975517273, "wall_s": 15.370864868164062, "gpu_name": "NVIDIA L40S", "git": "6e920c637b76e59eaa0253d18969d3445ea4ae96", "git_dirty": true}
+square s48: max |log diff| of recomputed base features vs dump = 0.00e+00

@@ -1,0 +1,18 @@
+A_B_MetaCFR-S [rr] vs best           mean +0.0328 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.028 lift +0.056 liftp +0.039 pokec +0.023 pullc +0.032 squar +0.019
+A_B_MetaCFR-S [rr] vs vs:Bbase       mean +0.0124 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.011 lift +0.020 liftp +0.012 pokec +0.013 pullc +0.019 squar -0.001
+A_B_MetaCFR-S [rr] vs vs:Blin_bce    mean +0.0157 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.025 lift +0.022 liftp +0.015 pokec +0.013 pullc +0.020 squar -0.000
+A_B_MetaCFR-S [rr] vs vs:Blin_mse    mean +0.0177 | >=0.03 1/6 | Holm+ 5/6 Holm- 1/6 | can +0.015 lift +0.031 liftp +0.019 pokec +0.016 pullc +0.028 squar -0.003
+A_B_MetaCFR-S [rr] vs vs:Braw_mlp    mean +0.0167 | >=0.03 1/6 | Holm+ 4/6 Holm- 2/6 | can +0.011 lift +0.008 liftp -0.005 pokec -0.007 pullc +0.007 squar +0.086
+A_B_MetaCFR-S [rr] vs vs:Braw_lin    mean +0.0156 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.018 lift +0.024 liftp +0.016 pokec +0.010 pullc +0.026 squar +0.000
+  mean AUROC meta 0.866  oracle-best 0.833  ens_contrast 0.827  nAURC pass 6/6
+C_TO [oi] vs best           mean +0.0350 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.036 lift +0.059 liftp +0.025 pokec +0.024 pullc +0.036 squar +0.030
+  mean AUROC meta 0.872  oracle-best 0.837  ens_contrast 0.829  nAURC pass 6/6
+D_wm_small [rr] vs best           mean +0.0261 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.019 lift +0.045 liftp +0.024 pokec +0.023 pullc +0.032 squar +0.013
+  mean AUROC meta 0.888  oracle-best 0.862  ens_contrast 0.852  nAURC pass 6/6
+D_wm_e3 [rr] vs best           mean +0.0314 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.026 lift +0.058 liftp +0.026 pokec +0.025 pullc +0.034 squar +0.019
+  mean AUROC meta 0.872  oracle-best 0.840  ens_contrast 0.831  nAURC pass 6/6
+D_wm_frac25 [rr] vs best           mean +0.0294 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.028 lift +0.057 liftp +0.040 pokec +0.011 pullc +0.022 squar +0.019
+  mean AUROC meta 0.853  oracle-best 0.823  ens_contrast 0.810  nAURC pass 6/6
+D_wm_steps5k [rr] vs best           mean +0.0282 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.026 lift +0.042 liftp +0.031 pokec +0.024 pullc +0.033 squar +0.014
+  mean AUROC meta 0.868  oracle-best 0.840  ens_contrast 0.835  nAURC pass 6/6
+FINAL3 SCORE DONE 12:14:21

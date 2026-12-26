@@ -1,0 +1,2 @@
+C_TO [oi] vs best           mean +0.0350 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.036 lift +0.059 liftp +0.025 pokec +0.024 pullc +0.036 squar +0.030
+  mean AUROC meta 0.872  oracle-best 0.837  ens_contrast 0.829  nAURC pass 6/6

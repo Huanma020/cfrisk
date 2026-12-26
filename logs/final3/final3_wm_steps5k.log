@@ -1,0 +1,2 @@
+C2           tune/s0  mean margin +0.0233  >=0.03 on 2/6  nAURC 5/6  | can +0.012 lift +0.044 liftp +0.033 pokec +0.017 pullc +0.025 squar +0.008  (78s)
+C3v3         tune/s0  mean margin +0.0228  >=0.03 on 1/6  nAURC 6/6  | can +0.027 lift +0.032 liftp +0.022 pokec +0.024 pullc +0.022 squar +0.009  (74s)
