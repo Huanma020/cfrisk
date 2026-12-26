@@ -500,3 +500,19 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   MetaCFR-S (difference +0.0009/−0.0001; on check MetaCFR-S is significantly lower on 3 tasks, higher on 1).
 - Reading: the gain over standard tabular learners comes from the inputs (per-coordinate features, file context)
   and not from the MLP or the two-member ensemble. The paper must say so.
+
+## A41. Zero-twin-label members on the rebuilt dev data and under cross-simulator shift (tune split)
+- huan 2026-12-26: "你不断修改论文，也可以修改方法，直到达到5分为止" (method changes allowed; judged on dev seeds, then
+  frozen and scored once on seeds 40–49).
+- Temporal proxy dumps for dev seeds 0–9 (scripts/aux/proxy_temp_dev.sh → /var/tmp/cfrisk/dump_proxy_temp{,_v3}).
+- scripts/aux/zl_dev.sh (configs as frozen in PROTOCOL_FINAL2: ZL_v1v3, PXboth, PXtempwide; rank average = ZL):
+  ZL +0.0265 (Can +0.002, Lift +0.060, LiftPeg +0.036, PokeCube +0.025, PullCube +0.024, Square +0.012; Holm+ 5/6).
+  Leave-one-task-out members + ZL: +0.0321 (MetaCFR-S alone +0.0331). Cross-simulator members + ZL: +0.0247
+  (cross-simulator members alone +0.0131, Can −0.028). So without same-simulator sources the twin-labelled members
+  add nothing to ZL; with them they add about +0.007.
+
+## A42. Negative result: proxy-validated stacking (tune split)
+- `stack` in scripts/meta_dev.py: stage 1 = cross-system model (v1v3 + context) on twin-labelled sources; stage 2 =
+  model trained only on the target's temporal proxy events with the stage-1 rank as an extra input.
+  Leave-one-task-out sources: +0.0260 (C3v3 alone +0.0303; significantly worse on 3 tasks). Cross-simulator
+  sources: +0.0233. Both equal ZL within 0.003: the proxy labels do not reward the stage-1 score. Not pursued.

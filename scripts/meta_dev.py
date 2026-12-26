@@ -106,6 +106,8 @@ VARIANTS = {
     # MetaCFR-S members (PROTOCOL_FINAL): C2 on dump_robot, C3v3 on dump_v3
     "C2": dict(proxy="mix", nuis=1, w_proxy=1.0, loss="bce"),
     "C3v3": dict(feats="v1v3", ctx=1),
+    "stack": dict(stack=1),                                                 # A42 proxy-validated transfer
+    "stack_src": dict(stack="src_only"),
 }
 
 
@@ -174,7 +176,22 @@ def main():
                 if NEW: tr = [d for d in R if d["task"] in EVAL_TASKS and d["seed"] in TR_S and not d.get("src") == a.target_dump]
                 if TRT: tr = [d for d in tr if d["task"] in TRT]
                 te = [d for d in (RT or R) if d["task"] == T and d["seed"] in TE_S]
-            px = cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
+            if cfg.get("stack"):                           # A42: proxy-validated transfer (two stages)
+                # stage 1: cross-system model on twin-labelled source tasks; stage 2: trained ONLY on the target's proxy events,
+                # with the stage-1 score (within-set rank) as an extra input, so the target's logs decide how far to trust it.
+                c1 = dict(feats="v1v3", ctx=1); c2 = dict(feats="v1v3", nuis=1, **cfg.get("stage2", {}))
+                PXs = [proxy_view(d, cfg) for d in PX if d["task"] == T and d["seed"] in TE_S]
+                X1 = np.concatenate([featurize(d, c1) for d in tr]); y1 = np.concatenate([d["y"] for d in tr])
+                g1 = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in tr])
+                o1 = fit_predict(c1, X1, y1, g1, [featurize(d, c1) for d in PXs + te], seed=a.seed0)
+                s1 = [unit_rank(o)[:, None] for o in o1]; sp, st = s1[:len(PXs)], s1[len(PXs):]
+                if cfg.get("stack") == "src_only": S = [x[:, 0] for x in st]
+                else:
+                    X2 = np.concatenate([np.concatenate([featurize(d, c2), q], 1) for d, q in zip(PXs, sp)]); y2 = np.concatenate([d["y"] for d in PXs])
+                    g2 = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in PXs])
+                    S = fit_predict(c2, X2, y2, g2, [np.concatenate([featurize(d, c2), q], 1) for d, q in zip(te, st)], seed=a.seed0)
+                Xte = None
+            px = "" if cfg.get("stack") else cfg.get("proxy", "")                      # "" | "only" (in-task proxy only) | "mix" (cross-task twin + in-task proxy)
             if px:
                 PXs = [proxy_view(d, cfg) for d in PX if d["task"] == T and d["seed"] in TE_S]
                 if cfg.get("proxy_iw"):                    # A12 item 2: match proxy events to the query features of T
@@ -185,19 +202,20 @@ def main():
                 tr = tr + PXs * rep
                 if cfg.get("proxy_other"):                 # also proxy events of the training tasks
                     tr = tr + [proxy_view(d, cfg) for d in PX if d["task"] != T and d["seed"] in seeds]
-            Xtr = np.concatenate([featurize(d, cfg) for d in tr]); ytr = np.concatenate([d["y"] for d in tr])
-            if cfg.get("raw"):                             # raw baseline regresses the standardised log error itself
-                ytr = np.log(np.maximum(np.concatenate([d["e_rr"] for d in tr]), 1e-12)); ytr = (ytr - ytr.mean()) / ytr.std()
-            gtr = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in tr])
-            Xte = [featurize(d, cfg) for d in te]
-            if a.export:                                   # A40: identical inputs and supervision for external learners
-                os.makedirs(a.export, exist_ok=True)
-                np.savez(f"{a.export}/{v}_{T}.npz", Xtr=Xtr.astype(np.float32), ytr=ytr.astype(np.float32), gtr=gtr.astype(np.float32),
-                         grp=np.repeat(np.arange(len(tr)), [len(d["y"]) for d in tr]), Xte=np.concatenate(Xte).astype(np.float32),
-                         te_len=np.array([len(x) for x in Xte]), te_name=np.array([f"{d['task']}_s{d['seed']}_{d['family']}" for d in te]))
-                continue
-            P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=a.seed0 + s) for s in range(cfg.get("ens", 1))]
-            S = [np.mean([p[k] for p in P], 0) for k in range(len(te))]
+            if not cfg.get("stack"):
+                Xtr = np.concatenate([featurize(d, cfg) for d in tr]); ytr = np.concatenate([d["y"] for d in tr])
+                if cfg.get("raw"):                             # raw baseline regresses the standardised log error itself
+                    ytr = np.log(np.maximum(np.concatenate([d["e_rr"] for d in tr]), 1e-12)); ytr = (ytr - ytr.mean()) / ytr.std()
+                gtr = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in tr])
+                Xte = [featurize(d, cfg) for d in te]
+                if a.export:                                   # A40: identical inputs and supervision for external learners
+                    os.makedirs(a.export, exist_ok=True)
+                    np.savez(f"{a.export}/{v}_{T}.npz", Xtr=Xtr.astype(np.float32), ytr=ytr.astype(np.float32), gtr=gtr.astype(np.float32),
+                             grp=np.repeat(np.arange(len(tr)), [len(d["y"]) for d in tr]), Xte=np.concatenate(Xte).astype(np.float32),
+                             te_len=np.array([len(x) for x in Xte]), te_name=np.array([f"{d['task']}_s{d['seed']}_{d['family']}" for d in te]))
+                    continue
+                P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=a.seed0 + s) for s in range(cfg.get("ens", 1))]
+                S = [np.mean([p[k] for p in P], 0) for k in range(len(te))]
             if a.save_preds:                               # A12: per-query predictions for decision / stacking / conformal
                 od = f"/var/tmp/cfrisk/preds/{a.save_preds}_{a.split if not a.test_seeds else ('final3' if min(TE_S) >= 40 else 'final2' if min(TE_S) >= 30 else 'final')}"; os.makedirs(od, exist_ok=True)
                 for s_, d in zip(S, te): np.save(f"{od}/{d['task']}_s{d['seed']}_{d['family']}.npy", s_)

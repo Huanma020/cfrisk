@@ -31,3 +31,5 @@ collect liftpeg s44 04:08:01
 collect pullcube s45 04:21:04
 {"exp": "data_collect", "task": "pullcube", "seed": 45, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 45, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
 collect pokecube s45 04:40:12
+{"exp": "data_collect", "task": "pokecube", "seed": 45, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 45, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect liftpeg s45 04:58:00

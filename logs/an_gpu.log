@@ -49,3 +49,6 @@ gpu lift s4 gpu0 04:53:46
 done liftpeg s3 04:55:16
 done lift s4 04:56:54
 gpu can s4 gpu1 04:57:21
+done can s4 05:00:21
+gpu square s4 gpu2 05:01:26
+done square s4 05:05:12

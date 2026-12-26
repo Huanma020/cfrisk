@@ -1,0 +1,9 @@
+stack        tune/s0  mean margin +0.0270  >=0.03 on 1/6  nAURC 3/6  | liftp +0.036 pokec +0.020 pullc +0.026  (37s)
+stack        tune/s0  mean margin +0.0195  >=0.03 on 1/6  nAURC 2/6  | can -0.004 lift +0.053 squar +0.010  (39s)
+stack        tune/s0  mean margin +0.0260  >=0.03 on 2/6  nAURC 6/6  | can +0.003 lift +0.059 liftp +0.036 pokec +0.020 pullc +0.023 squar +0.013  (62s)
+stack_LOTO [rr] vs best           mean +0.0260 | >=0.03 2/6 | Holm+ 5/6 Holm- 0/6 | can +0.003 lift +0.059 liftp +0.036 pokec +0.020 pullc +0.023 squar +0.013
+stack_LOTO [rr] vs vs:C3v3r1      mean -0.0043 | >=0.03 0/6 | Holm+ 1/6 Holm- 3/6 | can -0.022 lift +0.013 liftp -0.002 pokec -0.004 pullc -0.002 squar -0.008
+  mean AUROC meta 0.859  oracle-best 0.833  ens_contrast 0.826  nAURC pass 6/6
+stack_XSIM [rr] vs best           mean +0.0233 | >=0.03 2/6 | Holm+ 5/6 Holm- 0/6 | can -0.004 lift +0.053 liftp +0.036 pokec +0.020 pullc +0.026 squar +0.010
+  mean AUROC meta 0.856  oracle-best 0.833  ens_contrast 0.826  nAURC pass 5/6
+STACK tune stack DONE
