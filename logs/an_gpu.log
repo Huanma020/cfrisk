@@ -39,3 +39,4 @@ done lift s3 04:06:54
 gpu can s3 gpu3 04:07:20
 done can s3 04:10:45
 gpu square s3 gpu0 04:11:25
+done square s3 04:15:00
