@@ -24,3 +24,59 @@ done e3 pokecube s0 18:03:24
 wmvar frac25 lift s0 gpu0 18:03:34
 done e3 liftpeg s0 18:05:00
 wmvar frac25 can s0 gpu1 18:05:04
+done frac25 lift s0 18:05:32
+wmvar frac25 square s0 gpu2 18:05:34
+done frac25 can s0 18:06:56
+wmvar frac25 pullcube s0 gpu3 18:07:04
+done frac25 square s0 18:07:23
+wmvar frac25 pokecube s0 gpu0 18:07:24
+done frac25 pullcube s0 18:09:21
+wmvar frac25 liftpeg s0 gpu1 18:09:25
+done frac25 pokecube s0 18:09:48
+wmvar steps5k lift s0 gpu2 18:09:55
+done steps5k lift s0 18:10:37
+wmvar steps5k can s0 gpu3 18:10:45
+done steps5k can s0 18:11:28
+wmvar steps5k square s0 gpu0 18:11:35
+done frac25 liftpeg s0 18:11:36
+wmvar steps5k pullcube s0 gpu1 18:11:45
+done steps5k square s0 18:12:21
+done steps5k pullcube s0 18:12:25
+wmvar steps5k pokecube s0 gpu2 18:12:25
+wmvar steps5k liftpeg s0 gpu3 18:12:25
+done steps5k liftpeg s0 18:13:08
+done steps5k pokecube s0 18:13:08
+wmvar small lift s1 gpu0 18:13:15
+wmvar small can s1 gpu1 18:13:15
+done small lift s1 18:15:10
+wmvar small square s1 gpu2 18:15:16
+done small can s1 18:15:22
+done small square s1 18:17:07
+wmvar small pullcube s1 gpu3 18:27:16
+done small pullcube s1 18:29:13
+wmvar small pokecube s1 gpu0 18:44:16
+done small pokecube s1 18:46:22
+wmvar small liftpeg s1 gpu1 19:01:16
+wmvar e3 lift s1 gpu2 19:01:16
+done e3 lift s1 19:03:11
+wmvar e3 can s1 gpu3 19:03:16
+done small liftpeg s1 19:03:25
+wmvar e3 square s1 gpu0 19:03:26
+done e3 can s1 19:05:27
+wmvar e3 pullcube s1 gpu1 19:05:37
+done e3 square s1 19:05:45
+wmvar e3 pokecube s1 gpu2 19:05:47
+done e3 pullcube s1 19:07:36
+wmvar e3 liftpeg s1 gpu3 19:07:37
+done e3 pokecube s1 19:07:50
+wmvar frac25 lift s1 gpu0 19:07:57
+done e3 liftpeg s1 19:09:23
+wmvar frac25 can s1 gpu1 19:09:27
+done frac25 lift s1 19:09:45
+wmvar frac25 square s1 gpu2 19:09:47
+done frac25 can s1 19:11:49
+done frac25 square s1 19:11:50
+wmvar frac25 pullcube s1 gpu3 19:11:57
+wmvar frac25 pokecube s1 gpu0 19:11:57
+done frac25 pullcube s1 19:13:50
+wmvar frac25 liftpeg s1 gpu1 19:13:58

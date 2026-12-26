@@ -12,3 +12,15 @@ collect pullcube s1 17:33:32
 collect pokecube s1 17:42:28
 {"exp": "data_collect", "task": "pokecube", "seed": 1, "args": {"task": "pokecube", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
 collect liftpeg s1 17:55:01
+{"exp": "data_collect", "task": "liftpeg", "seed": 1, "args": {"task": "liftpeg", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "/v
+collect pullcube s2 18:08:43
+{"exp": "data_collect", "task": "pullcube", "seed": 2, "args": {"task": "pullcube", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect pokecube s2 18:21:54
+{"exp": "data_collect", "task": "pokecube", "seed": 2, "args": {"task": "pokecube", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect liftpeg s2 18:34:09
+{"exp": "data_collect", "task": "liftpeg", "seed": 2, "args": {"task": "liftpeg", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "/v
+collect pullcube s3 18:44:09
+{"exp": "data_collect", "task": "pullcube", "seed": 3, "args": {"task": "pullcube", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect pokecube s3 18:57:01
+{"exp": "data_collect", "task": "pokecube", "seed": 3, "args": {"task": "pokecube", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect liftpeg s3 19:09:19

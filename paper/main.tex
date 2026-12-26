@@ -52,7 +52,7 @@ Simulation provides the required ground truth. In RoboMimic~\citep{mandlekar2021
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_overview.pdf}
-\caption{Overview (schematic). (1) Residual reuse adds the residual of the logged action, $y_{\mathrm{obs}}-\muh(z,a)$, to the model prediction under the alternative; its error against the twin outcome $Y(\ap)$ can be measured only in simulation. (2) On training tasks the twin outcomes label each query's error, and MetaCFR-S learns to rank errors from factual features ranked within each batch. (3) On a target task with factual logs only, it ranks a batch of queries so that the least risky $\TR$ are kept; one member (C2) also trains on proxy events from the target's own trajectories.}
+\caption{Overview (schematic). (1) Residual reuse adds the residual of the logged action, $y_{\mathrm{obs}}-\muh(z,a)$, to the model prediction under the alternative; its error against the twin outcome $Y(\ap)$ can be measured only in simulation. (2) On training tasks the twin outcomes label each query's error, and MetaCFR-S learns to rank errors from factual features ranked within each batch. (3) On a target task with factual logs only, it ranks a batch of queries so that the least risky $\TR$ are kept; one member (MetaCFR-P) also trains on proxy events from the target's own trajectories.}
 \label{fig:overview}
 \end{figure}
 
@@ -102,14 +102,23 @@ Appendix~\ref{app:proofs} gives the proof; the per-coordinate lower bound is tig
 
 \paragraph{Factual features.} For each query we compute ten features from the world model, the training transitions and the query (Appendix~\ref{app:features}): the standardised action distance $\|\ap-a\|$ (\texttt{act\_dist}); the predicted action effect $\|\muh(z,\ap)-\muh(z,a)\|^2$ (\texttt{contrast\_norm}); the ensemble variance of the predicted effect (\texttt{ens\_contrast}); the ensemble variance at $(z,\ap)$ (\texttt{ens\_pred}, as in MOPO~\citep{yu2020mopo}); the nearest-neighbour distance of $(z,\ap)$ to the training data (\texttt{knn}); a heteroscedastic variance estimate at $(z,\ap)$ (\texttt{sig2\_ap}); the residual of the logged outcome $\|y_{\mathrm{obs}}-\muh(z,a)\|^2$ (\texttt{robs}); the scalar and per-coordinate lower bounds of Proposition~\ref{prop:bounds} evaluated with the variance estimates (\texttt{ilo\_scalar}, \texttt{ilo\_coord}); and the number of active contacts in the logged chunk. A second set (v3) summarises the per-coordinate contributions of \texttt{ens\_contrast}, \texttt{contrast}, \texttt{robs}, \texttt{sig2\_ap} and \texttt{ilo} by their maximum, top-three share and median, which makes the description independent of the state dimension. Features are log-transformed and converted to within-file ranks, where a file is one task, seed and query family. Rank normalisation removes the task-specific scales of errors and features, so a map learned on one task can be applied to another. It also means that the detector scores a batch of queries from the target task jointly: the score of a query depends on the other queries in its batch, and the output is a ranking within the batch rather than a calibrated error estimate.
 
+\paragraph{Why rank within a batch.} Write $x\in\mathbb{R}^p$ for the factual features of a query and $e$ for its error, drawn from the query distribution $P_k$ of system $k$. Let $U_j=F_{k,j}(x_j)$ and $V=F_{k,e}(e)$ be the probability-integral transforms under $P_k$, the population version of within-batch ranks. The top-$q$ event is $\{V>1-q\}$.
+
+\begin{proposition}[Rank invariance]
+\label{prop:rank}
+(i) $(U,V)$, and hence the AUROC of any score $s(U)$ for the top-$q$ event, are unchanged when system $k$ applies a strictly increasing map to any feature or to the error. (ii) If $(x,e)$ has the same copula under every $P_k$, then $(U,V)$ has the same law under every $P_k$, and $s^\star(u)=P(V>1-q\mid U=u)$, estimable from the training systems, maximises the AUROC on the target among all functions of $U$. (iii) Without equal marginals, no fixed function of the raw features $x$ has this property.
+\end{proposition}
+
+Part (i) holds because $F_{k,j}(\phi(x_j))=F_{k,j}^{x}(x_j)$ for strictly increasing $\phi$; (ii) follows from Sklar's theorem~\citep{nelsen2006copulas} and the Neyman--Pearson lemma, since the AUROC of a score is maximised by any increasing function of the likelihood ratio, which here is increasing in $s^\star$; (iii) take two systems whose features differ by a constant factor. The copula assumption is a cross-system regularity, not identification, and it can fail: the file-level context of C3v3 lets the map depend on how hard the task is. On our tasks the medians of the features and of the error differ across tasks by up to X orders of magnitude, whereas the Spearman correlations between each feature and the error have a mean cross-task profile correlation of Y (Appendix~\ref{app:copula}). A detector on standardised raw features reaches a margin of Z.
+
 \paragraph{Cross-system training.} For a target task $T$, the detector is trained on queries of the other evaluation tasks, labelled by their exact twin errors, and applied to $T$ using factual features only. We use two members, each a two-layer MLP with 64 units trained for 3{,}000 steps.
 \begin{itemize}
-\item \textbf{C2} uses the ten base features and a binary cross-entropy loss on whether a query belongs to the top 20\% of errors in its file. Its training set also contains proxy events from $T$ (below).
-\item \textbf{C3v3} uses the base and v3 features plus a file-level context vector, the mean log-feature over the file, which tells the model how hard the task is overall. It regresses the within-file error rank with a squared loss.
+\item \textbf{MetaCFR-P} (proxy) uses the ten base features and a binary cross-entropy loss on whether a query belongs to the top 20\% of errors in its file. Its training set also contains proxy events from $T$ (below).
+\item \textbf{MetaCFR-C} (coordinates and context) uses the base and v3 features plus a file-level context vector, the mean log-feature over the file, which tells the model how hard the task is overall. It regresses the within-file error rank with a squared loss.
 \end{itemize}
 MetaCFR-S averages the within-file ranks of the two members' outputs with equal weights, fixed before any comparison of weights.
 
-\paragraph{Proxy events from the target's own logs.} A diagnostic on development seeds motivated C2. Training on the \emph{same} task's twin labels (seeds 0--2, tested on 3--4) gives a mean margin of $+0.041$ over the best single score, against $+0.019$ for cross-task training, so the features suffice and transfer across tasks is the bottleneck. The target's twin outcomes are unavailable, but its logged trajectories are not. For an anchor transition $i$ we choose a partner $j$ from another demonstration among the 32 nearest logged states, treat $\ap=a_j$ as the alternative action and use $\|y_j-\TR\|^2$ as a noisy error label, where $y_j$ is the partner's logged outcome expressed as an increment. The label is dominated by the mismatch between the two states (Spearman correlation 0.74 with state distance on Can), so the state distance enters C2 as a nuisance input, set to its true value on proxy events and to zero on twin-labelled queries and at prediction. A second construction, used only in the zero-label variant of Section~\ref{sec:zerolabel}, takes temporal partners $j=i+k$, $k\in\{1,\dots,8\}$, from the same trajectory.
+\paragraph{Proxy events from the target's own logs.} A diagnostic on development seeds motivated MetaCFR-P. Training on the \emph{same} task's twin labels (seeds 0--2, tested on 3--4) gives a mean margin of $+0.041$ over the best single score, against $+0.019$ for cross-task training, so the features suffice and transfer across tasks is the bottleneck. The target's twin outcomes are unavailable, but its logged trajectories are not. For an anchor transition $i$ we choose a partner $j$ from another demonstration among the 32 nearest logged states, treat $\ap=a_j$ as the alternative action and use $\|y_j-\TR\|^2$ as a noisy error label, where $y_j$ is the partner's logged outcome expressed as an increment. The label is dominated by the mismatch between the two states (Spearman correlation 0.74 with state distance on Can), so the state distance enters MetaCFR-P as a nuisance input, set to its true value on proxy events and to zero on twin-labelled queries and at prediction. A second construction, used only in the zero-label variant of Section~\ref{sec:zerolabel}, takes temporal partners $j=i+k$, $k\in\{1,\dots,8\}$, from the same trajectory.
 
 \section{Experimental setup}
 \label{sec:setup}
@@ -141,7 +150,7 @@ LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
 
 \paragraph{Baselines and metrics.} The baselines are the nine factual features other than the contact count, each used as a score, and \texttt{rankavg}, the average within-file rank of \texttt{ens\_contrast}, \texttt{contrast\_norm} and \texttt{ilo\_coord}; we call these ten the single scores. The primary metric is AUROC for detecting the top 20\% of $\err$ within a file, averaged over seeds and families. The \emph{margin} on a task is MetaCFR-S minus the best of the ten scores on that task, where the best is chosen \emph{after} seeing the held-out results; this oracle choice favours the baselines. We also report nAURC, the area under the selective risk curve normalised so that 0 is a perfect ranking and 1 a random one~\citep{geifman2019bias}, and two fair baselines: \texttt{ens\_contrast}, the strongest score on average, and the single score with the best mean AUROC on the training tasks.
 
-\paragraph{Protocol.} Development used seeds 0--9, split into a tuning set (0--4) and a check set (5--9), with leave-one-task-out evaluation throughout. An earlier pre-registered gate on seeds 0--9 failed: the first cross-task detector reached a margin of 0.03 on only one of six tasks. The method was then improved on the tuning seeds, and the final candidate was run once on the check seeds; Section~\ref{sec:ablations} reports this history. Over the project, 61 member configurations and 31 rank-average combinations were evaluated on the tuning seeds and 10 runs on the check seeds, including variants developed after the freeze; the single scores have no parameters to tune. Before the held-out seeds 20--29 were generated, the method, its training data and the criteria were frozen at a version-control tag, and a guard refused to process these seeds with any other code. The primary criterion was a margin of at least 0.03 on at least four of six tasks together with a lower nAURC than every single score on at least four tasks. The secondary criterion was a paired $t$-test over the ten held-out seeds with Holm correction~\citep{holm1979simple} across tasks. For a held-out task, the members are trained on seeds 0--9 of the other five tasks, and C2 additionally on the target's proxy events from seeds 20--29; no twin outcome of seeds 20--29 enters training.
+\paragraph{Protocol.} Development used seeds 0--9, split into a tuning set (0--4) and a check set (5--9), with leave-one-task-out evaluation throughout. An earlier pre-registered gate on seeds 0--9 failed: the first cross-task detector reached a margin of 0.03 on only one of six tasks. The method was then improved on the tuning seeds, and the final candidate was run once on the check seeds; Section~\ref{sec:ablations} reports this history. Over the project, 61 member configurations and 31 rank-average combinations were evaluated on the tuning seeds and 10 runs on the check seeds, including variants developed after the freeze; the single scores have no parameters to tune. Before the held-out seeds 20--29 were generated, the method, its training data and the criteria were frozen at a version-control tag, and a guard refused to process these seeds with any other code. The primary criterion was a margin of at least 0.03 on at least four of six tasks together with a lower nAURC than every single score on at least four tasks. The secondary criterion was a paired $t$-test over the ten held-out seeds with Holm correction~\citep{holm1979simple} across tasks. For a held-out task, the members are trained on seeds 0--9 of the other five tasks, and MetaCFR-P additionally on the target's proxy events from seeds 20--29; no twin outcome of seeds 20--29 enters training.
 
 \section{Results}
 \label{sec:results}
@@ -159,7 +168,7 @@ LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
 
 
 
-The two members are weaker alone: C2 has a mean margin of $+0.028$ (two tasks above 0.03) and C3v3 $+0.030$ (three tasks). Their errors are partly complementary, which is consistent with their different inputs: C2 sees the target's proxy events, and C3v3 sees per-coordinate structure and task-level context.
+The two members are weaker alone: MetaCFR-P has a mean margin of $+0.028$ (two tasks above 0.03) and MetaCFR-C $+0.030$ (three tasks). Their errors are partly complementary, which is consistent with their different inputs: MetaCFR-P sees the target's proxy events, and MetaCFR-C sees per-coordinate structure and task-level context.
 
 \paragraph{Which single scores carry the signal.} Among the nine single features, ensemble disagreement about the action effect is the strongest on every task except Can, where the predicted effect size is higher, and PullCube, where the logged residual is higher by 0.001 (Appendix~\ref{app:full}). This agrees with Proposition~\ref{prop:decomp}: \texttt{ens\_contrast} targets the contrast term. The factual lower bounds on the interaction are weak detectors (mean AUROC 0.641 and 0.705), which is expected because they bound the interaction from below and do not track its size. The residual of the logged outcome is informative on the ManiSkill tasks (0.874 on PullCube) and weak on RoboMimic (0.686 on Can), so the best single score differs across tasks; a learned combination avoids choosing it per task.
 
@@ -175,36 +184,15 @@ The two members are weaker alone: C2 has a mean margin of $+0.028$ (two tasks ab
 \subsection{Development history and ablations}
 \label{sec:ablations}
 
-Table~\ref{tab:dev} traces the method on development seeds. The base cross-task detector, an MLP on the ten base features, gained $+0.019$ on the tuning seeds and failed the pre-registered gate on seeds 0--9. Proxy events (C2) and the per-coordinate features with context (C3v3) each improved it, and their rank average gained $+0.033$ on the tuning seeds and $+0.034$ on the check seeds, where it met both thresholds. The check seeds had been used for two earlier comparisons, which is why the claim rests on the held-out seeds alone. Five additional training-only tasks (Tool Hang, PickCube, PushCube, StackCube, RollBall) did not help on the check seeds ($+0.027$ with them vs.\ $+0.028$ without). Variants developed after the freeze raise the tuning-seed margin from $+0.033$ to at most $+0.037$, with each added component contributing 0.001--0.002, close to the seed-to-seed variation of about $\pm0.001$ in the mean margin. They are not evaluated on held-out data.
+Table~\ref{tab:dev} in Appendix~\ref{app:dev} traces the method on development seeds. The base cross-task detector, an MLP on the ten base features, gained $+0.019$ on the tuning seeds and failed the pre-registered gate on seeds 0--9. Proxy events (MetaCFR-P) and the per-coordinate features with context (MetaCFR-C) each improved it, and their rank average gained $+0.033$ on the tuning seeds and $+0.034$ on the check seeds, where it met both thresholds. The check seeds had been used for two earlier comparisons, which is why the claim rests on the held-out seeds alone. Five additional training-only tasks (Tool Hang, PickCube, PushCube, StackCube, RollBall) did not help on the check seeds ($+0.027$ with them vs.\ $+0.028$ without). Variants developed after the freeze raise the tuning-seed margin from $+0.033$ to at most $+0.037$, with each added component contributing 0.001--0.002, close to the seed-to-seed variation of about $\pm0.001$ in the mean margin. They are not evaluated on held-out data.
 
-\begin{table}[t]
-\caption{Mean margin over the oracle-selected single score on development seeds, leave-one-task-out. Tuning seeds 0--4 were used for selection; check seeds 5--9 were run once per listed candidate. ``Post-freeze'' variants were developed after the held-out protocol was fixed.}
-\label{tab:dev}
-\centering
-\small
-\begin{tabular}{lccl}
-\toprule
-Variant & Tuning (0--4) & Check (5--9) & Note \\
-\midrule
-Base cross-task MLP (v1 features) & $+0.019$ & $+0.022$ & failed gate on seeds 0--9 \\
-C2: + target proxy events, BCE & $+0.025$ & $+0.028$ & \\
-C3v3: + v3 features and context & $+0.030$ & $+0.030$ & \\
-\textbf{MetaCFR-S = C2 + C3v3} & $\mathbf{+0.033}$ & $\mathbf{+0.034}$ & frozen for held-out seeds \\
-C2 + five extra training tasks & $+0.026$ & $+0.027$ & \\
-\midrule
-Post-freeze: + wide C3v3 member & $+0.035$ & -- & \\
-Post-freeze: auxiliary-ensemble features & $+0.037$ & -- & \\
-Post-freeze: nested stacking weights & $+0.035$ & -- & equal weights $+0.035$ \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \subsection{A detector without any twin outcome}
 \label{sec:zerolabel}
 
 MetaCFR-S needs twin outcomes on the training systems. A deployment may have no simulator at all, so we also train detectors only on proxy events of the target task, with no twin outcome from any task. Proxy quality limits this variant. We measure it by the Spearman correlation between single-score AUROCs computed on proxy labels and on twin labels. Neighbour proxies are poor on Can (0.10) and Square (0.55), while temporal proxies reach 0.83 and 0.88 there and remain weak on PokeCube (0.35).
 
-On the tuning seeds, a proxy-only detector with neighbour partners gains only $+0.003$. With temporal partners it gains $+0.023$, and adding the v3 features raises this to $+0.025$; the equal-weight rank average of three such detectors gains $+0.026$, against $+0.033$ for MetaCFR-S on the same seeds. File-level context hurts here ($+0.012$), because proxy files differ from real queries. Can is the weak task (margin at most $+0.007$): there every member trained on proxy events, C2 included, stays near the best single score (AUROC 0.849--0.867 vs.\ 0.859), and only the twin-label member C3v3 clears it (0.885). On the second held-out set its pre-registered criterion (positive mean margin, Holm-significant gain on at least three tasks, no significant loss) is met: the margin is significant on all six tasks ($p\le0.004$), from $+0.012$ (Square) to $+0.054$ (Lift), with mean $+0.028$ against $+0.034$ for MetaCFR-S on the same seeds. It reaches 0.03 on only one task, and on Can it is $+0.017$.
+On the tuning seeds, a proxy-only detector with neighbour partners gains only $+0.003$. With temporal partners it gains $+0.023$, and adding the v3 features raises this to $+0.025$; the equal-weight rank average of three such detectors gains $+0.026$, against $+0.033$ for MetaCFR-S on the same seeds. File-level context hurts here ($+0.012$), because proxy files differ from real queries. Can is the weak task (margin at most $+0.007$): there every member trained on proxy events, MetaCFR-P included, stays near the best single score (AUROC 0.849--0.867 vs.\ 0.859), and only the twin-label member MetaCFR-C clears it (0.885). On the second held-out set its pre-registered criterion (positive mean margin, Holm-significant gain on at least three tasks, no significant loss) is met: the margin is significant on all six tasks ($p\le0.004$), from $+0.012$ (Square) to $+0.054$ (Lift), with mean $+0.028$ against $+0.034$ for MetaCFR-S on the same seeds. It reaches 0.03 on only one task, and on Can it is $+0.017$.
 
 \section{Downstream use}
 \label{sec:downstream}
@@ -228,7 +216,7 @@ We test whether better error ranking translates into better decisions, using a p
 
 \paragraph{Model uncertainty and when to trust a model.} Model-based reinforcement learning uses ensemble disagreement to penalise or truncate model rollouts~\citep{chua2018pets,janner2019mbpo,yu2020mopo,kidambi2020morel}, building on deep ensembles~\citep{lakshminarayanan2017ensembles}. These methods estimate the uncertainty of the \emph{factual} prediction $\muh(z,\ap)$. The error of residual reuse also depends on the coupling of potential outcomes, which no factual uncertainty measures, and ensemble scores are our strongest baselines.
 
-\paragraph{Failure prediction and selective prediction.} Learning to predict a model's own errors has been studied for classifiers, from confidence baselines~\citep{hendrycks2017baseline} to learned confidence networks~\citep{corbiere2019confidnet}, and selective prediction evaluates the risk--coverage trade-off~\citep{geifman2017selective,geifman2019bias}. We transfer an error predictor across physical systems instead of training it on held-out data of the same system, because twin outcomes do not exist on the target system.
+\paragraph{Failure prediction and selective prediction.} Learning to predict a model's own errors has been studied for classifiers, from confidence baselines~\citep{hendrycks2017baseline} to learned confidence networks~\citep{corbiere2019confidnet}, and selective prediction evaluates the risk--coverage trade-off~\citep{geifman2017selective,geifman2019bias}. Predicting a model's accuracy on an unlabelled target domain~\citep{deng2021labels,garg2022leveraging} is the closest analogue; we predict per-query errors of a counterfactual estimator and transfer the predictor across physical systems, because twin outcomes do not exist on the target system.
 
 \paragraph{Conformal counterfactual inference.} Conformal methods give distribution-free intervals for counterfactual outcomes under exchangeability or covariate shift~\citep{lei2021conformal,tibshirani2019covariate,angelopoulos2021gentle}. Their guarantees concern the marginal law of $Y(\ap)$ and require calibration data from the target distribution. Tasks are not exchangeable, and a cross-task split-conformal bound normalised by factual quantities under-covered on two of our tasks (Appendix~\ref{app:negative}).
 
@@ -380,6 +368,31 @@ flip & 0.799 / 0.774 & 0.795 / 0.757 & 0.801 / 0.834 & 0.800 / 0.742 & 0.845 / 0
 \end{tabular}
 \end{table}
 
+\section{Development history}
+\label{app:dev}
+
+\begin{table}[h]
+\caption{Mean margin over the oracle-selected single score on development seeds, leave-one-task-out. Tuning seeds 0--4 were used for selection; check seeds 5--9 were run once per listed candidate. ``Post-freeze'' variants were developed after the held-out protocol was fixed.}
+\label{tab:dev}
+\centering
+\small
+\begin{tabular}{lccl}
+\toprule
+Variant & Tuning (0--4) & Check (5--9) & Note \\
+\midrule
+Base cross-task MLP (v1 features) & $+0.019$ & $+0.022$ & failed gate on seeds 0--9 \\
+MetaCFR-P: + target proxy events, BCE & $+0.025$ & $+0.028$ & \\
+MetaCFR-C: + v3 features and context & $+0.030$ & $+0.030$ & \\
+\textbf{MetaCFR-S = MetaCFR-P + MetaCFR-C} & $\mathbf{+0.033}$ & $\mathbf{+0.034}$ & frozen for held-out seeds \\
+MetaCFR-P + five extra training tasks & $+0.026$ & $+0.027$ & \\
+\midrule
+Post-freeze: + wide MetaCFR-C member & $+0.035$ & -- & \\
+Post-freeze: auxiliary-ensemble features & $+0.037$ & -- & \\
+Post-freeze: nested stacking weights & $+0.035$ & -- & equal weights $+0.035$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Directions that did not help}
 \label{app:negative}
 
@@ -387,10 +400,10 @@ All on development seeds.
 \begin{itemize}
 \item \emph{Learned switching.} A classifier trained across tasks to choose, per query, between residual reuse and the model prediction reduced the mean error by at most about 1\%, whereas an oracle switch would reduce it by 23\%.
 \item \emph{Conformal bounds.} Split-conformal upper bounds calibrated on the other tasks at $\alpha=0.1$: normalising by factual quantities gave bounds 1.2--4.1 times the mean error with coverage 0.83--0.97; absolute and Mondrian bounds were 18--66 times the mean error and still under-covered on Can and Lift.
-\item \emph{Proxy events inside C2.} Temporal proxies or both proxy types in C2 gave $+0.024$ and $+0.025$, against $+0.025$ for C2.
-\item \emph{v3 features in C2.} $+0.024$ alone; its combination with C3v3 was below MetaCFR-S.
+\item \emph{Proxy events inside MetaCFR-P.} Temporal proxies or both proxy types in MetaCFR-P gave $+0.024$ and $+0.025$, against $+0.025$ for MetaCFR-P.
+\item \emph{v3 features in MetaCFR-P.} $+0.024$ alone; its combination with MetaCFR-C was below MetaCFR-S.
 \item \emph{Learned combination weights.} Simplex weights chosen by inner leave-one-task-out gave $+0.0347$ vs.\ $+0.0348$ for equal weights.
-\item \emph{Importance weighting of proxy events.} Reweighting proxy events towards the query distribution changed C2 from $+0.0254$ to $+0.0260$.
+\item \emph{Importance weighting of proxy events.} Reweighting proxy events towards the query distribution changed MetaCFR-P from $+0.0254$ to $+0.0260$.
 \end{itemize}
 
 \newpage

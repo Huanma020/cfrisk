@@ -98,10 +98,11 @@ VARIANTS = {
     "ctx": dict(ctx=1),
     "wide_drop": dict(width=256, depth=3, steps=10000, cosine=1, drop=0.1, wd=1e-3),
     # A31 learned baselines (cross-task, same ten features, no target data)
-    "lin_bce": dict(depth=0, loss="bce"),                              # logistic regression on within-file ranks
-    "lin_mse": dict(depth=0),                                          # linear rank regression
-    "raw_mlp": dict(raw=1),                                            # MLP on standardised log features, log-error target
-    "raw_lin": dict(raw=1, depth=0),
+    # linear models get lr 1e-2 and 10k cosine steps so that they converge (3k steps at 1e-3 do not)
+    "lin_bce": dict(depth=0, loss="bce", lr=1e-2, steps=10000, cosine=1),   # logistic regression on within-file ranks
+    "lin_mse": dict(depth=0, lr=1e-2, steps=10000, cosine=1),               # linear rank regression
+    "raw_mlp": dict(raw=1),                                                 # MLP on standardised log features, log-error target
+    "raw_lin": dict(raw=1, depth=0, lr=1e-2, steps=10000, cosine=1),
     # MetaCFR-S members (PROTOCOL_FINAL): C2 on dump_robot, C3v3 on dump_v3
     "C2": dict(proxy="mix", nuis=1, w_proxy=1.0, loss="bce"),
     "C3v3": dict(feats="v1v3", ctx=1),
