@@ -47,7 +47,7 @@ where $z$ is the observation, $a$ the logged action, $y_{\mathrm{obs}}$ the logg
 
 This paper studies a weaker requirement that matters in deployment: \emph{ranking} counterfactual queries by their error, so that the least trustworthy ones can be discarded, deferred to the model prediction $\muh(z,\ap)$, or sent to a more expensive procedure. Non-identifiability within one system does not rule out ranking. Across physical systems, factual quantities such as the size of the action change, disagreement among ensemble members about the action effect, and the residual of the logged outcome may co-vary with the error in a regular way. We test this hypothesis with a detector trained on systems where exact counterfactual outcomes are available and evaluated on a system it has never seen, which mirrors deployment, where twin outcomes exist in simulation but not on the target system.
 
-Simulation provides the required ground truth. In RoboMimic~\citep{mandlekar2021robomimic} and ManiSkill3~\citep{tao2024maniskill3}, the full simulator state determines the next state, so restoring the logged state and executing the alternative action yields the exact twin outcome $Y(\ap)$ for the same hidden disturbance. On six manipulation tasks the event-level error of residual reuse is concentrated: the 20\% of queries with the largest error carry 65--81\% of the total error on average, depending on the task, so a good ranking can remove most of it.
+Simulation provides the required ground truth. In RoboMimic~\citep{mandlekar2021robomimic} and ManiSkill3~\citep{tao2024maniskill3}, the full simulator state determines the next state, so restoring the logged state and executing the alternative action yields the exact twin outcome $Y(\ap)$ for the same hidden disturbance. On six manipulation tasks the event-level error of residual reuse is concentrated: the 20\% of queries with the largest error carry 65--80\% of the total error on average, depending on the task, so a good ranking can remove most of it.
 
 \begin{figure}[t]
 \centering
@@ -171,11 +171,11 @@ LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_concentration.pdf}
-\caption{Held-out seeds 20--29. (a) Share of the total residual-reuse error carried by the largest errors, per file and averaged over the files of each task; line: mean over tasks, band: their range. (b) Selective risk: mean error of the queries a score keeps, relative to the mean over all queries, as a function of the fraction kept, averaged over all 240 files.}
+\caption{Third held-out set (seeds 40--49). (a) Share of the total residual-reuse error carried by the largest errors, per file and averaged over the files of each task (thin lines) and over tasks (thick line). (b) Selective risk: mean error of the queries a score keeps, relative to the mean over all queries, as a function of the fraction kept, averaged over all 240 files; the shaded band is the gap between MetaCFR-S and an oracle that ranks by the true error.}
 \label{fig:concentration}
 \end{figure}
 
-\paragraph{What the ranking buys.} Within a file, the 20\% largest errors carry 65\% (Can) to 81\% (Lift) of the total error (Figure~\ref{fig:concentration}a). Keeping the half of the queries that MetaCFR-S rates least risky leaves a mean error of 0.32 times the overall mean, against 0.36 for ensemble contrast, 0.67 for the action distance and 0.18 for an oracle that knows the true errors (Figure~\ref{fig:concentration}b). It also holds per family of alternative actions: against the best single score chosen per task and family, MetaCFR-S is higher in 23 of 24 cases (Appendix~\ref{app:family}).
+\paragraph{What the ranking buys.} Within a file, the 20\% largest errors carry 65\% (Can) to 80\% (PullCube) of the total error (Figure~\ref{fig:concentration}a; seeds 40--49). Keeping the half of the queries that MetaCFR-S rates least risky leaves a mean error of 0.33 times the overall mean, against 0.36 for ensemble contrast, 0.67 for the action distance and 0.19 for an oracle that knows the true errors (Figure~\ref{fig:concentration}b). It also holds per family of alternative actions: against the best single score chosen per task and family, MetaCFR-S is higher in 23 of 24 cases (Appendix~\ref{app:family}).
 
 \subsection{Learned baselines, another estimator and other world models}
 \label{sec:general}
