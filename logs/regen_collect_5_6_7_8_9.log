@@ -5,3 +5,5 @@ collect pokecube s5 21:35:17
 collect liftpeg s5 21:49:16
 {"exp": "data_collect", "task": "liftpeg", "seed": 5, "args": {"task": "liftpeg", "seed": 5, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "/v
 collect pullcube s6 22:00:28
+{"exp": "data_collect", "task": "pullcube", "seed": 6, "args": {"task": "pullcube", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.jsonl"}, "path": "
+collect pokecube s6 22:10:15

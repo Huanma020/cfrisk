@@ -17,7 +17,12 @@ rank average of C2 and C3v3 (`C2`: proxy=mix, nuis, BCE, plus the target's own n
 - **D.** Target world-model variants `small`, `e3`, `frac25`, `steps5k` (models/world_model.py `WM_VARIANTS`):
   the target task's world model, features, errors, single scores and proxy events use the variant; the detector is
   the unchanged MetaCFR-S trained on default-model dev dumps.
-Pipeline: scripts/final3_pipeline.sh then scripts/final3_score.sh (results/final3_compare.jsonl, logs/final3_*).
+- **E. New target tasks (A36).** Tool Hang (RoboMimic), PickCube, PushCube, StackCube, RollBall (ManiSkill), seeds
+  40–44, never used as evaluation targets in development (they were training-only tasks in M9 on seeds 0–9 and are
+  not used for training here). MetaCFR-S members train on dev seeds 0–9 of all six evaluation tasks; C2 adds the new
+  task's own neighbour proxy events. Baseline `base` trained the same way is reported.
+Pipeline: scripts/final3_pipeline.sh then scripts/final3_score.sh (A–D); scripts/final3_newtask_pipeline.sh then
+scripts/final3_score_E.sh (E). Results: results/final3_compare.jsonl, logs/final3_*.
 
 ## Criteria (thresholds fixed now; all reported whatever the outcome)
 Per task: AUROC for the top-20% error per seed (mean over the four families), paired t over the ten seeds, Holm over
@@ -31,3 +36,5 @@ six tasks at 0.05. "Oracle-best" = best of the ten PROTOCOL_G3 single scores per
 - **D (world-model robustness):** for each variant, margin over the oracle-best single score computed with that
   variant: mean >= 0.02 AND Holm-significant positive on >= 4/6 AND no significant negative. D passes if >= 3 of the
   4 variants pass; every variant is reported.
+- **E (new target tasks):** margin over the oracle-best single score: mean >= 0.02 AND Holm-significant positive on
+  >= 3/5 AND no significant negative (paired t over five seeds, Holm over five tasks).

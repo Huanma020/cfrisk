@@ -13,8 +13,9 @@ from provenance import git_info
 ap = argparse.ArgumentParser(); ap.add_argument("--preds", nargs="+", required=True); ap.add_argument("--vs", nargs="*", default=[])
 ap.add_argument("--tag", required=True, help="prediction dir suffix, e.g. tune, check, final3"); ap.add_argument("--seeds", required=True)
 ap.add_argument("--dump", default="/var/tmp/cfrisk/dump_robot"); ap.add_argument("--target", default="rr", choices=["rr", "oi"])
-ap.add_argument("--out", required=True); ap.add_argument("--name", default=""); a = ap.parse_args()
-SEEDS = [int(x) for x in a.seeds.split(",")]; EVAL = ["can", "lift", "liftpeg", "pokecube", "pullcube", "square"]; rng = np.random.default_rng(0)
+ap.add_argument("--out", required=True); ap.add_argument("--name", default="")
+ap.add_argument("--tasks", default="can,lift,liftpeg,pokecube,pullcube,square"); a = ap.parse_args()
+SEEDS = [int(x) for x in a.seeds.split(",")]; EVAL = a.tasks.split(","); rng = np.random.default_rng(0)
 R = [d for d in load(a.dump) if d["task"] in EVAL and d["seed"] in SEEDS]
 for d in R: d["e"] = d["e_oi"] if a.target == "oi" else d["e_rr"]
 P = lambda p, d: np.load(f"/var/tmp/cfrisk/preds/{p}_{a.tag}/{d['task']}_s{d['seed']}_{d['family']}.npy")
@@ -42,7 +43,7 @@ for T in EVAL:
         o[f"n_seeds_pos_{ref}"] = int(sum(x > 0 for x in dif))
     o["naurc_pass"] = N["meta"] < min(N[k] for k in G3_LIST); out[T] = o
 for ref in ["best"] + VS:
-    adj = holm(np.array([out[T][f"p_{ref}"] for T in out]))
+    adj = holm(np.array([out[T][f"p_{ref}"] for T in out]))   # Holm over the tasks present
     for T, q in zip(out, adj): out[T][f"p_holm_{ref}"] = float(q)
 summ = {}
 for ref in ["best"] + VS:
@@ -50,8 +51,8 @@ for ref in ["best"] + VS:
     summ[ref] = dict(mean_margin=float(np.mean(m)), n_ge_003=int(sum(x >= 0.03 for x in m)), n_ge_002=int(sum(x >= 0.02 for x in m)),
                      n_sig_pos=int(sum(o[f"p_holm_{ref}"] < 0.05 and o[f"margin_{ref}"] > 0 for o in out.values())),
                      n_sig_neg=int(sum(o[f"p_holm_{ref}"] < 0.05 and o[f"margin_{ref}"] < 0 for o in out.values())))
-    print(f"{a.name or '+'.join(a.preds)} [{a.target}] vs {ref:14s} mean {summ[ref]['mean_margin']:+.4f} | >=0.03 {summ[ref]['n_ge_003']}/6 | "
-          f"Holm+ {summ[ref]['n_sig_pos']}/6 Holm- {summ[ref]['n_sig_neg']}/6 | " + " ".join(f"{T[:5]} {o[f'margin_{ref}']:+.3f}" for T, o in out.items()))
+    print(f"{a.name or '+'.join(a.preds)} [{a.target}] vs {ref:14s} mean {summ[ref]['mean_margin']:+.4f} | >=0.03 {summ[ref]['n_ge_003']}/{len(out)} | "
+          f"Holm+ {summ[ref]['n_sig_pos']}/{len(out)} Holm- {summ[ref]['n_sig_neg']}/{len(out)} | " + " ".join(f"{T[:5]} {o[f'margin_{ref}']:+.3f}" for T, o in out.items()))
 print(f"  mean AUROC meta {np.mean([o['auroc']['meta'] for o in out.values()]):.3f}  oracle-best {np.mean([o['auroc'][o['best']] for o in out.values()]):.3f}"
       f"  ens_contrast {np.mean([o['auroc']['ens_contrast'] for o in out.values()]):.3f}  nAURC pass {sum(o['naurc_pass'] for o in out.values())}/6")
 open(os.path.join(ROOT, a.out), "a").write(json.dumps(dict(exp="compare", name=a.name, preds=a.preds, vs=a.vs, tag=a.tag, seeds=SEEDS, dump=a.dump,
