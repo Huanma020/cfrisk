@@ -8,3 +8,9 @@ gpu pullcube s5 gpu3 21:54:02
 done pullcube s5 21:57:35
 gpu pokecube s5 gpu0 22:11:08
 done pokecube s5 22:14:29
+gpu liftpeg s5 gpu1 22:28:43
+done liftpeg s5 22:31:08
+gpu lift s6 gpu2 22:31:49
+done lift s6 22:34:08
+gpu can s6 gpu3 22:35:54
+done can s6 22:39:03

@@ -8,3 +8,17 @@ wmvar small pullcube s5 gpu3 21:54:12
 done small pullcube s5 21:57:16
 wmvar small pokecube s5 gpu0 22:11:12
 done small pokecube s5 22:14:01
+wmvar small liftpeg s5 gpu1 22:28:12
+wmvar e3 lift s5 gpu2 22:28:12
+done small liftpeg s5 22:31:31
+done e3 lift s5 22:31:32
+wmvar e3 can s5 gpu3 22:31:33
+wmvar e3 square s5 gpu0 22:31:34
+done e3 square s5 22:34:35
+wmvar e3 pullcube s5 gpu1 22:34:45
+done e3 can s5 22:35:03
+wmvar e3 pokecube s5 gpu2 22:35:05
+done e3 pullcube s5 22:37:01
+wmvar e3 liftpeg s5 gpu3 22:37:05
+done e3 pokecube s5 22:37:24
+wmvar frac25 lift s5 gpu0 22:37:25
