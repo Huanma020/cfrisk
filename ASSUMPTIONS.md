@@ -523,3 +523,12 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   rehearsal dirs deleted): F +0.017, G +0.027, trees +0.023–0.025, trees on our arrays +0.034; the new-task path was
   rehearsed with Can as a stand-in target (+0.017).
 - No seeds 40–49 score existed when the addendum was tagged.
+
+## A44. Why proxy events work — diagnostic on dev seeds 0–9 (scripts/proxy_mechanism.py, results/proxy_mechanism.jsonl)
+- For each task: AUROC of the nine single scores for the top 20% of the twin error vs of the proxy label (temporal /
+  neighbour; raw and within state-distance quintiles). Spearman across scores between twin and stratified temporal
+  proxy: Lift 0.87, Square 0.68, PullCube 0.90, PokeCube 0.83, LiftPeg 0.77, Can 0.02. Can is also where the
+  zero-label members gain least (+0.002 tune, +0.016 check). The proxy label correlates with the state distance at
+  0.62–0.83 (highest on Can and PokeCube), which is why the distance is given as a nuisance input.
+- Check split (logs/xsim_zl_check.log): cross-simulator MetaCFR-S +0.0139 (Can −0.003, Square −0.007, none
+  significant); ZL +0.0283 (Holm+ 6/6); leave-one-task-out members + ZL +0.0331.
