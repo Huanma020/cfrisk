@@ -1,0 +1,6 @@
+D_wm_e3 [rr] vs best           mean +nan | >=0.03 0/0 | Holm+ 0/0 Holm- 0/0 | 
+  mean AUROC meta nan  oracle-best nan  ens_contrast nan  nAURC pass 0/6
+D_wm_frac25 [rr] vs best           mean +nan | >=0.03 0/0 | Holm+ 0/0 Holm- 0/0 | 
+  mean AUROC meta nan  oracle-best nan  ens_contrast nan  nAURC pass 0/6
+D_wm_steps5k [rr] vs best           mean +nan | >=0.03 0/0 | Holm+ 0/0 Holm- 0/0 | 
+  mean AUROC meta nan  oracle-best nan  ens_contrast nan  nAURC pass 0/6

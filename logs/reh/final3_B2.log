@@ -1,0 +1,2 @@
+raw_mlp      tune/s0  mean margin +0.0162  >=0.03 on 2/6  nAURC 5/6  | can +0.020 lift +0.053 liftp +0.040 pokec +0.025 pullc +0.027 squar -0.067  (41s)
+raw_lin      tune/s0  mean margin +0.0171  >=0.03 on 1/6  nAURC 6/6  | can +0.015 lift +0.031 liftp +0.022 pokec +0.009 pullc +0.007 squar +0.018  (46s)

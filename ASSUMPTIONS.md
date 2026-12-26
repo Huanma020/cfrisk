@@ -455,3 +455,14 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   condition "no significant negative" would be decided by a −0.002 difference on Square. B is restated as mean
   margin over `base` >= 0.005 AND Holm-significant positive on >= 4/6; significant negatives are reported per task
   and do not enter the criterion.
+- World-model variants on the check split (target only, detector unchanged): small +0.0277, e3 +0.0332, frac25
+  +0.0279, steps5k +0.0294; each Holm+ 6/6, no negative, nAURC 6/6. All four would meet criterion D (mean >= 0.02).
+
+## A38. Dev rehearsal of the held-out-3 scripts before the tag (2026-12-26)
+- scripts/final3_pipeline.sh (SEEDS=9, default and `small` world model) and scripts/final3_score.sh (TR=0..8, TE=9)
+  were run once on dev seed 9 to test the mechanics. The rehearsal dumps equal the dev dumps bit for bit
+  (max abs difference 0 in X and e_rr); MetaCFR-S +0.034, vs base +0.014, T_O +0.036, `small` +0.027 on that one
+  seed. Outputs are kept apart: results/reh_final3_*.jsonl, results/reh_compare.jsonl, logs/reh/. The rehearsal
+  directories under /var/tmp/cfrisk (dump_final3*, preds/*_final) were deleted afterwards.
+- For this, final3_pipeline.sh got the WMV override and final3_score.sh the TR/TE overrides; defaults unchanged.
+- No world model, feature or score of seeds 40–49 existed at this point (data collection only).

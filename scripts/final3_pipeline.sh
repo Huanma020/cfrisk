@@ -3,7 +3,7 @@
 # default world model and the four world-model variants. Requires CFRISK_HELDOUT3=1 and code at tag final-protocol-4.
 cd "$(dirname "$0")/.."; export CFRISK_HELDOUT3=1; PY=~/.conda/envs/qcpu/bin/python; R=/var/tmp/cfrisk; i=0
 SEEDS=${SEEDS:-"40 41 42 43 44 45 46 47 48 49"}
-for v in "" small e3 frac25 steps5k; do sfx=${v:+_$v}; for s in $SEEDS; do for t in lift can square pullcube pokecube liftpeg; do
+for v in ${WMV:-default small e3 frac25 steps5k}; do [ $v = default ] && v=""; sfx=${v:+_$v}; for s in $SEEDS; do for t in lift can square pullcube pokecube liftpeg; do
   [ -f $R/dump_final3_v3$sfx/${t}_s${s}_flip.npz ] && continue
   while [ ! -f $R/queries/$t/seed$s/q.npz ]; do sleep 60; done
   while [ $(jobs -rp | wc -l) -ge ${NPAR:-4} ]; do sleep 10; done

@@ -2,7 +2,7 @@
 # PROTOCOL_FINAL3 scoring on seeds 40-49 (run once, after final3_pipeline.sh). Members train on dev seeds 0-9 of the
 # other five tasks; no twin outcome of seeds 40-49 enters training. Report: results/final3_compare.jsonl
 cd "$(dirname "$0")/.."; export CFRISK_HELDOUT3=1; PY=~/.conda/envs/qcpu/bin/python; V=/var/tmp/cfrisk
-TR=0,1,2,3,4,5,6,7,8,9; TE=40,41,42,43,44,45,46,47,48,49
+TR=${TR:-0,1,2,3,4,5,6,7,8,9}; TE=${TE:-40,41,42,43,44,45,46,47,48,49}   # overridden only in the dev rehearsal (A38)
 M="$PY scripts/meta_dev.py --train_seeds $TR --test_seeds $TE --log results/final3_meta.jsonl"
 C="$PY scripts/compare_report.py --tag final3 --seeds $TE --out results/final3_compare.jsonl"
 # A + B: MetaCFR-S (frozen members) and the five learned baselines

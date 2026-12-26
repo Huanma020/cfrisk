@@ -31,3 +31,5 @@ queries square s42 03:22:52
 queries pullcube s42 03:29:46
 {"exp": "queries", "task": "pullcube", "seed": 42, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 42, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
 queries pokecube s42 03:47:43
+{"exp": "queries", "task": "pokecube", "seed": 42, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 42, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries liftpeg s42 04:06:07

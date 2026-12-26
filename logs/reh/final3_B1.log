@@ -1,0 +1,3 @@
+base         tune/s0  mean margin +0.0199  >=0.03 on 1/6  nAURC 5/6  | can +0.022 lift +0.036 liftp +0.025 pokec +0.004 pullc +0.015 squar +0.017  (33s)
+lin_bce      tune/s0  mean margin +0.0175  >=0.03 on 1/6  nAURC 5/6  | can +0.007 lift +0.037 liftp +0.027 pokec +0.004 pullc +0.012 squar +0.018  (46s)
+lin_mse      tune/s0  mean margin +0.0146  >=0.03 on 0/6  nAURC 4/6  | can +0.016 lift +0.026 liftp +0.020 pokec +0.001 pullc +0.005 squar +0.020  (42s)
