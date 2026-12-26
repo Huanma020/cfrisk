@@ -53,3 +53,9 @@ done can s4 05:00:21
 gpu square s4 gpu2 05:01:26
 done square s4 05:05:12
 gpu pullcube s4 gpu3 05:14:31
+done pullcube s4 05:18:17
+gpu pokecube s4 gpu0 05:28:37
+done pokecube s4 05:31:42
+gpu liftpeg s4 gpu1 05:42:12
+done liftpeg s4 05:44:49
+GPU DONE 05:44:49

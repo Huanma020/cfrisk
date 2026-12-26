@@ -43,3 +43,45 @@ queries square s43 04:34:46
 queries pullcube s43 04:40:57
 {"exp": "queries", "task": "pullcube", "seed": 43, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 43, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
 queries pokecube s43 05:01:33
+{"exp": "queries", "task": "pokecube", "seed": 43, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 43, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries liftpeg s43 05:21:08
+{"exp": "queries", "task": "liftpeg", "seed": 43, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 43, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk
+queries lift s44 05:38:05
+{"exp": "queries", "task": "lift", "seed": 44, "act_noise": 0.0, "args": {"task": "lift", "seed": 44, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queri
+queries can s44 05:41:08
+{"exp": "queries", "task": "can", "seed": 44, "act_noise": 0.0, "args": {"task": "can", "seed": 44, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries
+queries square s44 05:45:34
+{"exp": "queries", "task": "square", "seed": 44, "act_noise": 0.0, "args": {"task": "square", "seed": 44, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/q
+queries pullcube s44 05:49:25
+{"exp": "queries", "task": "pullcube", "seed": 44, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 44, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries pokecube s44 06:06:19
+{"exp": "queries", "task": "pokecube", "seed": 44, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 44, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries liftpeg s44 06:22:34
+{"exp": "queries", "task": "liftpeg", "seed": 44, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 44, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk
+queries lift s45 06:39:57
+{"exp": "queries", "task": "lift", "seed": 45, "act_noise": 0.0, "args": {"task": "lift", "seed": 45, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queri
+queries can s45 06:42:36
+{"exp": "queries", "task": "can", "seed": 45, "act_noise": 0.0, "args": {"task": "can", "seed": 45, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries
+queries square s45 06:46:59
+{"exp": "queries", "task": "square", "seed": 45, "act_noise": 0.0, "args": {"task": "square", "seed": 45, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/q
+queries pullcube s45 06:51:28
+{"exp": "queries", "task": "pullcube", "seed": 45, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 45, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries pokecube s45 07:08:05
+{"exp": "queries", "task": "pokecube", "seed": 45, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 45, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries liftpeg s45 07:25:04
+{"exp": "queries", "task": "liftpeg", "seed": 45, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 45, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk
+queries lift s46 07:39:46
+{"exp": "queries", "task": "lift", "seed": 46, "act_noise": 0.0, "args": {"task": "lift", "seed": 46, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queri
+queries can s46 07:41:04
+{"exp": "queries", "task": "can", "seed": 46, "act_noise": 0.0, "args": {"task": "can", "seed": 46, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries
+queries square s46 07:43:25
+{"exp": "queries", "task": "square", "seed": 46, "act_noise": 0.0, "args": {"task": "square", "seed": 46, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/q
+queries pullcube s46 07:46:08
+{"exp": "queries", "task": "pullcube", "seed": 46, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 46, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries pokecube s46 07:56:04
+{"exp": "queries", "task": "pokecube", "seed": 46, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 46, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries liftpeg s46 08:06:30
+{"exp": "queries", "task": "liftpeg", "seed": 46, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 46, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk
+queries lift s47 08:16:42
+{"exp": "queries", "task": "lift", "seed": 47, "act_noise": 0.0, "args": {"task": "lift", "seed": 47, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queri
+queries can s47 08:17:59

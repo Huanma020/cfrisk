@@ -35,3 +35,27 @@ collect pokecube s45 04:40:12
 collect liftpeg s45 04:58:00
 {"exp": "data_collect", "task": "liftpeg", "seed": 45, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 45, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.jso
 collect pullcube s46 05:11:16
+{"exp": "data_collect", "task": "pullcube", "seed": 46, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 46, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect pokecube s46 05:21:47
+{"exp": "data_collect", "task": "pokecube", "seed": 46, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 46, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect liftpeg s46 05:35:14
+{"exp": "data_collect", "task": "liftpeg", "seed": 46, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 46, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.jso
+collect pullcube s47 05:47:12
+{"exp": "data_collect", "task": "pullcube", "seed": 47, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 47, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect pokecube s47 06:00:03
+{"exp": "data_collect", "task": "pokecube", "seed": 47, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 47, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect liftpeg s47 06:11:08
+{"exp": "data_collect", "task": "liftpeg", "seed": 47, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 47, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.jso
+collect pullcube s48 06:22:08
+{"exp": "data_collect", "task": "pullcube", "seed": 48, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 48, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect pokecube s48 06:35:23
+{"exp": "data_collect", "task": "pokecube", "seed": 48, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 48, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect liftpeg s48 06:47:18
+{"exp": "data_collect", "task": "liftpeg", "seed": 48, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 48, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.jso
+collect pullcube s49 07:00:57
+{"exp": "data_collect", "task": "pullcube", "seed": 49, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 49, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect pokecube s49 07:10:09
+{"exp": "data_collect", "task": "pokecube", "seed": 49, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 49, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect liftpeg s49 07:22:43
+{"exp": "data_collect", "task": "liftpeg", "seed": 49, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 49, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.jso
+COLLECT DONE 07:35:06

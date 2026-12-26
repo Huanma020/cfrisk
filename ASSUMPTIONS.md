@@ -532,3 +532,9 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   0.62–0.83 (highest on Can and PokeCube), which is why the distance is given as a nuisance input.
 - Check split (logs/xsim_zl_check.log): cross-simulator MetaCFR-S +0.0139 (Can −0.003, Square −0.007, none
   significant); ZL +0.0283 (Holm+ 6/6); leave-one-task-out members + ZL +0.0331.
+
+## A45. Actuation-noise dev experiment (rn00, CFRISK_ACT_NOISE=0.2, seeds 0–4; A35/A37)
+- Pipeline finished 05:44 CST Dec 26; dumps backed up to ~/cfrisk_data/an (588 MB: dump_an, dump_proxy_an, dump_v3_an).
+- Leave-one-task-out within the noisy data (logs/an_meta_*.log, results/an_compare.jsonl): MetaCFR-S +0.0289 over the
+  oracle-best single score, >=0.03 on 3/6, Holm+ 5/6 (Can +0.004 n.s.), nAURC 5/6; mean AUROC 0.874 vs 0.845; over
+  `base` +0.0191 (Holm+ 6/6). With exogenous disturbances shared by factual and twin outcomes the result holds.
