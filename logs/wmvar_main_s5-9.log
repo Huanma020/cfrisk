@@ -4,3 +4,5 @@ wmvar small can s5 gpu1 21:32:11
 done small can s5 21:34:52
 wmvar small square s5 gpu2 21:36:11
 done small square s5 21:39:54
+wmvar small pullcube s5 gpu3 21:54:12
+done small pullcube s5 21:57:16

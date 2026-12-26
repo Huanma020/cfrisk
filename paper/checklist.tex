@@ -36,7 +36,7 @@
 \item {\bf Theory assumptions and proofs}
     \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Propositions 1 and 2 state their assumptions; complete proofs are in Appendix A.
+    \item[] Justification: Propositions 1--3 state their assumptions; complete proofs of Propositions 1 and 2 are in Appendix A, and the proof of Proposition 3 is given after its statement.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include theoretical results. 
@@ -115,7 +115,7 @@
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: All runs used NVIDIA RTX A6000 GPUs; a world-model ensemble trains in a median of 104 s (maximum 265 s) per task and seed, and detectors train in seconds. Data generation and twin outcomes are CPU-bound.
+    \item[] Justification: Runs used NVIDIA RTX A6000 GPUs and, for the rebuilt development data, the world-model variants and the third held-out set, NVIDIA L40S GPUs; a world-model ensemble trains in a median of 104 s (maximum 265 s) per task and seed, and detectors train in seconds. Data generation and twin outcomes are CPU-bound.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.

@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "code"))
 import numpy as np
 from multiprocessing import Pool
+from data import actnoise
 
 DATA = os.environ.get("CFRISK_DATA", "/var/tmp/cfrisk/data")
 RM = ("lift", "can", "square", "tool_hang")
@@ -34,7 +35,7 @@ def rm_work(args):
     for dk in demos:
         d = E.h5[f"data/{dk}"]; S, A = d["states"][()], d["actions"][()]
         for t in range(len(A) - H + 1):
-            o0 = E.reset_to_logged(dk, S[t]); oH, nc = E.step_chunk(A[t:t + H])
+            o0 = E.reset_to_logged(dk, S[t]); oH, nc = E.step_chunk(actnoise.add(A[t:t + H], f"{q}/{dk}", t))
             out["obs"].append(o0); out["nxt"].append(oH); out["act"].append(A[t:t + H].reshape(-1))
             out["demo"].append(f"{q}/{dk}"); out["t"].append(t); out["contacts"].append(nc)
     return out
@@ -89,7 +90,7 @@ def ms_work(args):
             po, r, term, trunc, info = E.step(a); ok = ok or bool(info["success"][0]); acts.append(a)
         acts = np.stack(acts)
         for t in range(T - H + 1):
-            E.restore(st[t]); o0 = E.obs(); oH, nc = E.step_chunk(acts[t:t + H])
+            E.restore(st[t]); o0 = E.obs(); oH, nc = E.step_chunk(actnoise.add(acts[t:t + H], str(ep), t))
             out["obs"].append(o0); out["nxt"].append(oH); out["act"].append(acts[t:t + H].reshape(-1))
             out["demo"].append(str(ep)); out["t"].append(t); out["contacts"].append(nc)
             out["quality"].append(str(sig)); out["success"].append(ok); states.append(to_np(st[t]))
@@ -124,7 +125,7 @@ def main():
     if states is not None:
         with open(path.replace("trans.npz", "states.pkl"), "wb") as fh: pickle.dump(states, fh, protocol=4)
     from provenance import git_info
-    rec = {"exp": "data_collect", "task": a.task, "seed": a.seed if a.task in MS else None, "args": vars(a), "path": path,
+    rec = {"exp": "data_collect", "task": a.task, "seed": a.seed if a.task in MS else None, "act_noise": actnoise.SIG, "args": vars(a), "path": path,
            "N": int(len(out["obs"])), "obs_dim": int(out["obs"].shape[1]), "n_demos": int(len(set(out["demo"]))),
            "frac_contact_chunks": float((out["contacts"] > 0).mean()), "wall_s": time.time() - t0, **git_info(),
            "script_sha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(), "device": "cpu",

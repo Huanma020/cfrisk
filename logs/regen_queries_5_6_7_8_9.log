@@ -5,3 +5,5 @@ queries can s5 21:25:29
 queries square s5 21:31:34
 {"exp": "queries", "task": "square", "seed": 5, "args": {"task": "square", "seed": 5, "n_events": 20000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/square/see
 queries pullcube s5 21:36:04
+{"exp": "queries", "task": "pullcube", "seed": 5, "args": {"task": "pullcube", "seed": 5, "n_events": 10000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pullcu
+queries pokecube s5 21:53:51

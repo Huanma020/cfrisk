@@ -60,7 +60,8 @@ def wm_variant():
 
 
 def wm_suffix():
-    v = wm_variant(); return f"_{v}" if v else ""
+    v = wm_variant(); n = os.environ.get("CFRISK_ACT_NOISE", "")
+    return (f"_{v}" if v else "") + (f"_an{n}" if n and float(n) > 0 else "")
 
 
 def fit_wm(seed, S, A, S2):

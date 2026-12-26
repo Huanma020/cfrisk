@@ -413,3 +413,12 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   unchanged; single scores and labels recomputed with the variant WM): margin over oracle-best single score
   small (width 128) +0.026, e3 (3 members) +0.032, frac25 (25% data) +0.028, steps5k (5k steps) +0.028;
   Holm-significant positive on 6/6 tasks for every variant, nAURC 6/6. results/r1_compare.jsonl lines wm_*.
+
+## A35. Exogenous actuation noise (round 2, dev seeds 0-4 only)
+- Critique addressed: in the main benchmark the hidden disturbance is unobserved state (velocities, controller
+  state); there is no exogenous noise. data/actnoise.py adds optional actuation noise eps ~ 0.2 N(0, I) per step of
+  each executed chunk, a deterministic function of (demo, t), shared by the factual outcome and all twin outcomes
+  of that transition (additive-noise SCM on the actuators). Default (unset) leaves every code path unchanged.
+- collect.py / queries.py apply it when CFRISK_ACT_NOISE > 0; WM checkpoints get suffix _an<s>.
+  scripts/noise_pipeline.sh builds data_an / queries_an / dump_an / dump_proxy_an / dump_v3_an; runs after the
+  held-out-3 data (scripts/chain_r2.sh). sigma 0.2 chosen before any data (actions live in [-1, 1]).

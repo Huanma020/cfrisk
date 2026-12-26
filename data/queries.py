@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "code"))
 import numpy as np
 from multiprocessing import Pool
+from data import actnoise
 
 DATA = os.environ.get("CFRISK_DATA", "/var/tmp/cfrisk/data")
 QDIR = os.environ.get("CFRISK_QDIR", "/var/tmp/cfrisk/queries")
@@ -69,7 +70,7 @@ def rm_work(args):
         if q not in envs: envs[q] = RoboMimicEnv(task, q)
         E = envs[q]
         E.reset_to_logged(dk, E.h5[f"data/{dk}/states"][t])
-        y, nc = E.step_chunk(ap.reshape(-1, 7))
+        y, nc = E.step_chunk(actnoise.add(ap.reshape(-1, 7), demo, t))
         res.append((row, y, nc))
     return res
 
@@ -81,7 +82,7 @@ def ms_work(args):
     from data.collect import load_actor
     E = ManiSkillEnv(task); actor = None
     res = []
-    for row, st, ap, sig, rs in items:
+    for row, st, ap, sig, rs, *noise in items:
         if ap is None:                              # support: closed-loop behaviour-policy chunk from this state
             if actor is None: actor = load_actor(TASKS[task], E.env.observation_space.shape[-1])
             E.restore(st); rng = np.random.RandomState(rs); acts = []
@@ -91,7 +92,9 @@ def ms_work(args):
                     a = actor(po.float()).numpy()[0]
                 a = np.clip(a + sig * rng.randn(7), -1, 1).astype(np.float32); acts.append(a); E.step(a)
             ap = np.concatenate(acts)
-        E.restore(st); y, nc = E.step_chunk(ap.reshape(-1, 7))
+        A_ = ap.reshape(-1, 7)
+        if noise and noise[0] is not None: A_ = (A_ + noise[0]).astype(A_.dtype)   # A35 actuation noise
+        E.restore(st); y, nc = E.step_chunk(A_)
         res.append((row, y, nc, ap))
     return res
 
@@ -131,7 +134,7 @@ def main():
         for i, e in enumerate(ev):
             for j, f in enumerate(FAMS):
                 items.append((i * len(FAMS) + j, states[e], None if f == "support" else APs[f][i], float(sig[e]),
-                              int(4000 + a.seed) * 1_000_003 + int(e)))
+                              int(4000 + a.seed) * 1_000_003 + int(e)) + ((actnoise.eps(D["demo"][e], D["t"][e]),) if actnoise.SIG > 0 else ()))
         del states
         chunks = [items[i::a.procs] for i in range(a.procs)]
         with Pool(a.procs) as p:
@@ -147,7 +150,7 @@ def main():
     os.makedirs(os.path.dirname(path), exist_ok=True)
     np.savez_compressed(path, **out)
     from provenance import git_info
-    rec = {"exp": "queries", "task": a.task, "seed": a.seed, "args": vars(a), "path": path, "n_events": int(n),
+    rec = {"exp": "queries", "task": a.task, "seed": a.seed, "act_noise": actnoise.SIG, "args": vars(a), "path": path, "n_events": int(n),
            "n_test_transitions": int(len(te)), "n_train_transitions": int((~is_test).sum()), "wall_s": time.time() - t0,
            **git_info(), "script_sha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(), "device": "cpu",
            "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
