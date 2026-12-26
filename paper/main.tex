@@ -109,7 +109,7 @@ Appendix~\ref{app:proofs} gives the proof; the per-coordinate lower bound is tig
 (i) $(U,V)$, and hence the AUROC of any score $s(U)$ for the top-$q$ event, are unchanged when system $k$ applies a strictly increasing map to any feature or to the error. (ii) If $(x,e)$ has the same copula under every $P_k$, then $(U,V)$ has the same law under every $P_k$, and $s^\star(u)=P(V>1-q\mid U=u)$, estimable from the training systems, maximises the AUROC on the target among all functions of $U$. (iii) Without equal marginals, no fixed function of the raw features $x$ has this property.
 \end{proposition}
 
-Part (i) holds because $F_{k,j}(\phi(x_j))=F_{k,j}^{x}(x_j)$ for strictly increasing $\phi$; (ii) follows from Sklar's theorem~\citep{nelsen2006copulas} and the Neyman--Pearson lemma, since the AUROC of a score is maximised by any increasing function of the likelihood ratio, which here is increasing in $s^\star$; (iii) take two systems whose features differ by a constant factor. The copula assumption is a cross-system regularity, not identification, and it can fail: the file-level context of C3v3 lets the map depend on how hard the task is. On our tasks the medians of the features and of the error differ across tasks by up to X orders of magnitude, whereas the Spearman correlations between each feature and the error have a mean cross-task profile correlation of Y (Appendix~\ref{app:copula}). A detector on standardised raw features reaches a margin of Z.
+Part (i) holds because a strictly increasing map does not change ranks; (ii) follows from Sklar's theorem~\citep{nelsen2006copulas} and the fact that the AUROC for a binary event is maximised by any increasing function of its conditional probability; for (iii), take two systems whose features differ by a constant factor. Equal copulas are a cross-system regularity, not identification, and they hold only approximately; the file-level context of MetaCFR-C lets the map depend on how hard the task is. On our tasks the medians of the variance-based features differ across tasks by up to a factor of 15, whereas the Spearman correlations of the features with the error form similar profiles (mean correlation 0.71 between tasks; Appendix~\ref{app:copula}).
 
 \paragraph{Cross-system training.} For a target task $T$, the detector is trained on queries of the other evaluation tasks, labelled by their exact twin errors, and applied to $T$ using factual features only. We use two members, each a two-layer MLP with 64 units trained for 3{,}000 steps.
 \begin{itemize}
@@ -164,13 +164,9 @@ LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
 
 \paragraph{Held-out seeds.} Figure~\ref{fig:heldout} gives the frozen evaluation, and Table~\ref{tab:main} in Appendix~\ref{app:full} lists the values. MetaCFR-S improves over the oracle-selected single score on all six tasks, by $+0.019$ (Square) to $+0.055$ (Lift), and on every one of the ten seeds of every task (Figure~\ref{fig:heldout}b). The margin reaches 0.03 on Can, Lift, LiftPeg and PullCube, and nAURC is lower than for every single score on all six tasks, so the primary criterion is met. The improvement is significant on each task after Holm correction, both against the oracle-selected score ($p\le5\times10^{-7}$) and against \texttt{ens\_contrast}. Averaged over tasks, AUROC rises from 0.829 for \texttt{ens\_contrast} and 0.825 for the score selected on training tasks to 0.867, and nAURC falls from 0.250 to 0.208. The action distance, the score that dominates on a linear toy system, reaches only 0.665: on manipulation tasks the size of the action change says little about how far residual reuse misses.
 
-\paragraph{Second held-out set.} Seeds 30--39 were scored once, under a second protocol frozen before any world model, feature or score was computed on them. MetaCFR-S, unchanged, again meets the primary criterion: margins of $+0.021$ (Square) to $+0.056$ (Lift), at least 0.03 on four tasks, lower nAURC on all six and Holm $p\le6\times10^{-6}$ on each; mean AUROC is again 0.867 against 0.833.
+\paragraph{Second held-out set.} Seeds 30--39 were scored once, under a second protocol frozen before any world model, feature or score was computed on them. MetaCFR-S, unchanged, again meets the primary criterion: margins of $+0.021$ (Square) to $+0.056$ (Lift), at least 0.03 on four tasks, lower nAURC on all six and Holm $p\le6\times10^{-6}$ on each; mean AUROC is again 0.867 against 0.833. On the first held-out set the members alone reach $+0.028$ (MetaCFR-P) and $+0.030$ (MetaCFR-C); their errors are partly complementary, consistent with their different inputs.
 
-
-
-The two members are weaker alone: MetaCFR-P has a mean margin of $+0.028$ (two tasks above 0.03) and MetaCFR-C $+0.030$ (three tasks). Their errors are partly complementary, which is consistent with their different inputs: MetaCFR-P sees the target's proxy events, and MetaCFR-C sees per-coordinate structure and task-level context.
-
-\paragraph{Which single scores carry the signal.} Among the nine single features, ensemble disagreement about the action effect is the strongest on every task except Can, where the predicted effect size is higher, and PullCube, where the logged residual is higher by 0.001 (Appendix~\ref{app:full}). This agrees with Proposition~\ref{prop:decomp}: \texttt{ens\_contrast} targets the contrast term. The factual lower bounds on the interaction are weak detectors (mean AUROC 0.641 and 0.705), which is expected because they bound the interaction from below and do not track its size. The residual of the logged outcome is informative on the ManiSkill tasks (0.874 on PullCube) and weak on RoboMimic (0.686 on Can), so the best single score differs across tasks; a learned combination avoids choosing it per task.
+\paragraph{Which single scores carry the signal.} Ensemble disagreement about the action effect, which targets the contrast term of Proposition~\ref{prop:decomp}, is the strongest single score on four tasks; the predicted effect size wins on Can and the logged residual on PullCube (Appendix~\ref{app:full}). The factual lower bounds on the interaction are weak (mean AUROC 0.641 and 0.705), as expected for bounds from below. Because the best score changes across tasks, a learned combination avoids choosing it per task.
 
 \begin{figure}[t]
 \centering
@@ -181,38 +177,70 @@ The two members are weaker alone: MetaCFR-P has a mean margin of $+0.028$ (two t
 
 \paragraph{What the ranking buys.} Figure~\ref{fig:concentration}a shows why ranking is useful: within a file, the 20\% largest errors carry 65\% (Can) to 81\% (Lift) of the total error. Keeping the half of the queries that MetaCFR-S rates least risky leaves a mean error of 0.32 times the overall mean, against 0.36 for ensemble contrast, 0.67 for the action distance and 0.18 for an oracle that knows the true errors (Figure~\ref{fig:concentration}b). It also holds per family of alternative actions: against the best single score chosen per task and family, MetaCFR-S is higher in 23 of 24 cases (Appendix~\ref{app:family}).
 
+\subsection{Learned baselines, another estimator and other world models}
+\label{sec:general}
+
+\begin{table}[t]
+\caption{Mean margin over the oracle-selected single score, leave-one-task-out on development seeds 0--4 (rebuilt data). ``Holm'' counts tasks with a significant positive margin over seeds (paired $t$, Holm over six tasks); in the first block it compares MetaCFR-S with the row's detector. Learned baselines use the same features and training tasks as MetaCFR-S and no target data. In the last block the target task's world model differs from the training tasks'.}
+\label{tab:general}
+\centering
+\small
+\begin{tabular}{llcc}
+\toprule
+ & Detector & Margin & Holm \\
+\midrule
+\multirow{6}{*}{Learned baselines} & Logistic regression on ranks & $+0.015$ & 6/6 \\
+ & Linear regression on ranks & $+0.013$ & 5/6 \\
+ & Linear regression on log features & $+0.016$ & 6/6 \\
+ & MLP on log features (Square: $-0.071$) & $+0.015$ & 4/6 \\
+ & MLP on ranks (first detector) & $+0.019$ & 6/6 \\
+ & Trained on the target's own twin labels$^\dagger$ & $+0.048$ & -- \\
+\midrule
+ & \textbf{MetaCFR-S} & $\mathbf{+0.033}$ & 6/6 \\
+\midrule
+Other estimator & MetaCFR-S on errors of $\TO=\muh(z,\ap)$ & $+0.037$ & 6/6 \\
+\midrule
+\multirow{4}{*}{Target world model} & width 128 instead of 512 & $+0.026$ & 6/6 \\
+ & three ensemble members instead of five & $+0.032$ & 6/6 \\
+ & 25\% of the training transitions & $+0.028$ & 6/6 \\
+ & 5{,}000 instead of 20{,}000 training steps & $+0.028$ & 6/6 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^\dagger$ Not realisable: seeds 0--2 of the target task for training, 3--4 for testing.}
+\end{table}
+
+\paragraph{Learned baselines.} Would any detector trained across tasks do as well? We train five learned baselines exactly as MetaCFR-S, on the same features and twin-labelled training tasks, without target data (Table~\ref{tab:general}). They improve on the oracle-selected score by 0.013--0.019, and MetaCFR-S adds 0.014 over the strongest of them, significantly on all six tasks. The only baseline that fails badly on one task is the MLP on unranked features (Square, $-0.071$), as Proposition~\ref{prop:rank} suggests. A detector trained on the target's own twin outcomes reaches $+0.048$, so MetaCFR-S obtains about 70\% of the gain that in-task supervision would give.
+
+\paragraph{Another estimator.} Nothing in the construction is specific to residual reuse. Retraining both members to rank the errors of the model prediction $\TO$, with proxy labels $\|y_j-\muh(z_i,a_j)\|^2$ for MetaCFR-P, gives a margin of $+0.037$ over the best single score for $\TO$, significant on all six tasks.
+
+\paragraph{Other world models.} A deployed world model need not match those of the training systems. We replace the target task's world model by a narrower network, fewer ensemble members, a quarter of the data or a quarter of the training steps, recompute its features, errors and single scores, and apply the unchanged detector trained on default models. The margin stays between $+0.026$ and $+0.032$, significant on all six tasks for every variant.
+
 \subsection{Development history and ablations}
 \label{sec:ablations}
 
-Table~\ref{tab:dev} in Appendix~\ref{app:dev} traces the method on development seeds. The base cross-task detector, an MLP on the ten base features, gained $+0.019$ on the tuning seeds and failed the pre-registered gate on seeds 0--9. Proxy events (MetaCFR-P) and the per-coordinate features with context (MetaCFR-C) each improved it, and their rank average gained $+0.033$ on the tuning seeds and $+0.034$ on the check seeds, where it met both thresholds. The check seeds had been used for two earlier comparisons, which is why the claim rests on the held-out seeds alone. Five additional training-only tasks (Tool Hang, PickCube, PushCube, StackCube, RollBall) did not help on the check seeds ($+0.027$ with them vs.\ $+0.028$ without). Variants developed after the freeze raise the tuning-seed margin from $+0.033$ to at most $+0.037$, with each added component contributing 0.001--0.002, close to the seed-to-seed variation of about $\pm0.001$ in the mean margin. They are not evaluated on held-out data.
+Table~\ref{tab:dev} in Appendix~\ref{app:dev} traces the method. The first cross-task detector (MLP on ranks, $+0.019$) failed the pre-registered gate on seeds 0--9; proxy events (MetaCFR-P) and per-coordinate features with context (MetaCFR-C) each improved it, and their rank average gained $+0.033$ on the tuning seeds and $+0.034$ on the check seeds. Five extra training-only tasks did not help ($+0.027$ vs.\ $+0.028$). Variants developed after the freeze add at most 0.004 on the tuning seeds and are not evaluated on held-out data.
 
 
 \subsection{A detector without any twin outcome}
 \label{sec:zerolabel}
 
-MetaCFR-S needs twin outcomes on the training systems. A deployment may have no simulator at all, so we also train detectors only on proxy events of the target task, with no twin outcome from any task. Proxy quality limits this variant. We measure it by the Spearman correlation between single-score AUROCs computed on proxy labels and on twin labels. Neighbour proxies are poor on Can (0.10) and Square (0.55), while temporal proxies reach 0.83 and 0.88 there and remain weak on PokeCube (0.35).
-
-On the tuning seeds, a proxy-only detector with neighbour partners gains only $+0.003$. With temporal partners it gains $+0.023$, and adding the v3 features raises this to $+0.025$; the equal-weight rank average of three such detectors gains $+0.026$, against $+0.033$ for MetaCFR-S on the same seeds. File-level context hurts here ($+0.012$), because proxy files differ from real queries. Can is the weak task (margin at most $+0.007$): there every member trained on proxy events, MetaCFR-P included, stays near the best single score (AUROC 0.849--0.867 vs.\ 0.859), and only the twin-label member MetaCFR-C clears it (0.885). On the second held-out set its pre-registered criterion (positive mean margin, Holm-significant gain on at least three tasks, no significant loss) is met: the margin is significant on all six tasks ($p\le0.004$), from $+0.012$ (Square) to $+0.054$ (Lift), with mean $+0.028$ against $+0.034$ for MetaCFR-S on the same seeds. It reaches 0.03 on only one task, and on Can it is $+0.017$.
+A deployment may have no simulator at all, so we also train detectors only on proxy events of the target task, with no twin outcome from any task. Temporal partners give better proxies than neighbours (Spearman correlation between single-score AUROCs on proxy and twin labels 0.83 vs.\ 0.10 on Can), and the rank average of three proxy-only detectors gains $+0.026$ on the tuning seeds against $+0.033$ for MetaCFR-S. On the second held-out set its pre-registered criterion (positive mean margin, Holm-significant gain on at least three tasks, no significant loss) is met: the margin is significant on all six tasks ($p\le0.004$), from $+0.012$ (Square) to $+0.054$ (Lift), mean $+0.028$ against $+0.034$ for MetaCFR-S. Can remains the weak task: there only the twin-label member clears the best single score.
 
 \section{Downstream use}
 \label{sec:downstream}
 
 We test whether better error ranking translates into better decisions, using a progress cost $c(s)=\|(s-s_{\mathrm{goal}})/\sigma\|$, where $s_{\mathrm{goal}}$ is the last logged state of the demonstration. The true gain of an alternative action is $g=c(y_{\mathrm{obs}})-c(Y(\ap))$ and its predicted gain is $\hat g=c(y_{\mathrm{obs}})-c(\TR)$. Numbers are averages over the six tasks on the tuning seeds unless stated otherwise.
 
-\paragraph{Selective off-policy evaluation.} The goal is to estimate the mean gain of the alternative actions over a set of states. A risk score discards the most suspicious states, and we measure $|\mathrm{mean}\,\hat g-\mathrm{mean}\,g|$ on the rest, averaged over keep fractions from 0.5 to 1.0 (Figure~\ref{fig:downstream}a, Table~\ref{tab:ope}). MetaCFR-S, which targets the state error $\err$, does not beat \texttt{ens\_contrast} here (0.262 vs.\ 0.255): the decision depends on the error of $\hat g$, not on the error of the predicted state. A \emph{decision-aware} variant uses the same training scheme with target $|\hat g-g|$ and two additional features, $|\hat g|$ and $c(y_{\mathrm{obs}})$. It reduces the error to 0.213, the best among realisable scores, and ranks decision errors with a margin of $+0.050$ AUROC over the single scores. An oracle that ranks by the true decision error reaches 0.150, so most of the possible reduction remains. On the second held-out set (pre-registered), the decision-aware error is 0.198 against 0.238 for \texttt{ens\_contrast}, 0.208 for $|\hat g|$ and 0.242 for MetaCFR-S; it is lower than \texttt{ens\_contrast} on five tasks and than $|\hat g|$ on four, and its decision-error AUROC is significantly below the best single score on Lift ($-0.012$) and above it elsewhere.
+\paragraph{Selective off-policy evaluation.} The goal is to estimate the mean gain of the alternative actions over a set of states. A risk score discards the most suspicious states, and we measure $|\mathrm{mean}\,\hat g-\mathrm{mean}\,g|$ on the rest, averaged over keep fractions from 0.5 to 1.0 (Figure~\ref{fig:downstream}a and Table~\ref{tab:ope} in Appendix~\ref{app:downstream}). MetaCFR-S, which targets the state error $\err$, does not beat \texttt{ens\_contrast} here (0.262 vs.\ 0.255), because the decision depends on the error of $\hat g$. A \emph{decision-aware} variant with target $|\hat g-g|$ and two extra features, $|\hat g|$ and $c(y_{\mathrm{obs}})$, reduces the error to 0.213, the best realisable value (oracle 0.150). On the second held-out set (pre-registered) its error is 0.198 against 0.238 for \texttt{ens\_contrast}, 0.208 for $|\hat g|$ and 0.289 without filtering; it is lower than \texttt{ens\_contrast} on five tasks and than $|\hat g|$ on four.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_downstream.pdf}
-\caption{Downstream use (tuning seeds 0--4, mean over six tasks and four query families). (a) Selective off-policy evaluation: error of the estimated mean gain on the states a score keeps. (b) Realised mean gain of adopting alternative actions, maximised over operating points whose harmful-adoption rate stays below the allowed value; solid lines adopt when the predicted gain exceeds a margin $\kappa$ and, except the grey line, the risk is below a threshold; the dotted line uses risk alone. Oracles rank by the true decision error and are not realisable. Table~\ref{tab:ope} lists the values.}
-\label{fig:downstream}
-\end{figure}
 
-\paragraph{Accepting an alternative action.} A planner adopts $\ap$ when it expects improvement, and a harmful adoption is one with $g<0$. We report the largest realised mean gain over operating points whose harmful-adoption rate is at most $B$ (Figure~\ref{fig:downstream}b; Table~\ref{tab:ope} for $B=0.02$). A margin on the predicted gain, adopting when $\hat g>\kappa$, beats every rule that filters by risk alone, including both oracle risks, because decision errors concentrate where $\hat g$ is close to zero. Combining the margin with a risk threshold improves the gain by about 4\% (0.054 to 0.056--0.057) for all realisable risk scores, while an oracle risk would add 20--30\%; the two-dimensional rules also have more operating points, so the 4\% is optimistic. A classifier trained across tasks to predict $P(g>0)$ is worse than the margin at every budget (Table~\ref{tab:ope}). For this decision, better error ranking does not yet carry over.
+\paragraph{Accepting an alternative action.} A planner adopts $\ap$ when it expects improvement, and a harmful adoption is one with $g<0$. We report the largest realised mean gain over operating points whose harmful-adoption rate is at most $B$ (Figure~\ref{fig:downstream}b; Table~\ref{tab:ope} for $B=0.02$). A margin on the predicted gain, adopting when $\hat g>\kappa$, beats every rule that filters by risk alone, including oracle risks, because decision errors concentrate where $\hat g$ is near zero. Adding a risk threshold to the margin improves the gain by about 4\% for every realisable risk score (an optimistic figure, since two-dimensional rules have more operating points), against 20--30\% for an oracle risk, and a cross-task classifier for $P(g>0)$ is worse than the margin. For this decision, better error ranking does not yet carry over.
 
 \section{Related work}\label{sec:related}
 
-\paragraph{Counterfactual prediction with world models.} Counterfactuals in structural causal models condition on the realised exogenous noise~\citep{pearl2009causality}. In reinforcement learning, counterfactually guided policy search~\citep{buesing2019woulda} and Gumbel-max models for off-policy evaluation~\citep{oberst2019gumbel} infer the noise of logged episodes and replay it under other actions, and locally factored dynamics allow counterfactual data augmentation~\citep{pitis2020coda}. \citet{balestriero2026counterfactual} show that factual training cannot identify counterfactual outcomes in general and derive residual reuse as a first-order answer for systems in which actions and disturbances act as separate forces. We take residual reuse as given and ask which of its predictions to trust.
+\paragraph{Counterfactual prediction with world models.} Counterfactuals in structural causal models condition on the realised exogenous noise~\citep{pearl2009causality}. In reinforcement learning, counterfactually guided policy search~\citep{buesing2019woulda} and Gumbel-max models for off-policy evaluation~\citep{oberst2019gumbel} infer the noise of logged episodes and replay it under other actions, and locally factored dynamics allow counterfactual data augmentation~\citep{pitis2020coda}. \citet{balestriero2026counterfactual} show that factual training cannot identify counterfactual outcomes in general and derive residual reuse as a first-order answer for systems in which actions and disturbances act as separate forces. We take residual reuse as given and ask which of its predictions to trust; unlike benchmarks of off-policy estimators~\citep{fu2021benchmarks}, our selective evaluation discards the least trustworthy counterfactual predictions before averaging.
 
 \paragraph{Model uncertainty and when to trust a model.} Model-based reinforcement learning uses ensemble disagreement to penalise or truncate model rollouts~\citep{chua2018pets,janner2019mbpo,yu2020mopo,kidambi2020morel}, building on deep ensembles~\citep{lakshminarayanan2017ensembles}. These methods estimate the uncertainty of the \emph{factual} prediction $\muh(z,\ap)$. The error of residual reuse also depends on the coupling of potential outcomes, which no factual uncertainty measures, and ensemble scores are our strongest baselines.
 
@@ -220,11 +248,10 @@ We test whether better error ranking translates into better decisions, using a p
 
 \paragraph{Conformal counterfactual inference.} Conformal methods give distribution-free intervals for counterfactual outcomes under exchangeability or covariate shift~\citep{lei2021conformal,tibshirani2019covariate,angelopoulos2021gentle}. Their guarantees concern the marginal law of $Y(\ap)$ and require calibration data from the target distribution. Tasks are not exchangeable, and a cross-task split-conformal bound normalised by factual quantities under-covered on two of our tasks (Appendix~\ref{app:negative}).
 
-\paragraph{Off-policy evaluation.} Benchmarks for deep off-policy evaluation~\citep{fu2021benchmarks} compare estimators of policy value from logs; our selective evaluation instead discards the least trustworthy counterfactual predictions before averaging.
 
 \section{Limitations}\label{sec:limits}
 
-All six tasks are simulated arm manipulation with low-dimensional state; transfer to physical hardware, image observations or other domains is open. The oracle single-score baseline is favourable to the baselines but includes no other learned failure predictor or calibration method. On PokeCube and Square the held-out margin stays below 0.03. MetaCFR-S needs a batch of queries from the target task, because its features are ranked within the batch. Both held-out sets are now used, so further changes can only be compared on development seeds. A detector that ranks counterfactual errors could give false confidence if it is applied to systems unlike those it was trained on, so its scores should gate, not replace, validation on the target system. As Proposition~\ref{prop:bounds} implies, no per-query guarantee is possible from factual data alone.
+All six tasks are simulated arm manipulation with low-dimensional state; transfer to physical hardware, image observations or other domains is open. The learned baselines share our features; detectors that read raw states or images, and calibration methods, are not compared. On PokeCube and Square the held-out margin stays below 0.03. MetaCFR-S needs a batch of queries from the target task, because its features are ranked within the batch. Both held-out sets are now used, so further changes can only be compared on development seeds. A detector that ranks counterfactual errors could give false confidence if it is applied to systems unlike those it was trained on, so its scores should gate, not replace, validation on the target system. As Proposition~\ref{prop:bounds} implies, no per-query guarantee is possible from factual data alone.
 
 \section{Conclusion}
 
@@ -277,6 +304,14 @@ Before any detector was trained, a pre-registered check required that the 20\% l
 
 \section{Downstream values}
 \label{app:downstream}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_downstream.pdf}
+\caption{Downstream use (tuning seeds 0--4, mean over six tasks and four query families). (a) Selective off-policy evaluation: error of the estimated mean gain on the states a score keeps. (b) Realised mean gain of adopting alternative actions, maximised over operating points whose harmful-adoption rate stays below the allowed value; solid lines adopt when the predicted gain exceeds a margin $\kappa$ and, except the grey line, the risk is below a threshold; the dotted line uses risk alone. Oracles rank by the true decision error and are not realisable. Table~\ref{tab:ope} lists the values.}
+\label{fig:downstream}
+\end{figure}
+
 
 \begin{table}[h]
 \caption{Downstream use (tuning seeds, mean over six tasks). Left: selective off-policy evaluation error (lower is better). Right: realised gain when adopting alternative actions with harmful-adoption rate at most 0.02 (higher is better). Oracle rows rank by the true error and are not realisable.}
@@ -364,6 +399,31 @@ support & 0.929 / 0.907 & 0.916 / 0.884 & 0.928 / 0.906 & 0.944 / 0.925 & 0.965 
 local & 0.909 / 0.872 & 0.929 / 0.882 & 0.917 / 0.897 & 0.775 / 0.756 & 0.834 / 0.821 & 0.893 / 0.867 & $+0.027$ \\
 uniform & 0.907 / 0.903 & 0.768 / 0.708 & 0.829 / 0.822 & 0.782 / 0.748 & 0.795 / 0.768 & 0.915 / 0.881 & $+0.028$ \\
 flip & 0.799 / 0.774 & 0.795 / 0.757 & 0.801 / 0.834 & 0.800 / 0.742 & 0.845 / 0.835 & 0.878 / 0.841 & $+0.022$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Rank dependence across tasks}
+\label{app:copula}
+
+\begin{table}[h]
+\caption{Spearman correlation between each factual feature and the residual-reuse error within a file, averaged over the files of development seeds 0--4 (rebuilt data). The bottom row gives the spread of the feature medians across tasks in orders of magnitude.}
+\label{tab:copula}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lccccccccc}
+\toprule
+Task & \texttt{act\_dist} & \texttt{contrast\_norm} & \texttt{ens\_contrast} & \texttt{ens\_pred} & \texttt{knn} & \texttt{sig2\_ap} & \texttt{robs} & \texttt{ilo\_scalar} & \texttt{ilo\_coord} \\
+\midrule
+Lift & 0.36 & 0.53 & 0.60 & 0.52 & 0.26 & 0.30 & 0.39 & 0.24 & 0.31 \\
+Can & 0.45 & 0.69 & 0.62 & 0.54 & 0.37 & 0.27 & 0.27 & 0.28 & 0.32 \\
+Square & 0.39 & 0.65 & 0.68 & 0.59 & 0.29 & 0.32 & 0.37 & 0.29 & 0.34 \\
+PullCube & 0.33 & 0.54 & 0.75 & 0.61 & 0.39 & 0.54 & 0.67 & 0.42 & 0.57 \\
+PokeCube & 0.38 & 0.45 & 0.68 & 0.59 & 0.47 & 0.48 & 0.60 & 0.28 & 0.48 \\
+LiftPeg & 0.30 & 0.46 & 0.64 & 0.59 & 0.37 & 0.46 & 0.44 & 0.32 & 0.43 \\
+\midrule
+Median spread (log$_{10}$) & 0.29 & 0.37 & 0.51 & 0.54 & 0.17 & 1.16 & 0.95 & 0.76 & 1.12 \\
 \bottomrule
 \end{tabular}
 \end{table}
