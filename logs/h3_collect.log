@@ -13,3 +13,13 @@ collect liftpeg s41 01:46:17
 collect pullcube s42 02:03:59
 {"exp": "data_collect", "task": "pullcube", "seed": 42, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 42, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
 collect pokecube s42 02:22:29
+{"exp": "data_collect", "task": "pokecube", "seed": 42, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 42, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect liftpeg s42 02:42:51
+{"exp": "data_collect", "task": "liftpeg", "seed": 42, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 42, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.jso
+collect pullcube s43 02:58:59
+{"exp": "data_collect", "task": "pullcube", "seed": 43, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 43, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect pokecube s43 03:11:06
+{"exp": "data_collect", "task": "pokecube", "seed": 43, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 43, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.j
+collect liftpeg s43 03:30:45
+{"exp": "data_collect", "task": "liftpeg", "seed": 43, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 43, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/h3_data_collect.jso
+collect pullcube s44 03:45:04

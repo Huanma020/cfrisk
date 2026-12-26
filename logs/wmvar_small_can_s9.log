@@ -1,0 +1,3 @@
+can s9: top20 share 0.870  RR 46.375  OI 47.698  support: rr 2.331 oi 4.074  local: rr 0.550 oi 3.315  uniform: rr 167.123 oi 167.777  flip: rr 15.494 oi 15.626
+{"exp": "proxy_dump", "task": "can", "seed": 9, "n": 16974, "mean_e": 8.61496352122423, "mean_e_corr": 4.005170602309373, "med_state_dist": 1.6063862442970276, "wall_s": 83.03324484825134, "gpu_name": "NVIDIA L40S", "git": "ffb507ce488494d069e1c649775072be9755e0a4", "git_dirty": true}
+can s9: max |log diff| of recomputed base features vs dump = 0.00e+00

@@ -192,3 +192,33 @@ done steps5k pokecube s8 02:32:15
 wmvar small lift s9 gpu0 02:32:25
 done steps5k liftpeg s8 02:33:51
 wmvar small can s9 gpu1 02:33:55
+done small lift s9 02:37:53
+wmvar small square s9 gpu2 02:37:57
+done small can s9 02:39:07
+done small square s9 02:41:22
+wmvar small pullcube s9 gpu3 02:45:57
+done small pullcube s9 02:50:03
+wmvar small pokecube s9 gpu0 03:10:58
+done small pokecube s9 03:14:57
+wmvar small liftpeg s9 gpu1 03:35:58
+wmvar e3 lift s9 gpu2 03:35:58
+done e3 lift s9 03:39:15
+wmvar e3 can s9 gpu3 03:39:19
+done small liftpeg s9 03:39:28
+wmvar e3 square s9 gpu0 03:39:29
+done e3 can s9 03:42:15
+wmvar e3 pullcube s9 gpu1 03:42:20
+done e3 square s9 03:42:44
+wmvar e3 pokecube s9 gpu2 03:42:50
+done e3 pullcube s9 03:44:40
+wmvar e3 liftpeg s9 gpu3 03:44:41
+done e3 pokecube s9 03:44:47
+wmvar frac25 lift s9 gpu0 03:44:51
+done e3 liftpeg s9 03:46:37
+wmvar frac25 can s9 gpu1 03:46:41
+done frac25 lift s9 03:46:51
+wmvar frac25 square s9 gpu2 03:46:51
+done frac25 square s9 03:49:01
+wmvar frac25 pullcube s9 gpu3 03:49:02
+done frac25 can s9 03:49:16
+wmvar frac25 pokecube s9 gpu0 03:49:22

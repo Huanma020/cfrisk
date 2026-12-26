@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "square", "seed": 2, "n": 20000, "mean_e": 24.684204596781584, "mean_e_corr": 21.73403416428137, "med_state_dist": 1.6241717338562012, "wall_s": 119.48647212982178, "gpu_name": "NVIDIA RTX A6000", "git": "ffb507ce488494d069e1c649775072be9755e0a4", "git_dirty": true}
+square s2: max |log diff| of recomputed base features vs dump = 0.00e+00

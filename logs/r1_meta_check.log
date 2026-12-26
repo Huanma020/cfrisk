@@ -1,0 +1,45 @@
+base         check/s0  mean margin +0.0220  >=0.03 on 1/6  nAURC 6/6  | can +0.024 lift +0.041 liftp +0.026 pokec +0.008 pullc +0.014 squar +0.019  (40s)
+C2           check/s0  mean margin +0.0273  >=0.03 on 2/6  nAURC 6/6  | can +0.021 lift +0.061 liftp +0.038 pokec +0.010 pullc +0.025 squar +0.010  (47s)
+raw_mlp      check/s0  mean margin +0.0173  >=0.03 on 2/6  nAURC 5/6  | can +0.021 lift +0.052 liftp +0.043 pokec +0.027 pullc +0.027 squar -0.066  (48s)
+C3v3         check/s0  mean margin +0.0288  >=0.03 on 3/6  nAURC 6/6  | can +0.033 lift +0.049 liftp +0.032 pokec +0.022 pullc +0.024 squar +0.013  (44s)
+raw_lin      check/s0  mean margin +0.0176  >=0.03 on 1/6  nAURC 6/6  | can +0.017 lift +0.035 liftp +0.021 pokec +0.009 pullc +0.005 squar +0.019  (56s)
+lin_bce      check/s0  mean margin +0.0178  >=0.03 on 1/6  nAURC 5/6  | can +0.012 lift +0.036 liftp +0.023 pokec +0.007 pullc +0.010 squar +0.020  (64s)
+C2           check/s0  mean margin +0.0301  >=0.03 on 2/6  nAURC 4/6  | can +0.018 lift +0.061 liftp +0.021 pokec +0.019 pullc +0.038 squar +0.024  (37s)
+lin_mse      check/s0  mean margin +0.0154  >=0.03 on 0/6  nAURC 4/6  | can +0.020 lift +0.028 liftp +0.018 pokec +0.003 pullc +0.002 squar +0.023  (76s)
+Traceback (most recent call last):
+  File "/home/hmn2q/cfrisk/scripts/meta_dev.py", line 214, in <module>
+    main()
+  File "/home/hmn2q/cfrisk/scripts/meta_dev.py", line 183, in main
+    Xtr = np.concatenate([featurize(d, cfg) for d in tr]); ytr = np.concatenate([d["y"] for d in tr])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: need at least one array to concatenate
+Traceback (most recent call last):
+  File "/home/hmn2q/cfrisk/scripts/meta_dev.py", line 214, in <module>
+    main()
+  File "/home/hmn2q/cfrisk/scripts/meta_dev.py", line 183, in main
+    Xtr = np.concatenate([featurize(d, cfg) for d in tr]); ytr = np.concatenate([d["y"] for d in tr])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: need at least one array to concatenate
+C3v3         check/s0  mean margin +0.0293  >=0.03 on 2/6  nAURC 6/6  | can +0.030 lift +0.053 liftp +0.023 pokec +0.018 pullc +0.029 squar +0.022  (39s)
+MetaCFR-S [rr] vs best           mean +0.0332 | >=0.03 4/6 | Holm+ 6/6 Holm- 0/6 | can +0.033 lift +0.059 liftp +0.038 pokec +0.020 pullc +0.032 squar +0.017
+MetaCFR-S [rr] vs vs:Bbase       mean +0.0112 | >=0.03 0/6 | Holm+ 5/6 Holm- 1/6 | can +0.009 lift +0.018 liftp +0.012 pokec +0.011 pullc +0.018 squar -0.002
+MetaCFR-S [rr] vs vs:Blin_bce    mean +0.0154 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.022 lift +0.023 liftp +0.015 pokec +0.013 pullc +0.022 squar -0.002
+MetaCFR-S [rr] vs vs:Blin_mse    mean +0.0178 | >=0.03 2/6 | Holm+ 5/6 Holm- 1/6 | can +0.014 lift +0.032 liftp +0.020 pokec +0.017 pullc +0.030 squar -0.006
+MetaCFR-S [rr] vs vs:Braw_mlp    mean +0.0159 | >=0.03 1/6 | Holm+ 4/6 Holm- 1/6 | can +0.012 lift +0.007 liftp -0.005 pokec -0.007 pullc +0.005 squar +0.084
+MetaCFR-S [rr] vs vs:Braw_lin    mean +0.0156 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.017 lift +0.025 liftp +0.017 pokec +0.010 pullc +0.027 squar -0.002
+MetaCFR-S [rr] vs vs:C2r1        mean +0.0059 | >=0.03 0/6 | Holm+ 4/6 Holm- 0/6 | can +0.013 lift -0.001 liftp +0.000 pokec +0.009 pullc +0.007 squar +0.008
+MetaCFR-S [rr] vs vs:C3v3r1      mean +0.0044 | >=0.03 0/6 | Holm+ 4/6 Holm- 1/6 | can +0.000 lift +0.010 liftp +0.005 pokec -0.002 pullc +0.009 squar +0.004
+  mean AUROC meta 0.865  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+Bbase [rr] vs best           mean +0.0220 | >=0.03 1/6 | Holm+ 6/6 Holm- 0/6 | can +0.024 lift +0.041 liftp +0.026 pokec +0.008 pullc +0.014 squar +0.019
+  mean AUROC meta 0.854  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+Blin_bce [rr] vs best           mean +0.0178 | >=0.03 1/6 | Holm+ 4/6 Holm- 0/6 | can +0.012 lift +0.036 liftp +0.023 pokec +0.007 pullc +0.010 squar +0.020
+  mean AUROC meta 0.850  oracle-best 0.832  ens_contrast 0.828  nAURC pass 5/6
+Blin_mse [rr] vs best           mean +0.0154 | >=0.03 0/6 | Holm+ 4/6 Holm- 0/6 | can +0.020 lift +0.028 liftp +0.018 pokec +0.003 pullc +0.002 squar +0.023
+  mean AUROC meta 0.848  oracle-best 0.832  ens_contrast 0.828  nAURC pass 4/6
+Braw_mlp [rr] vs best           mean +0.0173 | >=0.03 2/6 | Holm+ 5/6 Holm- 1/6 | can +0.021 lift +0.052 liftp +0.043 pokec +0.027 pullc +0.027 squar -0.066
+  mean AUROC meta 0.849  oracle-best 0.832  ens_contrast 0.828  nAURC pass 5/6
+Braw_lin [rr] vs best           mean +0.0176 | >=0.03 1/6 | Holm+ 5/6 Holm- 0/6 | can +0.017 lift +0.035 liftp +0.021 pokec +0.009 pullc +0.005 squar +0.019
+  mean AUROC meta 0.850  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+MetaCFR-S-oi [oi] vs best           mean +0.0339 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.030 lift +0.062 liftp +0.025 pokec +0.021 pullc +0.038 squar +0.027
+  mean AUROC meta 0.872  oracle-best 0.838  ens_contrast 0.830  nAURC pass 6/6
+R1 META base DONE 03:47:37

@@ -53,3 +53,9 @@ queries can s9 02:06:35
 queries square s9 02:14:39
 {"exp": "queries", "task": "square", "seed": 9, "act_noise": 0.0, "args": {"task": "square", "seed": 9, "n_events": 20000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/
 queries pullcube s9 02:21:45
+{"exp": "queries", "task": "pullcube", "seed": 9, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 9, "n_events": 10000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfr
+queries pokecube s9 02:45:56
+{"exp": "queries", "task": "pokecube", "seed": 9, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 9, "n_events": 10000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfr
+queries liftpeg s9 03:10:06
+{"exp": "queries", "task": "liftpeg", "seed": 9, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 9, "n_events": 10000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfris
+QUERIES DONE 03:35:46

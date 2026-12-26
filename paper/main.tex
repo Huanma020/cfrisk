@@ -52,7 +52,7 @@ Simulation provides the required ground truth. In RoboMimic~\citep{mandlekar2021
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_overview.pdf}
-\caption{Overview (schematic). (1) Residual reuse adds the residual of the logged action, $y_{\mathrm{obs}}-\muh(z,a)$, to the model prediction under the alternative; its error against the twin outcome $Y(\ap)$ can be measured only in simulation. (2) On training tasks the twin outcomes label each query's error, and MetaCFR-S learns to rank errors from factual features ranked within each batch. (3) On a target task with factual logs only, it ranks a batch of queries so that the least risky $\TR$ are kept; one of its two members also trains on proxy events built from the target's own trajectories.}
+\caption{Overview (schematic). (a) Residual reuse adds the residual of the logged action, $r=y_{\mathrm{obs}}-\muh(z,a)$, to the model prediction under the alternative $\ap$; its error $e_{\mathrm{rr}}$ against the twin outcome $Y(\ap)$ can be measured only in simulation. (b) On source tasks the twin errors supervise two detectors that read factual features $\phi$ ranked within each batch: MetaCFR-P classifies the top 20\% of errors and also trains on proxy events built from the target's own trajectories, and MetaCFR-C regresses the error rank. On a target task with factual logs only, MetaCFR-S averages their ranks and orders the batch, so that the least risky $\TR$ are kept and the rest deferred.}
 \label{fig:overview}
 \end{figure}
 

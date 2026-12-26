@@ -52,3 +52,10 @@ gpu can s9 gpu1 02:15:02
 done can s9 02:18:12
 gpu square s9 gpu2 02:22:07
 done square s9 02:25:24
+gpu pullcube s9 gpu3 02:46:13
+done pullcube s9 02:49:15
+gpu pokecube s9 gpu0 03:10:19
+done pokecube s9 03:15:06
+gpu liftpeg s9 gpu1 03:35:55
+done liftpeg s9 03:39:10
+GPU DONE 03:39:10
