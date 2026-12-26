@@ -1,2 +1,12 @@
 gpu tool_hang s0 gpu0 15:58:38
 done tool_hang s0 16:01:42
+gpu pickcube s0 gpu1 16:25:14
+done pickcube s0 16:28:59
+gpu pushcube s0 gpu2 16:44:49
+done pushcube s0 16:49:10
+gpu stackcube s0 gpu3 17:10:55
+done stackcube s0 17:14:58
+gpu rollball s0 gpu0 17:31:01
+done rollball s0 17:37:09
+gpu tool_hang s1 gpu1 17:40:06
+done tool_hang s1 17:44:07

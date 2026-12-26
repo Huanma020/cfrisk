@@ -1,0 +1,12 @@
+can       AUROC old 0.857 new 0.861 best gh_abs 0.837 | OPE none 0.419 ens 0.344 gh 0.241 ensg 0.317 old 0.266 new 0.267 orc 0.220 | gain@.02 k 0.0208 t 0.0155 ao 0.0103 an 0.0123 best 0.070
+lift      AUROC old 0.904 new 0.914 best gh_abs 0.896 | OPE none 0.358 ens 0.283 gh 0.221 ensg 0.263 old 0.232 new 0.228 orc 0.159 | gain@.02 k 0.0700 t 0.0769 ao 0.0589 an 0.0675 best 0.145
+liftpeg   AUROC old 0.717 new 0.751 best ens_g_std 0.720 | OPE none 0.125 ens 0.113 gh 0.137 ensg 0.129 old 0.122 new 0.122 orc 0.051 | gain@.02 k 0.0657 t 0.0604 ao 0.0582 an 0.0651 best 0.099
+pokecube  AUROC old 0.745 new 0.770 best ens_contrast 0.738 | OPE none 0.348 ens 0.319 gh 0.343 ensg 0.340 old 0.324 new 0.324 orc 0.176 | gain@.02 k 0.0398 t 0.0375 ao 0.0400 an 0.0467 best 0.081
+pullcube  AUROC old 0.756 new 0.792 best ens_g_std 0.765 | OPE none 0.122 ens 0.080 gh 0.127 ensg 0.099 old 0.088 new 0.086 orc 0.041 | gain@.02 k 0.1177 t 0.1160 ao 0.1111 an 0.1199 best 0.167
+square    AUROC old 0.888 new 0.905 best gh_abs 0.853 | OPE none 0.487 ens 0.360 gh 0.261 ensg 0.343 old 0.283 new 0.274 orc 0.242 | gain@.02 k 0.0091 t 0.0112 ao 0.0117 an 0.0124 best 0.144
+MEAN AUROC: old 0.8111 new 0.8320 best-single 0.8016 | margin old +0.0096 new +0.0304
+MEAN OPE: none 0.310  ens_contrast 0.250  gh_abs 0.222  ens_g_std 0.248  goi_diff 0.279  g_tstat_abs 0.361  risk_old 0.219  risk_new 0.217  oracle 0.148
+MEAN gain@harm<=0.02: kappa 0.0538  tstat 0.0529  adopt_old 0.0484  adopt_new 0.0540  (take-all-positive 0.118)
+MEAN gain@harm<=0.04: kappa 0.0578  tstat 0.0582  adopt_old 0.0544  adopt_new 0.0600  (take-all-positive 0.118)
+MEAN gain@harm<=0.06: kappa 0.0586  tstat 0.0602  adopt_old 0.0566  adopt_new 0.0622  (take-all-positive 0.118)
+DONE

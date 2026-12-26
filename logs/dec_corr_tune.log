@@ -1,0 +1,8 @@
+  return func(**kwargs)
+can       ope_rr 0.4201  ope_oi 0.4474  ope_corr 0.1811  rmse_rr 1.0374  rmse_oi 2.1576  rmse_corr 0.8095  gain_rr@0.02 0.0246  gain_corr@0.02 0.0182  gain_rr@0.06 0.0276  gain_corr@0.06 0.0196
+lift      ope_rr 0.3039  ope_oi 0.3025  ope_corr 0.2199  rmse_rr 0.5586  rmse_oi 0.9053  rmse_corr 0.6327  gain_rr@0.02 0.0678  gain_corr@0.02 0.0628  gain_rr@0.06 0.0714  gain_corr@0.06 0.0668
+liftpeg   ope_rr 0.1314  ope_oi 0.1046  ope_corr 0.1244  rmse_rr 0.8726  rmse_oi 1.0406  rmse_corr 0.8330  gain_rr@0.02 0.0681  gain_corr@0.02 0.0659  gain_rr@0.06 0.0736  gain_corr@0.06 0.0707
+pokecube  ope_rr 0.3412  ope_oi 0.3058  ope_corr 0.3216  rmse_rr 1.5460  rmse_oi 2.2971  rmse_corr 1.4924  gain_rr@0.02 0.0390  gain_corr@0.02 0.0464  gain_rr@0.06 0.0431  gain_corr@0.06 0.0505
+pullcube  ope_rr 0.1175  ope_oi 0.0528  ope_corr 0.1863  rmse_rr 0.9796  rmse_oi 1.4268  rmse_corr 0.9253  gain_rr@0.02 0.1149  gain_corr@0.02 0.1040  gain_rr@0.06 0.1213  gain_corr@0.06 0.1148
+square    ope_rr 0.4609  ope_oi 0.4914  ope_corr 0.1786  rmse_rr 1.8349  rmse_oi 2.6471  rmse_corr 1.5945  gain_rr@0.02 0.0108  gain_corr@0.02 0.0159  gain_rr@0.06 0.0141  gain_corr@0.06 0.0203
+MEAN      ope_rr 0.2958  rmse_rr 1.1382  gain_rr@0.02 0.0542  gain_rr@0.04 0.0577  gain_rr@0.06 0.0585  ope_oi 0.2841  rmse_oi 1.7457  gain_oi@0.02 0.0578  gain_oi@0.04 0.0623  gain_oi@0.06 0.0641  ope_corr 0.2020  rmse_corr 1.0479  gain_corr@0.02 0.0522  gain_corr@0.04 0.0560  gain_corr@0.06 0.0571

@@ -592,3 +592,26 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   dev seeds 0–9 had served as extra training tasks in one abandoned development variant (M9); the features and
   members were designed on the six evaluation tasks only.
 - No query file failed (0 EOFError); repair step ran.
+
+## A50. Path 2 (huan 2026-12-27: "两条路都试一下"): decision-aware detectors with gain-ensemble features, dev seeds only
+- scripts/dec_dump2.py (dump_dec2 on rn04, seeds 0–9): the old decision inputs (v1+v3, |g^|, c(y_obs)) plus six factual
+  features from the ensemble members' gains: ens_g_std, |g^|/ens_g_std, sign disagreement, |g^ − g^_OI|, predicted cost
+  after a′, logged residual projected on the cost gradient. All new single scores join the hindsight baseline list.
+- scripts/dec_dev2.py (LOTO, XGBoost fixed defaults; logs/dec_dev2_{tune,check}.log, results/dec_dev2.jsonl):
+  - Decision-error AUROC (top 20% of |g^ − g|): old inputs 0.807 / 0.811, new inputs 0.829 / 0.832 (tune / check);
+    margin over the best single score incl. the new ones: +0.008 / +0.010 (old) → +0.031 / +0.030 (new).
+  - Selective OPE error (keep 0.5..1.0): none 0.296 / 0.310, |g^| 0.214 / 0.222, old 0.212 / 0.219, new 0.209 / 0.217,
+    oracle 0.142 / 0.148. Better detection does NOT translate into better selective OPE; vs |g^| the gain stays ~2%.
+  - Harm-constrained adoption (max realised gain at harmful rate ≤ B): margin on g^ 0.0542 / 0.0538 at B=0.02,
+    learned adopt rule with new inputs 0.0550 / 0.0540; at B=0.06 0.0585 → 0.0634 / 0.0586 → 0.0622 (+6–8%). Per task
+    mixed (Can clearly worse at B=0.02: 0.015 vs 0.025). A margin on the model-prediction gain g^_OI is as good
+    (0.0578 / 0.0568 at B=0.02) — no learned rule needed for that.
+- scripts/dec_corr.py: cross-task correction of the gain itself (target g / std_file(g^), signed inputs). OPE error on
+  ALL states (no filtering): residual reuse 0.296 / 0.310, model prediction 0.284 / 0.304, corrected 0.202 / 0.209
+  (−32%); large on Can (0.42 → 0.18) and Square (0.46 → 0.18 / 0.49 → 0.21), Lift 0.30 → 0.22; LiftPeg and PokeCube
+  about equal; PullCube worse (0.12 → 0.18 / 0.18), where T_O alone gives 0.05. Per-query RMSE 1.14 → 1.05. As an
+  adoption score the corrected gain is not better than g^ (0.052 vs 0.054).
+- Reading: (i) the gain-ensemble features are a real improvement for ranking decision errors; (ii) filtering by risk
+  remains a weak lever for OPE; (iii) correcting the estimate across tasks removes a third of the OPE error at full
+  coverage but hurts on one task; a factual rule that decides when to correct (or a shrinkage towards g^) is the
+  open step. Nothing here touches held-out seeds.

@@ -1,0 +1,19 @@
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [17:35:35] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+can       AUROC old 0.844 new 0.849 best gh_abs 0.830 | OPE none 0.420 ens 0.353 gh 0.247 ensg 0.327 old 0.273 new 0.274 orc 0.224 | gain@.02 k 0.0246 t 0.0163 ao 0.0135 an 0.0152 best 0.069
+lift      AUROC old 0.895 new 0.908 best gh_abs 0.888 | OPE none 0.304 ens 0.260 gh 0.199 ensg 0.225 old 0.212 new 0.205 orc 0.136 | gain@.02 k 0.0678 t 0.0749 ao 0.0576 an 0.0669 best 0.144
+liftpeg   AUROC old 0.718 new 0.753 best goi_diff 0.723 | OPE none 0.131 ens 0.117 gh 0.137 ensg 0.135 old 0.123 new 0.125 orc 0.054 | gain@.02 k 0.0681 t 0.0623 ao 0.0599 an 0.0668 best 0.102
+pokecube  AUROC old 0.742 new 0.770 best ens_g_std 0.736 | OPE none 0.341 ens 0.314 gh 0.328 ensg 0.319 old 0.309 new 0.308 orc 0.167 | gain@.02 k 0.0390 t 0.0370 ao 0.0398 an 0.0463 best 0.081
+pullcube  AUROC old 0.756 new 0.792 best ens_g_std 0.764 | OPE none 0.117 ens 0.077 gh 0.124 ensg 0.096 old 0.086 new 0.084 orc 0.039 | gain@.02 k 0.1149 t 0.1136 ao 0.1075 an 0.1186 best 0.164
+square    AUROC old 0.883 new 0.901 best gh_abs 0.846 | OPE none 0.461 ens 0.343 gh 0.249 ensg 0.325 old 0.267 new 0.258 orc 0.230 | gain@.02 k 0.0108 t 0.0119 ao 0.0119 an 0.0162 best 0.145
+MEAN AUROC: old 0.8065 new 0.8289 best-single 0.7980 | margin old +0.0084 new +0.0308
+MEAN OPE: none 0.296  ens_contrast 0.244  gh_abs 0.214  ens_g_std 0.238  goi_diff 0.265  g_tstat_abs 0.340  risk_old 0.212  risk_new 0.209  oracle 0.142
+MEAN gain@harm<=0.02: kappa 0.0542  tstat 0.0527  adopt_old 0.0484  adopt_new 0.0550  (take-all-positive 0.118)
+MEAN gain@harm<=0.04: kappa 0.0577  tstat 0.0579  adopt_old 0.0544  adopt_new 0.0609  (take-all-positive 0.118)
+MEAN gain@harm<=0.06: kappa 0.0585  tstat 0.0597  adopt_old 0.0569  adopt_new 0.0634  (take-all-positive 0.118)

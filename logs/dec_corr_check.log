@@ -1,0 +1,7 @@
+can       ope_rr 0.4192  ope_oi 0.4573  ope_corr 0.1766  rmse_rr 1.0582  rmse_oi 2.7209  rmse_corr 0.8414  gain_rr@0.02 0.0208  gain_corr@0.02 0.0141  gain_rr@0.06 0.0250  gain_corr@0.06 0.0159
+lift      ope_rr 0.3579  ope_oi 0.3577  ope_corr 0.2153  rmse_rr 0.5490  rmse_oi 0.9010  rmse_corr 0.6141  gain_rr@0.02 0.0700  gain_corr@0.02 0.0626  gain_rr@0.06 0.0738  gain_corr@0.06 0.0647
+liftpeg   ope_rr 0.1255  ope_oi 0.0984  ope_corr 0.1335  rmse_rr 0.8596  rmse_oi 1.0155  rmse_corr 0.8213  gain_rr@0.02 0.0657  gain_corr@0.02 0.0656  gain_rr@0.06 0.0712  gain_corr@0.06 0.0705
+pokecube  ope_rr 0.3478  ope_oi 0.3139  ope_corr 0.3394  rmse_rr 1.5351  rmse_oi 2.3374  rmse_corr 1.4687  gain_rr@0.02 0.0398  gain_corr@0.02 0.0469  gain_rr@0.06 0.0436  gain_corr@0.06 0.0514
+pullcube  ope_rr 0.1224  ope_oi 0.0536  ope_corr 0.1813  rmse_rr 0.9542  rmse_oi 1.3236  rmse_corr 0.9091  gain_rr@0.02 0.1177  gain_corr@0.02 0.0996  gain_rr@0.06 0.1248  gain_corr@0.06 0.1119
+square    ope_rr 0.4870  ope_oi 0.5447  ope_corr 0.2090  rmse_rr 1.8063  rmse_oi 2.8126  rmse_corr 1.5628  gain_rr@0.02 0.0091  gain_corr@0.02 0.0143  gain_rr@0.06 0.0135  gain_corr@0.06 0.0186
+MEAN      ope_rr 0.3100  rmse_rr 1.1271  gain_rr@0.02 0.0538  gain_rr@0.04 0.0578  gain_rr@0.06 0.0586  ope_oi 0.3043  rmse_oi 1.8518  gain_oi@0.02 0.0568  gain_oi@0.04 0.0619  gain_oi@0.06 0.0637  ope_corr 0.2092  rmse_corr 1.0362  gain_corr@0.02 0.0505  gain_corr@0.04 0.0544  gain_corr@0.06 0.0555
