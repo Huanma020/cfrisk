@@ -26,3 +26,29 @@ gpu lift s7 gpu0 23:34:21
 done lift s7 23:37:03
 gpu can s7 gpu1 23:37:26
 done can s7 23:40:08
+gpu square s7 gpu2 23:44:31
+done square s7 23:47:20
+gpu pullcube s7 gpu3 23:59:37
+done pullcube s7 00:03:30
+gpu pokecube s7 gpu0 00:18:12
+done pokecube s7 00:21:29
+gpu liftpeg s7 gpu1 00:39:48
+gpu lift s8 gpu2 00:41:53
+done liftpeg s7 00:42:36
+done lift s8 00:44:22
+gpu can s8 gpu3 00:47:58
+done can s8 00:50:37
+gpu square s8 gpu0 00:54:34
+done square s8 00:57:25
+gpu pullcube s8 gpu1 01:16:39
+done pullcube s8 01:19:31
+gpu pokecube s8 gpu2 01:41:15
+done pokecube s8 01:44:17
+gpu liftpeg s8 gpu3 02:02:51
+done liftpeg s8 02:06:31
+gpu lift s9 gpu0 02:06:56
+done lift s9 02:11:35
+gpu can s9 gpu1 02:15:02
+done can s9 02:18:12
+gpu square s9 gpu2 02:22:07
+done square s9 02:25:24

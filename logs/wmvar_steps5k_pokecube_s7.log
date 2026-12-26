@@ -1,0 +1,3 @@
+pokecube s7: top20 share 0.727  RR 26.158  OI 32.451  support: rr 13.798 oi 19.017  local: rr 5.379 oi 19.621  uniform: rr 31.574 oi 34.776  flip: rr 53.882 oi 56.393
+{"exp": "proxy_dump", "task": "pokecube", "seed": 7, "n": 14100, "mean_e": 39.08475609074724, "mean_e_corr": 30.442748010196286, "med_state_dist": 1.7648707032203674, "wall_s": 48.657933473587036, "gpu_name": "NVIDIA L40S", "git": "37ab78097c95c1b061aeaad6943f97db513cc9b1", "git_dirty": true}
+pokecube s7: max |log diff| of recomputed base features vs dump = 0.00e+00

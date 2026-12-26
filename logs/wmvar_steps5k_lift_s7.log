@@ -1,0 +1,3 @@
+lift s7: top20 share 0.926  RR 135.841  OI 136.592  support: rr 5.361 oi 5.491  local: rr 1.090 oi 4.678  uniform: rr 510.647 oi 512.100  flip: rr 26.266 oi 24.100
+{"exp": "proxy_dump", "task": "lift", "seed": 7, "n": 7406, "mean_e": 8.190262806721995, "mean_e_corr": 6.531165835454333, "med_state_dist": 2.290565013885498, "wall_s": 20.300764322280884, "gpu_name": "NVIDIA L40S", "git": "37ab78097c95c1b061aeaad6943f97db513cc9b1", "git_dirty": true}
+lift s7: max |log diff| of recomputed base features vs dump = 0.00e+00

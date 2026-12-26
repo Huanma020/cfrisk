@@ -1,0 +1,3 @@
+liftpeg s7: top20 share 0.689  RR 18.595  OI 17.754  support: rr 8.044 oi 6.548  local: rr 3.223 oi 7.343  uniform: rr 22.999 oi 20.476  flip: rr 40.113 oi 36.648
+{"exp": "proxy_dump", "task": "liftpeg", "seed": 7, "n": 14100, "mean_e": 15.02606757491785, "mean_e_corr": 11.229479973202531, "med_state_dist": 1.2224132418632507, "wall_s": 49.28447198867798, "gpu_name": "NVIDIA L40S", "git": "37ab78097c95c1b061aeaad6943f97db513cc9b1", "git_dirty": true}
+liftpeg s7: max |log diff| of recomputed base features vs dump = 0.00e+00

@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "lift", "seed": 9, "n": 8047, "mean_e": 18.324915311809683, "mean_e_corr": 16.651451064902083, "med_state_dist": 2.365877866744995, "wall_s": 119.09925079345703, "gpu_name": "NVIDIA L40S", "git": "37ab78097c95c1b061aeaad6943f97db513cc9b1", "git_dirty": true}
+lift s9: max |log diff| of recomputed base features vs dump = 0.00e+00

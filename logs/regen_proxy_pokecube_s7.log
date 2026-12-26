@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "pokecube", "seed": 7, "n": 14100, "mean_e": 39.34469709362856, "mean_e_corr": 30.336064897163897, "med_state_dist": 1.7648707032203674, "wall_s": 84.23901724815369, "gpu_name": "NVIDIA L40S", "git": "37ab78097c95c1b061aeaad6943f97db513cc9b1", "git_dirty": true}
+pokecube s7: max |log diff| of recomputed base features vs dump = 0.00e+00

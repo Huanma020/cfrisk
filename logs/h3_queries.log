@@ -1,0 +1,21 @@
+queries lift s40 00:25:18
+{"exp": "queries", "task": "lift", "seed": 40, "act_noise": 0.0, "args": {"task": "lift", "seed": 40, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queri
+queries can s40 00:29:41
+{"exp": "queries", "task": "can", "seed": 40, "act_noise": 0.0, "args": {"task": "can", "seed": 40, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries
+queries square s40 00:36:14
+{"exp": "queries", "task": "square", "seed": 40, "act_noise": 0.0, "args": {"task": "square", "seed": 40, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/q
+queries pullcube s40 00:41:32
+EOFError: Ran out of input
+queries pokecube s40 00:55:04
+{"exp": "queries", "task": "pokecube", "seed": 40, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 40, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries liftpeg s40 01:19:52
+{"exp": "queries", "task": "liftpeg", "seed": 40, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 40, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk
+queries lift s41 01:42:38
+{"exp": "queries", "task": "lift", "seed": 41, "act_noise": 0.0, "args": {"task": "lift", "seed": 41, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queri
+queries can s41 01:46:36
+{"exp": "queries", "task": "can", "seed": 41, "act_noise": 0.0, "args": {"task": "can", "seed": 41, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries
+queries square s41 01:55:53
+{"exp": "queries", "task": "square", "seed": 41, "act_noise": 0.0, "args": {"task": "square", "seed": 41, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/q
+queries pullcube s41 02:01:50
+{"exp": "queries", "task": "pullcube", "seed": 41, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 41, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfri
+queries pokecube s41 02:26:00

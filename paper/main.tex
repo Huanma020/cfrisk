@@ -52,7 +52,7 @@ Simulation provides the required ground truth. In RoboMimic~\citep{mandlekar2021
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_overview.pdf}
-\caption{Overview (schematic). (1) Residual reuse adds the residual of the logged action, $y_{\mathrm{obs}}-\muh(z,a)$, to the model prediction under the alternative; its error against the twin outcome $Y(\ap)$ can be measured only in simulation. (2) On training tasks the twin outcomes label each query's error, and MetaCFR-S learns to rank errors from factual features ranked within each batch. (3) On a target task with factual logs only, it ranks a batch of queries so that the least risky $\TR$ are kept; one member (MetaCFR-P) also trains on proxy events from the target's own trajectories.}
+\caption{Overview (schematic). (1) Residual reuse adds the residual of the logged action, $y_{\mathrm{obs}}-\muh(z,a)$, to the model prediction under the alternative; its error against the twin outcome $Y(\ap)$ can be measured only in simulation. (2) On training tasks the twin outcomes label each query's error, and MetaCFR-S learns to rank errors from factual features ranked within each batch. (3) On a target task with factual logs only, it ranks a batch of queries so that the least risky $\TR$ are kept; one of its two members also trains on proxy events built from the target's own trajectories.}
 \label{fig:overview}
 \end{figure}
 
@@ -158,7 +158,7 @@ LiftPeg & ManiSkill3 / PhysX & 36 & 70{,}500 & 10{,}000 & 0.64 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_heldout.pdf}
-\caption{Held-out results (seeds 20--29). (a) AUROC for detecting the top 20\% residual-reuse errors, averaged over ten seeds and four query families; the grey dot is the best of ten single factual scores chosen per task after seeing the results; numbers on the left give the action distance, the simplest score. (b) Margin of MetaCFR-S over that score for each seed (dots) and its mean (bar). The margin is positive on all 60 task--seed pairs.}
+\caption{Held-out results. (a) AUROC for detecting the top 20\% residual-reuse errors on seeds 20--29, averaged over ten seeds and four query families. The open circle is the best of ten single factual scores, chosen per task after seeing the results; the labels give the margin of MetaCFR-S over it. Action distance and ensemble contrast are two of the ten; where ensemble contrast is itself the best score, its marker lies under the open circle. (b) The same margin with its 95\% confidence interval over seeds, for the first held-out set (circles; small dots are single seeds) and the second (diamonds, seeds 30--39). It is positive on all 60 task--seed pairs of the first set.}
 \label{fig:heldout}
 \end{figure}
 

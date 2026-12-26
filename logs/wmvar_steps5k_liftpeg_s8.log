@@ -1,0 +1,2 @@
+liftpeg s8: top20 share 0.655  RR 15.021  OI 14.183  support: rr 7.220 oi 6.138  local: rr 2.989 oi 6.327  uniform: rr 20.394 oi 18.044  flip: rr 29.482 oi 26.222
+{"exp": "proxy_dump", "task": "liftpeg", "seed": 8, "n": 14100, "mean_e": 13.440541387208208, "mean_e_corr": 10.185928509807383, "med_state_dist": 1.2322503924369812, "wall_s": 55.60995101928711, "gpu_name": "NVIDIA L40S", "git": "37ab78097c95c1b061aeaad6943f97db513cc9b1", "git_dirty": true}

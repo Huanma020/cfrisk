@@ -21,3 +21,11 @@ collect pullcube s8 23:12:14
 collect pokecube s8 23:24:02
 {"exp": "data_collect", "task": "pokecube", "seed": 8, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.
 collect liftpeg s8 23:35:14
+{"exp": "data_collect", "task": "liftpeg", "seed": 8, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.js
+collect pullcube s9 23:49:02
+{"exp": "data_collect", "task": "pullcube", "seed": 9, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.
+collect pokecube s9 23:59:24
+{"exp": "data_collect", "task": "pokecube", "seed": 9, "act_noise": 0.0, "args": {"task": "pokecube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.
+collect liftpeg s9 00:13:44
+{"exp": "data_collect", "task": "liftpeg", "seed": 9, "act_noise": 0.0, "args": {"task": "liftpeg", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regen_data_collect.js
+COLLECT DONE 00:25:05

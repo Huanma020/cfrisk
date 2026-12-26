@@ -74,3 +74,119 @@ done e3 liftpeg s6 23:41:32
 wmvar frac25 can s6 gpu1 23:41:36
 done frac25 lift s6 23:42:30
 wmvar frac25 square s6 gpu2 23:42:36
+done frac25 can s6 23:44:03
+wmvar frac25 pullcube s6 gpu3 23:44:07
+done frac25 square s6 23:45:17
+wmvar frac25 pokecube s6 gpu0 23:45:17
+done frac25 pullcube s6 23:46:34
+wmvar frac25 liftpeg s6 gpu1 23:46:38
+done frac25 pokecube s6 23:47:35
+wmvar steps5k lift s6 gpu2 23:47:38
+done steps5k lift s6 23:48:24
+wmvar steps5k can s6 gpu3 23:48:28
+done frac25 liftpeg s6 23:48:45
+wmvar steps5k square s6 gpu0 23:48:48
+done steps5k can s6 23:49:38
+wmvar steps5k pullcube s6 gpu1 23:49:39
+done steps5k square s6 23:50:01
+wmvar steps5k pokecube s6 gpu2 23:50:09
+done steps5k pullcube s6 23:50:43
+wmvar steps5k liftpeg s6 gpu3 23:50:49
+done steps5k pokecube s6 23:51:18
+wmvar small lift s7 gpu0 23:51:19
+done steps5k liftpeg s6 23:52:02
+wmvar small can s7 gpu1 23:52:10
+done small lift s7 23:53:59
+wmvar small square s7 gpu2 23:54:00
+done small can s7 23:54:26
+done small square s7 23:56:09
+wmvar small pullcube s7 gpu3 00:00:00
+done small pullcube s7 00:03:16
+wmvar small pokecube s7 gpu0 00:18:01
+done small pokecube s7 00:20:40
+wmvar small liftpeg s7 gpu1 00:40:01
+wmvar e3 lift s7 gpu2 00:40:01
+done e3 lift s7 00:41:59
+wmvar e3 can s7 gpu3 00:42:02
+done small liftpeg s7 00:42:03
+wmvar e3 square s7 gpu0 00:42:12
+done e3 can s7 00:44:50
+wmvar e3 pullcube s7 gpu1 00:44:53
+done e3 square s7 00:45:01
+wmvar e3 pokecube s7 gpu2 00:45:03
+done e3 pullcube s7 00:47:06
+wmvar e3 liftpeg s7 gpu3 00:47:14
+done e3 pokecube s7 00:47:21
+wmvar frac25 lift s7 gpu0 00:47:24
+done e3 liftpeg s7 00:49:55
+wmvar frac25 can s7 gpu1 00:49:55
+done frac25 lift s7 00:49:56
+wmvar frac25 square s7 gpu2 00:50:05
+done frac25 square s7 00:52:45
+wmvar frac25 pullcube s7 gpu3 00:52:46
+done frac25 can s7 00:53:11
+wmvar frac25 pokecube s7 gpu0 00:53:16
+done frac25 pullcube s7 00:54:49
+wmvar frac25 liftpeg s7 gpu1 00:54:56
+done frac25 pokecube s7 00:55:05
+wmvar steps5k lift s7 gpu2 00:55:06
+done steps5k lift s7 00:56:18
+wmvar steps5k can s7 gpu3 00:56:27
+done frac25 liftpeg s7 00:58:22
+wmvar steps5k square s7 gpu0 00:58:28
+done steps5k can s7 00:58:30
+wmvar steps5k pullcube s7 gpu1 00:58:38
+done steps5k pullcube s7 01:00:48
+wmvar steps5k pokecube s7 gpu2 01:00:49
+done steps5k square s7 01:00:50
+wmvar steps5k liftpeg s7 gpu3 01:00:59
+done steps5k pokecube s7 01:03:02
+done steps5k liftpeg s7 01:03:05
+wmvar small lift s8 gpu0 01:03:10
+wmvar small can s8 gpu1 01:03:10
+done small lift s8 01:09:14
+wmvar small square s8 gpu2 01:09:22
+done small can s8 01:09:27
+done small square s8 01:13:01
+wmvar small pullcube s8 gpu3 01:17:22
+done small pullcube s8 01:20:53
+wmvar small pokecube s8 gpu0 01:41:23
+done small pokecube s8 01:44:19
+wmvar small liftpeg s8 gpu1 02:03:23
+wmvar e3 lift s8 gpu2 02:03:23
+done e3 lift s8 02:06:53
+wmvar e3 can s8 gpu3 02:06:55
+done small liftpeg s8 02:07:02
+wmvar e3 square s8 gpu0 02:07:05
+done e3 square s8 02:11:29
+done e3 can s8 02:11:31
+wmvar e3 pullcube s8 gpu1 02:11:37
+wmvar e3 pokecube s8 gpu2 02:11:37
+done e3 pullcube s8 02:16:14
+wmvar e3 liftpeg s8 gpu3 02:16:18
+done e3 pokecube s8 02:16:27
+wmvar frac25 lift s8 gpu0 02:16:29
+done frac25 lift s8 02:19:24
+wmvar frac25 can s8 gpu1 02:19:30
+done e3 liftpeg s8 02:19:31
+wmvar frac25 square s8 gpu2 02:19:40
+done frac25 can s8 02:21:39
+wmvar frac25 pullcube s8 gpu3 02:21:41
+done frac25 square s8 02:21:53
+wmvar frac25 pokecube s8 gpu0 02:22:01
+done frac25 pullcube s8 02:23:43
+wmvar frac25 liftpeg s8 gpu1 02:23:51
+done frac25 pokecube s8 02:25:22
+wmvar steps5k lift s8 gpu2 02:25:32
+done steps5k lift s8 02:26:57
+wmvar steps5k can s8 gpu3 02:27:02
+done frac25 liftpeg s8 02:27:30
+wmvar steps5k square s8 gpu0 02:27:32
+done steps5k can s8 02:28:59
+wmvar steps5k pullcube s8 gpu1 02:29:03
+done steps5k square s8 02:29:56
+wmvar steps5k pokecube s8 gpu2 02:30:04
+done steps5k pullcube s8 02:31:35
+wmvar steps5k liftpeg s8 gpu3 02:31:44
+done steps5k pokecube s8 02:32:15
+wmvar small lift s9 gpu0 02:32:25
