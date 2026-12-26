@@ -1,0 +1,100 @@
+exported base
+exported C2
+exported C3v3
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [04:46:44] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [04:46:44] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+xgb_cls C2 can 12s n=2287403
+xgb_reg C3v3 can 12s n=1158288
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [04:46:46] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+xgb_reg base can 14s n=1158288
+xgb_cls base can 5s n=1158288
+xgb_cls C2 lift 9s n=2692868
+xgb_rank base can 7s n=1158288
+xgb_reg C3v3 lift 14s n=1347420
+xgb_cls C2 liftpeg 7s n=2645208
+xgb_cls C2 pokecube 8s n=2645208
+xgb_reg C3v3 liftpeg 11s n=1305708
+xgb_cls C2 pullcube 9s n=2645208
+xgb_reg C3v3 pokecube 11s n=1305708
+xgb_cls C2 square 7s n=2205708
+xgb_reg C3v3 pullcube 6s n=1305708
+cat_reg base can 33s n=1158288
+xgb_reg C3v3 square 5s n=1105708
+xgb_reg base lift 4s n=1347420
+lgbm_reg base can 64s n=1158288
+xgb_cls base lift 4s n=1347420
+xgb_rank base lift 8s n=1347420
+cat_reg base lift 7s n=1347420
+xgb_reg base liftpeg 2s n=1305708
+xgb_cls base liftpeg 3s n=1305708
+rf base can 32s n=1158288
+xgb_rank base liftpeg 16s n=1305708
+lgbm_reg base lift 9s n=1347420
+cat_reg base liftpeg 19s n=1305708
+xgb_reg base pokecube 4s n=1305708
+xgb_cls base pokecube 3s n=1305708
+xgb_rank base pokecube 7s n=1305708
+rf base lift 31s n=1347420
+lgbm_reg base liftpeg 9s n=1305708
+cat_reg base pokecube 13s n=1305708
+xgb_reg base pullcube 4s n=1305708
+xgb_cls base pullcube 2s n=1305708
+xgb_rank base pullcube 17s n=1305708
+rf base liftpeg 34s n=1305708
+lgbm_reg base pokecube 15s n=1305708
+cat_reg base pullcube 23s n=1305708
+xgb_reg base square 3s n=1105708
+xgb_cls base square 3s n=1105708
+xgb_rank base square 5s n=1105708
+cat_reg base square 9s n=1105708
+rf base pokecube 34s n=1305708
+lgbm_reg base pullcube 8s n=1305708
+rf base pullcube 30s n=1305708
+lgbm_reg base square 7s n=1105708
+rf base square 30s n=1105708
+Gxgb_reg [rr] vs best           mean +0.0240 | >=0.03 1/6 | Holm+ 5/6 Holm- 0/6 | can +0.027 lift +0.047 liftp +0.029 pokec +0.007 pullc +0.017 squar +0.017
+  mean AUROC meta 0.856  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+Gxgb_cls [rr] vs best           mean +0.0232 | >=0.03 1/6 | Holm+ 5/6 Holm- 0/6 | can +0.019 lift +0.053 liftp +0.027 pokec +0.006 pullc +0.023 squar +0.013
+  mean AUROC meta 0.855  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+Gxgb_rank [rr] vs best           mean +0.0256 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.027 lift +0.050 liftp +0.031 pokec +0.008 pullc +0.018 squar +0.019
+  mean AUROC meta 0.858  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+Gcat_reg [rr] vs best           mean +0.0247 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.027 lift +0.048 liftp +0.030 pokec +0.007 pullc +0.018 squar +0.018
+  mean AUROC meta 0.857  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+Glgbm_reg [rr] vs best           mean +0.0243 | >=0.03 1/6 | Holm+ 5/6 Holm- 0/6 | can +0.027 lift +0.047 liftp +0.029 pokec +0.007 pullc +0.018 squar +0.018
+  mean AUROC meta 0.856  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+Grf [rr] vs best           mean +0.0249 | >=0.03 1/6 | Holm+ 6/6 Holm- 0/6 | can +0.027 lift +0.046 liftp +0.029 pokec +0.008 pullc +0.018 squar +0.020
+  mean AUROC meta 0.857  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+MetaCFR-S-trees [rr] vs best           mean +0.0339 | >=0.03 4/6 | Holm+ 6/6 Holm- 0/6 | can +0.033 lift +0.055 liftp +0.039 pokec +0.021 pullc +0.032 squar +0.022
+  mean AUROC meta 0.866  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+MetaCFR-S [rr] vs best           mean +0.0332 | >=0.03 4/6 | Holm+ 6/6 Holm- 0/6 | can +0.033 lift +0.059 liftp +0.038 pokec +0.020 pullc +0.032 squar +0.017
+MetaCFR-S [rr] vs vs:Gxgb_reg    mean +0.0092 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.007 lift +0.012 liftp +0.009 pokec +0.012 pullc +0.015 squar +0.000
+MetaCFR-S [rr] vs vs:Gxgb_cls    mean +0.0100 | >=0.03 0/6 | Holm+ 6/6 Holm- 0/6 | can +0.015 lift +0.007 liftp +0.011 pokec +0.014 pullc +0.009 squar +0.005
+MetaCFR-S [rr] vs vs:Gxgb_rank   mean +0.0077 | >=0.03 0/6 | Holm+ 5/6 Holm- 1/6 | can +0.006 lift +0.009 liftp +0.007 pokec +0.012 pullc +0.014 squar -0.002
+MetaCFR-S [rr] vs vs:Gcat_reg    mean +0.0085 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.007 lift +0.011 liftp +0.008 pokec +0.012 pullc +0.015 squar -0.001
+MetaCFR-S [rr] vs vs:Glgbm_reg   mean +0.0089 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.006 lift +0.012 liftp +0.009 pokec +0.012 pullc +0.015 squar -0.000
+MetaCFR-S [rr] vs vs:Grf         mean +0.0084 | >=0.03 0/6 | Holm+ 5/6 Holm- 1/6 | can +0.006 lift +0.013 liftp +0.008 pokec +0.012 pullc +0.014 squar -0.003
+MetaCFR-S [rr] vs vs:Gxgb_cls_P  mean +0.0076 | >=0.03 0/6 | Holm+ 4/6 Holm- 0/6 | can +0.013 lift +0.002 liftp +0.008 pokec +0.012 pullc +0.008 squar +0.002
+MetaCFR-S [rr] vs vs:Gxgb_reg_C  mean -0.0001 | >=0.03 0/6 | Holm+ 1/6 Holm- 3/6 | can -0.007 lift +0.017 liftp -0.002 pokec -0.005 pullc -0.002 squar -0.001
+  mean AUROC meta 0.865  oracle-best 0.832  ens_contrast 0.828  nAURC pass 6/6
+GBDT check DONE

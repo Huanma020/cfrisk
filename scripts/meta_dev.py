@@ -117,6 +117,7 @@ def main():
     ap.add_argument("--train_seeds", default=""); ap.add_argument("--test_seeds", default="")
     ap.add_argument("--test_dump", default="", help="extra dump dir holding the test files (final run)")
     ap.add_argument("--test_proxy_dump", default="")
+    ap.add_argument("--export", default="", help="A40: write the training/test arrays of each variant and target to this dir (for tree baselines) and skip fitting")
     ap.add_argument("--train_tasks", default="", help="A39: restrict the twin-labelled source tasks (cross-simulator transfer); targets = the other eval tasks")
     ap.add_argument("--target_dump", default="", help="A31: test files of the held-out task come from this dump (WM variant)")
     ap.add_argument("--target_proxy_dump", default="")
@@ -189,6 +190,12 @@ def main():
                 ytr = np.log(np.maximum(np.concatenate([d["e_rr"] for d in tr]), 1e-12)); ytr = (ytr - ytr.mean()) / ytr.std()
             gtr = np.concatenate([(d["e_rr"] >= np.quantile(d["e_rr"], 0.8)).astype(float) for d in tr])
             Xte = [featurize(d, cfg) for d in te]
+            if a.export:                                   # A40: identical inputs and supervision for external learners
+                os.makedirs(a.export, exist_ok=True)
+                np.savez(f"{a.export}/{v}_{T}.npz", Xtr=Xtr.astype(np.float32), ytr=ytr.astype(np.float32), gtr=gtr.astype(np.float32),
+                         grp=np.repeat(np.arange(len(tr)), [len(d["y"]) for d in tr]), Xte=np.concatenate(Xte).astype(np.float32),
+                         te_len=np.array([len(x) for x in Xte]), te_name=np.array([f"{d['task']}_s{d['seed']}_{d['family']}" for d in te]))
+                continue
             P = [fit_predict(cfg, Xtr, ytr, gtr, Xte, seed=a.seed0 + s) for s in range(cfg.get("ens", 1))]
             S = [np.mean([p[k] for p in P], 0) for k in range(len(te))]
             if a.save_preds:                               # A12: per-query predictions for decision / stacking / conformal
@@ -204,6 +211,7 @@ def main():
             b = max(G3_LIST, key=lambda k: au[k])
             per[T] = dict(meta=float(au["meta"]), best=b, margin=float(au["meta"] - au[b]),
                           naurc_meta=float(na["meta"]), naurc_min=float(min(na[k] for k in G3_LIST)))
+        if a.export: print("exported", v, flush=True); continue
         mar = [p["margin"] for p in per.values()]
         summ = dict(mean_margin=float(np.mean(mar)), n_ge_003=int(sum(m >= 0.03 for m in mar)),
                     n_naurc=int(sum(p["naurc_meta"] < p["naurc_min"] for p in per.values())))

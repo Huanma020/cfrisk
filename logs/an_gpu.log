@@ -42,3 +42,7 @@ gpu square s3 gpu0 04:11:25
 done square s3 04:15:00
 gpu pullcube s3 gpu1 04:24:30
 done pullcube s3 04:27:42
+gpu pokecube s3 gpu2 04:38:36
+done pokecube s3 04:41:53
+gpu liftpeg s3 gpu3 04:52:11
+gpu lift s4 gpu0 04:53:46

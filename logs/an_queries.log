@@ -43,3 +43,9 @@ queries square s3 04:06:51
 queries pullcube s3 04:10:55
 {"exp": "queries", "task": "pullcube", "seed": 3, "act_noise": 0.2, "args": {"task": "pullcube", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/an_queries.jsonl"}, "path": "/var/tmp/cfrisk
 queries pokecube s3 04:24:02
+{"exp": "queries", "task": "pokecube", "seed": 3, "act_noise": 0.2, "args": {"task": "pokecube", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/an_queries.jsonl"}, "path": "/var/tmp/cfrisk
+queries liftpeg s3 04:38:10
+{"exp": "queries", "task": "liftpeg", "seed": 3, "act_noise": 0.2, "args": {"task": "liftpeg", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/an_queries.jsonl"}, "path": "/var/tmp/cfrisk/q
+queries lift s4 04:51:51
+{"exp": "queries", "task": "lift", "seed": 4, "act_noise": 0.2, "args": {"task": "lift", "seed": 4, "n_events": 20000, "procs": 32, "log": "results/an_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries
+queries can s4 04:53:40

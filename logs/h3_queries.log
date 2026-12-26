@@ -37,3 +37,7 @@ queries liftpeg s42 04:06:07
 queries lift s43 04:22:03
 {"exp": "queries", "task": "lift", "seed": 43, "act_noise": 0.0, "args": {"task": "lift", "seed": 43, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queri
 queries can s43 04:24:50
+{"exp": "queries", "task": "can", "seed": 43, "act_noise": 0.0, "args": {"task": "can", "seed": 43, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries
+queries square s43 04:34:46
+{"exp": "queries", "task": "square", "seed": 43, "act_noise": 0.0, "args": {"task": "square", "seed": 43, "n_events": 20000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/q
+queries pullcube s43 04:40:57

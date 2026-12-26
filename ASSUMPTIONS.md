@@ -484,3 +484,19 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
   review can be pre-registered before any score exists. The feature pipeline keeps running.
 - h3 data: queries for pullcube seed 40 failed once (EOFError while trans.npz was being written); rerun by hand,
   log logs/h3_queries_fix_pullcube_s40.log.
+
+## A40. Tree-ensemble baselines (review item; huan approved the install 2026-12-26)
+- New env ~/envs/cfrisk-gbdt (python -m venv from the qcpu interpreter; qcpu itself untouched): scikit-learn 1.9.1,
+  xgboost 3.2.0, lightgbm 4.7.0, catboost 1.2.10 (+ numpy 2.4.6, scipy). 1.5 GB.
+- scripts/meta_dev.py --export writes the exact training/test arrays of a variant; scripts/gbdt_baseline.py fits
+  XGBoost (regression, classification, pairwise ranking within files), LightGBM, CatBoost, random forest with fixed
+  default hyper-parameters (no tuning). Driver scripts/aux/gbdt_dev.sh; results/gbdt*.jsonl, logs/gbdt_{tune,check}.log.
+- Margin over the oracle-best single score, tune / check:
+  base inputs (ten rank features, cross-task twin labels): xgb_reg +0.0220/+0.0240, xgb_cls +0.0210/+0.0232,
+  xgb_rank +0.0235/+0.0256, cat_reg +0.0228/+0.0247, lgbm_reg +0.0221/+0.0243, rf +0.0225/+0.0249 (MLP base
+  +0.0188/+0.0220). MetaCFR-S minus these: +0.008 to +0.012, Holm+ 5–6/6.
+  Our members' inputs with XGBoost instead of the MLP: rank average of xgb_cls on MetaCFR-P data and xgb_reg on
+  MetaCFR-C data +0.0322/+0.0339 (MetaCFR-S +0.0331/+0.0332). xgb_reg on MetaCFR-C inputs alone is level with
+  MetaCFR-S (difference +0.0009/−0.0001; on check MetaCFR-S is significantly lower on 3 tasks, higher on 1).
+- Reading: the gain over standard tabular learners comes from the inputs (per-coordinate features, file context)
+  and not from the MLP or the two-member ensemble. The paper must say so.

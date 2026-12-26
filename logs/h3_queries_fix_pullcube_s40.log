@@ -1,0 +1,2 @@
+[33;1m2026-12-26 04:42:34,064 - mani_skill  - WARNING - No initial pose set for actor builder of goal_region, setting to default pose q=[1,0,0,0], p=[0,0,0]. Not setting reasonable initial poses may slow down simulation, see https://github.com/haosulab/ManiSkill/issues/421.[0m
+{"exp": "queries", "task": "pullcube", "seed": 40, "act_noise": 0.0, "args": {"task": "pullcube", "seed": 40, "n_events": 10000, "procs": 32, "log": "results/h3_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/pullcube/seed40/q.npz", "n_events": 10000, "n_test_transitions": 14100, "n_train_transiti
