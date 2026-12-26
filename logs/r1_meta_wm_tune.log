@@ -1,0 +1,17 @@
+C2           tune/s0  mean margin +0.0205  >=0.03 on 1/6  nAURC 5/6  | can -0.003 lift +0.046 liftp +0.030 pokec +0.020 pullc +0.024 squar +0.007  (40s)
+C2           tune/s0  mean margin +0.0255  >=0.03 on 2/6  nAURC 5/6  | can +0.002 lift +0.059 liftp +0.037 pokec +0.019 pullc +0.022 squar +0.014  (47s)
+C2           tune/s0  mean margin +0.0226  >=0.03 on 2/6  nAURC 5/6  | can +0.006 lift +0.044 liftp +0.035 pokec +0.015 pullc +0.023 squar +0.013  (49s)
+C2           tune/s0  mean margin +0.0202  >=0.03 on 2/6  nAURC 5/6  | can +0.005 lift +0.057 liftp +0.043 pokec +0.001 pullc +0.006 squar +0.009  (54s)
+C3v3         tune/s0  mean margin +0.0243  >=0.03 on 1/6  nAURC 6/6  | can +0.022 lift +0.032 liftp +0.025 pokec +0.024 pullc +0.024 squar +0.019  (40s)
+C3v3         tune/s0  mean margin +0.0225  >=0.03 on 1/6  nAURC 6/6  | can +0.013 lift +0.037 liftp +0.022 pokec +0.023 pullc +0.025 squar +0.016  (47s)
+C3v3         tune/s0  mean margin +0.0284  >=0.03 on 1/6  nAURC 6/6  | can +0.022 lift +0.046 liftp +0.030 pokec +0.026 pullc +0.025 squar +0.021  (51s)
+C3v3         tune/s0  mean margin +0.0251  >=0.03 on 2/6  nAURC 6/6  | can +0.023 lift +0.044 liftp +0.035 pokec +0.014 pullc +0.015 squar +0.019  (44s)
+wm_steps5k [rr] vs best           mean +0.0283 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.020 lift +0.041 liftp +0.034 pokec +0.023 pullc +0.032 squar +0.020
+  mean AUROC meta 0.869  oracle-best 0.841  ens_contrast 0.837  nAURC pass 6/6
+wm_small [rr] vs best           mean +0.0263 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.010 lift +0.045 liftp +0.030 pokec +0.025 pullc +0.032 squar +0.016
+  mean AUROC meta 0.888  oracle-best 0.862  ens_contrast 0.852  nAURC pass 6/6
+wm_frac25 [rr] vs best           mean +0.0283 | >=0.03 2/6 | Holm+ 6/6 Holm- 0/6 | can +0.020 lift +0.055 liftp +0.043 pokec +0.012 pullc +0.021 squar +0.018
+  mean AUROC meta 0.856  oracle-best 0.828  ens_contrast 0.812  nAURC pass 6/6
+wm_e3 [rr] vs best           mean +0.0320 | >=0.03 3/6 | Holm+ 6/6 Holm- 0/6 | can +0.018 lift +0.057 liftp +0.037 pokec +0.026 pullc +0.032 squar +0.022
+  mean AUROC meta 0.872  oracle-best 0.840  ens_contrast 0.829  nAURC pass 6/6
+R1 META wm DONE 21:39:13

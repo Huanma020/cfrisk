@@ -1,3 +1,7 @@
 queries lift s5 21:22:11
 {"exp": "queries", "task": "lift", "seed": 5, "args": {"task": "lift", "seed": 5, "n_events": 20000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/lift/seed5/q.n
 queries can s5 21:25:29
+{"exp": "queries", "task": "can", "seed": 5, "args": {"task": "can", "seed": 5, "n_events": 20000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/can/seed5/q.npz"
+queries square s5 21:31:34
+{"exp": "queries", "task": "square", "seed": 5, "args": {"task": "square", "seed": 5, "n_events": 20000, "procs": 32, "log": "results/regen_queries.jsonl"}, "path": "/var/tmp/cfrisk/queries/square/see
+queries pullcube s5 21:36:04

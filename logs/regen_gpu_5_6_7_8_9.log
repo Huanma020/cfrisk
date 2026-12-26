@@ -1,2 +1,6 @@
 gpu lift s5 gpu0 21:25:46
 done lift s5 21:28:53
+gpu can s5 gpu1 21:31:52
+done can s5 21:34:52
+gpu square s5 gpu2 21:36:27
+done square s5 21:40:35

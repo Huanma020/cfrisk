@@ -224,3 +224,18 @@ done frac25 square s4 21:29:48
 wmvar frac25 pokecube s4 gpu0 21:29:53
 done frac25 pullcube s4 21:30:35
 wmvar frac25 liftpeg s4 gpu1 21:30:43
+done frac25 pokecube s4 21:31:42
+wmvar steps5k lift s4 gpu2 21:31:43
+done steps5k lift s4 21:32:27
+wmvar steps5k can s4 gpu3 21:32:33
+done frac25 liftpeg s4 21:32:54
+wmvar steps5k square s4 gpu0 21:33:03
+done steps5k can s4 21:33:18
+wmvar steps5k pullcube s4 gpu1 21:33:23
+done steps5k square s4 21:33:44
+wmvar steps5k pokecube s4 gpu2 21:33:53
+done steps5k pullcube s4 21:34:26
+wmvar steps5k liftpeg s4 gpu3 21:34:34
+done steps5k pokecube s4 21:34:38
+done steps5k liftpeg s4 21:35:12
+WMVAR DONE 21:35:12

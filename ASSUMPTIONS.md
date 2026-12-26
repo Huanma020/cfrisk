@@ -409,3 +409,7 @@ act_dist 0.665. Report: reports/final.md. Seeds 20–29 are now used; later vers
 - In-task upper bound (train seeds 0-2 of the same task, test 3-4): base +0.040, C3v3 config +0.048.
 - Other estimator (target = error of T_O; C2 uses T_O proxy labels): C2 +0.032, C3v3 +0.034, stack +0.037 (>=0.03 on
   5/6, Holm+ 6/6, nAURC 6/6, mean AUROC 0.872 vs oracle-best 0.835).
+- World-model robustness (target task's world model differs; detector trained on default-WM source tasks,
+  unchanged; single scores and labels recomputed with the variant WM): margin over oracle-best single score
+  small (width 128) +0.026, e3 (3 members) +0.032, frac25 (25% data) +0.028, steps5k (5k steps) +0.028;
+  Holm-significant positive on 6/6 tasks for every variant, nAURC 6/6. results/r1_compare.jsonl lines wm_*.
