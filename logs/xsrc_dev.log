@@ -1,0 +1,34 @@
+Bbasexs_check
+Bbasexs_tune
+C2xr1_tune
+C2xs_check
+C2xs_final3
+C2xs_tune
+C3ctx2_check
+C3ctx2_tune
+C3v3xr1_tune
+C3v3xs_check
+C3v3xs_final3
+C3v3xs_tune
+C3zlxs_tune
+Gxgb_cls_check
+Gxgb_cls_final3
+Gxgb_cls_P_check
+Gxgb_cls_P_final3
+Gxgb_cls_P_tune
+Gxgb_cls_PX_tune
+Gxgb_cls_tune
+MetaCFR-S-x [rr] vs best           mean +0.0331 | >=0.03 2/6 | Holm+ 5/6 Holm- 0/6 | can +0.012 lift +0.058 liftp +0.046 pokec +0.027 pullc +0.029 squar +0.027
+MetaCFR-S-x [rr] vs vs:C2r1        mean +0.0073 | >=0.03 0/6 | Holm+ 4/6 Holm- 0/6 | can +0.007 lift -0.001 liftp +0.005 pokec +0.011 pullc +0.011 squar +0.010
+MetaCFR-S-x [rr] vs vs:C3v3r1      mean +0.0029 | >=0.03 0/6 | Holm+ 5/6 Holm- 1/6 | can -0.013 lift +0.012 liftp +0.007 pokec +0.002 pullc +0.004 squar +0.005
+MetaCFR-S-x [rr] vs vs:Gxgb_rank   mean +0.0096 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can -0.001 lift +0.011 liftp +0.012 pokec +0.015 pullc +0.015 squar +0.005
+MetaCFR-S-x [rr] vs vs:Gxgb_rank_X mean +0.0051 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can +0.005 lift +0.004 liftp +0.006 pokec +0.009 pullc +0.007 squar -0.000
+  mean AUROC meta 0.866  oracle-best 0.833  ens_contrast 0.826  nAURC pass 6/6
+xgb_rank_x [rr] vs best           mean +0.0280 | >=0.03 2/6 | Holm+ 5/6 Holm- 0/6 | can +0.007 lift +0.054 liftp +0.040 pokec +0.018 pullc +0.022 squar +0.027
+xgb_rank_x [rr] vs vs:Gxgb_rank   mean +0.0045 | >=0.03 0/6 | Holm+ 5/6 Holm- 1/6 | can -0.006 lift +0.007 liftp +0.006 pokec +0.007 pullc +0.008 squar +0.006
+  mean AUROC meta 0.861  oracle-best 0.833  ens_contrast 0.826  nAURC pass 6/6
+ens4x [rr] vs best           mean +0.0354 | >=0.03 4/6 | Holm+ 5/6 Holm- 0/6 | can +0.013 lift +0.060 liftp +0.048 pokec +0.028 pullc +0.032 squar +0.032
+ens4x [rr] vs vs:Gxgb_rank   mean +0.0119 | >=0.03 0/6 | Holm+ 5/6 Holm- 0/6 | can -0.000 lift +0.013 liftp +0.014 pokec +0.017 pullc +0.017 squar +0.011
+ens4x [rr] vs vs:Gxgb_rank_X mean +0.0074 | >=0.03 0/6 | Holm+ 6/6 Holm- 0/6 | can +0.006 lift +0.006 liftp +0.008 pokec +0.010 pullc +0.009 squar +0.005
+  mean AUROC meta 0.869  oracle-best 0.833  ens_contrast 0.826  nAURC pass 6/6
+XSRC DONE

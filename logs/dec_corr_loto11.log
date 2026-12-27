@@ -1,0 +1,14 @@
+can       OPE rr 0.420 oi 0.447 corr 0.128  p(corr vs rr) 1.4e-05  p(corr vs oi) 1.5e-05 | RMSE rr 1.037 oi 2.158 corr 0.715
+lift      OPE rr 0.304 oi 0.302 corr 0.293  p(corr vs rr) 0.71  p(corr vs oi) 0.75 | RMSE rr 0.559 oi 0.905 corr 0.604
+liftpeg   OPE rr 0.131 oi 0.105 corr 0.059  p(corr vs rr) 0.021  p(corr vs oi) 0.076 | RMSE rr 0.873 oi 1.041 corr 0.788
+pokecube  OPE rr 0.341 oi 0.306 corr 0.235  p(corr vs rr) 3.7e-05  p(corr vs oi) 0.0005 | RMSE rr 1.546 oi 2.297 corr 1.448
+pullcube  OPE rr 0.117 oi 0.053 corr 0.104  p(corr vs rr) 0.17  p(corr vs oi) 0.0024 | RMSE rr 0.980 oi 1.427 corr 0.860
+square    OPE rr 0.461 oi 0.491 corr 0.190  p(corr vs rr) 5e-06  p(corr vs oi) 9.6e-06 | RMSE rr 1.835 oi 2.647 corr 1.584
+tool_hang OPE rr 0.449 oi 0.547 corr 0.241  p(corr vs rr) 0.00018  p(corr vs oi) 0.039 | RMSE rr 4.089 oi 8.266 corr 3.936
+pickcube  OPE rr 0.373 oi 0.323 corr 0.148  p(corr vs rr) 3.4e-05  p(corr vs oi) 4.2e-05 | RMSE rr 1.219 oi 1.510 corr 1.081
+pushcube  OPE rr 0.150 oi 0.177 corr 0.114  p(corr vs rr) 0.29  p(corr vs oi) 0.11 | RMSE rr 0.861 oi 1.106 corr 0.782
+stackcube OPE rr 0.225 oi 0.159 corr 0.115  p(corr vs rr) 0.00015  p(corr vs oi) 0.011 | RMSE rr 1.376 oi 1.882 corr 1.239
+rollball  OPE rr 0.060 oi 0.090 corr 0.146  p(corr vs rr) 0.00021  p(corr vs oi) 0.0066 | RMSE rr 0.907 oi 1.683 corr 0.783
+MEAN SIX  ope_rr 0.296  ope_oi 0.284  ope_corr 0.168  rmse_rr 1.138  rmse_oi 1.746  rmse_corr 1.000
+MEAN NEW  ope_rr 0.251  ope_oi 0.259  ope_corr 0.153  rmse_rr 1.690  rmse_oi 2.889  rmse_corr 1.564
+MEAN ALL  ope_rr 0.276  ope_oi 0.273  ope_corr 0.161  rmse_rr 1.389  rmse_oi 2.266  rmse_corr 1.256

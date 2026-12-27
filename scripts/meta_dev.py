@@ -110,6 +110,8 @@ VARIANTS = {
     # MetaCFR-S members (PROTOCOL_FINAL): C2 on dump_robot, C3v3 on dump_v3
     "C2": dict(proxy="mix", nuis=1, w_proxy=1.0, loss="bce"),
     "C3v3": dict(feats="v1v3", ctx=1),
+    # A53: the five extra tasks' dev seeds as additional twin-labelled source tasks (ten sources per target)
+    "basex": dict(extra=1), "C2x": dict(proxy="mix", nuis=1, w_proxy=1.0, loss="bce", extra=1), "C3v3x": dict(feats="v1v3", ctx=1, extra=1),
     "C3v4": dict(feats="v1v3v4", ctx=2),                                    # A48: MetaCFR-C + interaction surrogates
     "C3ctx2": dict(feats="v1v3", ctx=2),
     "basev4": dict(feats="v1v4"),

@@ -642,3 +642,27 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   (Can uniform: g^ −1.92 vs true −0.36). On the ManiSkill tasks the bias of g^ is small and T_O is already close.
 - Limits: dev seeds, same six tasks used to pick the loss; 5 seeds per split; no held-out test. Next test with the
   candidate frozen: the five extra tasks' dev seeds (never used for any decision experiment) once their data exist.
+
+## A52. Task-level test of the frozen Huber gain correction on five unseen tasks (dev seeds 0–4; 2026-12-27)
+- scripts/dec_corr_extra.py: model trained on the six evaluation tasks (dev seeds 0–9), applied once to Tool Hang,
+  PickCube, PushCube, StackCube, RollBall (dump_dec2x; never used in a decision experiment; loss fixed in A51 before).
+- OPE error on all states: residual reuse 0.251, model prediction 0.259, corrected 0.164 (−35%). Per task (paired t over
+  5 seeds): Tool Hang 0.449 → 0.235 (p 5e-4), PickCube 0.373 → 0.167 (p 0.001), StackCube 0.225 → 0.126 (p 4e-4),
+  PushCube 0.150 → 0.120 (n.s.), RollBall 0.060 → 0.173 (significantly WORSE, p 5e-5; flip family 0.07 → 0.43).
+  Against T_O: lower on four tasks (p < 0.05 on three), worse on RollBall. Per-query RMSE lower on 5/5 (1.69 → 1.58).
+- Reading: the correction transfers to unseen tasks; it fails where the uncorrected estimate is already accurate.
+
+## A53. Path 1: more source tasks for the error-ranking detector (tune seeds; negative)
+- scripts/aux/xsrc_dev.sh, variants C2x / C3v3x (five extra tasks' dev seeds added: ten source tasks per target).
+- MetaCFR-S with ten sources +0.0331 over the oracle-best single score, the same as with five (+0.0331); Can drops to
+  +0.012. xgb_rank on base features also gains from the extra sources (+0.0235 → +0.0280), so the gap to the fairly
+  trained baseline shrinks to +0.0051 (+0.0096 against xgb_rank with five sources). ens4 with ten sources +0.0354,
+  +0.0074 over xgb_rank with ten sources. No scaling effect with the number of source tasks; path 1 is closed.
+
+## A54. Gain correction, leave-one-task-out over eleven tasks (ten source tasks each; dev seeds 0–4)
+- scripts/dec_corr_loto11.py, same frozen settings (A51). Mean OPE error on all states over the eleven tasks: residual
+  reuse 0.276, model prediction 0.273, corrected 0.161 (−42%); per-query RMSE 1.39 → 1.26 (lower on 10/11, Lift higher).
+- The six evaluation tasks improve with ten sources instead of five: 0.186 → 0.168; PokeCube 0.332 → 0.235 (now
+  significantly below residual reuse and T_O); PullCube 0.117 → 0.104 (n.s. vs residual reuse, still above T_O 0.053).
+- Lower than residual reuse on 10/11 tasks (p < 0.05 on 7); RollBall stays significantly worse (0.060 → 0.146).
+- Unlike the error-ranking detector (A53), the correction does gain from more source tasks.

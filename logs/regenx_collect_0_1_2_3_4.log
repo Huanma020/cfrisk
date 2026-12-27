@@ -22,3 +22,21 @@ collect pushcube s2 17:59:17
 collect stackcube s2 18:15:44
 {"exp": "data_collect", "task": "stackcube", "seed": 2, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
 collect rollball s2 18:29:03
+{"exp": "data_collect", "task": "rollball", "seed": 2, "act_noise": 0.0, "args": {"task": "rollball", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pickcube s3 18:42:05
+{"exp": "data_collect", "task": "pickcube", "seed": 3, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pushcube s3 18:58:12
+{"exp": "data_collect", "task": "pushcube", "seed": 3, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect stackcube s3 19:10:45
+{"exp": "data_collect", "task": "stackcube", "seed": 3, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
+collect rollball s3 19:27:49
+{"exp": "data_collect", "task": "rollball", "seed": 3, "act_noise": 0.0, "args": {"task": "rollball", "seed": 3, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pickcube s4 19:42:31
+{"exp": "data_collect", "task": "pickcube", "seed": 4, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 4, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pushcube s4 19:54:11
+{"exp": "data_collect", "task": "pushcube", "seed": 4, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 4, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect stackcube s4 20:09:15
+{"exp": "data_collect", "task": "stackcube", "seed": 4, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 4, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
+collect rollball s4 20:25:04
+{"exp": "data_collect", "task": "rollball", "seed": 4, "act_noise": 0.0, "args": {"task": "rollball", "seed": 4, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+COLLECT DONE 20:36:14

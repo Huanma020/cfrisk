@@ -1,0 +1,26 @@
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [01:22:15] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+xgb_reg basex can 3s n=2332912
+xgb_cls basex can 1s n=2332912
+xgb_rank basex can 5s n=2332912
+xgb_reg basex lift 1s n=2509448
+xgb_cls basex lift 1s n=2509448
+xgb_rank basex lift 5s n=2509448
+xgb_reg basex liftpeg 1s n=2465640
+xgb_cls basex liftpeg 1s n=2465640
+xgb_rank basex liftpeg 5s n=2465640
+xgb_reg basex pokecube 1s n=2465640
+xgb_cls basex pokecube 1s n=2465640
+xgb_rank basex pokecube 4s n=2465640
+xgb_reg basex pullcube 1s n=2465640
+xgb_cls basex pullcube 1s n=2465640
+xgb_rank basex pullcube 4s n=2465640
+xgb_reg basex square 1s n=2265640
+xgb_cls basex square 1s n=2265640
+xgb_rank basex square 4s n=2265640
