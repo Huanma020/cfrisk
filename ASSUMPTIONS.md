@@ -615,3 +615,30 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   remains a weak lever for OPE; (iii) correcting the estimate across tasks removes a third of the OPE error at full
   coverage but hurts on one task; a factual rule that decides when to correct (or a shrinkage towards g^) is the
   open step. Nothing here touches held-out seeds.
+
+## A51. Path 2b: cross-task correction of the predicted gain, dev seeds only (2026-12-27)
+- Goal: an estimate with lower OPE error on ALL states (no filtering). Target g / std_file(g^); inputs: within-file
+  ranks of the dump_dec2 features plus g^/s, g^_OI/s, clipped t-statistic; LOTO; XGBoost fixed defaults.
+- Squared loss (dec_corr.py): mean OPE error 0.296 → 0.202 (tune), 0.310 → 0.209 (check), but PullCube gets worse than
+  residual reuse (0.12 → 0.18): the correction has the right sign and about twice the right size on the ManiSkill tasks.
+- Tried to fix this without the target task, all on tune first (dec_corr2..5.py, results/dec_dev2.jsonl):
+  - averaging g^ and the correction (lam = 0.5): 0.216 / 0.225, better than g^ on 6/6, but lam was read off tune;
+  - lam chosen by an inner leave-one-task-out on the source tasks: picks 1.0 for the ManiSkill targets, 0.235 / 0.257,
+    PullCube still worse (negative);
+  - shrinkage from the disagreement of leave-one-source-out models (James–Stein style, median, min): the sub-models
+    agree on the over-correction, no fix (negative);
+  - file-level context means as inputs: 0.284, worse (100 training files; negative); a linear map of g^, g^_OI: 0.325
+    (negative: the features are needed);
+  - shallower trees / fewer rounds / L2 / min_child_weight: no fix;
+  - robust loss (pseudo-Huber, default slope; also MAE): 0.186 (tune) with no task worse than g^.
+- Candidate fixed after tune: pseudo-Huber, default slope, no shrinkage (scripts/dec_corr_huber.py). Tune / check:
+  - mean OPE error: residual reuse 0.296 / 0.310, model prediction 0.284 / 0.304, corrected 0.186 / 0.193 (−37 / −38%);
+  - per task (check; paired t over 5 seeds): Can 0.419 → 0.124 (p 1.5e-5), Square 0.487 → 0.197 (p 4e-6), LiftPeg
+    0.125 → 0.061 (p 0.01), Lift 0.358 → 0.311 (n.s.), PullCube 0.122 → 0.112 (n.s.), PokeCube 0.348 → 0.354 (n.s.);
+  - against the model prediction T_O: better on Can, Square (significant), LiftPeg (p 0.056); worse on PokeCube
+    (0.354 vs 0.314, p 0.049) and PullCube (0.112 vs 0.054, p 0.003);
+  - per-query RMSE / s: 1.13 → 1.01 (lower on 5/6, Lift higher 0.55 → 0.59).
+- Where the gain comes from: uniform and flip families on Can and Square, where the world model's gain is far off
+  (Can uniform: g^ −1.92 vs true −0.36). On the ManiSkill tasks the bias of g^ is small and T_O is already close.
+- Limits: dev seeds, same six tasks used to pick the loss; 5 seeds per split; no held-out test. Next test with the
+  candidate frozen: the five extra tasks' dev seeds (never used for any decision experiment) once their data exist.

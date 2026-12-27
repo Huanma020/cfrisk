@@ -1,0 +1,7 @@
+can       rr 0.420  oi 0.447  corr 0.181  corr_ctx 0.235  rr+oi 0.434  rr+oi+corr 0.350  rr+corr 0.301  oi+corr 0.314  rr+oi+ctx 0.368
+lift      rr 0.304  oi 0.302  corr 0.220  corr_ctx 0.280  rr+oi 0.302  rr+oi+corr 0.269  rr+corr 0.253  oi+corr 0.252  rr+oi+ctx 0.288
+liftpeg   rr 0.131  oi 0.105  corr 0.124  corr_ctx 0.051  rr+oi 0.110  rr+oi+corr 0.041  rr+corr 0.029  oi+corr 0.039  rr+oi+ctx 0.065
+pokecube  rr 0.341  oi 0.306  corr 0.322  corr_ctx 0.552  rr+oi 0.311  rr+oi+corr 0.313  rr+corr 0.331  oi+corr 0.311  rr+oi+ctx 0.389
+pullcube  rr 0.117  oi 0.053  corr 0.186  corr_ctx 0.150  rr+oi 0.059  rr+oi+corr 0.038  rr+corr 0.065  oi+corr 0.095  rr+oi+ctx 0.042
+square    rr 0.461  oi 0.491  corr 0.179  corr_ctx 0.435  rr+oi 0.467  rr+oi+corr 0.366  rr+corr 0.316  oi+corr 0.326  rr+oi+ctx 0.454
+MEAN      rr 0.296  oi 0.284  corr 0.202  corr_ctx 0.284  rr+oi 0.281  rr+oi+corr 0.229  rr+corr 0.216  oi+corr 0.223  rr+oi+ctx 0.268

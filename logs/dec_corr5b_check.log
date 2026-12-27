@@ -1,0 +1,7 @@
+can       d6n400 0.177  d6n400/2 0.298  huber 0.124  huber/2 0.272  mae 0.087  mae/2 0.253  huber_d1 0.108  huber_d1/2 0.264  huber_d2 0.139  huber_d2/2 0.279
+lift      d6n400 0.215  d6n400/2 0.279  huber 0.311  huber/2 0.327  mae 0.343  mae/2 0.343  huber_d1 0.319  huber_d1/2 0.331  huber_d2 0.293  huber_d2/2 0.318
+liftpeg   d6n400 0.133  d6n400/2 0.025  huber 0.061  huber/2 0.038  mae 0.032  mae/2 0.054  huber_d1 0.042  huber_d1/2 0.048  huber_d2 0.084  huber_d2/2 0.028
+pokecube  d6n400 0.339  d6n400/2 0.340  huber 0.354  huber/2 0.351  mae 0.370  mae/2 0.359  huber_d1 0.364  huber_d1/2 0.356  huber_d2 0.342  huber_d2/2 0.344
+pullcube  d6n400 0.181  d6n400/2 0.062  huber 0.112  huber/2 0.069  mae 0.085  mae/2 0.069  huber_d1 0.098  huber_d1/2 0.070  huber_d2 0.126  huber_d2/2 0.065
+square    d6n400 0.209  d6n400/2 0.346  huber 0.197  huber/2 0.327  mae 0.192  mae/2 0.312  huber_d1 0.196  huber_d1/2 0.322  huber_d2 0.200  huber_d2/2 0.332
+MEAN      d6n400 0.209  d6n400/2 0.225  huber 0.193  huber/2 0.231  mae 0.185  mae/2 0.232  huber_d1 0.188  huber_d1/2 0.232  huber_d2 0.197  huber_d2/2 0.228

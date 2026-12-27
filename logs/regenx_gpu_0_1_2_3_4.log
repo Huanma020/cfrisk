@@ -10,3 +10,7 @@ gpu rollball s0 gpu0 17:31:01
 done rollball s0 17:37:09
 gpu tool_hang s1 gpu1 17:40:06
 done tool_hang s1 17:44:07
+gpu pickcube s1 gpu2 18:00:12
+done pickcube s1 18:04:19
+gpu pushcube s1 gpu3 18:22:17
+done pushcube s1 18:26:18

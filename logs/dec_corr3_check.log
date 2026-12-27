@@ -1,0 +1,8 @@
+can       lam 0.5  rr 0.419  oi 0.457  corr 0.177  half 0.298  nested 0.298  inner 0.245 0.212 0.193 0.201 0.219
+lift      lam 0.75  rr 0.358  oi 0.358  corr 0.215  half 0.279  nested 0.247  inner 0.273 0.227 0.193 0.185 0.189
+liftpeg   lam 1.0  rr 0.125  oi 0.098  corr 0.133  half 0.025  nested 0.133  inner 0.270 0.238 0.219 0.209 0.207
+pokecube  lam 1.0  rr 0.348  oi 0.314  corr 0.339  half 0.340  nested 0.339  inner 0.221 0.184 0.152 0.134 0.124
+pullcube  lam 1.0  rr 0.122  oi 0.054  corr 0.181  half 0.062  nested 0.181  inner 0.267 0.227 0.205 0.198 0.198
+square    lam 0.5  rr 0.487  oi 0.545  corr 0.209  half 0.346  nested 0.346  inner 0.225 0.198 0.180 0.181 0.195
+MEAN      rr 0.310  oi 0.304  corr 0.209  half 0.225  nested 0.257
+DONE

@@ -16,3 +16,9 @@ collect stackcube s1 17:12:35
 collect rollball s1 17:29:21
 {"exp": "data_collect", "task": "rollball", "seed": 1, "act_noise": 0.0, "args": {"task": "rollball", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
 collect pickcube s2 17:43:08
+{"exp": "data_collect", "task": "pickcube", "seed": 2, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pushcube s2 17:59:17
+{"exp": "data_collect", "task": "pushcube", "seed": 2, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect stackcube s2 18:15:44
+{"exp": "data_collect", "task": "stackcube", "seed": 2, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
+collect rollball s2 18:29:03

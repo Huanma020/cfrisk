@@ -1,0 +1,7 @@
+can       rr 0.420  oi 0.447  bag 0.224  half 0.322  js1 0.293  js5 0.238  med 0.175  min 0.403
+lift      rr 0.304  oi 0.302  bag 0.222  half 0.254  js1 0.233  js5 0.224  med 0.211  min 0.260
+liftpeg   rr 0.131  oi 0.105  bag 0.100  half 0.032  js1 0.063  js5 0.090  med 0.118  min 0.087
+pokecube  rr 0.341  oi 0.306  bag 0.333  half 0.336  js1 0.321  js5 0.331  med 0.321  min 0.326
+pullcube  rr 0.117  oi 0.053  bag 0.186  half 0.067  js1 0.171  js5 0.183  med 0.184  min 0.121
+square    rr 0.461  oi 0.491  bag 0.213  half 0.337  js1 0.301  js5 0.230  med 0.174  min 0.432
+MEAN      rr 0.296  oi 0.284  bag 0.213  half 0.225  js1 0.230  js5 0.216  med 0.197  min 0.272
