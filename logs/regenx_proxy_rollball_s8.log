@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "rollball", "seed": 8, "n": 14100, "mean_e": 20.943117458724302, "mean_e_corr": 13.895581768183789, "med_state_dist": 2.977110266685486, "wall_s": 103.38912868499756, "gpu_name": "NVIDIA RTX A6000", "git": "b65154fa4e592a68a15bcfd9d299a8b507c76334", "git_dirty": true}
+rollball s8: max |log diff| of recomputed base features vs dump = 0.00e+00

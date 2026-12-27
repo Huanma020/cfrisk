@@ -34,3 +34,18 @@ gpu pickcube s8 gpu0 08:38:35
 done pickcube s8 08:41:40
 gpu pushcube s8 gpu1 08:51:10
 done pushcube s8 08:54:03
+gpu stackcube s8 gpu2 09:04:45
+done stackcube s8 09:07:47
+gpu rollball s8 gpu3 09:17:50
+done rollball s8 09:21:07
+gpu tool_hang s9 gpu0 09:21:55
+done tool_hang s9 09:25:18
+gpu pickcube s9 gpu1 09:35:00
+done pickcube s9 09:38:01
+gpu pushcube s9 gpu2 09:48:06
+done pushcube s9 09:51:01
+gpu stackcube s9 gpu3 10:01:41
+done stackcube s9 10:04:38
+gpu rollball s9 gpu0 10:14:16
+done rollball s9 10:16:57
+GPU DONE 10:16:57

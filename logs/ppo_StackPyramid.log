@@ -1,0 +1,10 @@
+/home/hmn2q/envs/cfrisk-sim/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:78: UserWarning: Failed to find Vulkan ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.
+  warn(
+No protocol specified
+No protocol specified
+No protocol specified
+No protocol specified
+[33;1m2026-12-27 09:09:01,013 - mani_skill  - WARNING - No initial pose set for articulation builder of panda_wristcam, setting to default pose q=[1,0,0,0], p=[0,0,0]. There may be simulation issues/bugs if this articulation at it's initial pose collides with other objects at their initial poses.[0m
+StackPyramid-v1 it 10 steps 0.5M success_once 0.000 ret 0.00 29s
+StackPyramid-v1 it 20 steps 1.0M success_once 0.000 ret 0.00 58s
+StackPyramid-v1 it 30 steps 1.5M success_once 0.000 ret 0.00 86s

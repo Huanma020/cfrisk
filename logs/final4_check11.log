@@ -1,0 +1,55 @@
+200
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [11:11:31] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+can       OPE gh 0.419  goi 0.457  avg 0.438  lin 0.427  signed 0.256  base 0.320  method 0.160  mlp 0.274 | RMSE gh 1.058 method 0.795
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+lift      OPE gh 0.358  goi 0.358  avg 0.356  lin 0.196  signed 0.203  base 0.305  method 0.149  mlp 0.050 | RMSE gh 0.549 method 0.534
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+liftpeg   OPE gh 0.125  goi 0.098  avg 0.104  lin 0.146  signed 0.047  base 0.097  method 0.038  mlp 0.049 | RMSE gh 0.860 method 0.798
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+pokecube  OPE gh 0.348  goi 0.314  avg 0.314  lin 0.458  signed 0.358  base 0.354  method 0.279  mlp 0.223 | RMSE gh 1.535 method 1.477
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+pullcube  OPE gh 0.122  goi 0.054  avg 0.066  lin 0.058  signed 0.062  base 0.059  method 0.074  mlp 0.170 | RMSE gh 0.954 method 0.874
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+square    OPE gh 0.487  goi 0.545  avg 0.508  lin 0.457  signed 0.311  base 0.368  method 0.208  mlp 0.186 | RMSE gh 1.806 method 1.584
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+tool_hang OPE gh 0.743  goi 1.235  avg 0.705  lin 0.436  signed 0.567  base 0.511  method 0.553  mlp 0.593 | RMSE gh 11.084 method 11.000
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+pickcube  OPE gh 0.340  goi 0.299  avg 0.309  lin 0.484  signed 0.241  base 0.312  method 0.117  mlp 0.101 | RMSE gh 1.174 method 1.088
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+pushcube  OPE gh 0.144  goi 0.171  avg 0.145  lin 0.304  signed 0.099  base 0.221  method 0.074  mlp 0.090 | RMSE gh 0.863 method 0.772
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+stackcube OPE gh 0.231  goi 0.174  avg 0.193  lin 0.264  signed 0.171  base 0.227  method 0.135  mlp 0.145 | RMSE gh 1.350 method 1.223
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+rollball  OPE gh 0.064  goi 0.087  avg 0.027  lin 0.084  signed 0.130  base 0.068  method 0.070  mlp 0.050 | RMSE gh 0.924 method 0.817
+MEAN OPE error         gh 0.3074  goi 0.3447  avg 0.2879  lin 0.3011  signed 0.2221  base 0.2583  method 0.1687  mlp 0.1754
+MEAN RMSE/s            gh 2.0143  goi 3.6370  avg 2.4083  lin 1.9640  signed 1.9386  base 1.9964  method 1.9056  mlp 1.9242
+MEAN gain/s harm<=.02  gh 0.0647  goi 0.0683  avg 0.0763  lin 0.0763  signed 0.0744  base 0.0663  method 0.0758  mlp 0.0686
+MEAN gain/s harm<=.06  gh 0.0759  goi 0.0868  avg 0.0919  lin 0.0896  signed 0.0869  base 0.0759  method 0.0889  mlp 0.0801
+method vs gh    : mean ratio 0.549  lower on 10/11  Holm-significantly lower 10  higher 0  | can -0.259 lift -0.209 liftp -0.088 pokec -0.069 pullc -0.049 squar -0.279 tool_ -0.190 pickc -0.223 pushc -0.070 stack -0.096 rollb +0.006
+method vs goi   : mean ratio 0.490  lower on 10/11  Holm-significantly lower 7  higher 0  | can -0.297 lift -0.209 liftp -0.061 pokec -0.035 pullc +0.020 squar -0.337 tool_ -0.683 pickc -0.182 pushc -0.096 stack -0.039 rollb -0.017
+method vs avg   : mean ratio 0.586  lower on 9/11  Holm-significantly lower 7  higher 1  | can -0.278 lift -0.208 liftp -0.066 pokec -0.035 pullc +0.008 squar -0.300 tool_ -0.152 pickc -0.192 pushc -0.071 stack -0.058 rollb +0.043
+method vs lin   : mean ratio 0.560  lower on 9/11  Holm-significantly lower 7  higher 0  | can -0.267 lift -0.047 liftp -0.108 pokec -0.179 pullc +0.016 squar -0.249 tool_ +0.116 pickc -0.367 pushc -0.229 stack -0.129 rollb -0.014
+method vs signed: mean ratio 0.760  lower on 10/11  Holm-significantly lower 7  higher 1  | can -0.096 lift -0.054 liftp -0.009 pokec -0.079 pullc +0.012 squar -0.103 tool_ -0.014 pickc -0.124 pushc -0.025 stack -0.036 rollb -0.060
+method vs base  : mean ratio 0.653  lower on 8/11  Holm-significantly lower 8  higher 0  | can -0.160 lift -0.156 liftp -0.060 pokec -0.075 pullc +0.015 squar -0.159 tool_ +0.042 pickc -0.195 pushc -0.147 stack -0.092 rollb +0.002
+RMSE/s lower than residual reuse on 11/11
+K2 opponent: signed; main conclusion allowed (K1 and K2): True
+CRITERIA K1 MET  K2 MET  K3 MET  K4 MET

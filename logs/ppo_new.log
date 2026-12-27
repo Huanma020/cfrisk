@@ -1,0 +1,2 @@
+scripts/aux/ppo_new.sh: line 5: 3959315 Terminated              CUDA_VISIBLE_DEVICES=3 $P --env StackPyramid-v1 --steps 60000000 --ep_len 100 > logs/ppo_StackPyramid.log 2>&1
+PPO DONE 11:11:34

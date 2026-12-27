@@ -35,3 +35,17 @@ queries pickcube s8 08:25:51
 queries pushcube s8 08:38:53
 {"exp": "queries", "task": "pushcube", "seed": 8, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 8, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/cf
 queries stackcube s8 08:51:32
+{"exp": "queries", "task": "stackcube", "seed": 8, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 8, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/
+queries rollball s8 09:05:06
+{"exp": "queries", "task": "rollball", "seed": 8, "act_noise": 0.0, "args": {"task": "rollball", "seed": 8, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/cf
+queries tool_hang s9 09:18:08
+{"exp": "queries", "task": "tool_hang", "seed": 9, "act_noise": 0.0, "args": {"task": "tool_hang", "seed": 9, "n_events": 20000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/
+queries pickcube s9 09:22:36
+{"exp": "queries", "task": "pickcube", "seed": 9, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 9, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/cf
+queries pushcube s9 09:35:41
+{"exp": "queries", "task": "pushcube", "seed": 9, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 9, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/cf
+queries stackcube s9 09:48:26
+{"exp": "queries", "task": "stackcube", "seed": 9, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 9, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/
+queries rollball s9 10:02:01
+{"exp": "queries", "task": "rollball", "seed": 9, "act_noise": 0.0, "args": {"task": "rollball", "seed": 9, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/cf
+QUERIES DONE 10:14:03

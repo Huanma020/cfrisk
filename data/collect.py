@@ -22,7 +22,7 @@ from data import actnoise
 
 DATA = os.environ.get("CFRISK_DATA", "/var/tmp/cfrisk/data")
 RM = ("lift", "can", "square", "tool_hang")
-MS = ("pullcube", "pokecube", "liftpeg", "pickcube", "pushcube", "stackcube", "rollball")  # M9: + training-only tasks
+MS = ("pullcube", "pokecube", "liftpeg", "pickcube", "pushcube", "stackcube", "rollball", "placesphere", "pullcubetool", "peginsert")  # M9: + training-only tasks
 SIGMAS = (0.0, 0.1, 0.25, 0.5, 1.0)
 
 

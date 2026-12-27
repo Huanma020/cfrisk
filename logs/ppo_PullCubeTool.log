@@ -1,0 +1,108 @@
+/home/hmn2q/envs/cfrisk-sim/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:78: UserWarning: Failed to find Vulkan ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.
+  warn(
+No protocol specified
+No protocol specified
+No protocol specified
+No protocol specified
+[33;1m2026-12-27 09:09:01,049 - mani_skill  - WARNING - No initial pose set for articulation builder of panda, setting to default pose q=[1,0,0,0], p=[0,0,0]. There may be simulation issues/bugs if this articulation at it's initial pose collides with other objects at their initial poses.[0m
+[33;1m2026-12-27 09:09:03,151 - mani_skill  - WARNING - No initial pose set for actor builder of cube, setting to default pose q=[1,0,0,0], p=[0,0,0]. Not setting reasonable initial poses may slow down simulation, see https://github.com/haosulab/ManiSkill/issues/421.[0m
+[33;1m2026-12-27 09:09:03,174 - mani_skill  - WARNING - No initial pose set for actor builder of l_shape_tool, setting to default pose q=[1,0,0,0], p=[0,0,0]. Not setting reasonable initial poses may slow down simulation, see https://github.com/haosulab/ManiSkill/issues/421.[0m
+PullCubeTool-v1 it 10 steps 0.5M success_once 0.023 ret 7.34 29s
+PullCubeTool-v1 it 20 steps 1.0M success_once 0.057 ret 10.25 62s
+PullCubeTool-v1 it 30 steps 1.5M success_once 0.035 ret 12.90 95s
+PullCubeTool-v1 it 40 steps 2.0M success_once 0.013 ret 14.64 127s
+PullCubeTool-v1 it 50 steps 2.6M success_once 0.017 ret 20.67 159s
+PullCubeTool-v1 it 60 steps 3.1M success_once 0.004 ret 37.23 191s
+PullCubeTool-v1 it 70 steps 3.6M success_once 0.004 ret 43.31 223s
+PullCubeTool-v1 it 80 steps 4.1M success_once 0.002 ret 46.21 253s
+PullCubeTool-v1 it 90 steps 4.6M success_once 0.005 ret 47.85 282s
+PullCubeTool-v1 it 100 steps 5.1M success_once 0.001 ret 45.47 311s
+PullCubeTool-v1 it 110 steps 5.6M success_once 0.004 ret 30.28 340s
+PullCubeTool-v1 it 120 steps 6.1M success_once 0.003 ret 47.28 369s
+PullCubeTool-v1 it 130 steps 6.7M success_once 0.008 ret 49.33 398s
+PullCubeTool-v1 it 140 steps 7.2M success_once 0.010 ret 24.39 425s
+PullCubeTool-v1 it 150 steps 7.7M success_once 0.024 ret 46.17 454s
+PullCubeTool-v1 it 160 steps 8.2M success_once 0.003 ret 25.87 482s
+PullCubeTool-v1 it 170 steps 8.7M success_once 0.003 ret 49.19 512s
+PullCubeTool-v1 it 180 steps 9.2M success_once 0.022 ret 13.54 541s
+PullCubeTool-v1 it 190 steps 9.7M success_once 0.017 ret 34.86 571s
+PullCubeTool-v1 it 200 steps 10.2M success_once 0.028 ret 47.29 600s
+PullCubeTool-v1 it 210 steps 10.8M success_once 0.015 ret 52.63 629s
+PullCubeTool-v1 it 220 steps 11.3M success_once 0.017 ret 11.41 658s
+PullCubeTool-v1 it 230 steps 11.8M success_once 0.011 ret 12.67 689s
+PullCubeTool-v1 it 240 steps 12.3M success_once 0.008 ret 13.82 719s
+PullCubeTool-v1 it 250 steps 12.8M success_once 0.011 ret 14.69 748s
+PullCubeTool-v1 it 260 steps 13.3M success_once 0.020 ret 15.84 777s
+PullCubeTool-v1 it 270 steps 13.8M success_once 0.012 ret 17.24 808s
+PullCubeTool-v1 it 280 steps 14.3M success_once 0.085 ret 19.20 838s
+PullCubeTool-v1 it 290 steps 14.8M success_once 0.135 ret 22.47 870s
+PullCubeTool-v1 it 300 steps 15.4M success_once 0.226 ret 25.54 900s
+PullCubeTool-v1 it 310 steps 15.9M success_once 0.274 ret 26.44 931s
+PullCubeTool-v1 it 320 steps 16.4M success_once 0.507 ret 34.05 960s
+PullCubeTool-v1 it 330 steps 16.9M success_once 0.806 ret 44.49 990s
+PullCubeTool-v1 it 340 steps 17.4M success_once 0.855 ret 42.32 1020s
+PullCubeTool-v1 it 350 steps 17.9M success_once 0.798 ret 41.66 1050s
+PullCubeTool-v1 it 360 steps 18.4M success_once 0.855 ret 40.06 1079s
+PullCubeTool-v1 it 370 steps 18.9M success_once 0.886 ret 40.85 1108s
+PullCubeTool-v1 it 380 steps 19.5M success_once 0.950 ret 39.99 1138s
+PullCubeTool-v1 it 390 steps 20.0M success_once 0.942 ret 40.20 1166s
+PullCubeTool-v1 it 400 steps 20.5M success_once 0.340 ret 16.96 1195s
+PullCubeTool-v1 it 410 steps 21.0M success_once 0.524 ret 20.04 1223s
+PullCubeTool-v1 it 420 steps 21.5M success_once 0.739 ret 28.34 1253s
+PullCubeTool-v1 it 430 steps 22.0M success_once 0.915 ret 38.73 1282s
+PullCubeTool-v1 it 440 steps 22.5M success_once 0.947 ret 35.17 1311s
+PullCubeTool-v1 it 450 steps 23.0M success_once 0.972 ret 39.79 1340s
+PullCubeTool-v1 it 460 steps 23.6M success_once 0.973 ret 39.48 1368s
+PullCubeTool-v1 it 470 steps 24.1M success_once 0.970 ret 38.93 1395s
+PullCubeTool-v1 it 480 steps 24.6M success_once 0.965 ret 38.66 1422s
+PullCubeTool-v1 it 490 steps 25.1M success_once 0.973 ret 38.04 1448s
+PullCubeTool-v1 it 500 steps 25.6M success_once 0.976 ret 38.32 1476s
+PullCubeTool-v1 it 510 steps 26.1M success_once 0.973 ret 37.81 1503s
+PullCubeTool-v1 it 520 steps 26.6M success_once 0.977 ret 39.37 1531s
+PullCubeTool-v1 it 530 steps 27.1M success_once 0.963 ret 37.86 1559s
+PullCubeTool-v1 it 540 steps 27.6M success_once 0.938 ret 31.88 1586s
+PullCubeTool-v1 it 550 steps 28.2M success_once 0.965 ret 37.50 1612s
+PullCubeTool-v1 it 560 steps 28.7M success_once 0.942 ret 36.41 1639s
+PullCubeTool-v1 it 570 steps 29.2M success_once 0.974 ret 38.29 1667s
+PullCubeTool-v1 it 580 steps 29.7M success_once 0.971 ret 37.11 1695s
+PullCubeTool-v1 it 590 steps 30.2M success_once 0.723 ret 31.21 1722s
+PullCubeTool-v1 it 600 steps 30.7M success_once 0.979 ret 37.94 1749s
+PullCubeTool-v1 it 610 steps 31.2M success_once 0.975 ret 37.60 1776s
+PullCubeTool-v1 it 620 steps 31.7M success_once 0.928 ret 27.01 1804s
+PullCubeTool-v1 it 630 steps 32.3M success_once 0.985 ret 37.98 1832s
+PullCubeTool-v1 it 640 steps 32.8M success_once 0.979 ret 37.77 1859s
+PullCubeTool-v1 it 650 steps 33.3M success_once 0.970 ret 36.91 1886s
+PullCubeTool-v1 it 660 steps 33.8M success_once 0.965 ret 36.95 1914s
+PullCubeTool-v1 it 670 steps 34.3M success_once 0.978 ret 37.37 1940s
+PullCubeTool-v1 it 680 steps 34.8M success_once 0.961 ret 35.44 1967s
+PullCubeTool-v1 it 690 steps 35.3M success_once 0.972 ret 37.38 1994s
+PullCubeTool-v1 it 700 steps 35.8M success_once 0.968 ret 36.73 2021s
+PullCubeTool-v1 it 710 steps 36.4M success_once 0.964 ret 37.55 2047s
+PullCubeTool-v1 it 720 steps 36.9M success_once 0.981 ret 38.02 2075s
+PullCubeTool-v1 it 730 steps 37.4M success_once 0.963 ret 38.51 2101s
+PullCubeTool-v1 it 740 steps 37.9M success_once 0.965 ret 36.54 2128s
+PullCubeTool-v1 it 750 steps 38.4M success_once 0.024 ret 11.61 2156s
+PullCubeTool-v1 it 760 steps 38.9M success_once 0.025 ret 12.51 2184s
+PullCubeTool-v1 it 770 steps 39.4M success_once 0.058 ret 13.14 2213s
+PullCubeTool-v1 it 780 steps 39.9M success_once 0.078 ret 13.43 2241s
+PullCubeTool-v1 it 790 steps 40.4M success_once 0.071 ret 14.12 2269s
+PullCubeTool-v1 it 800 steps 41.0M success_once 0.035 ret 14.30 2297s
+PullCubeTool-v1 it 810 steps 41.5M success_once 0.038 ret 15.14 2326s
+PullCubeTool-v1 it 820 steps 42.0M success_once 0.037 ret 16.01 2352s
+PullCubeTool-v1 it 830 steps 42.5M success_once 0.057 ret 18.37 2379s
+PullCubeTool-v1 it 840 steps 43.0M success_once 0.098 ret 17.51 2405s
+PullCubeTool-v1 it 850 steps 43.5M success_once 0.135 ret 16.06 2432s
+PullCubeTool-v1 it 860 steps 44.0M success_once 0.221 ret 18.28 2459s
+PullCubeTool-v1 it 870 steps 44.5M success_once 0.323 ret 19.07 2486s
+PullCubeTool-v1 it 880 steps 45.1M success_once 0.504 ret 23.33 2512s
+PullCubeTool-v1 it 890 steps 45.6M success_once 0.804 ret 29.81 2540s
+PullCubeTool-v1 it 900 steps 46.1M success_once 0.917 ret 33.31 2570s
+PullCubeTool-v1 it 910 steps 46.6M success_once 0.950 ret 35.76 2597s
+PullCubeTool-v1 it 920 steps 47.1M success_once 0.980 ret 37.55 2625s
+PullCubeTool-v1 it 930 steps 47.6M success_once 0.976 ret 37.66 2652s
+PullCubeTool-v1 it 940 steps 48.1M success_once 0.970 ret 37.55 2679s
+PullCubeTool-v1 it 950 steps 48.6M success_once 0.959 ret 37.14 2706s
+PullCubeTool-v1 it 960 steps 49.2M success_once 0.963 ret 36.40 2733s
+PullCubeTool-v1 it 970 steps 49.7M success_once 0.968 ret 35.86 2761s
+PullCubeTool-v1 it 977 steps 50.0M success_once 0.969 ret 36.33 2780s
+{"exp": "ppo_train", "env": "PullCubeTool-v1", "steps": 50022400, "best_success_once": 0.984667181968689, "wall_s": 2779.817029237747, "args": {"env": "PullCubeTool-v1", "steps": 50000000, "num_envs": 1024, "num_steps": 50, "ep_len": 100, "gamma": 0.8, "lam": 0.9, "epochs": 8, "mb": 32, "lr": 0.0003, "seed": 1, "out": "/var/tmp/cfrisk/maniskill/demos"}}

@@ -1,0 +1,17 @@
+/home/hmn2q/envs/cfrisk-sim/lib/python3.11/site-packages/sapien/_vulkan_tricks.py:78: UserWarning: Failed to find Vulkan ICD file. This is probably due to an incorrect or partial installation of the NVIDIA driver. SAPIEN will attempt to provide an ICD file anyway but it may not work.
+  warn(
+No protocol specified
+No protocol specified
+Downloading PhysX GPU library to /home/hmn2q/.sapien/physx/105.1-physx-5.3.1.patch0 from Github. This can take several minutes. If it fails to download, please manually download fhttps://github.com/sapien-sim/physx-precompiled/releases/download/105.1-physx-5.3.1.patch0/linux-so.zip and unzip at /home/hmn2q/.sapien/physx/105.1-physx-5.3.1.patch0.
+Download complete.
+No protocol specified
+No protocol specified
+[33;1m2026-12-27 09:06:30,600 - mani_skill  - WARNING - No initial pose set for actor builder of sphere, setting to default pose q=[1,0,0,0], p=[0,0,0]. Not setting reasonable initial poses may slow down simulation, see https://github.com/haosulab/ManiSkill/issues/421.[0m
+[33;1m2026-12-27 09:06:30,621 - mani_skill  - WARNING - No initial pose set for actor builder of bin, setting to default pose q=[1,0,0,0], p=[0,0,0]. Not setting reasonable initial poses may slow down simulation, see https://github.com/haosulab/ManiSkill/issues/421.[0m
+PlaceSphere-v1 it 10 steps 0.5M success_once 0.000 ret 2.87 27s
+PlaceSphere-v1 it 20 steps 1.0M success_once 0.002 ret 7.47 56s
+PlaceSphere-v1 it 30 steps 1.5M success_once 0.000 ret 12.79 85s
+PlaceSphere-v1 it 40 steps 2.0M success_once 0.000 ret 15.53 115s
+PlaceSphere-v1 it 50 steps 2.6M success_once 0.000 ret 16.93 144s
+PlaceSphere-v1 it 59 steps 3.0M success_once 0.001 ret 17.10 178s
+{"exp": "ppo_train", "env": "PlaceSphere-v1", "steps": 3020800, "best_success_once": 0.001953125, "wall_s": 177.9063684940338, "args": {"env": "PlaceSphere-v1", "steps": 3000000, "num_envs": 1024, "num_steps": 50, "ep_len": 50, "gamma": 0.8, "lam": 0.9, "epochs": 8, "mb": 32, "lr": 0.0003, "seed": 1, "out": "/var/tmp/cfrisk/maniskill/demos"}}

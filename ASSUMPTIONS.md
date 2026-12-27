@@ -697,3 +697,34 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   signed 0.0744, candidate 0.0761; at ≤ 6%: 0.0760, 0.0845, avg 0.0898, candidate 0.0887. So for adoption decisions
   the candidate is +16% over residual reuse but NOT better than simply averaging the two estimates. The claim of the
   correction is about value estimates (bias and per-query error), not about adoption decisions.
+
+## A57. Eleven-task check split (seeds 5–9) and K2 opponent; method and baselines final (2026-12-27)
+- scripts/gain_final4.py --train_seeds 5..9, test = dev dumps seeds 5–9 (LOTO, ten source tasks; logs/final4_check11.log,
+  results/final4_rehearsal.jsonl). The same script on seeds 0–4 reproduces A56 exactly (0.2757 → 0.1427).
+- Check: OPE error residual reuse 0.307, T_O 0.345, avg 0.288, lin 0.301, base 0.258, signed 0.222, method 0.169,
+  MLP on the method's inputs 0.175 (tune: 0.138 vs 0.143: the learner does not matter).
+  vs residual reuse: ratio 0.549, lower on 10/11 (Holm 10), higher on RollBall by 0.006 (n.s.);
+  vs signed: ratio 0.760, lower on 10/11 (Holm 7; PullCube Holm-higher by 0.012); vs T_O: 0.490, 10/11; vs avg: 0.586.
+  RMSE/s lower on 11/11 (2.014 → 1.906). Adoption at harm <= 2%: 0.0758 vs avg 0.0763 (no advantage, as on tune).
+  All four criteria of PROTOCOL_FINAL4 would be met on both development splits. Development seeds, not evidence.
+- Strongest simple baseline on seeds 0–9: `signed` (0.194 tune, 0.222 check) → K2 opponent = signed.
+- Pipeline rehearsal on dev seed 9 was not run (blocked by auto mode, not approved); the pipeline's steps are the
+  scripts used in development, only the outer loop is new (bash -n passes). Risk accepted and stated to huan.
+
+## A58. Number of source tasks (tune seeds; scripts/gain_scaling.py, results/gain_scaling.jsonl)
+- Mean OPE error over eleven targets, five random source subsets each: 1 source 0.292 (above residual reuse 0.276;
+  below it on 4/11 targets), 2: 0.235 (9/11), 4: 0.176 (11/11), 6: 0.152, 8: 0.152, 10: 0.143.
+
+## A59. Three new tasks with our own PPO experts (after the method was fixed)
+- No released pd_ee_delta_pose checkpoint exists for further 7-D Panda tasks (HF listing; PushT is 6-D, StackPyramid /
+  PlugCharger have sparse rewards only, others need new assets). scripts/ppo_train.py (ManiSkill PPO baseline, GPU sim,
+  rn05): PlaceSphere-v1 30M steps success_once 0.955; PullCubeTool-v1 50M steps 0.985; PegInsertionSide-v1 60M steps
+  about 0.13–0.15 (a weak behaviour policy; kept and labelled as such). Checkpoints backed up to ~/cfrisk_data/ppo_new.
+- Replay test (tests/replay_test.py, 100 states each): pass for all three (results/replay_new.jsonl).
+- These tasks were added after the input set and all settings were fixed (A55); they are for a new-task test on
+  development-style seeds and are not part of PROTOCOL_FINAL4.
+
+## A60. Gain correction under exogenous actuation noise (dev; logs/gain_noise.log)
+- Corrector trained on the clean data of the other ten tasks (seeds 0–4), applied to the noisy target (sigma 0.2,
+  six tasks). Method minus residual reuse: Can −0.306, Lift −0.268, Square −0.252, LiftPeg −0.040, PokeCube +0.002,
+  PullCube +0.075 (worse). Mixed: large gains on RoboMimic, none or negative on two ManiSkill tasks.

@@ -27,7 +27,7 @@ from data import actnoise
 
 DATA = os.environ.get("CFRISK_DATA", "/var/tmp/cfrisk/data")
 QDIR = os.environ.get("CFRISK_QDIR", "/var/tmp/cfrisk/queries")
-RM = ("lift", "can", "square", "tool_hang"); MS = ("pullcube", "pokecube", "liftpeg", "pickcube", "pushcube", "stackcube", "rollball")
+RM = ("lift", "can", "square", "tool_hang"); MS = ("pullcube", "pokecube", "liftpeg", "pickcube", "pushcube", "stackcube", "rollball", "placesphere", "pullcubetool", "peginsert")
 FAMS = ("support", "local", "uniform", "flip")
 
 
