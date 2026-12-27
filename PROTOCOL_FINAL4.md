@@ -1,7 +1,7 @@
-# Fourth held-out protocol — DRAFT, not binding (2026-12-27)
+# Fourth held-out protocol, seeds 50–59 (binding from tag `final-protocol-6`)
 
-Becomes binding only after huan confirms the criteria and the commit is tagged `final-protocol-6`. Until then no
-seed >= 50 is generated or processed (code/heldout_guard.py refuses them). Seeds 50–59 are used once (huan's rules of
+Criteria and data plan confirmed by huan on 2026-12-27 ("可以"). Nothing on a seed >= 50 is generated or processed
+before the tag: code/heldout_guard.py requires CFRISK_HELDOUT4=1 and code equal to the tag, for data generation too. Seeds 50–59 are used once (huan's rules of
 2026-12-26, memory cfrisk-heldout4-rules); if a criterion fails, no further seeds are opened.
 
 ## Scope
@@ -12,7 +12,7 @@ PushCube, StackCube, RollBall). World models, queries, twin outcomes and feature
 ## Method (frozen at the tag)
 Gain g = c(y_obs) − c(Y(a')), c(s) = ||(s − goal)/sd_obs||. Estimates: g^ (residual reuse), g^_OI (model prediction).
 Corrected gain: XGBoost (400 trees, depth 6, lr 0.05, subsample 0.8, colsample 0.8, pseudo-Huber loss, seed 0) on the
-twelve `signed_ratio` inputs (g^/s, g^_OI/s, clipped t-statistic, nine log ratios; scripts/dec_corr_abl.py), target
+twelve `signed_ratio` inputs (g^/s, g^_OI/s, clipped t-statistic, nine log ratios; scripts/gain_final4.py), target
 g/s, s = std of g^ within the file. For a target task the model is trained on all development seeds of the other ten
 tasks (twin outcomes) and applied to the target's held-out seeds using factual quantities only.
 
@@ -21,7 +21,7 @@ residual reuse; model prediction; their average; cross-task linear map of the tw
 signed inputs ("learned shrinkage", the strongest simple baseline on development seeds); XGBoost on the ten base
 features + g^/s. Reported in addition, whatever the outcome: an MLP on the method's inputs (another learner).
 
-## Criteria (thresholds to be fixed at the tag; all results reported whatever the outcome)
+## Criteria (fixed; all results reported whatever the outcome)
 Metric: OPE error |mean estimate − mean g| on all queries of a file, mean over the four families, per task and seed.
 Tests: paired t over seeds per task, Holm over the eleven tasks at 0.05.
 - **K1 (primary, vs residual reuse):** mean error over the eleven tasks at most 0.75 × that of residual reuse, lower
@@ -35,3 +35,13 @@ Tests: paired t over seeds per task, Holm over the eleven tasks at 0.05.
   (margin >= 0.03 on >= 4/6 and nAURC on >= 4/6); MetaCFR-S minus xgb_rank on base features >= 0.010 on average and
   positive on >= 5/6; XGBoost on our inputs listed separately.
 - 50–59 counts as confirmation on these eleven tasks, not as evidence for new systems.
+
+## Pipeline and development evidence
+- scripts/final4_pipeline.sh (data, world models, dumps, proxy events, v3 features, dump_dec2_final4), then
+  scripts/final4_score.sh with PART=gain (scripts/gain_final4.py: K1–K4) and PART=rank (ranking detector).
+  Results: results/final4_gain.jsonl, results/final4_compare.jsonl, logs/final4/.
+- K2 in numbers: mean error of the method <= 0.85 × that of `signed`. K3: mean ratio < 1.
+- Opponent for the ranking detector, fixed on seeds 0–9 (A40): `xgb_rank` on the ten base features.
+- Training data: all development seeds 0–9 of the other ten tasks (six tasks: dump_dec2; extra tasks: dump_dec2x).
+- Development evidence: ASSUMPTIONS A50–A56 (tune seeds), A57 (eleven-task check split and script rehearsal).
+- Deviations after the tag, if any, are recorded in ASSUMPTIONS.md before scoring and reported.

@@ -1,1 +1,32 @@
 gpu tool_hang s5 gpu0 03:41:35
+done tool_hang s5 03:44:30
+gpu pickcube s5 gpu1 04:08:11
+done pickcube s5 04:11:58
+gpu pushcube s5 gpu2 04:28:47
+done pushcube s5 04:33:26
+gpu stackcube s5 gpu3 04:53:52
+done stackcube s5 04:57:27
+gpu rollball s5 gpu0 05:13:28
+done rollball s5 05:17:43
+gpu tool_hang s6 gpu1 05:22:03
+done tool_hang s6 05:25:56
+gpu pickcube s6 gpu2 05:42:39
+done pickcube s6 05:47:36
+gpu pushcube s6 gpu3 06:02:15
+done pushcube s6 06:06:05
+gpu stackcube s6 gpu0 06:25:51
+done stackcube s6 06:30:32
+gpu rollball s6 gpu1 06:45:26
+done rollball s6 06:51:50
+gpu tool_hang s7 gpu2 06:54:31
+done tool_hang s7 06:58:25
+gpu pickcube s7 gpu3 07:15:07
+done pickcube s7 07:19:03
+gpu pushcube s7 gpu0 07:35:43
+done pushcube s7 07:39:33
+gpu stackcube s7 gpu1 07:59:18
+done stackcube s7 08:03:08
+gpu rollball s7 gpu2 08:19:24
+done rollball s7 08:23:33
+gpu tool_hang s8 gpu3 08:25:29
+done tool_hang s8 08:28:35

@@ -1,1 +1,41 @@
 collect pickcube s5 03:32:30
+{"exp": "data_collect", "task": "pickcube", "seed": 5, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 5, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pushcube s5 03:45:43
+{"exp": "data_collect", "task": "pushcube", "seed": 5, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 5, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect stackcube s5 04:02:18
+{"exp": "data_collect", "task": "stackcube", "seed": 5, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 5, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
+collect rollball s5 04:16:26
+{"exp": "data_collect", "task": "rollball", "seed": 5, "act_noise": 0.0, "args": {"task": "rollball", "seed": 5, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pickcube s6 04:28:44
+{"exp": "data_collect", "task": "pickcube", "seed": 6, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pushcube s6 04:45:34
+{"exp": "data_collect", "task": "pushcube", "seed": 6, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect stackcube s6 04:56:16
+{"exp": "data_collect", "task": "stackcube", "seed": 6, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
+collect rollball s6 05:12:26
+{"exp": "data_collect", "task": "rollball", "seed": 6, "act_noise": 0.0, "args": {"task": "rollball", "seed": 6, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pickcube s7 05:26:45
+{"exp": "data_collect", "task": "pickcube", "seed": 7, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pushcube s7 05:41:17
+{"exp": "data_collect", "task": "pushcube", "seed": 7, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect stackcube s7 05:58:12
+{"exp": "data_collect", "task": "stackcube", "seed": 7, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
+collect rollball s7 06:13:45
+{"exp": "data_collect", "task": "rollball", "seed": 7, "act_noise": 0.0, "args": {"task": "rollball", "seed": 7, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pickcube s8 06:24:44
+{"exp": "data_collect", "task": "pickcube", "seed": 8, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pushcube s8 06:42:22
+{"exp": "data_collect", "task": "pushcube", "seed": 8, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect stackcube s8 06:55:47
+{"exp": "data_collect", "task": "stackcube", "seed": 8, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
+collect rollball s8 07:13:10
+{"exp": "data_collect", "task": "rollball", "seed": 8, "act_noise": 0.0, "args": {"task": "rollball", "seed": 8, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pickcube s9 07:29:10
+{"exp": "data_collect", "task": "pickcube", "seed": 9, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect pushcube s9 07:41:10
+{"exp": "data_collect", "task": "pushcube", "seed": 9, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+collect stackcube s9 07:54:50
+{"exp": "data_collect", "task": "stackcube", "seed": 9, "act_noise": 0.0, "args": {"task": "stackcube", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_colle
+collect rollball s9 08:11:33
+{"exp": "data_collect", "task": "rollball", "seed": 9, "act_noise": 0.0, "args": {"task": "rollball", "seed": 9, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenx_data_collect
+COLLECT DONE 08:23:16

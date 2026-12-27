@@ -4,7 +4,9 @@ Seeds 30-39 (second held-out set, approved by huan 2026-12-18): data generation 
 with CFRISK_HELDOUT2=1; everything else (world models, features, scoring) only with CFRISK_HELDOUT2=1 and code equal
 to tag `final-protocol-3`, which is created only after PROTOCOL_FINAL2.md is written.
 Seeds 40-49 (third held-out set, A32): data generation with CFRISK_HELDOUT3=1; everything else only with
-CFRISK_HELDOUT3=1 and code equal to tag `final-protocol-4`, created only after PROTOCOL_FINAL3.md is written."""
+CFRISK_HELDOUT3=1 and code equal to tag `final-protocol-4`, created only after PROTOCOL_FINAL3.md is written.
+Seeds 50-59 (fourth held-out set): everything, including data generation, only with CFRISK_HELDOUT4=1 and code equal
+to tag `final-protocol-6` (PROTOCOL_FINAL4.md)."""
 import os, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = ["code", "data", "envs", "features", "models", "detect", "scripts", "truth"]
@@ -34,5 +36,8 @@ def check(seed, data_only=False):
     elif 40 <= seed <= 49:
         assert os.environ.get("CFRISK_HELDOUT3") == "1", "held-out seed 40-49: set CFRISK_HELDOUT3=1"
         if not data_only: _tag_any(["final-protocol-4", "final-protocol-5"])   # 5 = addendum F-H (A43)
-    elif seed >= 50:
-        raise AssertionError("seeds >= 50 are reserved")
+    elif 50 <= seed <= 59:                                  # fourth held-out set (PROTOCOL_FINAL4, huan 2026-12-27), used once
+        assert os.environ.get("CFRISK_HELDOUT4") == "1", "held-out seed 50-59: set CFRISK_HELDOUT4=1"
+        _tag_ok("final-protocol-6")                         # data generation too: nothing on 50-59 before the tag (rule 1)
+    elif seed >= 60:
+        raise AssertionError("seeds >= 60 are reserved")

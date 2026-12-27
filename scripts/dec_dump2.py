@@ -9,7 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 import numpy as np
 from data.queries import trans_path, split, QDIR, FAMS
 ap = argparse.ArgumentParser(); ap.add_argument("--task", required=True); ap.add_argument("--seed", type=int, required=True); a = ap.parse_args()
-assert a.seed <= 9, "dev seeds only"
+if a.seed >= 20:
+    import heldout_guard; heldout_guard.check(a.seed)
 SRC = os.environ.get("CFRISK_DUMP_V3", "/var/tmp/cfrisk/dump_v3"); DST = os.environ.get("CFRISK_DUMP_DEC2", "/var/tmp/cfrisk/dump_dec2")
 D = dict(np.load(trans_path(a.task, a.seed))); Q = dict(np.load(f"{QDIR}/{a.task}/seed{a.seed}/q.npz"))
 te = split(D, a.seed); tr = np.where(~te)[0]; ev = Q["ev"]; wm = pickle.load(open(f"/var/tmp/cfrisk/wm/{a.task}_s{a.seed}.pt", "rb"))
