@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "pushcube", "seed": 8, "n": 14100, "mean_e": 25.610460179661423, "mean_e_corr": 22.642216494878674, "med_state_dist": 2.389279365539551, "wall_s": 83.95179343223572, "gpu_name": "NVIDIA RTX A6000", "git": "4761aef1d025338f647a336b4933447cff24ba59", "git_dirty": true}
+pushcube s8: max |log diff| of recomputed base features vs dump = 0.00e+00

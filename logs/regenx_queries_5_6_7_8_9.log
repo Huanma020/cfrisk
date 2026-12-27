@@ -31,3 +31,7 @@ queries rollball s7 07:59:33
 queries tool_hang s8 08:20:00
 {"exp": "queries", "task": "tool_hang", "seed": 8, "act_noise": 0.0, "args": {"task": "tool_hang", "seed": 8, "n_events": 20000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/
 queries pickcube s8 08:25:51
+{"exp": "queries", "task": "pickcube", "seed": 8, "act_noise": 0.0, "args": {"task": "pickcube", "seed": 8, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/cf
+queries pushcube s8 08:38:53
+{"exp": "queries", "task": "pushcube", "seed": 8, "act_noise": 0.0, "args": {"task": "pushcube", "seed": 8, "n_events": 10000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/cf
+queries stackcube s8 08:51:32

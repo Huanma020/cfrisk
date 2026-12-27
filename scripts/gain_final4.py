@@ -11,7 +11,8 @@ from scipy import stats
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser(); ap.add_argument("--train_seeds", default="0,1,2,3,4,5,6,7,8,9"); ap.add_argument("--test_dump", default="/var/tmp/cfrisk/dump_dec2_final4")
 ap.add_argument("--test_dumpx", default=""); ap.add_argument("--seeds6", default="50,51,52,53,54,55,56,57,58,59"); ap.add_argument("--seedsx", default="50,51,52,53,54")
-ap.add_argument("--out", default="results/final4_gain.jsonl"); ap.add_argument("--mlp", type=int, default=1); a = ap.parse_args()
+ap.add_argument("--out", default="results/final4_gain.jsonl"); ap.add_argument("--mlp", type=int, default=1)
+ap.add_argument("--k2", default="signed", help="strongest simple baseline, fixed at the tag from development seeds"); a = ap.parse_args()
 L = lambda s: [int(x) for x in s.split(",")]; TRS, S6, SX = L(a.train_seeds), L(a.seeds6), L(a.seedsx)
 if min(S6 + SX) >= 20: sys.path.insert(0, os.path.join(ROOT, "code")); import heldout_guard; heldout_guard.check(min(S6 + SX))
 rk = lambda x: np.argsort(np.argsort(x, kind="stable"), kind="stable") / max(len(x) - 1, 1); FAMS = ["support", "local", "uniform", "flip"]
@@ -57,12 +58,12 @@ def holm(p):
     return adj
 M = lambda pre, k: float(np.mean([np.mean(out[T][pre + k]) for T in TASKS])); rep = {}
 for pre, nm in [("ope_", "OPE error"), ("rmse_", "RMSE/s"), ("gain0.02_", "gain/s harm<=.02"), ("gain0.06_", "gain/s harm<=.06")]: print(f"MEAN {nm:17s} " + "  ".join(f"{k} {M(pre, k):.4f}" for k in KEYS))
-for b in ["gh", "signed", "goi"]:
+for b in ["gh", "goi", "avg", "lin", "signed", "base"]:
     d = np.array([np.mean(out[T]["ope_method"]) - np.mean(out[T]["ope_" + b]) for T in TASKS]); p = holm(np.array([stats.ttest_rel(out[T]["ope_method"], out[T]["ope_" + b]).pvalue for T in TASKS]))
     rep[b] = dict(ratio=M("ope_", "method") / M("ope_", b), lower=int((d < 0).sum()), holm_lower=int(((d < 0) & (p < 0.05)).sum()), holm_higher=int(((d > 0) & (p < 0.05)).sum()))
     print(f"method vs {b:6s}: mean ratio {rep[b]['ratio']:.3f}  lower on {rep[b]['lower']}/11  Holm-significantly lower {rep[b]['holm_lower']}  higher {rep[b]['holm_higher']}  | " + " ".join(f"{T[:5]} {x:+.3f}" for T, x in zip(TASKS, d)))
 k4 = int(sum(np.mean(out[T]["rmse_method"]) < np.mean(out[T]["rmse_gh"]) for T in TASKS))
-K = dict(K1=bool(rep["gh"]["ratio"] <= 0.75 and rep["gh"]["lower"] >= 8 and rep["gh"]["holm_higher"] <= 1), K2=bool(rep["signed"]["ratio"] <= 0.85 and rep["signed"]["lower"] >= 7),
-         K3=bool(rep["goi"]["ratio"] < 1 and rep["goi"]["lower"] >= 8), K4=bool(k4 >= 9))
-print(f"RMSE/s lower than residual reuse on {k4}/11"); print("CRITERIA " + "  ".join(f"{k} {'MET' if v else 'NOT MET'}" for k, v in K.items()))
+K = dict(K1=bool(rep["gh"]["ratio"] <= 0.75 and rep["gh"]["lower"] >= 8 and rep["gh"]["holm_higher"] <= 1), K2=bool(rep[a.k2]["ratio"] <= 0.85 and rep[a.k2]["lower"] >= 7),
+         K3=bool(rep["goi"]["ratio"] <= 0.75 and rep["avg"]["ratio"] <= 0.75 and rep["goi"]["lower"] >= 8), K4=bool(k4 >= 9))
+print(f"RMSE/s lower than residual reuse on {k4}/11"); print(f"K2 opponent: {a.k2}; main conclusion allowed (K1 and K2): {K['K1'] and K['K2']}"); print("CRITERIA " + "  ".join(f"{k} {'MET' if v else 'NOT MET'}" for k, v in K.items()))
 open(os.path.join(ROOT, a.out), "a").write(json.dumps(dict(exp="gain_final4", args=vars(a), per_task=out, vs=rep, rmse_lower=k4, criteria=K)) + "\n")

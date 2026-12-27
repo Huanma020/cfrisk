@@ -9,3 +9,42 @@ This warning will only be shown once.
 /home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
   warnings.warn(
 can       OPE gh 0.420  goi 0.447  avg 0.434  lin 0.423  signed 0.249  base 0.320  method 0.164  mlp 0.152 | RMSE gh 1.037 method 0.755
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+lift      OPE gh 0.304  goi 0.302  avg 0.302  lin 0.188  signed 0.187  base 0.276  method 0.143  mlp 0.071 | RMSE gh 0.559 method 0.547
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+liftpeg   OPE gh 0.131  goi 0.105  avg 0.110  lin 0.151  signed 0.049  base 0.105  method 0.042  mlp 0.092 | RMSE gh 0.873 method 0.813
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+pokecube  OPE gh 0.341  goi 0.306  avg 0.311  lin 0.439  signed 0.345  base 0.346  method 0.271  mlp 0.207 | RMSE gh 1.546 method 1.500
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+pullcube  OPE gh 0.117  goi 0.053  avg 0.059  lin 0.050  signed 0.062  base 0.048  method 0.083  mlp 0.087 | RMSE gh 0.980 method 0.890
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+square    OPE gh 0.461  goi 0.491  avg 0.467  lin 0.437  signed 0.280  base 0.340  method 0.185  mlp 0.220 | RMSE gh 1.835 method 1.607
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+tool_hang OPE gh 0.449  goi 0.547  avg 0.406  lin 0.368  signed 0.311  base 0.284  method 0.289  mlp 0.253 | RMSE gh 4.089 method 3.940
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+pickcube  OPE gh 0.373  goi 0.323  avg 0.336  lin 0.493  signed 0.274  base 0.347  method 0.141  mlp 0.141 | RMSE gh 1.219 method 1.111
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+pushcube  OPE gh 0.150  goi 0.177  avg 0.151  lin 0.314  signed 0.091  base 0.223  method 0.063  mlp 0.089 | RMSE gh 0.861 method 0.790
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+stackcube OPE gh 0.225  goi 0.159  avg 0.185  lin 0.259  signed 0.158  base 0.224  method 0.132  mlp 0.145 | RMSE gh 1.376 method 1.256
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (15) reached and the optimization hasn't converged yet.
+  warnings.warn(
+rollball  OPE gh 0.060  goi 0.090  avg 0.025  lin 0.077  signed 0.122  base 0.061  method 0.057  mlp 0.057 | RMSE gh 0.907 method 0.802
+MEAN OPE error         gh 0.2757  goi 0.2728  avg 0.2534  lin 0.2907  signed 0.1936  base 0.2341  method 0.1427  mlp 0.1378
+MEAN RMSE/s            gh 1.3892  goi 2.2656  avg 1.5908  lin 1.3676  signed 1.3087  base 1.3677  method 1.2737  mlp 1.2683
+MEAN gain/s harm<=.02  gh 0.0654  goi 0.0667  avg 0.0742  lin 0.0737  signed 0.0744  base 0.0662  method 0.0761  mlp 0.0753
+MEAN gain/s harm<=.06  gh 0.0760  goi 0.0845  avg 0.0898  lin 0.0865  signed 0.0874  base 0.0756  method 0.0887  mlp 0.0871
+method vs gh    : mean ratio 0.518  lower on 11/11  Holm-significantly lower 10  higher 0  | can -0.256 lift -0.161 liftp -0.090 pokec -0.070 pullc -0.034 squar -0.276 tool_ -0.160 pickc -0.232 pushc -0.087 stack -0.093 rollb -0.003
+method vs signed: mean ratio 0.737  lower on 10/11  Holm-significantly lower 7  higher 1  | can -0.085 lift -0.045 liftp -0.007 pokec -0.075 pullc +0.021 squar -0.096 tool_ -0.022 pickc -0.133 pushc -0.028 stack -0.026 rollb -0.065
+method vs goi   : mean ratio 0.523  lower on 10/11  Holm-significantly lower 8  higher 1  | can -0.283 lift -0.160 liftp -0.063 pokec -0.035 pullc +0.030 squar -0.307 tool_ -0.258 pickc -0.182 pushc -0.114 stack -0.027 rollb -0.033
+RMSE/s lower than residual reuse on 11/11
+CRITERIA K1 MET  K2 MET  K3 MET  K4 MET
