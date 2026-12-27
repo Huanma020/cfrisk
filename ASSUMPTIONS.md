@@ -686,3 +686,14 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
     signed 0.217); below residual reuse on 5/6; PokeCube 0.371 vs 0.348 (worse, as with five sources on tune: 0.332).
   - pending: seeds 5–9 of the five extra tasks are being generated on rn00 (started 03:32 CST Dec 27) for an
     eleven-task check split.
+
+## A56. Candidate gain correction (signed_ratio): all metrics and simple baselines, eleven tasks, tune seeds
+- logs/gain_corr_tune11.log (scripts/dec_corr_abl.py --sets signed_ratio signed base). Baselines added: average of the
+  two estimates (avg), cross-task linear map of g^/s and g^_OI/s (lin).
+- OPE error on all states: residual reuse 0.276, T_O 0.273, avg 0.253, lin 0.291, base features 0.234, signed-only
+  0.194, candidate 0.143. Candidate lower than signed-only on 10/11 (p<0.05 on 8), than base on 9/11 (8).
+- Per-query RMSE / s: 1.389 → 1.274 (lower than residual reuse on 11/11; T_O 2.27, avg 1.59, signed 1.31).
+- Adoption (max realised gain / s at harmful rate ≤ 2%): residual reuse 0.0654, T_O 0.0667, avg 0.0742, lin 0.0737,
+  signed 0.0744, candidate 0.0761; at ≤ 6%: 0.0760, 0.0845, avg 0.0898, candidate 0.0887. So for adoption decisions
+  the candidate is +16% over residual reuse but NOT better than simply averaging the two estimates. The claim of the
+  correction is about value estimates (bias and per-query error), not about adoption decisions.

@@ -33,6 +33,10 @@ def inputs(d, s):
     if s == "no_gain": return np.concatenate([d["Xr"][:, ix(V1 + V3)], d["sg"][:, :1]], 1)
     if s == "no_v3": return np.concatenate([d["Xr"][:, ix(V1 + GAIN)], d["sg"]], 1)
 P = dict(n_estimators=400, max_depth=6, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8, tree_method="hist", device="cuda", random_state=0, objective="reg:pseudohubererror")
+def extra(acc, k, d, v):
+    g = d["g"]; acc.setdefault("rmse_" + k, {}).setdefault(d["seed"], []).append(np.sqrt(np.mean((v - g) ** 2)) / d["sc"])
+    pts = [(np.mean((v > t) * (g < 0)), np.mean((v > t) * g)) for t in np.quantile(v, np.linspace(0, 0.995, 100))]
+    for B in [0.02, 0.06]: acc.setdefault(f"gain{B}_" + k, {}).setdefault(d["seed"], []).append(max([gg for hh, gg in pts if hh <= B] + [0.0]) / d["sc"])
 out = {}
 for T in SIX + NEW:
     tr = [d for d in R if d["task"] != T]; te = [d for d in R if d["task"] == T]; ytr = np.concatenate([d["g"] / d["sc"] for d in tr]); acc = {}
@@ -41,6 +45,11 @@ for T in SIX + NEW:
         for d in te:
             c = m.predict(inputs(d, s)) * d["sc"]; acc.setdefault(s, {}).setdefault(d["seed"], []).append(abs(c.mean() - d["g"].mean()))
             if s == "full": d["c"] = c
+            extra(acc, s, d, c)
+    L = np.concatenate([np.concatenate([d["sg"][:, :2], np.ones((len(d["g"]), 1))], 1) for d in tr]); w = np.linalg.lstsq(L, ytr, rcond=None)[0]
+    for d in te:
+        for k, v in {"gh": d["gh"], "goi": d["goi"], "avg": (d["gh"] + d["goi"]) / 2, "lin": (d["sg"][:, :2] @ w[:2] + w[2]) * d["sc"]}.items(): extra(acc, k, d, v)
+        for k, v in {"avg": (d["gh"] + d["goi"]) / 2, "lin": (d["sg"][:, :2] @ w[:2] + w[2]) * d["sc"]}.items(): acc.setdefault(k, {}).setdefault(d["seed"], []).append(abs(v.mean() - d["g"].mean()))
     for d in te:
         for k in ["gh", "goi"]: acc.setdefault(k, {}).setdefault(d["seed"], []).append(abs(d[k].mean() - d["g"].mean()))
     out[T] = {k: [float(np.mean(v[s])) for s in SEEDS] for k, v in acc.items()}
@@ -51,6 +60,10 @@ for T in SIX + NEW:
             print(f"   {f:8s} mean g {np.mean([d['g'].mean() for d in dd]):+.3f}  rr {np.mean([d['gh'].mean() for d in dd]):+.3f}  oi {np.mean([d['goi'].mean() for d in dd]):+.3f}  corr {np.mean([d['c'].mean() for d in dd]):+.3f}  sd g {np.mean([d['g'].std() for d in dd]):.2f} sd rr {np.mean([d['sc'] for d in dd]):.2f}")
 for nm, G in [("SIX", SIX), ("NEW", NEW), ("ALL", SIX + NEW)]:
     print(f"MEAN {nm}  rr {np.mean([np.mean(out[T]['gh']) for T in G]):.3f} oi {np.mean([np.mean(out[T]['goi']) for T in G]):.3f}  " + "  ".join(f"{s} {np.mean([np.mean(out[T][s]) for T in G]):.3f}" for s in a.sets))
+ALLK = ["gh", "goi", "avg", "lin"] + a.sets
+for pre, nm in [("", "OPE err"), ("rmse_", "RMSE/s"), ("gain0.02_", "gain/s @harm<=.02"), ("gain0.06_", "gain/s @harm<=.06")]:
+    print(f"{nm:18s} " + "  ".join(f"{k} {np.mean([np.mean(out[T][pre + k]) for T in SIX + NEW]):.4f}" for k in ALLK))
+    if pre: print("   per task: " + " | ".join(f"{T[:5]} " + " ".join(f"{np.mean(out[T][pre + k]):.3f}" for k in ["gh", "goi", a.sets[0]]) for T in SIX + NEW))
 for s in a.sets[1:]:
     w = sum(np.mean(out[T][a.sets[0]]) < np.mean(out[T][s]) for T in SIX + NEW); sig = sum(stats.ttest_rel(out[T][a.sets[0]], out[T][s]).pvalue < 0.05 and np.mean(out[T][a.sets[0]]) < np.mean(out[T][s]) for T in SIX + NEW)
     print(f"{a.sets[0]} lower than {s} on {w}/{len(SIX + NEW)} tasks (p<0.05 on {sig})")

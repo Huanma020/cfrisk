@@ -1,0 +1,23 @@
+can       rr 0.420 oi 0.447  signed_ratio 0.164  signed 0.249  base 0.320
+lift      rr 0.304 oi 0.302  signed_ratio 0.143  signed 0.187  base 0.276
+liftpeg   rr 0.131 oi 0.105  signed_ratio 0.042  signed 0.049  base 0.105
+pokecube  rr 0.341 oi 0.306  signed_ratio 0.271  signed 0.345  base 0.346
+pullcube  rr 0.117 oi 0.053  signed_ratio 0.083  signed 0.062  base 0.048
+square    rr 0.461 oi 0.491  signed_ratio 0.185  signed 0.280  base 0.340
+tool_hang rr 0.449 oi 0.547  signed_ratio 0.289  signed 0.311  base 0.284
+pickcube  rr 0.373 oi 0.323  signed_ratio 0.141  signed 0.274  base 0.347
+pushcube  rr 0.150 oi 0.177  signed_ratio 0.063  signed 0.091  base 0.223
+stackcube rr 0.225 oi 0.159  signed_ratio 0.132  signed 0.158  base 0.224
+rollball  rr 0.060 oi 0.090  signed_ratio 0.057  signed 0.122  base 0.061
+MEAN SIX  rr 0.296 oi 0.284  signed_ratio 0.148  signed 0.196  base 0.239
+MEAN NEW  rr 0.251 oi 0.259  signed_ratio 0.136  signed 0.191  base 0.228
+MEAN ALL  rr 0.276 oi 0.273  signed_ratio 0.143  signed 0.194  base 0.234
+OPE err            gh 0.2757  goi 0.2728  avg 0.2534  lin 0.2907  signed_ratio 0.1427  signed 0.1936  base 0.2341
+RMSE/s             gh 1.3892  goi 2.2656  avg 1.5908  lin 1.3676  signed_ratio 1.2737  signed 1.3087  base 1.3677
+   per task: can 1.037 2.158 0.755 | lift 0.559 0.905 0.547 | liftp 0.873 1.041 0.813 | pokec 1.546 2.297 1.500 | pullc 0.980 1.427 0.890 | squar 1.835 2.647 1.607 | tool_ 4.089 8.266 3.940 | pickc 1.219 1.510 1.111 | pushc 0.861 1.106 0.790 | stack 1.376 1.882 1.256 | rollb 0.907 1.683 0.802
+gain/s @harm<=.02  gh 0.0654  goi 0.0667  avg 0.0742  lin 0.0737  signed_ratio 0.0761  signed 0.0744  base 0.0662
+   per task: can 0.050 0.052 0.054 | lift 0.074 0.068 0.073 | liftp 0.104 0.101 0.121 | pokec 0.072 0.068 0.092 | pullc 0.121 0.124 0.143 | squar 0.019 0.022 0.022 | tool_ 0.070 0.086 0.077 | pickc 0.057 0.056 0.075 | pushc 0.059 0.064 0.071 | stack 0.050 0.070 0.072 | rollb 0.044 0.023 0.037
+gain/s @harm<=.06  gh 0.0760  goi 0.0845  avg 0.0898  lin 0.0865  signed_ratio 0.0887  signed 0.0874  base 0.0756
+   per task: can 0.061 0.063 0.063 | lift 0.077 0.074 0.079 | liftp 0.121 0.124 0.134 | pokec 0.083 0.094 0.105 | pullc 0.134 0.149 0.154 | squar 0.027 0.034 0.035 | tool_ 0.094 0.115 0.103 | pickc 0.063 0.073 0.081 | pushc 0.065 0.079 0.081 | stack 0.054 0.084 0.086 | rollb 0.057 0.041 0.055
+signed_ratio lower than signed on 10/11 tasks (p<0.05 on 8)
+signed_ratio lower than base on 9/11 tasks (p<0.05 on 8)
