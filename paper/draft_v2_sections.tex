@@ -1,0 +1,91 @@
+% Draft sections for the new main line (cross-task correction of counterfactual gain estimates).
+% Not yet part of main.tex. Numbers marked DEV are development seeds (ASSUMPTIONS A54--A56) and will be replaced by the
+% eleven-task check split and the held-out set once those exist.
+
+% ---------------------------------------------------------------- title
+% Correcting Counterfactual Value Estimates of World Models with Twin Outcomes from Other Tasks
+
+% ---------------------------------------------------------------- abstract
+\begin{abstract}
+A world model trained on logged transitions is often asked what an alternative action would have achieved in a logged
+situation. Two standard answers exist: the model's own prediction, and residual reuse, which adds the logged residual to
+the predicted action effect. Both can be far off, most of all for actions unlike the logged ones, and the logs contain
+no outcome that could reveal it. We show that the error is predictable across tasks. In simulation, a logged state can
+be restored and the alternative action executed, which gives exact twin outcomes. We train a small corrector on the
+twin outcomes of other tasks and apply it to a target task from which it sees only factual quantities: the two
+estimates, the ensemble's disagreement about the gain, and scale-free ratios that describe how reliable the model is.
+On eleven manipulation tasks from two simulators, with each task held out in turn, the error of the mean estimated
+gain falls from 0.28 to 0.14 (DEV), the per-query error falls on every task, and no task becomes worse than residual
+reuse. Simple alternatives recover only part of this: averaging the two estimates, a linear map, or a corrector
+without the reliability ratios. The correction improves with the number of source tasks. We also report what it does
+not do: for deciding whether to adopt the alternative action, it is no better than averaging the two estimates, and a
+detector that only ranks the errors gains little over standard learners on standard features.
+\end{abstract}
+
+% ---------------------------------------------------------------- introduction
+\section{Introduction}
+
+Offline evaluation and planning with a learned world model rest on counterfactual questions: a transition
+$(z,a,y_{\mathrm{obs}})$ was logged, and we ask how much closer to the goal an alternative action $\ap$ would have
+brought the system. The model can answer with its own prediction $\TO=\muh(z,\ap)$, or with residual reuse,
+$\TR=y_{\mathrm{obs}}+\muh(z,\ap)-\muh(z,a)$, which keeps the part of the logged outcome that the model did not
+explain~\citep{balestriero2026counterfactual}. Neither answer can be checked on the target system, because the system
+was never in the same state under $\ap$.
+
+Uncertainty estimates do not close this gap. Ensemble disagreement orders the errors of a world model reasonably well,
+but it does not say how large they are or in which direction they point, and the quantity a planner needs is the
+value of $\ap$, not a warning. In our tasks the estimated gain of uniformly drawn actions is off by a factor of five
+on one task and nearly unbiased on another.
+
+We ask whether the correction itself can be learned where the truth is available and carried to where it is not.
+Simulators provide exact twin outcomes: restore the logged state, execute $\ap$, observe $Y(\ap)$. A corrector trained
+on twin outcomes of \emph{other} tasks must then work on a target task from factual quantities alone. Whether such a
+map transfers is an empirical question, and an earlier formulation of ours answers it only weakly: a cross-task
+detector that \emph{ranks} residual-reuse errors beats every single uncertainty score, but standard tree ensembles on
+standard features come within 0.01 AUROC of it, and more source tasks do not help (Section~\ref{sec:ranking}).
+
+The picture changes when the corrector predicts the gain instead of ranking the error. Three choices matter.
+First, the inputs are signed and scale-free: the two estimates in units of their spread, the $t$-statistic of the
+gain across ensemble members, and log ratios such as ensemble disagreement over predicted effect size. Within-batch
+ranks, which the ranking detector needs, remove exactly the information about how reliable the model is in absolute
+terms. Second, the loss is robust, because gains are heavy-tailed and a squared loss over-corrects on tasks where the
+estimate is already accurate. Third, the supervision comes from as many source tasks as are available.
+
+\paragraph{Contributions.}
+(i) We formulate cross-task correction of counterfactual gain estimates: twin supervision on source tasks, factual
+inputs only on the target.
+(ii) On eleven tasks from RoboMimic and ManiSkill, held out one at a time, the corrected estimate halves the
+off-policy evaluation error at full coverage and lowers the per-query error on every task (DEV; confirmation on
+held-out seeds under a protocol frozen beforehand).
+(iii) Ablations locate the gain: a learned shrinkage of the two estimates recovers about half of it, the reliability
+ratios the rest; rank features and per-coordinate summaries add nothing.
+(iv) We report the limits: no advantage for adoption decisions over averaging the two estimates, one task on which the
+model prediction alone remains better, and a ranking formulation whose advantage over standard learners is small.
+
+% ---------------------------------------------------------------- method
+\section{Correcting the estimated gain}
+
+\paragraph{Gain.} Let $c(s)=\|(s-s_{\mathrm{goal}})/\sigma_{\mathrm{obs}}\|$ be the distance of a state to the final
+logged state of its demonstration, in units of the per-coordinate standard deviation of the training observations.
+The gain of $\ap$ at a logged transition is $g=c(y_{\mathrm{obs}})-c(Y(\ap))$. Its two factual estimates are
+$\hat g=c(y_{\mathrm{obs}})-c(\TR)$ and $\hat g_{O}=c(y_{\mathrm{obs}})-c(\TO)$.
+
+\paragraph{Inputs.} For a batch of queries from one task (a file), let $s$ be the standard deviation of $\hat g$ in
+the batch. The corrector receives twelve numbers per query: $\hat g/s$ and $\hat g_O/s$; the $t$-statistic
+$\hat g/\mathrm{sd}_m(\hat g_m)$ over the gains $\hat g_m$ of the ensemble members; and nine log ratios of factual
+quantities with equal units (ensemble variance of the predicted effect, logged residual, ensemble variance at
+$(z,\ap)$ and heteroscedastic variance, each relative to the squared predicted effect; $|\hat g-\hat g_O|/|\hat g|$;
+$|\hat g|$ and $\mathrm{sd}_m(\hat g_m)$ relative to $c(y_{\mathrm{obs}})$; $\mathrm{sd}_m(\hat g_m)/s$ and
+$c(y_{\mathrm{obs}})/s$). No input depends on the dimension or the units of the state.
+
+\paragraph{Training.} The target is $g/s$. For a target task, a gradient-boosted tree ensemble with a pseudo-Huber
+loss is fit on the queries of all other tasks, whose twin outcomes give $g$, and applied to the target's queries; the
+output is multiplied by the target's $s$. Hyper-parameters are library defaults fixed in advance
+(Appendix~\ref{app:corr}).
+
+\paragraph{What the correction can and cannot use.} The corrector never sees an outcome of an alternative action on
+the target task. What transfers is a relation between factual symptoms and the direction and size of the error: for
+example, when the predicted effect of $\ap$ is large relative to anything the ensemble agrees on, source tasks show
+that the true gain is much closer to zero than either estimate. If a target task breaks this relation, the correction
+is wrong there, and nothing in the target's logs can detect it; Section~\ref{sec:limits} states which tasks come close
+to this.

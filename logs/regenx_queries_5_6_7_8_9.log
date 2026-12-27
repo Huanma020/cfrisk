@@ -1,1 +1,2 @@
 queries tool_hang s5 03:33:15
+{"exp": "queries", "task": "tool_hang", "seed": 5, "act_noise": 0.0, "args": {"task": "tool_hang", "seed": 5, "n_events": 20000, "procs": 32, "log": "results/regenx_queries.jsonl"}, "path": "/var/tmp/
