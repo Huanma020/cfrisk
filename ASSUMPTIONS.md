@@ -666,3 +666,23 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   significantly below residual reuse and T_O); PullCube 0.117 → 0.104 (n.s. vs residual reuse, still above T_O 0.053).
 - Lower than residual reuse on 10/11 tasks (p < 0.05 on 7); RollBall stays significantly worse (0.060 → 0.146).
 - Unlike the error-ranking detector (A53), the correction does gain from more source tasks.
+
+## A55. Gain correction: ablations, baselines, and a simpler candidate (dev seeds; 2026-12-27)
+- scripts/dec_corr_abl.py, LOTO over eleven tasks (seeds 0–4), Huber XGBoost as in A51. Mean OPE error on all states
+  (residual reuse 0.276, model prediction 0.273):
+  full (all rank features + signed inputs) 0.161; signed inputs only (g^/s, g^_OI/s, t-statistic) 0.194;
+  ten base features + g^/s 0.234; v1+v3 without gain-ensemble features 0.222; full without v3 0.164.
+  → Most of the improvement is a learned nonlinear shrinkage of the two estimates; the gain-ensemble features add the
+  rest; the per-coordinate v3 features add nothing here.
+- RollBall diagnosis: residual reuse is nearly unbiased there (flip: g −1.21, g^ −1.28) and the correction shrinks it
+  (−0.84). Within-file ranks carry no information about how reliable the model is in absolute terms.
+- Scale-free per-query ratios (log): ens_contrast/contrast_norm, robs/contrast_norm, |g^−g^_OI|/|g^|, |g^|/c(y_obs),
+  ens_g_std/c(y_obs), ens_pred/contrast_norm, sig2_ap/contrast_norm, ens_g_std/s, c(y_obs)/s.
+  full + ratios 0.152; gain features + signed + ratios 0.154; **signed + ratios (no rank feature at all) 0.143**, with
+  no task above residual reuse (RollBall 0.057 vs 0.060; worst case vs T_O: PullCube 0.083 vs 0.053).
+- Candidate from here on ("signed_ratio": 3 signed inputs + 9 ratios, Huber XGBoost, fixed defaults). It was selected
+  on the tune seeds of all eleven tasks, so this number is optimistic. Checks:
+  - six evaluation tasks, check seeds 5–9, five source tasks (logs/dec_corr_abl_check6.log): 0.310 → 0.160 (full 0.193,
+    signed 0.217); below residual reuse on 5/6; PokeCube 0.371 vs 0.348 (worse, as with five sources on tune: 0.332).
+  - pending: seeds 5–9 of the five extra tasks are being generated on rn00 (started 03:32 CST Dec 27) for an
+    eleven-task check split.

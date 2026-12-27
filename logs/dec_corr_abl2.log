@@ -1,0 +1,17 @@
+can       rr 0.420 oi 0.447  full 0.128  full_ratio 0.120  signed_ratio 0.164  gain_ratio 0.129
+lift      rr 0.304 oi 0.302  full 0.293  full_ratio 0.218  signed_ratio 0.143  gain_ratio 0.229
+liftpeg   rr 0.131 oi 0.105  full 0.059  full_ratio 0.067  signed_ratio 0.042  gain_ratio 0.062
+pokecube  rr 0.341 oi 0.306  full 0.235  full_ratio 0.234  signed_ratio 0.271  gain_ratio 0.215
+pullcube  rr 0.117 oi 0.053  full 0.104  full_ratio 0.116  signed_ratio 0.083  gain_ratio 0.101
+square    rr 0.461 oi 0.491  full 0.190  full_ratio 0.176  signed_ratio 0.185  gain_ratio 0.181
+tool_hang rr 0.449 oi 0.547  full 0.241  full_ratio 0.256  signed_ratio 0.289  gain_ratio 0.285
+pickcube  rr 0.373 oi 0.323  full 0.148  full_ratio 0.136  signed_ratio 0.141  gain_ratio 0.157
+pushcube  rr 0.150 oi 0.177  full 0.114  full_ratio 0.109  signed_ratio 0.063  gain_ratio 0.115
+stackcube rr 0.225 oi 0.159  full 0.115  full_ratio 0.117  signed_ratio 0.132  gain_ratio 0.112
+rollball  rr 0.060 oi 0.090  full 0.146  full_ratio 0.125  signed_ratio 0.057  gain_ratio 0.113
+MEAN SIX  rr 0.296 oi 0.284  full 0.168  full_ratio 0.155  signed_ratio 0.148  gain_ratio 0.153
+MEAN NEW  rr 0.251 oi 0.259  full 0.153  full_ratio 0.149  signed_ratio 0.136  gain_ratio 0.156
+MEAN ALL  rr 0.276 oi 0.273  full 0.161  full_ratio 0.152  signed_ratio 0.143  gain_ratio 0.154
+full lower than full_ratio on 4/11 tasks (p<0.05 on 2)
+full lower than signed_ratio on 4/11 tasks (p<0.05 on 2)
+full lower than gain_ratio on 5/11 tasks (p<0.05 on 1)

@@ -1,0 +1,13 @@
+can       rr 0.419 oi 0.457  signed_ratio 0.148  full 0.124  signed 0.209
+lift      rr 0.358 oi 0.358  signed_ratio 0.147  full 0.311  signed 0.246
+liftpeg   rr 0.125 oi 0.098  signed_ratio 0.045  full 0.061  signed 0.073
+pokecube  rr 0.348 oi 0.314  signed_ratio 0.371  full 0.354  signed 0.460
+pullcube  rr 0.122 oi 0.054  signed_ratio 0.065  full 0.112  signed 0.056
+square    rr 0.487 oi 0.545  signed_ratio 0.186  full 0.197  signed 0.259
+  return _methods._mean(a, axis=axis, dtype=dtype,
+  ret = ret.dtype.type(ret / rcount)
+MEAN SIX  rr 0.310 oi 0.304  signed_ratio 0.160  full 0.193  signed 0.217
+MEAN NEW  rr nan oi nan  signed_ratio nan  full nan  signed nan
+MEAN ALL  rr 0.310 oi 0.304  signed_ratio 0.160  full 0.193  signed 0.217
+signed_ratio lower than full on 4/6 tasks (p<0.05 on 2)
+signed_ratio lower than signed on 5/6 tasks (p<0.05 on 5)

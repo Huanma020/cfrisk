@@ -1,0 +1,27 @@
+features: ['act_dist', 'contrast_norm', 'ens_contrast', 'ens_pred', 'knn', 'sig2_ap', 'robs', 'ilo_scalar', 'ilo_coord', 'contacts_obs', 'vel_proxy', 'grip_change', 'act_dist_pos', 'act_dist_rot', 'contrast_max', 'ens_contrast_max', 'ens_contrast_max', 'ens_contrast_top3share', 'ens_contrast_median', 'contrast_max', 'contrast_top3share', 'contrast_median', 'robs_max', 'robs_top3share', 'robs_median', 'sig2_ap_max', 'sig2_ap_top3share', 'sig2_ap_median', 'ilo_max', 'ilo_top3share', 'ilo_median', 'gh_abs', 'cost_obs', 'ens_g_std', 'g_tstat_abs', 'sign_dis', 'goi_diff', 'cost_tr', 'robs_proj']
+can       rr 0.420 oi 0.447  full 0.128  signed 0.249  base 0.320  no_gain 0.294  no_v3 0.130
+lift      rr 0.304 oi 0.302  full 0.293  signed 0.187  base 0.276  no_gain 0.283  no_v3 0.294
+liftpeg   rr 0.131 oi 0.105  full 0.059  signed 0.049  base 0.105  no_gain 0.090  no_v3 0.058
+pokecube  rr 0.341 oi 0.306  full 0.235  signed 0.345  base 0.346  no_gain 0.321  no_v3 0.230
+pullcube  rr 0.117 oi 0.053  full 0.104  signed 0.062  base 0.048  no_gain 0.048  no_v3 0.110
+   support  mean g -0.205  rr -0.128  oi -0.248  corr -0.204  sd g 0.94 sd rr 0.68
+   local    mean g -0.109  rr -0.016  oi -0.167  corr -0.079  sd g 0.60 sd rr 0.29
+   uniform  mean g -0.773  rr -0.581  oi -0.690  corr -0.869  sd g 1.51 sd rr 1.35
+   flip     mean g -1.649  rr -1.541  oi -1.642  corr -1.932  sd g 2.06 sd rr 2.08
+square    rr 0.461 oi 0.491  full 0.190  signed 0.280  base 0.340  no_gain 0.304  no_v3 0.191
+tool_hang rr 0.449 oi 0.547  full 0.241  signed 0.311  base 0.284  no_gain 0.283  no_v3 0.238
+pickcube  rr 0.373 oi 0.323  full 0.148  signed 0.274  base 0.347  no_gain 0.337  no_v3 0.146
+pushcube  rr 0.150 oi 0.177  full 0.114  signed 0.091  base 0.223  no_gain 0.198  no_v3 0.129
+stackcube rr 0.225 oi 0.159  full 0.115  signed 0.158  base 0.224  no_gain 0.207  no_v3 0.114
+rollball  rr 0.060 oi 0.090  full 0.146  signed 0.122  base 0.061  no_gain 0.071  no_v3 0.158
+   support  mean g -0.064  rr -0.133  oi -0.000  corr -0.028  sd g 0.40 sd rr 0.45
+   local    mean g -0.044  rr -0.040  oi +0.013  corr -0.016  sd g 0.26 sd rr 0.19
+   uniform  mean g -0.476  rr -0.568  oi -0.367  corr -0.328  sd g 0.77 sd rr 0.89
+   flip     mean g -1.214  rr -1.281  oi -1.084  corr -0.840  sd g 1.16 sd rr 1.33
+MEAN SIX  rr 0.296 oi 0.284  full 0.168  signed 0.196  base 0.239  no_gain 0.224  no_v3 0.169
+MEAN NEW  rr 0.251 oi 0.259  full 0.153  signed 0.191  base 0.228  no_gain 0.219  no_v3 0.157
+MEAN ALL  rr 0.276 oi 0.273  full 0.161  signed 0.194  base 0.234  no_gain 0.222  no_v3 0.164
+full lower than signed on 6/11 tasks (p<0.05 on 6)
+full lower than base on 8/11 tasks (p<0.05 on 6)
+full lower than no_gain on 8/11 tasks (p<0.05 on 6)
+full lower than no_v3 on 6/11 tasks (p<0.05 on 3)
