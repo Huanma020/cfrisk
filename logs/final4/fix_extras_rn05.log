@@ -1,0 +1,52 @@
+fix tool_hang s50 gpu0 15:24:17
+fix pickcube s50 gpu1 15:24:22
+fix pushcube s50 gpu2 15:24:27
+fixed tool_hang s50 15:25:29 tool_hang 50 ok
+fix stackcube s50 gpu3 15:25:32
+fixed pickcube s50 15:25:40 pickcube 50 ok
+fixed pushcube s50 15:25:45 pushcube 50 ok
+fix rollball s50 gpu0 15:25:47
+fix tool_hang s51 gpu1 15:25:52
+fixed stackcube s50 15:26:44 stackcube 50 ok
+fix pickcube s51 gpu2 15:26:47
+fixed rollball s50 15:26:52 rollball 50 ok
+fix pushcube s51 gpu3 15:26:52
+fixed tool_hang s51 15:27:06 tool_hang 51 ok
+fix stackcube s51 gpu0 15:27:07
+fixed pickcube s51 15:28:01 pickcube 51 ok
+fix rollball s51 gpu1 15:28:03
+fixed pushcube s51 15:28:03 pushcube 51 ok
+fix tool_hang s52 gpu2 15:28:08
+fixed stackcube s51 15:28:14 stackcube 51 ok
+fix pickcube s52 gpu3 15:28:23
+fixed rollball s51 15:29:11 rollball 51 ok
+fix pushcube s52 gpu0 15:29:18
+fixed tool_hang s52 15:29:18 tool_hang 52 ok
+fix stackcube s52 gpu1 15:29:23
+fixed pickcube s52 15:29:26 pickcube 52 ok
+fixed pushcube s52 15:30:27 pushcube 52 ok
+fixed stackcube s52 15:30:27 stackcube 52 ok
+fix rollball s52 gpu2 15:42:28
+fixed rollball s52 15:43:31 rollball 52 ok
+fix tool_hang s53 gpu3 15:46:33
+fixed tool_hang s53 15:47:33 tool_hang 53 ok
+fix pickcube s53 gpu0 15:57:38
+fixed pickcube s53 15:58:36 pickcube 53 ok
+fix pushcube s53 gpu1 16:08:43
+fixed pushcube s53 16:09:43 pushcube 53 ok
+fix stackcube s53 gpu2 16:20:48
+fixed stackcube s53 16:21:49 stackcube 53 ok
+fix rollball s53 gpu3 16:31:53
+fixed rollball s53 16:32:48 rollball 53 ok
+fix tool_hang s54 gpu0 16:35:58
+fixed tool_hang s54 16:37:00 tool_hang 54 ok
+fix pickcube s54 gpu1 16:47:03
+fixed pickcube s54 16:48:03 pickcube 54 ok
+fix pushcube s54 gpu2 16:59:08
+fixed pushcube s54 17:00:07 pushcube 54 ok
+fix stackcube s54 gpu3 17:10:14
+fixed stackcube s54 17:11:13 stackcube 54 ok
+fix rollball s54 gpu0 17:22:19
+fixed rollball s54 17:23:10 rollball 54 ok
+FIX DONE 17:23:10
+100

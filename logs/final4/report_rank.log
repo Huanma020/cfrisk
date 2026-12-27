@@ -1,0 +1,14 @@
+R_MetaCFR-S [rr] vs best           mean +0.0343 | >=0.03 4/6 | Holm+ 6/6 Holm- 0/6 | can +0.033 lift +0.057 liftp +0.034 pokec +0.025 pullc +0.034 squar +0.023
+R_MetaCFR-S [rr] vs vs:Gxgb_rank   mean +0.0081 | >=0.03 0/6 | Holm+ 6/6 Holm- 0/6 | can +0.006 lift +0.007 liftp +0.008 pokec +0.013 pullc +0.012 squar +0.001
+R_MetaCFR-S [rr] vs vs:Gxgb_reg    mean +0.0097 | >=0.03 0/6 | Holm+ 6/6 Holm- 0/6 | can +0.008 lift +0.011 liftp +0.010 pokec +0.014 pullc +0.013 squar +0.002
+R_MetaCFR-S [rr] vs vs:Gxgb_cls    mean +0.0106 | >=0.03 0/6 | Holm+ 6/6 Holm- 0/6 | can +0.015 lift +0.004 liftp +0.015 pokec +0.016 pullc +0.007 squar +0.007
+R_MetaCFR-S [rr] vs vs:Gxgb_reg_C  mean +0.0009 | >=0.03 0/6 | Holm+ 1/6 Holm- 4/6 | can -0.006 lift +0.017 liftp +0.001 pokec -0.003 pullc -0.003 squar -0.002
+  mean AUROC meta 0.866  oracle-best 0.832  ens_contrast 0.827  nAURC pass 6/6
+R_xgb_rank_base [rr] vs best           mean +0.0262 | >=0.03 1/6 | Holm+ 6/6 Holm- 0/6 | can +0.027 lift +0.050 liftp +0.025 pokec +0.012 pullc +0.022 squar +0.022
+  mean AUROC meta 0.858  oracle-best 0.832  ens_contrast 0.827  nAURC pass 6/6
+R_xgb_on_our_inputs [rr] vs best           mean +0.0337 | >=0.03 4/6 | Holm+ 6/6 Holm- 0/6 | can +0.032 lift +0.054 liftp +0.032 pokec +0.024 pullc +0.036 squar +0.026
+R_xgb_on_our_inputs [rr] vs vs:Gxgb_rank   mean +0.0075 | >=0.03 0/6 | Holm+ 6/6 Holm- 0/6 | can +0.005 lift +0.004 liftp +0.006 pokec +0.012 pullc +0.014 squar +0.004
+  mean AUROC meta 0.865  oracle-best 0.832  ens_contrast 0.827  nAURC pass 6/6
+R_xgb_on_MetaCFR-C_inputs [rr] vs best           mean +0.0334 | >=0.03 4/6 | Holm+ 6/6 Holm- 0/6 | can +0.039 lift +0.040 liftp +0.032 pokec +0.028 pullc +0.037 squar +0.025
+R_xgb_on_MetaCFR-C_inputs [rr] vs vs:Gxgb_rank   mean +0.0072 | >=0.03 0/6 | Holm+ 5/6 Holm- 1/6 | can +0.012 lift -0.010 liftp +0.007 pokec +0.016 pullc +0.016 squar +0.003
+  mean AUROC meta 0.865  oracle-best 0.832  ens_contrast 0.827  nAURC pass 6/6

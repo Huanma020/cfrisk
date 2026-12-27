@@ -1,0 +1,36 @@
+  warnings.warn(
+can       OPE gh 0.402  goi 0.434  avg 0.418  lin 0.409  signed 0.244  base 0.309  method 0.160  mlp 0.216 | RMSE gh 1.048 method 0.781
+  warnings.warn(
+lift      OPE gh 0.319  goi 0.317  avg 0.317  lin 0.200  signed 0.184  base 0.277  method 0.146  mlp 0.083 | RMSE gh 0.557 method 0.556
+  warnings.warn(
+liftpeg   OPE gh 0.125  goi 0.098  avg 0.103  lin 0.146  signed 0.038  base 0.092  method 0.041  mlp 0.061 | RMSE gh 0.871 method 0.815
+  warnings.warn(
+pokecube  OPE gh 0.329  goi 0.294  avg 0.295  lin 0.433  signed 0.313  base 0.328  method 0.242  mlp 0.184 | RMSE gh 1.473 method 1.414
+  warnings.warn(
+pullcube  OPE gh 0.125  goi 0.056  avg 0.071  lin 0.063  signed 0.058  base 0.060  method 0.077  mlp 0.165 | RMSE gh 0.969 method 0.897
+  warnings.warn(
+square    OPE gh 0.454  goi 0.496  avg 0.466  lin 0.425  signed 0.282  base 0.343  method 0.179  mlp 0.204 | RMSE gh 1.846 method 1.629
+  warnings.warn(
+tool_hang OPE gh 0.429  goi 1.653  avg 0.881  lin 0.399  signed 0.293  base 0.273  method 0.267  mlp 0.278 | RMSE gh 4.530 method 4.377
+  warnings.warn(
+pickcube  OPE gh 0.355  goi 0.314  avg 0.324  lin 0.486  signed 0.255  base 0.332  method 0.126  mlp 0.123 | RMSE gh 1.140 method 1.043
+  warnings.warn(
+pushcube  OPE gh 0.147  goi 0.173  avg 0.148  lin 0.318  signed 0.082  base 0.219  method 0.082  mlp 0.264 | RMSE gh 0.844 method 0.790
+  warnings.warn(
+stackcube OPE gh 0.236  goi 0.174  avg 0.201  lin 0.271  signed 0.175  base 0.232  method 0.148  mlp 0.153 | RMSE gh 1.385 method 1.297
+  warnings.warn(
+rollball  OPE gh 0.056  goi 0.086  avg 0.031  lin 0.078  signed 0.116  base 0.063  method 0.057  mlp 0.049 | RMSE gh 0.929 method 0.826
+MEAN OPE error         gh 0.2706  goi 0.3723  avg 0.2960  lin 0.2936  signed 0.1855  base 0.2298  method 0.1388  mlp 0.1619
+MEAN RMSE/s            gh 1.4175  goi 3.3165  avg 2.0885  lin 1.4530  signed 1.3430  base 1.4038  method 1.3114  mlp 1.3373
+MEAN gain/s harm<=.02  gh 0.0665  goi 0.0673  avg 0.0751  lin 0.0753  signed 0.0755  base 0.0672  method 0.0768  mlp 0.0717
+MEAN gain/s harm<=.06  gh 0.0775  goi 0.0857  avg 0.0907  lin 0.0882  signed 0.0885  base 0.0771  method 0.0898  mlp 0.0836
+method vs gh    : mean ratio 0.513  lower on 10/11  Holm-significantly lower 9  higher 0  | can -0.241 lift -0.173 liftp -0.083 pokec -0.087 pullc -0.048 squar -0.275 tool_ -0.162 pickc -0.229 pushc -0.065 stack -0.088 rollb +0.002
+method vs goi   : mean ratio 0.373  lower on 10/11  Holm-significantly lower 9  higher 1  | can -0.274 lift -0.171 liftp -0.056 pokec -0.053 pullc +0.022 squar -0.317 tool_ -1.385 pickc -0.188 pushc -0.091 stack -0.026 rollb -0.029
+method vs avg   : mean ratio 0.469  lower on 9/11  Holm-significantly lower 8  higher 1  | can -0.258 lift -0.171 liftp -0.062 pokec -0.054 pullc +0.007 squar -0.287 tool_ -0.614 pickc -0.198 pushc -0.066 stack -0.052 rollb +0.026
+method vs lin   : mean ratio 0.473  lower on 10/11  Holm-significantly lower 7  higher 0  | can -0.249 lift -0.054 liftp -0.105 pokec -0.191 pullc +0.014 squar -0.246 tool_ -0.132 pickc -0.361 pushc -0.236 stack -0.122 rollb -0.021
+method vs signed: mean ratio 0.748  lower on 8/11  Holm-significantly lower 7  higher 1  | can -0.084 lift -0.037 liftp +0.003 pokec -0.072 pullc +0.019 squar -0.103 tool_ -0.026 pickc -0.129 pushc +0.001 stack -0.026 rollb -0.058
+method vs base  : mean ratio 0.604  lower on 10/11  Holm-significantly lower 8  higher 0  | can -0.149 lift -0.130 liftp -0.051 pokec -0.087 pullc +0.018 squar -0.164 tool_ -0.006 pickc -0.207 pushc -0.137 stack -0.083 rollb -0.005
+RMSE/s lower than residual reuse on 11/11
+K2 opponent: signed; main conclusion allowed (K1 and K2): True
+CRITERIA K1 MET  K2 MET  K3 MET  K4 MET
+FINAL4 SCORE gain DONE 17:46:59

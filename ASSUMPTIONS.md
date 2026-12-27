@@ -740,3 +740,30 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   the extra tasks as well. Fix without code change: ~/cfrisk_data/final4/fix_extras_rn05.sh runs the same tagged
   proxy_dump.py, feat_v3.py and dec_dump2.py for the extra tasks, after the pipeline has finished each unit, with the pipeline's environment variables. This is the bug the
   skipped pipeline rehearsal would have caught. No held-out feature or outcome was inspected.
+- Data complete 17:23 CST Dec 27 (rn04 30 units, rn00 30, rn05 25 + fix); no Traceback on the six tasks; dumps of
+  rn00 / rn05 copied to rn04 (340 files in dump_dec2_final4). Scored once, 17:32–18:0x, in ~/cfrisk_final4 at the tag.
+- **Gain correction (logs/final4/report_gain.log, results/final4_gain.jsonl). All four criteria MET.**
+  OPE error, mean over eleven tasks: residual reuse 0.2706, T_O 0.3723, avg 0.2960, lin 0.2936, base 0.2298, signed
+  0.1855, method 0.1388, MLP on the method's inputs 0.1619.
+  - K1: ratio to residual reuse 0.513 (<= 0.75); lower on 10/11 (Holm-significant on 9); Holm-higher on 0. RollBall
+    +0.002 (0.056 → 0.057).
+  - K2 (opponent signed): ratio 0.748 (<= 0.85); lower on 8/11 (Holm 7); Holm-higher on 1 (PullCube 0.058 → 0.077);
+    LiftPeg +0.003, PushCube +0.001.
+  - K3: ratio to T_O 0.373 and to avg 0.469 (<= 0.75); lower than T_O on 10/11 (PullCube 0.077 vs 0.056, Holm-higher).
+    The T_O mean is dominated by Tool Hang (1.653).
+  - K4: RMSE/s lower than residual reuse on 11/11 (1.4175 → 1.3114; Lift 0.557 → 0.556).
+  - Per task (residual reuse → method): Can 0.402 → 0.160, Lift 0.319 → 0.146, LiftPeg 0.125 → 0.041, PokeCube 0.329 →
+    0.242, PullCube 0.125 → 0.077, Square 0.454 → 0.179, Tool Hang 0.429 → 0.267, PickCube 0.355 → 0.126, PushCube
+    0.147 → 0.082, StackCube 0.236 → 0.148, RollBall 0.056 → 0.057.
+  - Reported, no criterion: adoption gain at harm <= 2%: residual reuse 0.0665, avg 0.0751, signed 0.0755, method 0.0768;
+    at <= 6%: 0.0775, avg 0.0907, method 0.0898 (no advantage over averaging). MLP on the method's inputs is worse
+    than XGBoost here (0.162 vs 0.139; on dev seeds they were equal), still below every simple baseline.
+  - K1 and K2 are both met → the correction may be written as the main conclusion (huan's condition). Scope: new seeds
+    of these eleven tasks, not new tasks.
+- **Ranking detector, six tasks, seeds 50–59 (logs/final4/report_rank.log), huan's rules 2–4:**
+  - Criterion A MET: margins Can +0.033, Lift +0.057, LiftPeg +0.034, PokeCube +0.025, PullCube +0.034, Square +0.023
+    (>= 0.03 on 4/6), nAURC 6/6, Holm+ 6/6; mean +0.0343, AUROC 0.866 vs 0.832.
+  - Rule 3 NOT MET: MetaCFR-S minus xgb_rank on base features +0.0081 (< 0.010), positive on 6/6 (Holm+ 6/6).
+  - Rule 4: XGBoost on both members' inputs +0.0337 (>= 0.03 on 4/6); XGBoost on MetaCFR-C inputs is 0.0009 below
+    MetaCFR-S on average and Holm-significantly better on 4 tasks (worse on 1).
+- Seeds 50–59 are now used. No further seeds will be opened.

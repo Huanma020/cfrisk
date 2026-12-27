@@ -1,0 +1,61 @@
+gpu lift s55 gpu0 11:22:58
+done lift s55 11:27:43
+gpu can s55 gpu1 11:30:03
+done can s55 11:35:43
+gpu square s55 gpu2 11:40:09
+done square s55 11:43:22
+gpu pullcube s55 gpu3 12:03:44
+done pullcube s55 12:10:17
+gpu pokecube s55 gpu0 12:25:50
+done pokecube s55 12:30:13
+gpu liftpeg s55 gpu1 12:47:26
+gpu lift s56 gpu2 12:52:01
+done liftpeg s55 12:52:22
+done lift s56 12:56:43
+gpu can s56 gpu3 12:59:06
+done can s56 13:03:32
+gpu square s56 gpu0 13:08:42
+done square s56 13:12:29
+gpu pullcube s56 gpu1 13:28:47
+done pullcube s56 13:34:40
+gpu pokecube s56 gpu2 13:50:23
+done pokecube s56 13:54:53
+gpu liftpeg s56 gpu3 14:11:29
+gpu lift s57 gpu0 14:15:04
+done liftpeg s56 14:15:38
+done lift s57 14:19:22
+gpu can s57 gpu1 14:23:39
+done can s57 14:28:00
+gpu square s57 gpu2 14:30:15
+done square s57 14:37:30
+gpu pullcube s57 gpu3 14:51:20
+done pullcube s57 14:55:39
+gpu pokecube s57 gpu0 15:12:26
+done pokecube s57 15:15:27
+gpu liftpeg s57 gpu1 15:25:01
+done liftpeg s57 15:28:05
+gpu lift s58 gpu2 15:28:06
+done lift s58 15:31:08
+gpu can s58 gpu3 15:32:11
+done can s58 15:35:29
+gpu square s58 gpu0 15:36:47
+done square s58 15:39:51
+gpu pullcube s58 gpu1 15:49:52
+done pullcube s58 15:52:54
+gpu pokecube s58 gpu2 16:02:57
+done pokecube s58 16:06:07
+gpu liftpeg s58 gpu3 16:16:02
+gpu lift s59 gpu0 16:18:37
+done liftpeg s58 16:19:04
+done lift s59 16:21:52
+gpu can s59 gpu1 16:22:42
+done can s59 16:25:57
+gpu square s59 gpu2 16:27:17
+done square s59 16:30:28
+gpu pullcube s59 gpu3 16:39:53
+done pullcube s59 16:43:00
+gpu pokecube s59 gpu0 16:53:28
+done pokecube s59 16:56:33
+gpu liftpeg s59 gpu1 17:06:33
+done liftpeg s59 17:09:18
+GPU DONE 17:09:18
