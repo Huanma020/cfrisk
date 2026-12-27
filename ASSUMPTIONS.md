@@ -728,3 +728,15 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
 - Corrector trained on the clean data of the other ten tasks (seeds 0–4), applied to the noisy target (sigma 0.2,
   six tasks). Method minus residual reuse: Can −0.306, Lift −0.268, Square −0.252, LiftPeg −0.040, PokeCube +0.002,
   PullCube +0.075 (worse). Mixed: large gains on RoboMimic, none or negative on two ManiSkill tasks.
+
+## A61. Fourth held-out set: run log and deviations (recorded before any scoring)
+- Tag final-protocol-6 (commit 06d8b21) created 2026-12-27 11:16 CST after the eleven-task check (A57). Pipelines
+  started 11:17 from worktrees at the tag: ~/cfrisk_final4 (rn04, six tasks 50–54), ~/cfrisk_final4_rn00 (rn00, six
+  tasks 55–59), ~/cfrisk_final4_rn05 (rn05, extra tasks 50–54). World models on rn00 are fit on A6000, elsewhere on
+  L40S (last-digit differences possible, as noted for earlier sets).
+- **Deviation 1 (15:25, before any score exists):** the tagged pipeline calls scripts/proxy_dump.py only for the six
+  evaluation tasks, but that script is also what saves the world-model checkpoint loaded by scripts/dec_dump2.py, so
+  feat_v3.py and dec_dump2.py failed with FileNotFoundError on every extra-task unit (rn05). In development proxy_dump.py had run for
+  the extra tasks as well. Fix without code change: ~/cfrisk_data/final4/fix_extras_rn05.sh runs the same tagged
+  proxy_dump.py, feat_v3.py and dec_dump2.py for the extra tasks, after the pipeline has finished each unit, with the pipeline's environment variables. This is the bug the
+  skipped pipeline rehearsal would have caught. No held-out feature or outcome was inspected.
