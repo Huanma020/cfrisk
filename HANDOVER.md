@@ -143,3 +143,8 @@ Remaining, in this order:
 4. Paper build after rn00 is gone: paper/check.sh uses /var/tmp/cfrisk/texenv, present on rn04; on rn05 restore from
    ~/cfrisk_data/tex first.
 Home quota: 46.9 of 51.2 GB used.
+
+## 15:30 CST addendum: review of 2026-12-28
+The user passed on a review (score 3, W1-W6). Plan, status and what was already changed: REVIEW_1228.md; experiment A90
+(ASSUMPTIONS.md). Note: the "handover" session reported that it also runs on rn00, so CWM steps it launched via srun may
+stop at 16:13 too; whoever continues must check `ps` on rn05 and restart scripts/aux/cwm_stepA.sh (skips finished work).

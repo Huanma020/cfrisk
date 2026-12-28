@@ -4,7 +4,7 @@ Passed on by the user through another session at 12:35 CST with the words: "è¿™æ
 The review was written against the paper before the A88/A86 updates. Summary of its points (full text: transcript of the
 rn00 session / the user's chat) and what to do. Status as of 15:25 CST, rn00 session.
 
-## W1 Missing simple baseline (alpha = 1, learn beta only; fixed shrinkage) : EXPERIMENT DONE (A90), paper NOT yet updated
+## W1 Missing simple baseline (alpha = 1, learn beta only; fixed shrinkage) : EXPERIMENT DONE (A90); paper has a paragraph "One coefficient or two" (Section 5.5) + abstract sentence; a table with all rows is still to add
 Result: the reviewer is right on Meta-World ((1, beta(x)) 0.774 vs full 0.772), but on ManiSkill the roles swap: alpha = 1 stops
 at 0.549 even with the oracle beta, (alpha(x), 1) 0.607, full 0.628. To do in the paper:
 - add a table "one coefficient or two" with the rows (1,0), (1,0.25), (1,0.5), (1, beta(x)), (alpha(x),1), full, for both
@@ -32,3 +32,10 @@ paper Section 5.4 updated), with its limits (H=1, H=8, order of gains, developme
 Table xeng now is Meta-World (MuJoCo) <-> ManiSkill (PhysX) with a 63-system population (0.493 -> 0.550, 48/63). Still to fix:
 appendix paragraph "Coefficients on three engines" -> "three benchmarks (two engines)"; any other "third engine" wording
 (grep "engine" in paper/main.tex, e.g. the contributions item about the pilot); RoboMimic row is a leave-one-benchmark-out result.
+
+## Applied to paper/main.tex at 15:30 CST (builds, main text ends on p. 9)
+W1 paragraph + abstract sentence; W2 wording of Propositions 1-3 (assumptions, dropped quadratic term, alpha in [0,1],
+idealised status of Prop. 3) in the main text only: the appendix proofs still need the same changes; W6 wording
+("benchmarks", RoboMimic also MuJoCo). To fit the page limit, "Context that did not help" moved to Appendix B and the
+RoboMimic transfer sentence was removed from Section 5.5 (numbers remain in ASSUMPTIONS and the old table in git history).
+Open: W1 table, W2 appendix, W3 ART baseline, W4 sealed series + task-clustered intervals in the figures.
