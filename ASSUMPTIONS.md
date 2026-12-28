@@ -767,3 +767,37 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   - Rule 4: XGBoost on both members' inputs +0.0337 (>= 0.03 on 4/6); XGBoost on MetaCFR-C inputs is 0.0009 below
     MetaCFR-S on average and Holm-significantly better on 4 tasks (worse on 1).
 - Seeds 50–59 are now used. No further seeds will be opened.
+
+## A62. New-task test of the frozen corrector (plan, fixed before any dump of the new tasks exists)
+- Tasks PlaceSphere, PullCubeTool (and PegInsertionSide if its long PPO run gives a usable behaviour policy), dev-style
+  seeds 0–9, data via scripts/regen_new3.sh on rn05. The corrector is trained once on all eleven tasks (dev seeds 0–9)
+  with the frozen inputs and settings and applied once; reported whatever the outcome. No criterion was registered.
+
+## A63. Other world models of the target (dev seeds 0–4; scripts/aux/dec2_wmvar.sh, results/gain_wmvar.jsonl)
+- Corrector trained on the default world models of the other ten tasks, target world model replaced (six evaluation
+  tasks; extras unchanged). Mean OPE error over the six tasks, residual reuse → method (default 0.296 → 0.148):
+  small network 0.310 → 0.155 (lower on 4/6: LiftPeg +0.003, PokeCube +0.023 above residual reuse), three members
+  0.329 → 0.197 (6/6), 25% of the data 0.345 → 0.193 (6/6), 5k steps 0.283 → 0.152 (6/6). Ratios 0.50–0.60.
+
+## A64/A65. Baselines added after the held-out scoring (dev seeds only; scripts/gain_baselines2.py)
+- nn1/nn5: matching estimator without a world model (scripts/gain_nn.py). pc_*: target-only proxy calibration, fitted
+  on the target's own neighbour-proxy events (scripts/gain_pcal_dump.py; no twin outcome): additive shift, linear map,
+  XGBoost on the three signed inputs.
+- Check split (train 0–4, test 5–9), mean OPE error over eleven tasks: residual reuse 0.307, T_O 0.345, nn1 0.636, nn5
+  0.592, pc_shift 0.438, pc_lin 0.478, pc_xgb 0.444, method 0.172 (lower than every one of these on 11/11).
+  Tune split (train 5–9, test 0–4): see logs/gain_baselines2_tune.log. Proxy calibration is worse than no correction
+  on average (it helps on PickCube / StackCube, fails badly on Can 1.8 and RollBall 0.33): the neighbour's increment is
+  not the twin outcome. Note: the method value differs from A57 (0.169) in the third digit because A57 trained on 5–9
+  and tested on 5–9 files of other tasks; here training uses seeds 0–4.
+
+## A66. Exploratory variants and intervals (dev seeds; scripts/gain_explore.py; no held-out seeds remain)
+- Extra inputs: matching-estimator gains (+nn) 0.172 → 0.171 (check), 0.142 → 0.137 (tune); proxy-calibration
+  prediction (+pc) 0.179 / 0.144; both 0.177 / 0.143. No variant is clearly better; the frozen corrector stays.
+- Cross-task quantile regression (5%, 95%) on the method's inputs: coverage of the nominal 90% interval on the
+  held-out task, mean over eleven tasks 0.887 (check) / 0.888 (tune); per task 0.83 (Can) to 0.95 (Lift); mean width 2.2 s.
+
+## A67. Descriptive breakdown of the frozen predictions on seeds 50–59 (scripts/gain_describe.py)
+- Computed after the single scoring; same model, inputs and training data; reproduces 0.2706 → 0.1388 exactly. No
+  criterion, no selection. By family (mean over tasks, residual reuse → method): support 0.066 → 0.039, local 0.039 →
+  0.026, uniform 0.507 → 0.236, flip 0.470 → 0.254. RollBall flip 0.056 → 0.192 (worse), Lift support 0.009 → 0.102 (worse).
+- Used for Figure (calibration curve, families) in the paper.

@@ -1,1 +1,5 @@
 collect placesphere s0 17:44:45
+{"exp": "data_collect", "task": "placesphere", "seed": 0, "act_noise": 0.0, "args": {"task": "placesphere", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenn_data_c
+collect pullcubetool s0 17:52:52
+{"exp": "data_collect", "task": "pullcubetool", "seed": 0, "act_noise": 0.0, "args": {"task": "pullcubetool", "seed": 0, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenn_data
+collect placesphere s1 18:07:51

@@ -1,0 +1,27 @@
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [18:01:18] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+can       gh 0.419  goi 0.457  nn1 2.396  nn5 1.782  pc_shift 1.808  pc_lin 1.987  pc_xgb 1.789  method 0.181
+lift      gh 0.358  goi 0.358  nn1 0.527  nn5 0.386  pc_shift 0.360  pc_lin 0.361  pc_xgb 0.430  method 0.156
+liftpeg   gh 0.125  goi 0.098  nn1 0.122  nn5 0.167  pc_shift 0.111  pc_lin 0.118  pc_xgb 0.099  method 0.038
+pokecube  gh 0.348  goi 0.314  nn1 0.323  nn5 0.506  pc_shift 0.297  pc_lin 0.324  pc_xgb 0.271  method 0.268
+pullcube  gh 0.122  goi 0.054  nn1 0.200  nn5 0.209  pc_shift 0.196  pc_lin 0.204  pc_xgb 0.173  method 0.080
+square    gh 0.487  goi 0.545  nn1 0.861  nn5 0.603  pc_shift 0.603  pc_lin 0.630  pc_xgb 0.644  method 0.217
+tool_hang gh 0.743  goi 1.235  nn1 0.609  nn5 0.650  pc_shift 0.573  pc_lin 0.566  pc_xgb 0.643  method 0.560
+pickcube  gh 0.340  goi 0.299  nn1 0.717  nn5 0.843  pc_shift 0.222  pc_lin 0.212  pc_xgb 0.168  method 0.119
+pushcube  gh 0.144  goi 0.171  nn1 0.594  nn5 0.706  pc_shift 0.176  pc_lin 0.261  pc_xgb 0.209  method 0.074
+stackcube gh 0.231  goi 0.174  nn1 0.357  nn5 0.416  pc_shift 0.136  pc_lin 0.222  pc_xgb 0.136  method 0.134
+rollball  gh 0.064  goi 0.087  nn1 0.288  nn5 0.244  pc_shift 0.333  pc_lin 0.375  pc_xgb 0.320  method 0.065
+MEAN      gh 0.3074  goi 0.3447  nn1 0.6358  nn5 0.5920  pc_shift 0.4376  pc_lin 0.4783  pc_xgb 0.4436  method 0.1719
+method vs gh      : ratio 0.559  lower on 10/11
+method vs goi     : ratio 0.499  lower on 10/11
+method vs nn1     : ratio 0.270  lower on 11/11
+method vs nn5     : ratio 0.290  lower on 11/11
+method vs pc_shift: ratio 0.393  lower on 11/11
+method vs pc_lin  : ratio 0.359  lower on 11/11
+method vs pc_xgb  : ratio 0.387  lower on 11/11

@@ -1,0 +1,32 @@
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [18:07:58] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+can       OPE gh 0.363  goi 0.393  avg 0.378  lin 0.376  signed 0.247  base 0.278  method 0.220 | RMSE gh 1.014 method 0.785
+lift      OPE gh 0.452  goi 0.453  avg 0.452  lin 0.212  signed 0.257  base 0.377  method 0.199 | RMSE gh 0.543 method 0.518
+liftpeg   OPE gh 0.097  goi 0.072  avg 0.076  lin 0.122  signed 0.032  base 0.071  method 0.052 | RMSE gh 0.856 method 0.793
+pokecube  OPE gh 0.282  goi 0.251  avg 0.253  lin 0.394  signed 0.254  base 0.312  method 0.184 | RMSE gh 1.486 method 1.414
+pullcube  OPE gh 0.118  goi 0.052  avg 0.068  lin 0.055  signed 0.061  base 0.055  method 0.063 | RMSE gh 0.972 method 0.895
+square    OPE gh 0.388  goi 0.415  avg 0.392  lin 0.370  signed 0.277  base 0.283  method 0.196 | RMSE gh 1.786 method 1.591
+tool_hang OPE gh 0.449  goi 0.547  avg 0.406  lin 0.368  signed 0.311  base 0.284  method 0.289 | RMSE gh 4.089 method 3.940
+pickcube  OPE gh 0.373  goi 0.323  avg 0.336  lin 0.493  signed 0.274  base 0.347  method 0.141 | RMSE gh 1.219 method 1.111
+pushcube  OPE gh 0.150  goi 0.177  avg 0.151  lin 0.314  signed 0.091  base 0.223  method 0.063 | RMSE gh 0.861 method 0.790
+stackcube OPE gh 0.225  goi 0.159  avg 0.185  lin 0.259  signed 0.158  base 0.224  method 0.132 | RMSE gh 1.376 method 1.256
+rollball  OPE gh 0.060  goi 0.090  avg 0.025  lin 0.077  signed 0.122  base 0.061  method 0.057 | RMSE gh 0.907 method 0.802
+MEAN OPE error         gh 0.2688  goi 0.2665  avg 0.2474  lin 0.2763  signed 0.1896  base 0.2288  method 0.1450
+MEAN RMSE/s            gh 1.3735  goi 2.2313  avg 1.5668  lin 1.3484  signed 1.2932  base 1.3558  method 1.2632
+MEAN gain/s harm<=.02  gh 0.0649  goi 0.0661  avg 0.0735  lin 0.0732  signed 0.0738  base 0.0658  method 0.0757
+MEAN gain/s harm<=.06  gh 0.0755  goi 0.0837  avg 0.0892  lin 0.0861  signed 0.0868  base 0.0752  method 0.0883
+method vs gh    : mean ratio 0.539  lower on 11/11  Holm-significantly lower 9  higher 0  | can -0.143 lift -0.254 liftp -0.045 pokec -0.098 pullc -0.055 squar -0.193 tool_ -0.160 pickc -0.232 pushc -0.087 stack -0.093 rollb -0.003
+method vs goi   : mean ratio 0.544  lower on 10/11  Holm-significantly lower 5  higher 0  | can -0.173 lift -0.255 liftp -0.020 pokec -0.067 pullc +0.011 squar -0.219 tool_ -0.258 pickc -0.182 pushc -0.114 stack -0.027 rollb -0.033
+method vs avg   : mean ratio 0.586  lower on 10/11  Holm-significantly lower 8  higher 1  | can -0.158 lift -0.253 liftp -0.025 pokec -0.069 pullc -0.005 squar -0.196 tool_ -0.117 pickc -0.195 pushc -0.089 stack -0.053 rollb +0.033
+method vs lin   : mean ratio 0.525  lower on 10/11  Holm-significantly lower 8  higher 0  | can -0.156 lift -0.013 liftp -0.070 pokec -0.210 pullc +0.008 squar -0.175 tool_ -0.079 pickc -0.352 pushc -0.252 stack -0.126 rollb -0.020
+method vs signed: mean ratio 0.765  lower on 9/11  Holm-significantly lower 6  higher 0  | can -0.028 lift -0.059 liftp +0.019 pokec -0.069 pullc +0.002 squar -0.082 tool_ -0.022 pickc -0.133 pushc -0.028 stack -0.026 rollb -0.065
+method vs base  : mean ratio 0.634  lower on 9/11  Holm-significantly lower 7  higher 0  | can -0.059 lift -0.179 liftp -0.019 pokec -0.128 pullc +0.008 squar -0.088 tool_ +0.005 pickc -0.206 pushc -0.161 stack -0.092 rollb -0.004
+RMSE/s lower than residual reuse on 11/11
+K2 opponent: signed; main conclusion allowed (K1 and K2): True
+CRITERIA K1 MET  K2 MET  K3 MET  K4 MET

@@ -1,0 +1,20 @@
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [18:06:13] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+can       gh 0.402 method 0.160 | support 0.022>0.017  local 0.008>0.008  uniform 1.393>0.490  flip 0.185>0.127
+lift      gh 0.319 method 0.146 | support 0.009>0.102  local 0.008>0.002  uniform 0.565>0.295  flip 0.693>0.187
+liftpeg   gh 0.125 method 0.041 | support 0.041>0.008  local 0.034>0.014  uniform 0.129>0.065  flip 0.294>0.078
+pokecube  gh 0.329 method 0.242 | support 0.059>0.015  local 0.041>0.023  uniform 0.475>0.355  flip 0.740>0.573
+pullcube  gh 0.125 method 0.077 | support 0.076>0.005  local 0.096>0.054  uniform 0.202>0.064  flip 0.127>0.187
+square    gh 0.454 method 0.179 | support 0.033>0.029  local 0.004>0.007  uniform 1.030>0.072  flip 0.750>0.608
+tool_hang gh 0.429 method 0.267 | support 0.092>0.112  local 0.030>0.010  uniform 0.515>0.452  flip 1.080>0.494
+pickcube  gh 0.355 method 0.126 | support 0.234>0.046  local 0.044>0.022  uniform 0.614>0.361  flip 0.528>0.074
+pushcube  gh 0.147 method 0.082 | support 0.009>0.040  local 0.043>0.031  uniform 0.130>0.117  flip 0.406>0.141
+stackcube gh 0.236 method 0.148 | support 0.080>0.045  local 0.115>0.105  uniform 0.433>0.310  flip 0.315>0.134
+rollball  gh 0.056 method 0.057 | support 0.071>0.012  local 0.006>0.013  uniform 0.090>0.012  flip 0.056>0.192
+MEAN gh 0.2706 method 0.1388 (frozen scoring: 0.2706, 0.1388)
