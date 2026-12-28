@@ -816,3 +816,14 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
 ## A69. Structured corrector (exploratory; scripts/gain_gate.py)
 - Output constrained to w1(x) g^ + w2(x) g^_O with softmax weights (shrinkage only): LOTO 0.224 (unconstrained MLP
   0.173, trees 0.172), other-simulator sources 0.374 (unconstrained MLP 0.343). Negative; dropped.
+
+## A62 (outcome, 2026-12-27; scripts/gain_newtask.py, results/gain_newtask.jsonl; run once)
+- Data: PlaceSphere, PullCubeTool, seeds 0–9 (rn05; scripts/aux/dec2_new.sh → dump_dec2n, backup ~/cfrisk_data/dump_dec2n).
+  Corrector trained once on all eleven tasks (dev seeds 0–9, 440 files), frozen inputs/settings, applied once.
+- OPE error, residual reuse → method: PlaceSphere 0.166 → 0.145 (10/10 seeds lower, p 2e-6); PullCubeTool 0.154 → 0.041
+  (10/10, p 2e-7). Other estimates: model prediction 0.256 / 0.104, average 0.208 / 0.104, trees on signed inputs
+  0.217 / 0.066 (method lower on 10/10 and 8/10 seeds, p 3e-12 and 0.015). RMSE/s 1.286 → 1.186, 1.288 → 1.220.
+- By family (rr → method): PlaceSphere support 0.013 → 0.009, local 0.134 → 0.120, uniform 0.298 → 0.276, flip
+  0.217 → 0.176; PullCubeTool 0.063 → 0.008, 0.083 → 0.061, 0.177 → 0.042, 0.293 → 0.053.
+- Limits: two tasks, both ManiSkill (five source tasks share the simulator); no criterion registered; the PlaceSphere
+  gain is small. PegInsertionSide not included (behaviour policy not yet usable).
