@@ -1,0 +1,10 @@
+240 systems
+{'mw': 240, 'ms': 30, 'rm': 12}
+mw->ms     n= 30 src=240 | mean rr 0.544 oi 0.439 b0 0.406 ab 0.553 | median rr 0.548 ab 0.572 | ab>rr 22/30 ab>oi 30 ab>b0 30 | sup 0.47>0.52(a0.86,b0.47) loc 0.57>0.56(a0.94,b0.34) uni 0.50>0.51(a0.79,b0.59) fli 0.64>0.63(a0.74,b0.67)
+    liftpeg 0.59>0.60  peginsert 0.67>0.63  pickcube 0.46>0.47  placesphere 0.58>0.59  pokecube 0.52>0.55  pullcube 0.51>0.54  pullcubetool 0.49>0.50  pushcube 0.57>0.58  rollball 0.61>0.63  stackcube 0.43>0.45
+mw->rm     n= 12 src=240 | mean rr 0.408 oi 0.173 b0 0.225 ab 0.462 | median rr 0.438 ab 0.466 | ab>rr 9/12 ab>oi 12 ab>b0 12 | sup 0.48>0.42(a0.89,b0.27) loc 0.80>0.85(a0.90,b0.30) uni -0.16>0.13(a0.84,b0.08) fli 0.51>0.46(a0.83,b0.46)
+    can 0.43>0.56  lift 0.48>0.44  square 0.43>0.47  tool_hang 0.29>0.38
+mw+rm->ms  n= 30 src=252 | mean rr 0.544 oi 0.439 b0 0.414 ab 0.560 | median rr 0.548 ab 0.567 | ab>rr 26/30 ab>oi 30 ab>b0 30 | sup 0.47>0.53(a0.86,b0.53) loc 0.57>0.57(a0.94,b0.37) uni 0.50>0.51(a0.78,b0.61) fli 0.64>0.64(a0.75,b0.69)
+    liftpeg 0.59>0.61  peginsert 0.67>0.64  pickcube 0.46>0.47  placesphere 0.58>0.59  pokecube 0.52>0.55  pullcube 0.51>0.55  pullcubetool 0.49>0.51  pushcube 0.57>0.58  rollball 0.61>0.63  stackcube 0.43>0.46
+mw+ms->rm  n= 12 src=270 | mean rr 0.408 oi 0.173 b0 0.255 ab 0.501 | median rr 0.438 ab 0.511 | ab>rr 10/12 ab>oi 12 ab>b0 12 | sup 0.48>0.54(a0.80,b0.46) loc 0.80>0.85(a0.87,b0.40) uni -0.16>0.13(a0.80,b0.09) fli 0.51>0.49(a0.65,b0.60)
+    can 0.43>0.62  lift 0.48>0.50  square 0.43>0.51  tool_hang 0.29>0.37

@@ -998,3 +998,19 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   rand 0.51; H = 1 / 4 / 8: 0.13 / 0.42 / 0.64 → beta tracks action coverage and chunk length, as the note assumed.
   Counterfactual value (R2 gain over the best surprise-free constant): local ≈ 0.96 everywhere; uniform 0.82 (H=1),
   0.45 (H=4), 0.23 (H=8).
+
+## A79. Stage 1b: leave-one-ENGINE-out with the population (scripts/sys_ab_old.py, scripts/sys_xeng.py; dev)
+- 42 systems of the other engines in the population format: ManiSkill (PhysX, Panda; 10 tasks × 3 seeds: liftpeg,
+  pokecube, pullcube seeds 0–2; placesphere, pullcubetool, peginsert seeds 0–2; pickcube, pushcube, stackcube, rollball
+  seeds 50–52) and RoboMimic (robosuite, human demonstrations; can, lift, square seeds 0–2, tool_hang 50–52).
+  (Seeds 50–52 of the extra tasks are from the used fourth held-out set; here they are development data.)
+- State R2, residual reuse → alpha–beta (alpha, beta clipped to [0, 1.5]), sources → targets:
+    Meta-World (240) → ManiSkill (30):          0.544 → 0.553 (22/30 above rr; 30/30 above oi and above alpha=0)
+    Meta-World + RoboMimic → ManiSkill:          0.544 → 0.560 (26/30)
+    Meta-World (240) → RoboMimic (12):           0.408 → 0.462 (9/12; 12/12 above oi and alpha=0)
+    Meta-World + ManiSkill → RoboMimic:          0.408 → 0.501 (10/12); Can 0.43 → 0.62, Square 0.43 → 0.51, Lift 0.48 → 0.50
+  With context the numbers are within ±0.01 (0.565 / 0.563 / 0.463 / 0.470).
+- Reading: across engines the coefficients do not hurt and help a little (the old gain corrector was WORSE than no
+  correction across simulators), but most of the in-engine benefit (ManiSkill within-family 0.638, A75) is not reached:
+  the population has only one engine and one robot. Per family the cross-engine gain is in support/uniform; flip on
+  RoboMimic gets worse (0.51 → 0.46).
