@@ -827,3 +827,8 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   0.217 → 0.176; PullCubeTool 0.063 → 0.008, 0.083 → 0.061, 0.177 → 0.042, 0.293 → 0.053.
 - Limits: two tasks, both ManiSkill (five source tasks share the simulator); no criterion registered; the PlaceSphere
   gain is small. PegInsertionSide not included (behaviour policy not yet usable).
+- PegInsertionSide added (2026-12-27 22:45; behaviour ckpt best success_once 0.47 at 88M PPO steps, backups in
+  ~/cfrisk_data/ppo_new; scripts/aux/dec2_newp.sh; gain_newtask.py peginsert, run once): rr 0.168 → method 0.098
+  (10/10 seeds, p 1e-12); model prediction 0.164, average 0.157, trees on signed inputs 0.100 (method lower on 7/10
+  seeds, p 0.18 → tie). Families rr → method: support 0.027 → 0.046 (worse), local 0.039 → 0.032, uniform
+  0.329 → 0.182, flip 0.278 → 0.133. RMSE/s 1.100 → 1.056.
