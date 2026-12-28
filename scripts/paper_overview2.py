@@ -21,7 +21,7 @@ def dot(p, fc, ec=None, s=22):
 
 
 # ---------- (a) residual reuse ----------
-T(0.05, 1.89, "(a) Two estimates of a counterfactual gain", fontsize=8.5, fontweight="bold", ha="left")
+T(0.05, 1.89, "(a) Estimating a gain", fontsize=8.5, fontweight="bold", ha="left")
 z, yo, Ya = np.array([0.22, 0.80]), np.array([0.92, 1.52]), np.array([1.52, 0.50])
 mu_a, mu_b = np.array([0.80, 1.17]), np.array([1.02, 0.42]); r = yo - mu_a; TR = mu_b + r
 arrow(z, yo - 0.045 * (yo - z) / np.linalg.norm(yo - z)); arrow(z, Ya - 0.05 * (Ya - z) / np.linalg.norm(Ya - z), ls=(0, (3, 2)))

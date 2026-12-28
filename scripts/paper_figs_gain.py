@@ -40,7 +40,7 @@ def fig_analysis():
     T = Dsc["per_task"]; n = np.array([T[t]["cal"]["n"] for t in T], float); pool = lambda k: (np.array([T[t]["cal"][k] for t in T]) * n).sum(0) / n.sum(0)
     g, gh, goi, m = pool("g"), pool("gh"), pool("goi"), pool("m"); b = ax[1]; lim = (-4.2, 4.2); b.plot(lim, lim, color=C["ink2"], lw=0.7, ls=(0, (3, 2)), zorder=1)
     b.plot(gh, g, "-s", color=C["neutral"], ms=2.8, lw=1.1, label="Residual reuse"); b.plot(goi, g, "-^", color=C["ens"], ms=2.8, lw=1.1, label="Model prediction"); b.plot(m, g, "-o", color=C["meta"], ms=3.0, lw=1.3, label="Corrector")
-    b.set_xlim(*lim); b.set_ylim(-2.6, 2.6); b.set_xlabel(r"Estimated gain / $s$ (bin mean)"); b.set_ylabel(r"True gain / $s$"); fs.grid(b, "both"); b.legend(loc="lower right", handlelength=1.5, borderaxespad=0.2, prop=dict(weight="bold", size=6.8)); fs.panel(b, "b", "Calibration (held-out)", x=-0.22)
+    b.set_xlim(*lim); b.set_ylim(-2.6, 2.6); b.set_xlabel(r"Estimated gain / $s$ (bin mean)"); b.set_ylabel(r"True gain / $s$"); fs.grid(b, "both"); b.legend(loc="upper left", handlelength=1.0, handletextpad=0.4, borderaxespad=0.1, labelspacing=0.3, prop=dict(weight="bold", size=6.2)); fs.panel(b, "b", "Calibration (held-out)", x=-0.22)
     # (c) by query family
     FAM = ["support", "local", "uniform", "flip"]; c = ax[2]; w = 0.42
     for k, (key, lab, ce, cf) in enumerate([("ope_gh", "Residual reuse", C["neutral"], C["neutral_fill"]), ("ope_m", "Corrector", C["meta"], C["meta_fill"])]):
