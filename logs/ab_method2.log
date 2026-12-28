@@ -1,0 +1,30 @@
+[within] rm n= 3 | R2 rr 0.453 oi 0.210 ab 0.616 | OPE rr 0.4174 oi 0.4490 ab 0.2804 abv 0.4983 (abv<rr 2/3) | RMSE/s rr 1.135 ab 1.028 abv 1.224 (abv<rr 1/3) | e2/v 39.55
+          support  R2 rr 0.632 ab 0.713 | OPE rr 0.0163 oi 0.0603 ab 0.0393 abv 0.0285 | RMSE/s rr 0.782 abv 0.818
+          local    R2 rr 0.834 ab 0.858 | OPE rr 0.0078 oi 0.0604 ab 0.0066 abv 0.0088 | RMSE/s rr 1.260 abv 1.329
+          uniform  R2 rr -0.285 ab 0.226 | OPE rr 1.1467 oi 1.1464 ab 0.5397 abv 1.5690 | RMSE/s rr 1.178 abv 1.370
+          flip     R2 rr 0.632 ab 0.669 | OPE rr 0.4991 oi 0.5291 ab 0.5360 abv 0.3871 | RMSE/s rr 1.321 abv 1.379
+[within] ms n= 3 | R2 rr 0.553 oi 0.435 ab 0.634 | OPE rr 0.1964 oi 0.1548 ab 0.2647 abv 0.1481 (abv<rr 2/3) | RMSE/s rr 1.109 ab 1.142 abv 1.081 (abv<rr 2/3) | e2/v 3.47
+          support  R2 rr 0.488 ab 0.616 | OPE rr 0.0604 oi 0.0262 ab 0.0836 abv 0.0215 | RMSE/s rr 0.911 abv 0.867
+          local    R2 rr 0.586 ab 0.618 | OPE rr 0.0565 oi 0.0553 ab 0.0667 abv 0.0272 | RMSE/s rr 1.922 abv 1.990
+          uniform  R2 rr 0.519 ab 0.621 | OPE rr 0.2832 oi 0.2130 ab 0.3654 abv 0.1589 | RMSE/s rr 0.887 abv 0.805
+          flip     R2 rr 0.619 ab 0.682 | OPE rr 0.3857 oi 0.3249 ab 0.5430 abv 0.3847 | RMSE/s rr 0.717 abv 0.662
+[within] mw n=25 | R2 rr 0.615 oi 0.150 ab 0.799 | OPE rr 0.1931 oi 0.1996 ab 0.0910 abv 0.0828 (abv<rr 18/25) | RMSE/s rr 0.973 ab 0.760 abv 0.763 (abv<rr 24/25) | e2/v 14.30
+          support  R2 rr 0.715 ab 0.813 | OPE rr 0.0114 oi 0.0178 ab 0.0074 abv 0.0062 | RMSE/s rr 0.969 abv 0.810
+          local    R2 rr 0.897 ab 0.963 | OPE rr 0.0053 oi 0.0221 ab 0.0041 abv 0.0034 | RMSE/s rr 1.192 abv 0.961
+          uniform  R2 rr 0.428 ab 0.715 | OPE rr 0.0835 oi 0.0874 ab 0.0795 abv 0.0683 | RMSE/s rr 0.830 abv 0.616
+          flip     R2 rr 0.419 ab 0.706 | OPE rr 0.6724 oi 0.6711 ab 0.2731 abv 0.2535 | RMSE/s rr 0.900 abv 0.665
+[xfam  ] rm n= 3 | R2 rr 0.453 oi 0.208 ab 0.592 | OPE rr 0.4200 oi 0.4526 ab 0.2879 abv 0.3634 (abv<rr 2/3) | RMSE/s rr 1.135 ab 1.088 abv 1.137 (abv<rr 1/3) | e2/v 45.74
+          support  R2 rr 0.628 ab 0.681 | OPE rr 0.0153 oi 0.0593 ab 0.0463 abv 0.0153 | RMSE/s rr 0.823 abv 0.868
+          local    R2 rr 0.834 ab 0.859 | OPE rr 0.0072 oi 0.0605 ab 0.0110 abv 0.0063 | RMSE/s rr 1.223 abv 1.331
+          uniform  R2 rr -0.285 ab 0.217 | OPE rr 1.1595 oi 1.1648 ab 0.4669 abv 1.0134 | RMSE/s rr 1.174 abv 0.992
+          flip     R2 rr 0.634 ab 0.610 | OPE rr 0.4981 oi 0.5256 ab 0.6273 abv 0.4186 | RMSE/s rr 1.319 abv 1.356
+[xfam  ] ms n= 3 | R2 rr 0.549 oi 0.437 ab 0.622 | OPE rr 0.1985 oi 0.1572 ab 0.3537 abv 0.1671 (abv<rr 2/3) | RMSE/s rr 1.107 ab 1.167 abv 1.055 (abv<rr 2/3) | e2/v 10.25
+          support  R2 rr 0.476 ab 0.593 | OPE rr 0.0603 oi 0.0236 ab 0.1160 abv 0.0402 | RMSE/s rr 0.898 abv 0.829
+          local    R2 rr 0.587 ab 0.622 | OPE rr 0.0558 oi 0.0562 ab 0.0760 abv 0.0374 | RMSE/s rr 1.919 abv 1.900
+          uniform  R2 rr 0.516 ab 0.607 | OPE rr 0.2851 oi 0.2168 ab 0.4854 abv 0.1980 | RMSE/s rr 0.889 abv 0.814
+          flip     R2 rr 0.615 ab 0.668 | OPE rr 0.3929 oi 0.3323 ab 0.7375 abv 0.3926 | RMSE/s rr 0.724 abv 0.677
+[xfam  ] mw n=25 | R2 rr 0.607 oi 0.148 ab 0.657 | OPE rr 0.1922 oi 0.1997 ab 0.3788 abv 0.3963 (abv<rr 1/25) | RMSE/s rr 1.018 ab 1.091 abv 1.151 (abv<rr 9/25) | e2/v 2.47
+          support  R2 rr 0.696 ab 0.703 | OPE rr 0.0104 oi 0.0194 ab 0.0086 abv 0.0203 | RMSE/s rr 1.025 abv 1.122
+          local    R2 rr 0.890 ab 0.919 | OPE rr 0.0058 oi 0.0235 ab 0.0046 abv 0.0087 | RMSE/s rr 1.293 abv 1.493
+          uniform  R2 rr 0.430 ab 0.468 | OPE rr 0.0823 oi 0.0860 ab 0.1790 abv 0.2067 | RMSE/s rr 0.840 abv 0.933
+          flip     R2 rr 0.413 ab 0.539 | OPE rr 0.6703 oi 0.6702 ab 1.3230 abv 1.3494 | RMSE/s rr 0.913 abv 1.055

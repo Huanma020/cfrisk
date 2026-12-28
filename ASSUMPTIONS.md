@@ -937,3 +937,16 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   0.275; leave-family-out worse on ManiSkill and MW): a shrunk mean prediction under-states distances (Jensen term).
   As the note says, the gain needs the predictive residual variance and sampling; not yet implemented.
 - Not done from stage 0: gain-level corrector without surprise inputs; replacing s (moot for alpha–beta, which has no s).
+
+## A76. Stage 0c: coordinate-token alpha–beta with predictive variance (scripts/ab_method2.py; exploratory)
+- Rows = (query, coordinate); per-token alpha, beta and a log-variance model; gain by sampling (K=16, Gaussian, independent
+  per coordinate). State R2 as in A75 (within 0.616 / 0.634 / 0.799; leave-family-out 0.592 / 0.622 / 0.657; residual
+  reuse 0.453 / 0.553 / 0.615) → the state-level cross-family transfer is confirmed with the token model.
+- Gain OPE, residual reuse → plug-in mean → with sampling:
+    within:  RoboMimic 0.417 → 0.280 → 0.498; ManiSkill 0.196 → 0.265 → 0.148; MW-dev 0.193 → 0.091 → 0.083 (18/25; RMSE/s
+             0.973 → 0.763, 24/25)
+    leave-family-out: RoboMimic 0.420 → 0.288 → 0.363; ManiSkill 0.199 → 0.354 → 0.167; MW-dev 0.192 → 0.379 → 0.396 (1/25)
+- The variance model is badly calibrated (mean e²/v = 40, 3.5, 14 within; residuals are heavy-tailed), and Gaussian
+  sampling over-states the cost on RoboMimic uniform actions (1.15 → 1.57). Sampling removes the Jensen problem on
+  ManiSkill (also across families) but not in general. Gain-level use needs a better predictive distribution
+  (heavy-tailed / quantile / residual resampling). State-level transfer is the robust finding so far.
