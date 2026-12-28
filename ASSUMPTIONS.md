@@ -970,3 +970,25 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
 - This population is DEVELOPMENT data. A sealed set of new series will be generated only after method and criteria
   are frozen (stage 3 of the note). The stop rule of the note applies: if leave-behaviour-out still fails and context
   does not help, the claim is narrowed to "within-series prior plus a few target twins".
+
+## A78. Stage 1 results: leave-series-out on 240 Meta-World systems (scripts/sys_eval.py, results/sys_eval.jsonl; dev)
+- Data: 240 systems, replay check exactly 0 on all; world models and alpha–beta dumps for all (no failure).
+- State R2 per target system, sources = all systems with another value of the left-out axis (or other task fold).
+  Query-level alpha(x), beta(x), ten dimensionless features; b0 = alpha fixed to 0; shuf = pairing permuted in training.
+  Medians over target systems (means are dominated by a few systems whose model prediction is far off), no context:
+    behaviour high / mixed / rand: rr 0.69 / 0.58 / 0.72 → ab 0.83 / 0.77 / 0.85 (ab > rr on 52/54, 52/54, 56/58)
+    behaviour low: rr −0.40 → ab 0.39 (43/74); WITH context 0.59 (71/74; mean −3.79 → 0.28)
+    disturbance episode / none / step: rr 0.63 / 0.60 / 0.58 → ab 0.80 / 0.77 / 0.82 (88/91, 54/55, 91/94)
+    H = 1 / 4 / 8: rr 0.58 / 0.59 / 0.65 → ab 0.91 / 0.77 / 0.72 (77/77, 88/91, 57/72)
+    wm default / frac25 / small / steps5k: rr 0.63 / 0.54 / 0.63 / 0.59 → ab 0.81 / 0.85 / 0.77 / 0.79 (98/99, 32/34, 50/53, 53/54)
+    obs noise 0 / 0.3: rr 0.62 / 0.59 → ab 0.79 / 0.82 (143/146, 91/94); task folds: rr 0.52–0.64 → ab 0.80–0.83 (42–51 of 45–51)
+- Counterfactual part: ab is above b0 on 99% of target systems in every split (b0 median 0.27–0.40), and the shuffled
+  control equals b0 (0.15–0.39) → the gain comes from the event's own surprise.
+- Context (nine factual system-level features): decisive when low-noise behaviour data are left out (the only series
+  where the action coverage of the target lies outside the sources); neutral in the medians elsewhere, but it creates
+  outliers in the means (H=1 mean −0.31, wm=steps5k −0.07, obs_noise=0 0.12, disturbance=none 0.62). Needs a robust form.
+- alpha does NOT depend on the hidden-disturbance axis here: mean predicted alpha ≈ 0.85 / 0.90 / 0.80 / 0.77 (support /
+  local / uniform / flip) with or without disturbance. In these systems the transferable part of the surprise is mostly
+  state-dependent model error shared by both actions, not exogenous noise. To be analysed (optimal alpha* per system
+  against disturbance type and strength).
+- H=8 is the weakest split (57/72): longer chunks transfer less well from shorter ones.
