@@ -40,3 +40,38 @@ $J bash scripts/aux/cwm_stepD_state.sh "0 1" > logs/sysimg/stepD_state.log 2>&1 
 - hand_iid25 / hand_iid75 have no DINOv2-S entry in runs.yaml; `cwm_fit.py` fits them with the same recipe.
 - Meta-World resets are not reproducible across processes (object positions differ for the same seed), so the image systems
   are new realisations of the 48 specs, not the episodes of the state systems `sys....`. Twin branches are exact (replay 0.0).
+
+## Update 13:35 CST (same session)
+
+**This session runs on rn00 (job 19816) and ends at 16:13 CST on 2026-12-28. Everything it launched on rn05 goes through
+`srun --jobid=19849|19891 --overlap` clients on rn00 and stops at 16:13 too.** Whatever is unfinished then is restarted from
+a session on rn05 with the commands below (all idempotent; finished systems are skipped).
+
+Done and committed: all 11 CWM datasets measured (`results/cwm_{official,ab,prior,loo}.jsonl`), report `reports/cwm_alignment.md`,
+tables `reports/cwm_alignment_tables.md` (regenerate: `~/envs/cfrisk-gbdt/bin/python scripts/cwm_report.py`).
+
+Step D (48 image systems, `data/systems_img.json`), state at 13:35: 48 rendered and encoded (`/var/tmp/cfrisk/sysimg/feat`),
+state model on the same data done for 48 (`sysimg/state/ab`), CWM predictor + dumps done for 17, the rest in training.
+```
+# on rn05, from ~/cfrisk
+bash scripts/aux/cwm_stepD_fit2.sh "0 1 2 3" 3        # trains every system without ab_phys dump and without a live claim (claims older than 90 min are retaken)
+bash scripts/aux/cwm_stepD_redump.sh "0 1 2 3"         # writes missing ab_physd dumps from stored fits (systems fitted before 13:10 have none)
+CUDA_VISIBLE_DEVICES=0 CTX=1 CTXSEL=nn_logged_med,nn_logged_q90 CLIP=1 ~/envs/cfrisk-gbdt/bin/python scripts/sysimg_eval.py   # -> results/sysimg_eval.jsonl
+```
+- A claim directory `logs/sysimg/claim/<id>` without a dump after 16:13 belongs to a killed worker: remove that directory
+  (or run with `FORCE=1`) before restarting.
+- rn00 worker (`scripts/aux/cwm_rn00_worker.sh`): trains on rn00's GPUs with a copy of the CWM venv in rn00 `/var/tmp/cfrisk/cwm`,
+  pushes dumps and fits to rn05 after each system. Gone at 16:13; systems it had not pushed are retrained by the command above.
+- `sysimg_eval.py` evaluates the systems that have dumps, so a run on a partial population is valid but must be labelled with n.
+- `results/sysimg_ab.jsonl` has one line per training run and one more (`"redump": true`) per redump.
+- An ensemble spread of exactly 0 in physical coordinates (img0006) gave log 0 in the prior inputs; `sysimg_eval.py` floors at -30.
+
+## Update 13:56 CST: step D finished
+
+All 48 image systems are trained, redumped (feat / phys / physd) and evaluated. Final lines: last line of `results/sysimg_eval.jsonl`
+(earlier lines are a trial with 12 and an interim run with 40 systems, see `n_sys`) and of `results/sysimg_const.jsonl` (first line: 42 systems).
+Report with both parts: `reports/cwm_alignment.md`; tables `reports/sysimg_tables.md` (`scripts/sysimg_report.py`), constants baseline `scripts/sysimg_const.py`.
+Copies in home: `~/cfrisk_data/cwm/{ab,qualification,scores}` (CWM) and `~/cfrisk_data/cwm/sysimg/{ab_feat,ab_phys,ab_physd,state/ab}` (1.2 GB).
+Only on rn05 (gone Jan 3): predictors and readouts (`/var/tmp/cfrisk/sysimg/fits` 11 GB, `/var/tmp/cfrisk/cwm/outputs` models), features (`sysimg/feat` 2.1 GB), population features.
+Nothing of this experiment is still running except the disk keeper (`touch /var/tmp/cfrisk/cwm/tmp/stop_disk` stops it; it ends at 16:13 anyway).
+Not yet written into `paper/main.tex` or `ASSUMPTIONS.md` (left to the session that owns them until 16:13).
