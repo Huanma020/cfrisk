@@ -1053,3 +1053,16 @@ State R2 on 2,000 other target queries, median over target systems; 16 axis spli
   compared on dev) at K1=3, k=10: above target-only on 64-78% of systems in 11 of 16 splits, 25% for H=1 and 47% for
   behaviour=low; no difference from k=100 on. rr + k twins is far below at small k (0.62-0.72 at k=10).
 - Reading: the prior matters when the target has no twins at all (the deployment case); with >= 30 twins it adds nothing.
+
+## A84 (2026-12-28) Coefficients of the population and the global-constants baseline (dev; scripts/sys_coef.py, sys_const.py)
+- Best per-system constants (240 systems, per family; quantiles 10/50/90): alpha* support 0.78/0.96/1.00, local 0.98/0.99/1.00,
+  uniform 0.73/0.89/0.98, flip 0.58/0.83/0.97; beta* support 0.01/0.24/0.70, local 0.01/0.09/0.44, uniform 0.06/0.33/0.77,
+  flip 0.06/0.47/0.98. In this population the surprise transfers almost fully and the model's predicted effect must be shrunk;
+  the gain over residual reuse comes mainly from beta, the gain over the model prediction from alpha.
+- Zero-twin prediction of the constants on unseen tasks (five folds): correlation with the best constants alpha 0.67,
+  beta 0.75 (local alpha 0.09: no variation to predict); median absolute error 0.10 / 0.12.
+- Unseen tasks, state R2 pooled over families, median of 240: model prediction 0.046, residual reuse 0.566, two global constants
+  per family (pooled least squares on the source systems) 0.614 (above rr on 155/240), prior 0.778 (above rr 222/240, above
+  the global constants 171/240), best constants 0.801. Per family rr -> prior: support 0.72 -> 0.90, local 0.91 -> 0.96,
+  uniform 0.44 -> 0.74, flip 0.42 -> 0.71.
+- The prior closes a median 92% of the gap between residual reuse and the best constants (behaviour splits).

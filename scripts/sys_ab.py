@@ -4,9 +4,9 @@ import argparse, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "code"))
 import numpy as np, torch
 from models.world_model import WorldModel
-FAMS = ("support", "local", "uniform", "flip"); B = os.path.expanduser("~/cfrisk_data/sys1")
+FAMS = ("support", "local", "uniform", "flip"); B = os.path.expanduser(os.environ.get("CFRISK_SYS_BASE", "~/cfrisk_data/sys1"))
 ap = argparse.ArgumentParser(); ap.add_argument("--sys", required=True); a = ap.parse_args()
-S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data/systems_stage1.json")))}[a.sys]; D = dict(np.load(f"{B}/data/{a.sys}.npz")); H = S["H"]
+S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, os.environ.get("SYSFILE", "data/systems_stage1.json"))))}[a.sys]; D = dict(np.load(f"{B}/data/{a.sys}.npz")); H = S["H"]
 cfg = {"default": {}, "small": dict(width=128), "frac25": {}, "steps5k": dict(steps=5000)}[S["wm"]]; kw = dict(seed=S["seed"], steps=20000, batch=512, lr=3e-3); kw.update(cfg)
 tr = np.where(~D["is_test"])[0]
 if S["wm"] == "frac25": tr = np.sort(np.random.default_rng(777 + S["seed"]).choice(tr, len(tr) // 4, replace=False))
@@ -15,7 +15,7 @@ std = lambda S_, S2_: (S2_ - S_ - wm.mu_d) / wm.sd_d; active = (nxt[tr] - obs[tr
 last = {}
 for k, dm in enumerate(D["demo"]): last[dm] = k
 goal = nxt[[last[dm] for dm in D["demo"][ev]]]; sdo = obs[tr].std(0) + 1e-8; Pa = wm.all_std(z, ac); mu_a = Pa.mean(0)
-out = dict(r=(std(z, y) - mu_a).astype(np.float32), base=z + wm.mu_d + mu_a * wm.sd_d, y=y, goal=goal, sdo=sdo, sd_d=wm.sd_d, active=active, ens_a=Pa.std(0).astype(np.float32), n_act=H * 4)
+out = dict(r=(std(z, y) - mu_a).astype(np.float32), base=z + wm.mu_d + mu_a * wm.sd_d, y=y, goal=goal, sdo=sdo, sd_d=wm.sd_d, active=active, ens_a=Pa.std(0).astype(np.float32), n_act=act.shape[1])
 # query-level action coverage: nearest logged training action (per-dimension std units, per action dimension)
 asd = act[tr].std(0) + 1e-6; ref = torch.tensor(act[tr][np.random.default_rng(0).choice(len(tr), min(8000, len(tr)), replace=False)] / asd, dtype=torch.float32, device="cuda")
 nnd = lambda A_: (torch.cdist(torch.tensor(A_ / asd, dtype=torch.float32, device="cuda"), ref).min(1).values.cpu().numpy() / np.sqrt(A_.shape[1])).astype(np.float32)
