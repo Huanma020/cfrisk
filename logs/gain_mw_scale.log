@@ -1,0 +1,206 @@
+mw_basketball                  gh 0.011  goi 0.000  avg 0.000  k1 0.018  k2 0.009  k4 0.014  k8 0.012  k16 0.014
+MEAN                           gh 0.0113  goi 0.0000  avg 0.0000  k1 0.0175  k2 0.0086  k4 0.0135  k8 0.0122  k16 0.0137
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 0/1, below goi 0, below avg 0
+mw_box_close                   gh 0.015  goi 0.000  avg 0.000  k1 0.032  k2 0.018  k4 0.038  k8 0.031  k16 0.028
+MEAN                           gh 0.0150  goi 0.0000  avg 0.0000  k1 0.0322  k2 0.0177  k4 0.0384  k8 0.0313  k16 0.0283
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 0/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 0/1, below goi 0, below avg 0
+mw_button_press_topdown_wall   gh 0.207  goi 0.000  avg 0.000  k1 0.429  k2 0.436  k4 0.369  k8 0.369  k16 0.156
+MEAN                           gh 0.2069  goi 0.0000  avg 0.0000  k1 0.4287  k2 0.4358  k4 0.3687  k8 0.3687  k16 0.1560
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 0/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_coffee_button               gh 0.060  goi 0.000  avg 0.000  k1 0.055  k2 0.034  k4 0.030  k8 0.049  k16 0.040
+MEAN                           gh 0.0598  goi 0.0000  avg 0.0000  k1 0.0550  k2 0.0336  k4 0.0300  k8 0.0491  k16 0.0396
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_coffee_pull                 gh 0.034  goi 0.000  avg 0.000  k1 0.025  k2 0.021  k4 0.014  k8 0.013  k16 0.015
+MEAN                           gh 0.0337  goi 0.0000  avg 0.0000  k1 0.0252  k2 0.0207  k4 0.0136  k8 0.0130  k16 0.0151
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_coffee_push                 gh 0.030  goi 0.000  avg 0.000  k1 0.063  k2 0.009  k4 0.026  k8 0.012  k16 0.010
+MEAN                           gh 0.0299  goi 0.0000  avg 0.0000  k1 0.0635  k2 0.0094  k4 0.0256  k8 0.0123  k16 0.0098
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_dial_turn                   gh 0.012  goi 0.000  avg 0.000  k1 0.016  k2 0.020  k4 0.021  k8 0.022  k16 0.021
+MEAN                           gh 0.0120  goi 0.0000  avg 0.0000  k1 0.0159  k2 0.0200  k4 0.0213  k8 0.0220  k16 0.0205
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 0/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 0/1, below goi 0, below avg 0
+mw_disassemble                 gh 0.017  goi 0.000  avg 0.000  k1 0.021  k2 0.015  k4 0.017  k8 0.013  k16 0.012
+MEAN                           gh 0.0173  goi 0.0000  avg 0.0000  k1 0.0214  k2 0.0149  k4 0.0173  k8 0.0132  k16 0.0124
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_door_lock                   gh 2.068  goi 0.000  avg 0.000  k1 3.528  k2 1.751  k4 3.572  k8 2.573  k16 2.192
+MEAN                           gh 2.0679  goi 0.0000  avg 0.0000  k1 3.5280  k2 1.7514  k4 3.5724  k8 2.5727  k16 2.1924
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 0/1, below goi 0, below avg 0
+mw_drawer_close                gh 0.016  goi 0.000  avg 0.000  k1 0.020  k2 0.022  k4 0.012  k8 0.009  k16 0.008
+MEAN                           gh 0.0160  goi 0.0000  avg 0.0000  k1 0.0196  k2 0.0223  k4 0.0116  k8 0.0086  k16 0.0083
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 0/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_hammer                      gh 0.010  goi 0.000  avg 0.000  k1 0.036  k2 0.036  k4 0.032  k8 0.038  k16 0.036
+MEAN                           gh 0.0101  goi 0.0000  avg 0.0000  k1 0.0357  k2 0.0357  k4 0.0323  k8 0.0383  k16 0.0356
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 0/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 0/1, below goi 0, below avg 0
+mw_hand_insert                 gh 0.017  goi 0.000  avg 0.000  k1 0.004  k2 0.004  k4 0.005  k8 0.002  k16 0.002
+MEAN                           gh 0.0174  goi 0.0000  avg 0.0000  k1 0.0044  k2 0.0044  k4 0.0047  k8 0.0025  k16 0.0017
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_lever_pull                  gh 0.027  goi 0.000  avg 0.000  k1 0.034  k2 0.014  k4 0.013  k8 0.012  k16 0.012
+MEAN                           gh 0.0266  goi 0.0000  avg 0.0000  k1 0.0343  k2 0.0143  k4 0.0131  k8 0.0124  k16 0.0117
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_peg_insert_side             gh 0.020  goi 0.000  avg 0.000  k1 0.003  k2 0.004  k4 0.004  k8 0.004  k16 0.007
+MEAN                           gh 0.0196  goi 0.0000  avg 0.0000  k1 0.0035  k2 0.0037  k4 0.0035  k8 0.0044  k16 0.0065
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_peg_unplug_side             gh 0.010  goi 0.000  avg 0.000  k1 0.013  k2 0.007  k4 0.015  k8 0.014  k16 0.013
+MEAN                           gh 0.0098  goi 0.0000  avg 0.0000  k1 0.0133  k2 0.0071  k4 0.0150  k8 0.0142  k16 0.0131
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 0/1, below goi 0, below avg 0
+mw_pick_place_wall             gh 0.042  goi 0.000  avg 0.000  k1 0.031  k2 0.021  k4 0.018  k8 0.017  k16 0.015
+MEAN                           gh 0.0421  goi 0.0000  avg 0.0000  k1 0.0312  k2 0.0215  k4 0.0182  k8 0.0172  k16 0.0150
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_plate_slide                 gh 1.505  goi 0.000  avg 0.000  k1 3.139  k2 3.443  k4 2.512  k8 3.271  k16 0.682
+MEAN                           gh 1.5046  goi 0.0000  avg 0.0000  k1 3.1386  k2 3.4432  k4 2.5124  k8 3.2712  k16 0.6822
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 0/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_plate_slide_side            gh 0.038  goi 0.000  avg 0.000  k1 0.026  k2 0.021  k4 0.024  k8 0.023  k16 0.021
+MEAN                           gh 0.0384  goi 0.0000  avg 0.0000  k1 0.0264  k2 0.0211  k4 0.0244  k8 0.0226  k16 0.0210
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_reach                       gh 0.056  goi 0.000  avg 0.000  k1 0.030  k2 0.021  k4 0.018  k8 0.018  k16 0.015
+MEAN                           gh 0.0557  goi 0.0000  avg 0.0000  k1 0.0300  k2 0.0213  k4 0.0182  k8 0.0182  k16 0.0148
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_reach_wall                  gh 0.072  goi 0.000  avg 0.000  k1 0.009  k2 0.016  k4 0.014  k8 0.011  k16 0.015
+MEAN                           gh 0.0716  goi 0.0000  avg 0.0000  k1 0.0088  k2 0.0162  k4 0.0142  k8 0.0114  k16 0.0150
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_shelf_place                 gh 0.021  goi 0.000  avg 0.000  k1 0.006  k2 0.004  k4 0.004  k8 0.005  k16 0.003
+MEAN                           gh 0.0207  goi 0.0000  avg 0.0000  k1 0.0060  k2 0.0040  k4 0.0039  k8 0.0050  k16 0.0033
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_stick_pull                  gh 0.046  goi 0.000  avg 0.000  k1 0.011  k2 0.065  k4 0.012  k8 0.013  k16 0.014
+MEAN                           gh 0.0457  goi 0.0000  avg 0.0000  k1 0.0113  k2 0.0646  k4 0.0116  k8 0.0125  k16 0.0136
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 0/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_sweep                       gh 0.014  goi 0.000  avg 0.000  k1 0.008  k2 0.014  k4 0.020  k8 0.008  k16 0.011
+MEAN                           gh 0.0141  goi 0.0000  avg 0.0000  k1 0.0084  k2 0.0137  k4 0.0201  k8 0.0079  k16 0.0109
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_sweep_into                  gh 0.018  goi 0.000  avg 0.000  k1 0.012  k2 0.006  k4 0.007  k8 0.006  k16 0.005
+MEAN                           gh 0.0184  goi 0.0000  avg 0.0000  k1 0.0115  k2 0.0062  k4 0.0072  k8 0.0058  k16 0.0055
+  k1: below gh on 1/1, below goi 0, below avg 0
+  k2: below gh on 1/1, below goi 0, below avg 0
+  k4: below gh on 1/1, below goi 0, below avg 0
+  k8: below gh on 1/1, below goi 0, below avg 0
+  k16: below gh on 1/1, below goi 0, below avg 0
+mw_window_open                 gh 0.019  goi 0.000  avg 0.000  k1 0.023  k2 0.035  k4 0.023  k8 0.023  k16 0.027
+MEAN                           gh 0.0187  goi 0.0000  avg 0.0000  k1 0.0228  k2 0.0349  k4 0.0225  k8 0.0232  k16 0.0275
+  k1: below gh on 0/1, below goi 0, below avg 0
+  k2: below gh on 0/1, below goi 0, below avg 0
+  k4: below gh on 0/1, below goi 0, below avg 0
+  k8: below gh on 0/1, below goi 0, below avg 0
+  k16: below gh on 0/1, below goi 0, below avg 0
+mw_basketball                  gh 0.011  goi 0.000  avg 0.000  k1 0.018  k2 0.009  k4 0.014  k8 0.012  k16 0.014
+mw_box_close                   gh 0.015  goi 0.000  avg 0.000  k1 0.032  k2 0.018  k4 0.038  k8 0.031  k16 0.028
+mw_button_press_topdown_wall   gh 0.207  goi 0.000  avg 0.000  k1 0.429  k2 0.436  k4 0.369  k8 0.369  k16 0.156
+mw_coffee_button               gh 0.060  goi 0.000  avg 0.000  k1 0.055  k2 0.034  k4 0.030  k8 0.049  k16 0.040
+mw_coffee_pull                 gh 0.034  goi 0.000  avg 0.000  k1 0.025  k2 0.021  k4 0.014  k8 0.013  k16 0.015
+mw_coffee_push                 gh 0.030  goi 0.000  avg 0.000  k1 0.063  k2 0.009  k4 0.026  k8 0.012  k16 0.010
+mw_dial_turn                   gh 0.012  goi 0.000  avg 0.000  k1 0.016  k2 0.020  k4 0.021  k8 0.022  k16 0.021
+mw_disassemble                 gh 0.017  goi 0.000  avg 0.000  k1 0.021  k2 0.015  k4 0.017  k8 0.013  k16 0.012
+mw_door_lock                   gh 2.068  goi 0.000  avg 0.000  k1 3.528  k2 1.751  k4 3.572  k8 2.573  k16 2.192
+mw_drawer_close                gh 0.016  goi 0.000  avg 0.000  k1 0.020  k2 0.022  k4 0.012  k8 0.009  k16 0.008
+mw_hammer                      gh 0.010  goi 0.000  avg 0.000  k1 0.036  k2 0.036  k4 0.032  k8 0.038  k16 0.036
+mw_hand_insert                 gh 0.017  goi 0.000  avg 0.000  k1 0.004  k2 0.004  k4 0.005  k8 0.002  k16 0.002
+mw_lever_pull                  gh 0.027  goi 0.000  avg 0.000  k1 0.034  k2 0.014  k4 0.013  k8 0.012  k16 0.012
+mw_peg_insert_side             gh 0.020  goi 0.000  avg 0.000  k1 0.003  k2 0.004  k4 0.004  k8 0.004  k16 0.007
+mw_peg_unplug_side             gh 0.010  goi 0.000  avg 0.000  k1 0.013  k2 0.007  k4 0.015  k8 0.014  k16 0.013
+mw_pick_place_wall             gh 0.042  goi 0.000  avg 0.000  k1 0.031  k2 0.021  k4 0.018  k8 0.017  k16 0.015
+mw_plate_slide                 gh 1.505  goi 0.000  avg 0.000  k1 3.139  k2 3.443  k4 2.512  k8 3.271  k16 0.682
+mw_plate_slide_side            gh 0.038  goi 0.000  avg 0.000  k1 0.026  k2 0.021  k4 0.024  k8 0.023  k16 0.021
+mw_reach                       gh 0.056  goi 0.000  avg 0.000  k1 0.030  k2 0.021  k4 0.018  k8 0.018  k16 0.015
+mw_reach_wall                  gh 0.072  goi 0.000  avg 0.000  k1 0.009  k2 0.016  k4 0.014  k8 0.011  k16 0.015
+mw_shelf_place                 gh 0.021  goi 0.000  avg 0.000  k1 0.006  k2 0.004  k4 0.004  k8 0.005  k16 0.003
+mw_stick_pull                  gh 0.046  goi 0.000  avg 0.000  k1 0.011  k2 0.065  k4 0.012  k8 0.013  k16 0.014
+mw_sweep                       gh 0.014  goi 0.000  avg 0.000  k1 0.008  k2 0.014  k4 0.020  k8 0.008  k16 0.011
+mw_sweep_into                  gh 0.018  goi 0.000  avg 0.000  k1 0.012  k2 0.006  k4 0.007  k8 0.006  k16 0.005
+mw_window_open                 gh 0.019  goi 0.000  avg 0.000  k1 0.023  k2 0.035  k4 0.023  k8 0.023  k16 0.027
+MEAN                           gh 0.1753  goi 0.0000  avg 0.0000  k1 0.3037  k2 0.2419  k4 0.2734  k8 0.2628  k16 0.1349
+  k1: below gh on 12/25, below goi 0, below avg 0
+  k2: below gh on 17/25, below goi 0, below avg 0
+  k4: below gh on 14/25, below goi 0, below avg 0
+  k8: below gh on 16/25, below goi 0, below avg 0
+  k16: below gh on 18/25, below goi 0, below avg 0

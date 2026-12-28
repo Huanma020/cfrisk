@@ -1,0 +1,106 @@
+can                            gh 0.419  goi 0.457  avg 0.438  other 0.406  other+mw 0.258  mw 0.166  same 0.129  same+mw 0.135  all10+mw 0.165
+MEAN                           gh 0.4192  goi 0.4573  avg 0.4379  other 0.4056  other+mw 0.2581  mw 0.1663  same 0.1295  same+mw 0.1349  all10+mw 0.1655
+  other: below gh on 1/1, below goi 1, below avg 1
+  other+mw: below gh on 1/1, below goi 1, below avg 1
+  mw: below gh on 1/1, below goi 1, below avg 1
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 1/1, below goi 1, below avg 1
+  all10+mw: below gh on 1/1, below goi 1, below avg 1
+lift                           gh 0.358  goi 0.358  avg 0.356  other 0.145  other+mw 0.244  mw 0.383  same 0.285  same+mw 0.335  all10+mw 0.224
+MEAN                           gh 0.3579  goi 0.3577  avg 0.3564  other 0.1450  other+mw 0.2437  mw 0.3829  same 0.2852  same+mw 0.3349  all10+mw 0.2245
+  other: below gh on 1/1, below goi 1, below avg 1
+  other+mw: below gh on 1/1, below goi 1, below avg 1
+  mw: below gh on 0/1, below goi 0, below avg 0
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 1/1, below goi 1, below avg 1
+  all10+mw: below gh on 1/1, below goi 1, below avg 1
+liftpeg                        gh 0.125  goi 0.098  avg 0.104  other 0.249  other+mw 0.292  mw 0.294  same 0.045  same+mw 0.119  all10+mw 0.133
+MEAN                           gh 0.1255  goi 0.0984  avg 0.1041  other 0.2491  other+mw 0.2917  mw 0.2939  same 0.0453  same+mw 0.1192  all10+mw 0.1333
+  other: below gh on 0/1, below goi 0, below avg 0
+  other+mw: below gh on 0/1, below goi 0, below avg 0
+  mw: below gh on 0/1, below goi 0, below avg 0
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 1/1, below goi 0, below avg 0
+  all10+mw: below gh on 0/1, below goi 0, below avg 0
+pokecube                       gh 0.348  goi 0.314  avg 0.314  other 0.619  other+mw 0.594  mw 0.578  same 0.204  same+mw 0.393  all10+mw 0.419
+MEAN                           gh 0.3478  goi 0.3139  avg 0.3141  other 0.6191  other+mw 0.5940  mw 0.5776  same 0.2040  same+mw 0.3926  all10+mw 0.4193
+  other: below gh on 0/1, below goi 0, below avg 0
+  other+mw: below gh on 0/1, below goi 0, below avg 0
+  mw: below gh on 0/1, below goi 0, below avg 0
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 0/1, below goi 0, below avg 0
+  all10+mw: below gh on 0/1, below goi 0, below avg 0
+pullcube                       gh 0.122  goi 0.054  avg 0.066  other 0.082  other+mw 0.138  mw 0.175  same 0.101  same+mw 0.086  all10+mw 0.086
+MEAN                           gh 0.1224  goi 0.0536  avg 0.0661  other 0.0822  other+mw 0.1379  mw 0.1747  same 0.1007  same+mw 0.0863  all10+mw 0.0865
+  other: below gh on 1/1, below goi 0, below avg 0
+  other+mw: below gh on 0/1, below goi 0, below avg 0
+  mw: below gh on 0/1, below goi 0, below avg 0
+  same: below gh on 1/1, below goi 0, below avg 0
+  same+mw: below gh on 1/1, below goi 0, below avg 0
+  all10+mw: below gh on 1/1, below goi 0, below avg 0
+square                         gh 0.487  goi 0.545  avg 0.508  other 0.484  other+mw 0.347  mw 0.212  same 0.222  same+mw 0.183  all10+mw 0.203
+MEAN                           gh 0.4870  goi 0.5447  avg 0.5084  other 0.4838  other+mw 0.3471  mw 0.2123  same 0.2225  same+mw 0.1833  all10+mw 0.2033
+  other: below gh on 1/1, below goi 1, below avg 1
+  other+mw: below gh on 1/1, below goi 1, below avg 1
+  mw: below gh on 1/1, below goi 1, below avg 1
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 1/1, below goi 1, below avg 1
+  all10+mw: below gh on 1/1, below goi 1, below avg 1
+tool_hang                      gh 0.743  goi 1.235  avg 0.705  other 0.561  other+mw 0.586  mw 0.604  same 0.556  same+mw 0.564  all10+mw 0.571
+MEAN                           gh 0.7426  goi 1.2355  avg 0.7048  other 0.5613  other+mw 0.5858  mw 0.6037  same 0.5559  same+mw 0.5644  all10+mw 0.5706
+  other: below gh on 1/1, below goi 1, below avg 1
+  other+mw: below gh on 1/1, below goi 1, below avg 1
+  mw: below gh on 1/1, below goi 1, below avg 1
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 1/1, below goi 1, below avg 1
+  all10+mw: below gh on 1/1, below goi 1, below avg 1
+pickcube                       gh 0.340  goi 0.299  avg 0.309  other 0.390  other+mw 0.563  mw 0.578  same 0.112  same+mw 0.298  all10+mw 0.291
+MEAN                           gh 0.3400  goi 0.2988  avg 0.3091  other 0.3897  other+mw 0.5631  mw 0.5785  same 0.1120  same+mw 0.2978  all10+mw 0.2911
+  other: below gh on 0/1, below goi 0, below avg 0
+  other+mw: below gh on 0/1, below goi 0, below avg 0
+  mw: below gh on 0/1, below goi 0, below avg 0
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 1/1, below goi 1, below avg 1
+  all10+mw: below gh on 1/1, below goi 1, below avg 1
+pushcube                       gh 0.144  goi 0.171  avg 0.145  other 0.180  other+mw 0.411  mw 0.454  same 0.082  same+mw 0.135  all10+mw 0.149
+MEAN                           gh 0.1444  goi 0.1707  avg 0.1454  other 0.1798  other+mw 0.4109  mw 0.4544  same 0.0823  same+mw 0.1348  all10+mw 0.1493
+  other: below gh on 0/1, below goi 0, below avg 0
+  other+mw: below gh on 0/1, below goi 0, below avg 0
+  mw: below gh on 0/1, below goi 0, below avg 0
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 1/1, below goi 1, below avg 1
+  all10+mw: below gh on 0/1, below goi 1, below avg 0
+stackcube                      gh 0.231  goi 0.174  avg 0.193  other 0.383  other+mw 0.420  mw 0.428  same 0.114  same+mw 0.250  all10+mw 0.258
+MEAN                           gh 0.2312  goi 0.1738  avg 0.1933  other 0.3835  other+mw 0.4203  mw 0.4284  same 0.1140  same+mw 0.2504  all10+mw 0.2584
+  other: below gh on 0/1, below goi 0, below avg 0
+  other+mw: below gh on 0/1, below goi 0, below avg 0
+  mw: below gh on 0/1, below goi 0, below avg 0
+  same: below gh on 1/1, below goi 1, below avg 1
+  same+mw: below gh on 0/1, below goi 0, below avg 0
+  all10+mw: below gh on 0/1, below goi 0, below avg 0
+rollball                       gh 0.064  goi 0.087  avg 0.027  other 0.305  other+mw 0.220  mw 0.203  same 0.055  same+mw 0.101  all10+mw 0.138
+MEAN                           gh 0.0637  goi 0.0870  avg 0.0268  other 0.3050  other+mw 0.2200  mw 0.2030  same 0.0551  same+mw 0.1007  all10+mw 0.1377
+  other: below gh on 0/1, below goi 0, below avg 0
+  other+mw: below gh on 0/1, below goi 0, below avg 0
+  mw: below gh on 0/1, below goi 0, below avg 0
+  same: below gh on 1/1, below goi 1, below avg 0
+  same+mw: below gh on 0/1, below goi 0, below avg 0
+  all10+mw: below gh on 0/1, below goi 0, below avg 0
+can                            gh 0.419  goi 0.457  avg 0.438  other 0.406  other+mw 0.258  mw 0.166  same 0.129  same+mw 0.135  all10+mw 0.165
+lift                           gh 0.358  goi 0.358  avg 0.356  other 0.145  other+mw 0.244  mw 0.383  same 0.285  same+mw 0.335  all10+mw 0.224
+liftpeg                        gh 0.125  goi 0.098  avg 0.104  other 0.249  other+mw 0.292  mw 0.294  same 0.045  same+mw 0.119  all10+mw 0.133
+pokecube                       gh 0.348  goi 0.314  avg 0.314  other 0.619  other+mw 0.594  mw 0.578  same 0.204  same+mw 0.393  all10+mw 0.419
+pullcube                       gh 0.122  goi 0.054  avg 0.066  other 0.082  other+mw 0.138  mw 0.175  same 0.101  same+mw 0.086  all10+mw 0.086
+square                         gh 0.487  goi 0.545  avg 0.508  other 0.484  other+mw 0.347  mw 0.212  same 0.222  same+mw 0.183  all10+mw 0.203
+tool_hang                      gh 0.743  goi 1.235  avg 0.705  other 0.561  other+mw 0.586  mw 0.604  same 0.556  same+mw 0.564  all10+mw 0.571
+pickcube                       gh 0.340  goi 0.299  avg 0.309  other 0.390  other+mw 0.563  mw 0.578  same 0.112  same+mw 0.298  all10+mw 0.291
+pushcube                       gh 0.144  goi 0.171  avg 0.145  other 0.180  other+mw 0.411  mw 0.454  same 0.082  same+mw 0.135  all10+mw 0.149
+stackcube                      gh 0.231  goi 0.174  avg 0.193  other 0.383  other+mw 0.420  mw 0.428  same 0.114  same+mw 0.250  all10+mw 0.258
+rollball                       gh 0.064  goi 0.087  avg 0.027  other 0.305  other+mw 0.220  mw 0.203  same 0.055  same+mw 0.101  all10+mw 0.138
+MEAN                           gh 0.3074  goi 0.3447  avg 0.2879  other 0.3458  other+mw 0.3702  mw 0.3705  same 0.1733  same+mw 0.2363  all10+mw 0.2399
+  other: below gh on 5/11, below goi 4, below avg 4
+  other+mw: below gh on 4/11, below goi 4, below avg 4
+  mw: below gh on 3/11, below goi 3, below avg 3
+  same: below gh on 11/11, below goi 10, below avg 9
+  same+mw: below gh on 8/11, below goi 6, below avg 6
+  all10+mw: below gh on 6/11, below goi 6, below avg 5

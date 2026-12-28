@@ -1,0 +1,27 @@
+mw_basketball                  gh 0.011  goi 0.039  avg 0.024  zero 0.025
+mw_box_close                   gh 0.015  goi 0.017  avg 0.015  zero 0.025
+mw_button_press_topdown_wall   gh 0.207  goi 0.208  avg 0.207  zero 0.187
+mw_coffee_button               gh 0.060  goi 0.062  avg 0.061  zero 0.074
+mw_coffee_pull                 gh 0.034  goi 0.064  avg 0.049  zero 0.064
+mw_coffee_push                 gh 0.030  goi 0.036  avg 0.033  zero 0.072
+mw_dial_turn                   gh 0.012  goi 0.010  avg 0.011  zero 0.032
+mw_disassemble                 gh 0.017  goi 0.026  avg 0.022  zero 0.038
+mw_door_lock                   gh 2.068  goi 2.091  avg 2.077  zero 2.225
+mw_drawer_close                gh 0.016  goi 0.016  avg 0.016  zero 0.021
+mw_hammer                      gh 0.010  goi 0.016  avg 0.012  zero 0.017
+mw_hand_insert                 gh 0.017  goi 0.024  avg 0.021  zero 0.017
+mw_lever_pull                  gh 0.027  goi 0.041  avg 0.034  zero 0.034
+mw_peg_insert_side             gh 0.020  goi 0.032  avg 0.026  zero 0.026
+mw_peg_unplug_side             gh 0.010  goi 0.035  avg 0.020  zero 0.020
+mw_pick_place_wall             gh 0.042  goi 0.075  avg 0.058  zero 0.080
+mw_plate_slide                 gh 1.505  goi 1.513  avg 1.506  zero 1.843
+mw_plate_slide_side            gh 0.038  goi 0.037  avg 0.038  zero 0.047
+mw_reach                       gh 0.056  goi 0.056  avg 0.038  zero 0.056
+mw_reach_wall                  gh 0.072  goi 0.055  avg 0.024  zero 0.052
+mw_shelf_place                 gh 0.021  goi 0.037  avg 0.029  zero 0.025
+mw_stick_pull                  gh 0.046  goi 0.046  avg 0.046  zero 0.084
+mw_sweep                       gh 0.014  goi 0.037  avg 0.024  zero 0.042
+mw_sweep_into                  gh 0.018  goi 0.024  avg 0.021  zero 0.019
+mw_window_open                 gh 0.019  goi 0.023  avg 0.021  zero 0.017
+MEAN                           gh 0.1753  goi 0.1848  avg 0.1772  zero 0.2058
+  zero: below gh on 4/25, below goi 10, below avg 6

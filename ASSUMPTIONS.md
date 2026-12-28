@@ -858,3 +858,22 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   (b) leave-one-task-out inside MW-dev; (c) as (b) plus the eleven; (d) RoboMimic / ManiSkill targets with sources from
   the other simulator plus MW-dev (does a second source family repair the cross-simulator failure of A68?);
   (e) error against the number of MW source tasks.
+
+## A72 (first results, 2026-12-28; MW-dev only, corrector unchanged; scripts/gain_mw.py, results/gain_mw.jsonl)
+- Data: 250 units, replay check exactly 0 on all. Frozen GPU pipeline unchanged; 500 MW-dev dump files (none for MW-held-out).
+- Scale note: two tasks (DoorLock 2.07, PlateSlide 1.51) dominate the mean error of residual reuse (0.175); gripper
+  dimension with tiny behaviour variance dominates the cost there. Definitions left unchanged; means given with and
+  without the two tasks.
+- (a) zero-shot from the eleven tasks: 0.206 against residual reuse 0.175, lower on 4/25 → FAILS (without the two
+  tasks 0.047 vs 0.035).
+- (b) LOTO inside MW-dev (24 sources): 0.175 → 0.087 (ratio 0.49; median per-task ratio 0.47; lower on 19/25; below model
+  prediction 21, below average 21); without the two tasks 0.035 → 0.022. Per-query RMSE/s 0.990 → 0.761, lower on 24/25.
+  Trees on signed inputs 0.138 (method lower on 14/25). Families rr → method: support 0.009 → 0.004, local
+  0.004 → 0.002, uniform 0.075 → 0.064, flip 0.614 → 0.277.
+- (c) 24 MW + eleven: 0.091 (lower than rr on 20/25): adding the other families neither helps nor hurts much here.
+- (d) RoboMimic/ManiSkill targets (check split): other simulator 0.346; other + MW-dev 0.370; MW-dev only 0.371;
+  same simulator 0.173; same + MW-dev 0.236; all ten + MW-dev 0.240 (rr 0.307) → a second source family does NOT repair
+  the cross-simulator failure, and pooling 25 MW tasks into the sources HURTS the eleven tasks.
+- (e) k MW source tasks (2 subsets; without the two tasks): k=1 0.040, 2 0.037, 4 0.033, 8 0.032, 16 0.022 (rr 0.035);
+  with them 0.304, 0.242, 0.273, 0.263, 0.135.
+→ The within-family result replicates in a third family; transfer across families fails in every direction tested.

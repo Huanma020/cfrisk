@@ -1,0 +1,155 @@
+mw_basketball                  gh 0.011  goi 0.039  avg 0.024  mw24 0.014  mw24+11 0.005  signed 0.012
+MEAN                           gh 0.0113  goi 0.0390  avg 0.0244  mw24 0.0138  mw24+11 0.0050  signed 0.0116
+  mw24: below gh on 0/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 0/1, below goi 1, below avg 1
+mw_box_close                   gh 0.015  goi 0.017  avg 0.015  mw24 0.025  mw24+11 0.007  signed 0.019
+MEAN                           gh 0.0150  goi 0.0165  avg 0.0148  mw24 0.0249  mw24+11 0.0075  signed 0.0189
+  mw24: below gh on 0/1, below goi 0, below avg 0
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 0/1, below goi 0, below avg 0
+mw_button_press_topdown_wall   gh 0.207  goi 0.208  avg 0.207  mw24 0.168  mw24+11 0.146  signed 0.299
+MEAN                           gh 0.2069  goi 0.2078  avg 0.2073  mw24 0.1681  mw24+11 0.1462  signed 0.2986
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 0/1, below goi 0, below avg 0
+mw_coffee_button               gh 0.060  goi 0.062  avg 0.061  mw24 0.036  mw24+11 0.058  signed 0.032
+MEAN                           gh 0.0598  goi 0.0623  avg 0.0610  mw24 0.0365  mw24+11 0.0578  signed 0.0318
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_coffee_pull                 gh 0.034  goi 0.064  avg 0.049  mw24 0.013  mw24+11 0.031  signed 0.013
+MEAN                           gh 0.0337  goi 0.0640  avg 0.0488  mw24 0.0131  mw24+11 0.0306  signed 0.0131
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_coffee_push                 gh 0.030  goi 0.036  avg 0.033  mw24 0.009  mw24+11 0.034  signed 0.005
+MEAN                           gh 0.0299  goi 0.0359  avg 0.0329  mw24 0.0093  mw24+11 0.0341  signed 0.0055
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 0/1, below goi 1, below avg 0
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_dial_turn                   gh 0.012  goi 0.010  avg 0.011  mw24 0.020  mw24+11 0.010  signed 0.012
+MEAN                           gh 0.0120  goi 0.0104  avg 0.0111  mw24 0.0204  mw24+11 0.0103  signed 0.0118
+  mw24: below gh on 0/1, below goi 0, below avg 0
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 0, below avg 0
+mw_disassemble                 gh 0.017  goi 0.026  avg 0.022  mw24 0.013  mw24+11 0.015  signed 0.013
+MEAN                           gh 0.0173  goi 0.0264  avg 0.0218  mw24 0.0125  mw24+11 0.0147  signed 0.0128
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_door_lock                   gh 2.068  goi 2.091  avg 2.077  mw24 0.979  mw24+11 1.015  signed 1.830
+MEAN                           gh 2.0679  goi 2.0908  avg 2.0765  mw24 0.9787  mw24+11 1.0150  signed 1.8300
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_drawer_close                gh 0.016  goi 0.016  avg 0.016  mw24 0.009  mw24+11 0.007  signed 0.010
+MEAN                           gh 0.0160  goi 0.0162  avg 0.0161  mw24 0.0095  mw24+11 0.0065  signed 0.0105
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_hammer                      gh 0.010  goi 0.016  avg 0.012  mw24 0.036  mw24+11 0.015  signed 0.033
+MEAN                           gh 0.0101  goi 0.0155  avg 0.0122  mw24 0.0361  mw24+11 0.0152  signed 0.0328
+  mw24: below gh on 0/1, below goi 0, below avg 0
+  mw24+11: below gh on 0/1, below goi 1, below avg 0
+  signed: below gh on 0/1, below goi 0, below avg 0
+mw_hand_insert                 gh 0.017  goi 0.024  avg 0.021  mw24 0.001  mw24+11 0.003  signed 0.008
+MEAN                           gh 0.0174  goi 0.0237  avg 0.0205  mw24 0.0014  mw24+11 0.0033  signed 0.0076
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_lever_pull                  gh 0.027  goi 0.041  avg 0.034  mw24 0.012  mw24+11 0.012  signed 0.012
+MEAN                           gh 0.0266  goi 0.0407  avg 0.0336  mw24 0.0122  mw24+11 0.0118  signed 0.0123
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_peg_insert_side             gh 0.020  goi 0.032  avg 0.026  mw24 0.006  mw24+11 0.011  signed 0.017
+MEAN                           gh 0.0196  goi 0.0325  avg 0.0261  mw24 0.0058  mw24+11 0.0105  signed 0.0173
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_peg_unplug_side             gh 0.010  goi 0.035  avg 0.020  mw24 0.015  mw24+11 0.004  signed 0.016
+MEAN                           gh 0.0098  goi 0.0353  avg 0.0198  mw24 0.0153  mw24+11 0.0039  signed 0.0164
+  mw24: below gh on 0/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 0/1, below goi 1, below avg 1
+mw_pick_place_wall             gh 0.042  goi 0.075  avg 0.058  mw24 0.016  mw24+11 0.044  signed 0.014
+MEAN                           gh 0.0421  goi 0.0745  avg 0.0583  mw24 0.0161  mw24+11 0.0437  signed 0.0142
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 0/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_plate_slide                 gh 1.505  goi 1.513  avg 1.506  mw24 0.690  mw24+11 0.675  signed 0.991
+MEAN                           gh 1.5046  goi 1.5132  avg 1.5064  mw24 0.6899  mw24+11 0.6745  signed 0.9907
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_plate_slide_side            gh 0.038  goi 0.037  avg 0.038  mw24 0.021  mw24+11 0.026  signed 0.023
+MEAN                           gh 0.0384  goi 0.0374  avg 0.0378  mw24 0.0207  mw24+11 0.0257  signed 0.0233
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_reach                       gh 0.056  goi 0.056  avg 0.038  mw24 0.014  mw24+11 0.029  signed 0.012
+MEAN                           gh 0.0557  goi 0.0561  avg 0.0376  mw24 0.0137  mw24+11 0.0294  signed 0.0124
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_reach_wall                  gh 0.072  goi 0.055  avg 0.024  mw24 0.016  mw24+11 0.031  signed 0.017
+MEAN                           gh 0.0716  goi 0.0551  avg 0.0237  mw24 0.0160  mw24+11 0.0307  signed 0.0166
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 0
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_shelf_place                 gh 0.021  goi 0.037  avg 0.029  mw24 0.003  mw24+11 0.010  signed 0.010
+MEAN                           gh 0.0207  goi 0.0365  avg 0.0286  mw24 0.0030  mw24+11 0.0098  signed 0.0101
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_stick_pull                  gh 0.046  goi 0.046  avg 0.046  mw24 0.009  mw24+11 0.047  signed 0.018
+MEAN                           gh 0.0457  goi 0.0456  avg 0.0455  mw24 0.0091  mw24+11 0.0465  signed 0.0182
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 0/1, below goi 0, below avg 0
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_sweep                       gh 0.014  goi 0.037  avg 0.024  mw24 0.009  mw24+11 0.019  signed 0.006
+MEAN                           gh 0.0141  goi 0.0366  avg 0.0239  mw24 0.0095  mw24+11 0.0189  signed 0.0061
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 0/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_sweep_into                  gh 0.018  goi 0.024  avg 0.021  mw24 0.006  mw24+11 0.006  signed 0.007
+MEAN                           gh 0.0184  goi 0.0240  avg 0.0206  mw24 0.0060  mw24+11 0.0063  signed 0.0066
+  mw24: below gh on 1/1, below goi 1, below avg 1
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 1/1, below goi 1, below avg 1
+mw_window_open                 gh 0.019  goi 0.023  avg 0.021  mw24 0.025  mw24+11 0.016  signed 0.023
+MEAN                           gh 0.0187  goi 0.0233  avg 0.0210  mw24 0.0246  mw24+11 0.0159  signed 0.0233
+  mw24: below gh on 0/1, below goi 0, below avg 0
+  mw24+11: below gh on 1/1, below goi 1, below avg 1
+  signed: below gh on 0/1, below goi 1, below avg 0
+mw_basketball                  gh 0.011  goi 0.039  avg 0.024  mw24 0.014  mw24+11 0.005  signed 0.012
+mw_box_close                   gh 0.015  goi 0.017  avg 0.015  mw24 0.025  mw24+11 0.007  signed 0.019
+mw_button_press_topdown_wall   gh 0.207  goi 0.208  avg 0.207  mw24 0.168  mw24+11 0.146  signed 0.299
+mw_coffee_button               gh 0.060  goi 0.062  avg 0.061  mw24 0.036  mw24+11 0.058  signed 0.032
+mw_coffee_pull                 gh 0.034  goi 0.064  avg 0.049  mw24 0.013  mw24+11 0.031  signed 0.013
+mw_coffee_push                 gh 0.030  goi 0.036  avg 0.033  mw24 0.009  mw24+11 0.034  signed 0.005
+mw_dial_turn                   gh 0.012  goi 0.010  avg 0.011  mw24 0.020  mw24+11 0.010  signed 0.012
+mw_disassemble                 gh 0.017  goi 0.026  avg 0.022  mw24 0.013  mw24+11 0.015  signed 0.013
+mw_door_lock                   gh 2.068  goi 2.091  avg 2.077  mw24 0.979  mw24+11 1.015  signed 1.830
+mw_drawer_close                gh 0.016  goi 0.016  avg 0.016  mw24 0.009  mw24+11 0.007  signed 0.010
+mw_hammer                      gh 0.010  goi 0.016  avg 0.012  mw24 0.036  mw24+11 0.015  signed 0.033
+mw_hand_insert                 gh 0.017  goi 0.024  avg 0.021  mw24 0.001  mw24+11 0.003  signed 0.008
+mw_lever_pull                  gh 0.027  goi 0.041  avg 0.034  mw24 0.012  mw24+11 0.012  signed 0.012
+mw_peg_insert_side             gh 0.020  goi 0.032  avg 0.026  mw24 0.006  mw24+11 0.011  signed 0.017
+mw_peg_unplug_side             gh 0.010  goi 0.035  avg 0.020  mw24 0.015  mw24+11 0.004  signed 0.016
+mw_pick_place_wall             gh 0.042  goi 0.075  avg 0.058  mw24 0.016  mw24+11 0.044  signed 0.014
+mw_plate_slide                 gh 1.505  goi 1.513  avg 1.506  mw24 0.690  mw24+11 0.675  signed 0.991
+mw_plate_slide_side            gh 0.038  goi 0.037  avg 0.038  mw24 0.021  mw24+11 0.026  signed 0.023
+mw_reach                       gh 0.056  goi 0.056  avg 0.038  mw24 0.014  mw24+11 0.029  signed 0.012
+mw_reach_wall                  gh 0.072  goi 0.055  avg 0.024  mw24 0.016  mw24+11 0.031  signed 0.017
+mw_shelf_place                 gh 0.021  goi 0.037  avg 0.029  mw24 0.003  mw24+11 0.010  signed 0.010
+mw_stick_pull                  gh 0.046  goi 0.046  avg 0.046  mw24 0.009  mw24+11 0.047  signed 0.018
+mw_sweep                       gh 0.014  goi 0.037  avg 0.024  mw24 0.009  mw24+11 0.019  signed 0.006
+mw_sweep_into                  gh 0.018  goi 0.024  avg 0.021  mw24 0.006  mw24+11 0.006  signed 0.007
+mw_window_open                 gh 0.019  goi 0.023  avg 0.021  mw24 0.025  mw24+11 0.016  signed 0.023
+MEAN                           gh 0.1753  goi 0.1848  avg 0.1772  mw24 0.0866  mw24+11 0.0910  signed 0.1381
+  mw24: below gh on 19/25, below goi 21, below avg 21
+  mw24+11: below gh on 20/25, below goi 24, below avg 21
+  signed: below gh on 19/25, below goi 21, below avg 20
+mw24 below signed on 14
