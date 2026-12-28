@@ -8,3 +8,4 @@ mw+rm->ms  n= 30 src=252 | mean rr 0.544 oi 0.439 b0 0.419 ab 0.562 | median rr 
     liftpeg 0.59>0.59  peginsert 0.67>0.65  pickcube 0.46>0.48  placesphere 0.58>0.61  pokecube 0.52>0.55  pullcube 0.51>0.53  pullcubetool 0.49>0.52  pushcube 0.57>0.57  rollball 0.61>0.64  stackcube 0.43>0.46
 mw+ms->rm  n= 12 src=270 | mean rr 0.408 oi 0.173 b0 0.195 ab 0.442 | median rr 0.438 ab 0.473 | ab>rr 9/12 ab>oi 12 ab>b0 12 | sup 0.48>0.36(a0.87,b0.22) loc 0.80>0.85(a0.92,b0.24) uni -0.16>0.19(a0.82,b0.18) fli 0.51>0.37(a0.77,b0.36)
     can 0.43>0.50  lift 0.48>0.46  square 0.43>0.47  tool_hang 0.29>0.34
+ms+rm->mw  n=240 src= 42 | mean rr -0.722 oi -1.238 b0 0.097 ab 0.548 | median rr 0.612 ab 0.686 | ab>rr 191/240 ab>oi 240 ab>b0 232 | sup 0.72>0.79(a0.62,b0.74) loc 0.81>0.90(a0.78,b0.57) uni -1.28>0.35(a0.48,b0.73) fli -3.14>0.15(a0.42,b0.77)
