@@ -1,0 +1,4 @@
+mw_window_open s1: top20 share 0.898  RR 1.882  OI 2.630  support: rr 0.370 oi 1.192  local: rr 0.335 oi 1.237  uniform: rr 2.704 oi 3.353  flip: rr 4.118 oi 4.737
+{"exp": "proxy_dump", "task": "mw_window_open", "seed": 1, "n": 11700, "mean_e": 2.754443222584428, "mean_e_corr": 1.942756050414829, "med_state_dist": 0.29058191180229187, "wall_s": 43.0393545627594, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_window_open s1: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_window_open 1 ok

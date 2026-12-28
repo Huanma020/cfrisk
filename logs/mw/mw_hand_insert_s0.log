@@ -1,0 +1,4 @@
+mw_hand_insert s0: top20 share 0.764  RR 1.061  OI 2.165  support: rr 0.518 oi 1.542  local: rr 0.073 oi 1.569  uniform: rr 1.469 oi 2.513  flip: rr 2.183 oi 3.037
+{"exp": "proxy_dump", "task": "mw_hand_insert", "seed": 0, "n": 11700, "mean_e": 4.207955095601863, "mean_e_corr": 2.624630712232883, "med_state_dist": 0.5757603943347931, "wall_s": 41.98403000831604, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_hand_insert s0: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_hand_insert 0 ok

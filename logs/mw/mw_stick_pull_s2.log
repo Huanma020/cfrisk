@@ -1,0 +1,4 @@
+mw_stick_pull s2: top20 share 0.777  RR 2.201  OI 3.397  support: rr 0.728 oi 1.791  local: rr 0.226 oi 1.948  uniform: rr 2.958 oi 4.089  flip: rr 4.890 oi 5.757
+{"exp": "proxy_dump", "task": "mw_stick_pull", "seed": 2, "n": 11700, "mean_e": 4.890474788573415, "mean_e_corr": 3.34232516123977, "med_state_dist": 0.42166414856910706, "wall_s": 56.172691106796265, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_stick_pull s2: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_stick_pull 2 ok

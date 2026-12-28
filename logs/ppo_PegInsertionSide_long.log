@@ -187,3 +187,17 @@ PegInsertionSide-v1 it 1800 steps 184.3M success_once 0.349 ret 27.57 33404s
 PegInsertionSide-v1 it 1810 steps 185.3M success_once 0.309 ret 28.01 33602s
 PegInsertionSide-v1 it 1820 steps 186.4M success_once 0.286 ret 28.08 33792s
 PegInsertionSide-v1 it 1830 steps 187.4M success_once 0.328 ret 28.46 33974s
+PegInsertionSide-v1 it 1840 steps 188.4M success_once 0.332 ret 27.88 34156s
+PegInsertionSide-v1 it 1850 steps 189.4M success_once 0.309 ret 27.99 34337s
+PegInsertionSide-v1 it 1860 steps 190.5M success_once 0.245 ret 27.61 34520s
+PegInsertionSide-v1 it 1870 steps 191.5M success_once 0.351 ret 27.78 34702s
+PegInsertionSide-v1 it 1880 steps 192.5M success_once 0.375 ret 28.82 34884s
+PegInsertionSide-v1 it 1890 steps 193.5M success_once 0.313 ret 28.93 35106s
+PegInsertionSide-v1 it 1900 steps 194.6M success_once 0.377 ret 28.80 35339s
+PegInsertionSide-v1 it 1910 steps 195.6M success_once 0.354 ret 27.78 35548s
+PegInsertionSide-v1 it 1920 steps 196.6M success_once 0.352 ret 27.51 35781s
+PegInsertionSide-v1 it 1930 steps 197.6M success_once 0.365 ret 28.30 36017s
+PegInsertionSide-v1 it 1940 steps 198.7M success_once 0.280 ret 28.41 36258s
+PegInsertionSide-v1 it 1950 steps 199.7M success_once 0.240 ret 27.79 36494s
+PegInsertionSide-v1 it 1954 steps 200.1M success_once 0.263 ret 28.22 36577s
+{"exp": "ppo_train", "env": "PegInsertionSide-v1", "steps": 200089600, "best_success_once": 0.4691449701786041, "wall_s": 36576.81466674805, "args": {"env": "PegInsertionSide-v1", "steps": 200000000, "num_envs": 2048, "num_steps": 50, "ep_len": 100, "gamma": 0.8, "lam": 0.9, "epochs": 8, "mb": 32, "lr": 0.0003, "seed": 1, "out": "/var/tmp/cfrisk/ppo_long"}}

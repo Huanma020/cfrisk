@@ -1,21 +1,11 @@
-gpu placesphere s5 gpu0 18:14:45
-done placesphere s5 18:17:40
-gpu pullcubetool s5 gpu1 18:31:51
-done pullcubetool s5 18:34:38
-gpu placesphere s6 gpu2 18:49:57
-done placesphere s6 18:52:49
-gpu pullcubetool s6 gpu3 19:07:02
-done pullcubetool s6 19:09:37
-gpu placesphere s7 gpu0 19:25:38
-done placesphere s7 19:28:45
-gpu pullcubetool s7 gpu1 19:42:13
-done pullcubetool s7 19:44:35
-gpu placesphere s8 gpu2 19:53:18
-done placesphere s8 19:55:16
-gpu pullcubetool s8 gpu3 20:04:54
-done pullcubetool s8 20:06:39
-gpu placesphere s9 gpu0 20:15:29
-done placesphere s9 20:17:28
-gpu pullcubetool s9 gpu1 20:27:04
-done pullcubetool s9 20:28:44
-GPU DONE 20:28:44
+gpu peginsert s5 gpu0 21:29:31
+done peginsert s5 21:32:08
+gpu peginsert s6 gpu1 21:48:06
+done peginsert s6 21:50:47
+gpu peginsert s7 gpu2 22:06:12
+done peginsert s7 22:08:12
+gpu peginsert s8 gpu3 22:17:47
+done peginsert s8 22:19:34
+gpu peginsert s9 gpu0 22:29:22
+done peginsert s9 22:30:56
+GPU DONE 22:30:56

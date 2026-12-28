@@ -1,0 +1,4 @@
+mw_sweep s2: top20 share 0.833  RR 4.751  OI 12.096  support: rr 1.692 oi 9.166  local: rr 0.234 oi 9.232  uniform: rr 5.116 oi 12.129  flip: rr 11.960 oi 17.856
+{"exp": "proxy_dump", "task": "mw_sweep", "seed": 2, "n": 11700, "mean_e": 15.450536601012747, "mean_e_corr": 12.908369054782526, "med_state_dist": 0.3820124566555023, "wall_s": 45.66818404197693, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_sweep s2: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_sweep 2 ok

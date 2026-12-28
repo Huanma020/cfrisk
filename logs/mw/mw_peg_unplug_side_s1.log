@@ -1,0 +1,4 @@
+mw_peg_unplug_side s1: top20 share 0.751  RR 2.617  OI 7.161  support: rr 1.543 oi 6.209  local: rr 0.307 oi 6.346  uniform: rr 3.336 oi 7.451  flip: rr 5.282 oi 8.637
+{"exp": "proxy_dump", "task": "mw_peg_unplug_side", "seed": 1, "n": 11700, "mean_e": 10.47792257116442, "mean_e_corr": 9.083115463694904, "med_state_dist": 0.8200046122074127, "wall_s": 42.15030336380005, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_peg_unplug_side s1: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_peg_unplug_side 1 ok

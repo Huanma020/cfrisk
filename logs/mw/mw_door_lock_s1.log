@@ -1,0 +1,4 @@
+mw_door_lock s1: top20 share 0.908  RR 24.681  OI 25.279  support: rr 0.639 oi 0.924  local: rr 0.097 oi 0.826  uniform: rr 6.981 oi 7.713  flip: rr 91.005 oi 91.653
+{"exp": "proxy_dump", "task": "mw_door_lock", "seed": 1, "n": 11700, "mean_e": 2.494518670242364, "mean_e_corr": 1.3546013743163337, "med_state_dist": 0.5311465561389923, "wall_s": 45.531450271606445, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_door_lock s1: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_door_lock 1 ok

@@ -1,0 +1,4 @@
+mw_pick_place_wall s0: top20 share 0.855  RR 4.502  OI 10.624  support: rr 3.595 oi 9.127  local: rr 1.648 oi 9.187  uniform: rr 5.973 oi 11.599  flip: rr 6.791 oi 12.581
+{"exp": "proxy_dump", "task": "mw_pick_place_wall", "seed": 0, "n": 11700, "mean_e": 18.232283049650057, "mean_e_corr": 14.215903140309667, "med_state_dist": 0.45470285415649414, "wall_s": 42.831032514572144, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_pick_place_wall s0: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_pick_place_wall 0 ok

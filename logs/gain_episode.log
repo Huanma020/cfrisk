@@ -1,0 +1,12 @@
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+
+  return func(**kwargs)
+placesphere   logged 0.1341  gh 0.1319  goi 0.1314  avg 0.1311  signed 0.1317  method 0.1306  oracle1 0.1333  best 0.3388 | take gh 0.62 avg 0.62 method 0.56 | p vs logged 0.154 gh 0.371 avg 0.782 signed 0.277
+pullcubetool  logged 0.4698  gh 0.4195  goi 0.4201  avg 0.4197  signed 0.4231  method 0.4295  oracle1 0.4229  best 0.5473 | take gh 0.70 avg 0.64 method 0.59 | p vs logged 0.000 gh 0.000 avg 0.000 signed 0.000
+peginsert     logged 0.0265  gh 0.0257  goi 0.0255  avg 0.0259  signed 0.0255  method 0.0256  oracle1 0.0263  best 0.0417 | take gh 0.64 avg 0.59 method 0.57 | p vs logged 0.217 gh 0.555 avg 0.343 signed 0.758
+liftpeg       logged 0.4185  gh 0.3912  goi 0.3913  avg 0.3917  signed 0.3937  method 0.3961  oracle1 0.3940  best 0.5359 | take gh 0.69 avg 0.67 method 0.64 | p vs logged 0.001 gh 0.060 avg 0.010 signed 0.109
+pokecube      logged 0.2213  gh 0.2104  goi 0.2097  avg 0.2095  signed 0.2115  method 0.2127  oracle1 0.2111  best 0.3239 | take gh 0.66 avg 0.61 method 0.58 | p vs logged 0.011 gh 0.292 avg 0.140 signed 0.514
+pullcube      logged 0.3851  gh 0.3808  goi 0.3831  avg 0.3817  signed 0.3823  method 0.3820  oracle1 0.3817  best 0.4116 | take gh 0.75 avg 0.70 method 0.68 | p vs logged 0.239 gh 0.295 avg 0.803 signed 0.648
+MEAN          logged 0.2759  gh 0.2599  goi 0.2602  avg 0.2599  signed 0.2613  method 0.2627  oracle1 0.2616  best 0.3665

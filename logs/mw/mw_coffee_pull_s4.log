@@ -1,0 +1,4 @@
+mw_coffee_pull s4: top20 share 0.754  RR 2.216  OI 3.802  support: rr 0.894 oi 2.537  local: rr 0.269 oi 2.546  uniform: rr 2.611 oi 4.132  flip: rr 5.088 oi 5.993
+{"exp": "proxy_dump", "task": "mw_coffee_pull", "seed": 4, "n": 11700, "mean_e": 4.706643905855689, "mean_e_corr": 3.420942590788588, "med_state_dist": 0.4304517060518265, "wall_s": 43.82267236709595, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_coffee_pull s4: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_coffee_pull 4 ok

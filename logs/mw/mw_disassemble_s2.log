@@ -1,0 +1,4 @@
+mw_disassemble s2: top20 share 0.843  RR 3.910  OI 7.200  support: rr 1.640 oi 4.747  local: rr 0.405 oi 4.963  uniform: rr 5.034 oi 8.039  flip: rr 8.560 oi 11.052
+{"exp": "proxy_dump", "task": "mw_disassemble", "seed": 2, "n": 11700, "mean_e": 11.237142471066875, "mean_e_corr": 8.889432296203912, "med_state_dist": 0.7272689044475555, "wall_s": 54.50346636772156, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_disassemble s2: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_disassemble 2 ok

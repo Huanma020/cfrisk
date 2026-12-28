@@ -1,0 +1,4 @@
+mw_basketball s1: top20 share 0.752  RR 2.754  OI 5.966  support: rr 1.089 oi 4.144  local: rr 0.267 oi 4.340  uniform: rr 3.161 oi 6.287  flip: rr 6.498 oi 9.095
+{"exp": "proxy_dump", "task": "mw_basketball", "seed": 1, "n": 11700, "mean_e": 8.855322428806897, "mean_e_corr": 6.572584052817992, "med_state_dist": 0.5548944473266602, "wall_s": 41.95100545883179, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_basketball s1: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_basketball 1 ok

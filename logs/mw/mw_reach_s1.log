@@ -1,0 +1,4 @@
+mw_reach s1: top20 share 0.810  RR 1.314  OI 4.646  support: rr 1.789 oi 4.769  local: rr 0.099 oi 3.982  uniform: rr 1.461 oi 4.825  flip: rr 1.908 oi 5.008
+{"exp": "proxy_dump", "task": "mw_reach", "seed": 1, "n": 11700, "mean_e": 5.980338321235657, "mean_e_corr": 5.960665486770059, "med_state_dist": 1.0913785696029663, "wall_s": 42.34345030784607, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_reach s1: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_reach 1 ok

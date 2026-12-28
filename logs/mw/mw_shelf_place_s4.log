@@ -1,0 +1,4 @@
+mw_shelf_place s4: top20 share 0.703  RR 1.328  OI 2.200  support: rr 0.352 oi 1.191  local: rr 0.110 oi 1.274  uniform: rr 1.805 oi 2.608  flip: rr 3.047 oi 3.725
+{"exp": "proxy_dump", "task": "mw_shelf_place", "seed": 4, "n": 11700, "mean_e": 3.3393970669120434, "mean_e_corr": 1.9968822090088607, "med_state_dist": 0.5127775073051453, "wall_s": 43.764167070388794, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_shelf_place s4: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_shelf_place 4 ok

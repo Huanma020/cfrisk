@@ -1,0 +1,47 @@
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+can                            gh 0.419  base 0.167  bal 0.169  iw 0.159  ctx 0.192  ctx+bal 0.196  ctx+iw 0.214
+lift                           gh 0.358  base 0.229  bal 0.183  iw 0.235  ctx 0.315  ctx+bal 0.307  ctx+iw 0.264
+liftpeg                        gh 0.125  base 0.133  bal 0.067  iw 0.128  ctx 0.048  ctx+bal 0.043  ctx+iw 0.061
+pokecube                       gh 0.348  base 0.419  bal 0.341  iw 0.397  ctx 0.160  ctx+bal 0.179  ctx+iw 0.150
+pullcube                       gh 0.122  base 0.088  bal 0.087  iw 0.084  ctx 0.081  ctx+bal 0.133  ctx+iw 0.102
+square                         gh 0.487  base 0.202  bal 0.190  iw 0.172  ctx 0.234  ctx+bal 0.230  ctx+iw 0.268
+tool_hang                      gh 0.743  base 0.571  bal 0.566  iw 0.583  ctx 0.623  ctx+bal 0.534  ctx+iw 0.589
+pickcube                       gh 0.340  base 0.293  bal 0.201  iw 0.280  ctx 0.123  ctx+bal 0.276  ctx+iw 0.127
+pushcube                       gh 0.144  base 0.145  bal 0.071  iw 0.149  ctx 0.278  ctx+bal 0.085  ctx+iw 0.209
+stackcube                      gh 0.231  base 0.258  bal 0.190  iw 0.245  ctx 0.117  ctx+bal 0.123  ctx+iw 0.118
+rollball                       gh 0.064  base 0.137  bal 0.097  iw 0.128  ctx 0.150  ctx+bal 0.143  ctx+iw 0.166
+mw_basketball                  gh 0.011  base 0.005  bal 0.007  iw 0.005  ctx 0.007  ctx+bal 0.007  ctx+iw 0.006
+mw_box_close                   gh 0.015  base 0.011  bal 0.007  iw 0.011  ctx 0.012  ctx+bal 0.012  ctx+iw 0.014
+mw_button_press_topdown_wall   gh 0.207  base 0.148  bal 0.134  iw 0.144  ctx 0.216  ctx+bal 0.226  ctx+iw 0.177
+mw_coffee_button               gh 0.060  base 0.052  bal 0.056  iw 0.050  ctx 0.049  ctx+bal 0.048  ctx+iw 0.062
+mw_coffee_pull                 gh 0.034  base 0.022  bal 0.038  iw 0.022  ctx 0.013  ctx+bal 0.015  ctx+iw 0.015
+mw_coffee_push                 gh 0.030  base 0.026  bal 0.041  iw 0.024  ctx 0.015  ctx+bal 0.017  ctx+iw 0.019
+mw_dial_turn                   gh 0.012  base 0.010  bal 0.013  iw 0.010  ctx 0.010  ctx+bal 0.010  ctx+iw 0.015
+mw_disassemble                 gh 0.017  base 0.012  bal 0.018  iw 0.012  ctx 0.009  ctx+bal 0.010  ctx+iw 0.010
+mw_door_lock                   gh 2.068  base 0.983  bal 1.048  iw 1.028  ctx 2.057  ctx+bal 1.330  ctx+iw 2.041
+mw_drawer_close                gh 0.016  base 0.006  bal 0.007  iw 0.007  ctx 0.019  ctx+bal 0.021  ctx+iw 0.026
+mw_hammer                      gh 0.010  base 0.021  bal 0.011  iw 0.022  ctx 0.032  ctx+bal 0.033  ctx+iw 0.029
+mw_hand_insert                 gh 0.017  base 0.002  bal 0.004  iw 0.002  ctx 0.002  ctx+bal 0.003  ctx+iw 0.002
+mw_lever_pull                  gh 0.027  base 0.011  bal 0.012  iw 0.011  ctx 0.009  ctx+bal 0.010  ctx+iw 0.010
+mw_peg_insert_side             gh 0.020  base 0.009  bal 0.012  iw 0.008  ctx 0.005  ctx+bal 0.003  ctx+iw 0.004
+mw_peg_unplug_side             gh 0.010  base 0.005  bal 0.006  iw 0.004  ctx 0.012  ctx+bal 0.014  ctx+iw 0.011
+mw_pick_place_wall             gh 0.042  base 0.035  bal 0.050  iw 0.035  ctx 0.017  ctx+bal 0.018  ctx+iw 0.016
+mw_plate_slide                 gh 1.505  base 0.706  bal 0.653  iw 0.637  ctx 1.200  ctx+bal 1.746  ctx+iw 1.734
+mw_plate_slide_side            gh 0.038  base 0.023  bal 0.028  iw 0.022  ctx 0.032  ctx+bal 0.018  ctx+iw 0.028
+mw_reach                       gh 0.056  base 0.024  bal 0.034  iw 0.023  ctx 0.012  ctx+bal 0.013  ctx+iw 0.018
+mw_reach_wall                  gh 0.072  base 0.026  bal 0.034  iw 0.026  ctx 0.010  ctx+bal 0.011  ctx+iw 0.010
+mw_shelf_place                 gh 0.021  base 0.008  bal 0.011  iw 0.006  ctx 0.006  ctx+bal 0.007  ctx+iw 0.003
+mw_stick_pull                  gh 0.046  base 0.036  bal 0.054  iw 0.036  ctx 0.015  ctx+bal 0.016  ctx+iw 0.015
+mw_sweep                       gh 0.014  base 0.016  bal 0.022  iw 0.017  ctx 0.022  ctx+bal 0.020  ctx+iw 0.023
+mw_sweep_into                  gh 0.018  base 0.006  bal 0.007  iw 0.005  ctx 0.007  ctx+bal 0.008  ctx+iw 0.007
+mw_window_open                 gh 0.019  base 0.017  bal 0.015  iw 0.016  ctx 0.017  ctx+bal 0.015  ctx+iw 0.016
+RoboMimic  gh 0.5017 (0/4)  base 0.2922 (4/4)  bal 0.2771 (4/4)  iw 0.2873 (4/4)  ctx 0.3411 (4/4)  ctx+bal 0.3167 (4/4)  ctx+iw 0.3337 (4/4)
+ManiSkill  gh 0.1964 (0/7)  base 0.2106 (2/7)  bal 0.1507 (6/7)  iw 0.2016 (2/7)  ctx 0.1369 (5/7)  ctx+bal 0.1401 (5/7)  ctx+iw 0.1334 (5/7)
+eleven     gh 0.3074 (0/11)  base 0.2402 (6/11)  bal 0.1966 (10/11)  iw 0.2328 (6/11)  ctx 0.2111 (9/11)  ctx+bal 0.2044 (9/11)  ctx+iw 0.2062 (9/11)
+MW-dev     gh 0.1753 (0/25)  base 0.0888 (23/25)  bal 0.0931 (17/25)  iw 0.0874 (23/25)  ctx 0.1522 (20/25)  ctx+bal 0.1452 (19/25)  ctx+iw 0.1724 (18/25)

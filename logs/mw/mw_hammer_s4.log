@@ -1,0 +1,4 @@
+mw_hammer s4: top20 share 0.773  RR 2.601  OI 4.893  support: rr 1.119 oi 3.251  local: rr 0.190 oi 3.158  uniform: rr 3.360 oi 5.473  flip: rr 5.737 oi 7.692
+{"exp": "proxy_dump", "task": "mw_hammer", "seed": 4, "n": 11700, "mean_e": 6.274723058971027, "mean_e_corr": 4.773647143361004, "med_state_dist": 0.45552530884742737, "wall_s": 42.271024227142334, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_hammer s4: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_hammer 4 ok

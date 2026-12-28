@@ -1,0 +1,4 @@
+mw_lever_pull s4: top20 share 0.861  RR 5.161  OI 8.702  support: rr 1.047 oi 8.452  local: rr 2.316 oi 6.964  uniform: rr 6.149 oi 10.677  flip: rr 11.131 oi 8.716
+{"exp": "proxy_dump", "task": "mw_lever_pull", "seed": 4, "n": 11700, "mean_e": 13.898386319895438, "mean_e_corr": 9.863939432557705, "med_state_dist": 0.3690295070409775, "wall_s": 43.3853178024292, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_lever_pull s4: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_lever_pull 4 ok

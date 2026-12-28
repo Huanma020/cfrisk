@@ -1,0 +1,4 @@
+mw_dial_turn s4: top20 share 0.893  RR 1.922  OI 2.671  support: rr 0.452 oi 0.987  local: rr 0.197 oi 1.083  uniform: rr 2.718 oi 3.521  flip: rr 4.320 oi 5.092
+{"exp": "proxy_dump", "task": "mw_dial_turn", "seed": 4, "n": 11700, "mean_e": 2.8208545756092347, "mean_e_corr": 1.7187276573974957, "med_state_dist": 0.4388733208179474, "wall_s": 41.998806953430176, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_dial_turn s4: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_dial_turn 4 ok

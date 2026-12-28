@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "peginsert", "seed": 0, "n": 14100, "mean_e": 25.600418244196096, "mean_e_corr": 22.678306295201697, "med_state_dist": 3.260778546333313, "wall_s": 79.67012238502502, "gpu_name": "NVIDIA L40S", "git": "74ef476195e78dd6c7e53284e225b492ee8e8e8f", "git_dirty": true}
+peginsert s0: max |log diff| of recomputed base features vs dump = 0.00e+00

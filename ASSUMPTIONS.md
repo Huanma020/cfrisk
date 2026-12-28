@@ -877,3 +877,21 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
 - (e) k MW source tasks (2 subsets; without the two tasks): k=1 0.040, 2 0.037, 4 0.033, 8 0.032, 16 0.022 (rr 0.035);
   with them 0.304, 0.242, 0.273, 0.263, 0.135.
 → The within-family result replicates in a third family; transfer across families fails in every direction tested.
+
+## A73. Crossing families (2026-12-28; dev seeds + MW-dev; scripts/gain_xfam2.py; exploratory, negative)
+- Leave-one-family-out (sources = the two other families), residual reuse → base corrector: RoboMimic targets
+  0.502 → 0.359 (4/4 lower), ManiSkill 0.196 → 0.377 (0/7), MW-dev 0.175 → 0.206 (4/25). Variants (family-balanced
+  weights, importance weights from a domain classifier on the factual inputs, per-file context descriptors, and their
+  combinations) do not repair it: best ManiSkill 0.271 (ctx+iw, 0/7), best MW-dev 0.155 (ctx+bal, 8/25).
+- Pooled leave-one-task-out over all three families: eleven 0.240 (base), 0.197 (balanced), 0.206–0.211 (ctx); MW-dev
+  0.089 (base), 0.093 (balanced), 0.145–0.172 (ctx). Per-family training stays best (0.173 and 0.087).
+→ Scope of the method: sources must come from the target's family. Kept: corrector unchanged, trained per family.
+
+## A71 (outcome, 2026-12-28; scripts/episode_outcome.py, scripts/gain_episode.py; negative)
+- 1,500 events per unit, five choices each, episode continued with the behaviour policy. Episode success of the choice,
+  mean over six ManiSkill tasks (three new tasks seeds 0–9; LiftPeg, PokeCube, PullCube seeds 5–9): keep logged 0.276,
+  residual reuse 0.260, model prediction 0.260, average 0.260, trees on signed inputs 0.261, corrector 0.263, the TRUE
+  one-step gain 0.262, best of the five in hindsight 0.367.
+- Every estimator, including the exact one-step gain, is below keeping the logged action (significantly on PullCubeTool,
+  LiftPeg, PokeCube). The one-step progress gain is not aligned with episode success, so this test cannot separate the
+  estimators; corrector vs residual reuse +0.003 (significant only on PullCubeTool). Goes into the limitations.

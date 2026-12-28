@@ -1,0 +1,4 @@
+mw_peg_insert_side s0: top20 share 0.750  RR 1.520  OI 2.408  support: rr 0.351 oi 1.258  local: rr 0.123 oi 1.311  uniform: rr 1.985 oi 2.789  flip: rr 3.622 oi 4.275
+{"exp": "proxy_dump", "task": "mw_peg_insert_side", "seed": 0, "n": 11700, "mean_e": 3.7192473257122285, "mean_e_corr": 2.0733628365437196, "med_state_dist": 0.44691526889801025, "wall_s": 41.85506558418274, "gpu_name": "NVIDIA L40S", "git": "77a5c0d01db7c983584b01d1d365631c6f02c949", "git_dirty": true}
+mw_peg_insert_side s0: max |log diff| of recomputed base features vs dump = 0.00e+00
+mw_peg_insert_side 0 ok
