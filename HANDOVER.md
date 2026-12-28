@@ -148,3 +148,9 @@ Home quota: 46.9 of 51.2 GB used.
 The user passed on a review (score 3, W1-W6). Plan, status and what was already changed: REVIEW_1228.md; experiment A90
 (ASSUMPTIONS.md). Note: the "handover" session reported that it also runs on rn00, so CWM steps it launched via srun may
 stop at 16:13 too; whoever continues must check `ps` on rn05 and restart scripts/aux/cwm_stepA.sh (skips finished work).
+
+## ManiSkill experts are backed up (checked 15:35 CST)
+rn04 /var/tmp/cfrisk/maniskill (299 MB, PPO checkpoints and assets) has an identical copy in ~/cfrisk_data/rn00/maniskill
+(same file list; MD5 identical for every file except download .metadata/.lock stubs). To collect ManiSkill data on another
+node: `MS_ASSET_DIR=~/cfrisk_data/rn00/maniskill` (envs/maniskill_env.py uses setdefault), or copy it to the node's /var/tmp.
+So the sealed ManiSkill series does not depend on rn04 (the Jan 1 warning above no longer applies).
