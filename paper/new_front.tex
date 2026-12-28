@@ -1,0 +1,240 @@
+\title{Correcting Counterfactual Value Estimates of World Models\\with Twin Outcomes from Other Tasks}
+
+\author{Anonymous Authors}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A world model trained on logged transitions is often asked how much better an alternative action would have been in a logged situation. Two standard answers exist: the model's own prediction, and residual reuse, which adds the logged residual to the predicted action effect. Both can be far off, most of all for actions unlike the logged ones, and the logs of the system contain no outcome that could reveal it. We show that the error is predictable across tasks. In simulation, a logged state can be restored and the alternative action executed, which gives exact twin outcomes. We train a small corrector on the twin outcomes of other tasks and apply it to a target task from which it sees only factual quantities: the two estimates, the ensemble's disagreement about the gain, and scale-free ratios that describe how reliable the model is. On eleven manipulation tasks from RoboMimic and ManiSkill, each held out in turn and scored once on new seeds under a protocol frozen beforehand, the error of the mean estimated gain falls from 0.271 to 0.139. It is lower than residual reuse on ten tasks and equal on the eleventh, and the per-query error falls on all eleven. The corrector also beats the strongest simple learned alternative (0.186), the average of the two estimates (0.296), a matching estimator, and calibration on the target's own logs, which is worse than no correction. The error decreases with the number of source tasks, from no benefit with one to half the error with ten. We also report the limits. On one task the uncorrected model prediction remains better; for deciding whether to adopt the alternative action the corrector is no better than averaging the two estimates; and an earlier formulation that only ranks the errors gains little over standard learners.
+\end{abstract}
+
+\section{Introduction}
+
+Offline evaluation and planning with a learned world model rest on counterfactual questions. A transition $(z,a,y_{\mathrm{obs}})$ was logged, and we ask how much closer to the goal an alternative action $\ap$ would have brought the system in that same situation, under the same hidden disturbance~\citep{pearl2009causality}. The model can answer with its own prediction, $\TO=\muh(z,\ap)$, or with residual reuse~\citep{balestriero2026counterfactual},
+\begin{equation}
+\TR = y_{\mathrm{obs}} + \muh(z,\ap) - \muh(z,a),
+\label{eq:rr}
+\end{equation}
+which keeps the part of the logged outcome that the model did not explain. Neither answer can be checked on the target system, because the system was never in the same state under $\ap$, and \citet{balestriero2026counterfactual} prove that factual training cannot identify the counterfactual outcome in general.
+
+Uncertainty estimates do not close this gap. Ensemble disagreement orders the errors of a world model reasonably well, but it does not say how large they are or in which direction they point~\citep{singh2026scale,khan2026disagree}, and a planner or an evaluator needs the value of $\ap$, not a warning. On our tasks the mean gain that residual reuse assigns to uniformly drawn actions is wrong by more than the spread of its own estimates on one task and nearly unbiased on another. Calibrating on the target's own logs does not help either: the logs contain neighbours that took other actions, but a neighbour's outcome is not the twin outcome, and a correction fitted to neighbours makes the estimate worse on average (Section~\ref{sec:gain-baselines}).
+
+We ask whether the correction can be learned where the truth is available and carried to where it is not. Simulators provide exact twin outcomes: restore the logged state, execute $\ap$, observe $Y(\ap)$. A corrector trained on twin outcomes of \emph{other} tasks must then work on a target task from factual quantities alone (Figure~\ref{fig:overview}). Whether such a map transfers is an empirical question, and three choices decide the answer. First, the inputs are signed and scale-free: the two estimates in units of their spread, the $t$-statistic of the gain across ensemble members, and log ratios such as ensemble disagreement over predicted effect size. No input depends on the dimension or the units of the state, so the same map can be read on a task it has never seen. Second, the loss is robust, because gains are heavy-tailed and a squared loss over-corrects on tasks where the estimate is already accurate. Third, the supervision comes from as many source tasks as are available: with one source task the corrector does not help, with ten it halves the error.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_overview2.pdf}
+\caption{Overview (schematic). (a) The gain $g$ of an alternative action $\ap$ compares the logged outcome $y_{\mathrm{obs}}$ with the twin outcome $Y(\ap)$ by their distance to the goal. Residual reuse ($\TR$) and the model prediction ($\TO$) give two estimates; $Y(\ap)$ is available only in simulation. (b) On source tasks, replay gives twin gains that supervise a corrector reading factual inputs $x$. On a target task with factual logs only, the corrector maps $x$ to a corrected gain.}
+\label{fig:overview}
+\end{figure}
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item We formulate cross-task correction of counterfactual gain estimates: twin supervision on source tasks, factual inputs only on the target (Section~\ref{sec:gain-method}).
+\item On eleven tasks from two simulators, each left out of training in turn, the corrected estimate halves the error of the mean gain on held-out seeds scored once under a frozen protocol (0.271 to 0.139). All four criteria fixed in advance are met (Section~\ref{sec:gain-results}).
+\item We compare against eleven alternatives, including learned correctors on simpler inputs, a matching estimator and calibration on the target's own logs, and we locate the gain: a learned shrinkage of the two estimates recovers about half of it, the reliability ratios the rest, and the number of source tasks matters more than the learner (Sections~\ref{sec:gain-baselines} and~\ref{sec:gain-analysis}).
+\item We report what does not work: one task on which the model prediction remains better, one family of actions on one task that the corrector makes worse, no advantage for adoption decisions, mixed results under actuation noise, and a ranking formulation whose advantage over standard learners is small (Sections~\ref{sec:gain-limits-results} and~\ref{sec:ranking}).
+\end{itemize}
+
+\section{Counterfactual gains and their factual estimates}
+\label{sec:gain-problem}
+
+\paragraph{Setting.} An observation $z$, an action $a$ and a hidden disturbance $\varepsilon$ determine the outcome $Y(a)=F(z,a,\varepsilon)$. In our tasks $a$ is a chunk of four low-level actions, $Y(a)$ the observation after the chunk, and $\varepsilon$ the part of the simulator state absent from $z$. A query $(z,a,y_{\mathrm{obs}},\ap)$ contains a logged transition with $y_{\mathrm{obs}}=Y(a)$ and an alternative action $\ap$; the twin outcome $Y(\ap)$ uses the same $\varepsilon$. A world model $\muh$ is an ensemble trained on logged transitions to predict the next observation.
+
+\paragraph{Gain.} Let $c(s)=\|(s-s_{\mathrm{goal}})/\sigma_{\mathrm{obs}}\|_2$ be the distance of a state to the final logged state of its demonstration, in units of the per-coordinate standard deviation of the training observations. The gain of $\ap$ at a logged transition is
+\begin{equation}
+g = c(y_{\mathrm{obs}}) - c(Y(\ap)),
+\end{equation}
+positive when $\ap$ would have brought the system closer to where the demonstration ended. Its two factual estimates are $\hat g=c(y_{\mathrm{obs}})-c(\TR)$ and $\hat g_{O}=c(y_{\mathrm{obs}})-c(\TO)$. The mean of $g$ over the queries of a task is the one-step value difference between the alternative and the logged behaviour, the quantity that model-based off-policy evaluation estimates.
+
+\paragraph{Why the target's logs cannot supply the correction.} Write $\Delta=Y(\ap)-Y(a)$ under a common disturbance. The error of residual reuse is $\TR-Y(\ap)=\muh(z,\ap)-\muh(z,a)-\Delta$; conditional on the query its mean is the error of the predicted action effect and its covariance is $\Var(\Delta)$~\citep{balestriero2026counterfactual}. $\Var(\Delta)$ depends on how the two potential outcomes are coupled, and logged data inform at most their two marginals: every non-degenerate coordinate leaves an interval of positive width for it (Proposition~\ref{prop:bounds} in Appendix~\ref{app:rankpart}). The error of $\hat g$ inherits both terms through the nonlinear cost. A correction therefore has to import information from elsewhere. What other tasks can provide is a statistical regularity, not identification: a relation between factual symptoms and the direction and size of the error. The experiments measure how well it holds on a task excluded from training.
+
+\section{Cross-task correction}
+\label{sec:gain-method}
+
+\paragraph{Inputs.} Queries arrive in batches from one task; let $s$ be the standard deviation of $\hat g$ in the batch. The corrector receives twelve numbers per query. Three are signed: $\hat g/s$, $\hat g_O/s$, and the $t$-statistic $\hat g/\mathrm{sd}_m(\hat g_m)$, where $\hat g_m$ is the residual-reuse gain under ensemble member $m$. Nine are log ratios of factual quantities with equal units: the ensemble variance of the predicted effect, the squared logged residual, the ensemble variance at $(z,\ap)$ and the heteroscedastic variance, each relative to the squared predicted effect; $|\hat g-\hat g_O|/|\hat g|$; $|\hat g|$ and $\mathrm{sd}_m(\hat g_m)$ relative to $c(y_{\mathrm{obs}})$; and $\mathrm{sd}_m(\hat g_m)$ and $c(y_{\mathrm{obs}})$ relative to $s$ (Appendix~\ref{app:corr}). No input depends on the dimension or the units of the state, and none is a rank within the batch.
+
+\paragraph{Training and use.} The regression target is $g/s$. For a target task, gradient-boosted trees~\citep{chen2016xgboost} with a pseudo-Huber loss are fit on the queries of all other tasks, whose twin outcomes give $g$, and applied to the target's queries; the output is multiplied by the target's $s$. The settings are library-style defaults fixed in advance (400 trees of depth 6, learning rate 0.05, row and column subsampling 0.8) and are the same for every target task. Training takes under a minute on one GPU.
+
+\paragraph{Why these choices.} Each one answers a failure observed on development seeds (Section~\ref{sec:gain-analysis}). With inputs ranked within the batch, as an error-ranking detector needs, the corrector cannot tell a task where the model is accurate from one where it is not, and it shrinks estimates that were already right. With a squared loss, a few queries with very large gains dominate, and one task becomes worse than without correction. With few source tasks, the learned relation reflects the peculiarities of those tasks.
+
+\paragraph{What the correction can and cannot use.} The corrector never sees an outcome of an alternative action on the target task. What transfers is, for example, that when the predicted effect of $\ap$ is large relative to anything the ensemble agrees on, the true gain is much closer to zero than either estimate says. If a target task breaks such relations, the correction is wrong there and nothing in the target's logs can detect it; Section~\ref{sec:gain-limits-results} states which cases come close to this.
+
+\section{Experimental setup}
+\label{sec:gain-setup}
+
+\begin{table}[t]
+\caption{Tasks. Transitions are chunks of four steps; events are the test transitions used as queries in one seed, shared by the four families of alternative actions. The six tasks above the rule in each simulator were the evaluation tasks of the earlier ranking formulation; the corrector treats all eleven alike.}
+\label{tab:tasks11}
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Task & Simulator, behaviour data & State dim. & Transitions & Events per seed \\
+\midrule
+Lift & RoboMimic, human demonstrations & 23 & 39{,}293 & 7{,}201--8{,}671 \\
+Can & RoboMimic, human demonstrations & 27 & 84{,}463 & 15{,}365--19{,}158 \\
+Square & RoboMimic, human demonstrations & 27 & 109{,}385 & 19{,}457--20{,}000 \\
+Tool Hang & RoboMimic, human demonstrations & 57 & 95{,}362 & 17{,}976 \\
+\addlinespace[2pt]
+PullCube & ManiSkill3, PPO expert with noise & 45 & 70{,}500 & 10{,}000--14{,}100 \\
+PokeCube & ManiSkill3, PPO expert with noise & 54 & 70{,}500 & 10{,}000 \\
+LiftPeg & ManiSkill3, PPO expert with noise & 36 & 70{,}500 & 10{,}000 \\
+PickCube & ManiSkill3, PPO expert with noise & 45 & 70{,}500 & 10{,}000 \\
+PushCube & ManiSkill3, PPO expert with noise & 45 & 70{,}500 & 10{,}000 \\
+StackCube & ManiSkill3, PPO expert with noise & 45 & 70{,}500 & 10{,}000 \\
+RollBall & ManiSkill3, PPO expert with noise & 45 & 70{,}500 & 10{,}000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Tasks and twin outcomes.} Table~\ref{tab:tasks11} lists the eleven tasks. The RoboMimic tasks~\citep{mandlekar2021robomimic} run in robosuite~\citep{zhu2020robosuite} on MuJoCo~\citep{todorov2012mujoco} and use the released human demonstrations; the ManiSkill3 tasks~\citep{tao2024maniskill3} use 300 episodes of the released PPO expert under each of five action-noise levels, with episode seeds that depend on the experiment seed. Actions are chunks of four 7-dimensional commands. For every seed, 20\% of the demonstrations form the test split and the world model trains on the rest. For each test event we form four alternative actions: \emph{support}, a fresh draw from the behaviour policy at a similar state; \emph{local}, $a$ plus Gaussian noise of 0.3 action standard deviations; \emph{uniform}, a uniform draw from the action box; and \emph{flip}, $-a$. The twin outcome is obtained by restoring the event's full simulator state and executing $\ap$; replaying the logged action reproduces the logged outcome to below $10^{-5}$. A \emph{file} is the set of queries of one task, seed and family.
+
+\paragraph{World models.} Each task and seed has an ensemble of five MLPs (three layers of 512 units) trained on bootstrap samples to predict the standardised increment and its variance (Appendix~\ref{app:rankpart}). The schedule was chosen once on one task and seed by validation loss.
+
+\paragraph{Estimators compared.} Besides residual reuse and the model prediction we evaluate: their average; a cross-task linear map of $\hat g/s$ and $\hat g_O/s$; the same trees as ours on the three signed inputs only, which is the strongest simple baseline on development seeds; the same trees on ten standard uncertainty features (ranked within the file) plus $\hat g/s$; and an MLP on our twelve inputs. All learned baselines use the same leave-one-task-out training data as the corrector. Three further baselines were added after the held-out scoring and are reported on development seeds only: a matching estimator that needs no world model and transfers the logged increments of the nearest training transitions in state--action space, and two forms of calibration on the target's own logs (Section~\ref{sec:gain-baselines}).
+
+\paragraph{Metrics.} The primary metric is the error of the mean gain, $|\mathrm{mean}(\text{estimate})-\mathrm{mean}(g)|$ over all queries of a file, averaged over the four families; this is the error of one-step off-policy evaluation at full coverage, in units of the cost. We also report the per-query root-mean-square error divided by $s$. Tests are paired $t$-tests over seeds with Holm correction~\citep{holm1979simple} across the eleven tasks.
+
+\paragraph{Protocol.} All development used seeds 0--9 (tuning set 0--4, check set 5--9) with leave-one-task-out evaluation. The inputs, the loss, the settings, the baselines and four criteria were then frozen at a version-control tag, and only afterwards were seeds 50--59 generated (ten seeds for the six tasks used in our earlier work, five for the other five); a guard refuses to process these seeds with other code. They were scored once. The criteria were: (K1) mean error at most 0.75 times that of residual reuse, lower on at least 8 of 11 tasks, significantly higher on at most one; (K2) at most 0.85 times the strongest simple baseline, lower on at least 7; (K3) at most 0.75 times both the model prediction and the average of the two estimates, lower than the model prediction on at least 8; (K4) per-query error below residual reuse on at least 9. For a held-out task the corrector is trained on seeds 0--9 of the other ten tasks; no held-out twin outcome enters training. Two points limit what this protocol shows. The set of inputs was chosen while looking at development seeds of all eleven tasks, so the held-out seeds confirm the result on new data from these tasks, not on new tasks; evidence about unseen tasks comes from the leave-one-task-out design and from a separate test in Section~\ref{sec:gain-analysis}. One pipeline bug was fixed during data generation, before any score existed (Appendix~\ref{app:gainfull}).
+
+\section{Results}
+\label{sec:gain-results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gain_main.pdf}
+\caption{Held-out seeds 50--59, scored once. (a) Error of the mean gain per task; the corrector for each task is trained on the other ten. Bars are means over seeds, whiskers one standard error; the model prediction on Tool Hang (1.65) is clipped. (b) Mean over the eleven tasks for every estimator in the frozen protocol.}
+\label{fig:gainmain}
+\end{figure}
+
+\subsection{Held-out seeds}
+
+Figure~\ref{fig:gainmain} and Table~\ref{tab:gainfull} (Appendix~\ref{app:gainfull}) give the frozen evaluation. All four criteria are met.
+
+\paragraph{Against the two uncorrected estimates.} The mean error falls from 0.271 (residual reuse) and 0.372 (model prediction) to 0.139, a ratio of 0.51 to residual reuse. The corrector is lower than residual reuse on ten tasks, significantly on nine, and equal on RollBall (0.057 against 0.056), where residual reuse is already nearly unbiased. It is lower than the model prediction on ten tasks; on PullCube the model prediction is better (0.056 against 0.077, significant). The per-query error falls on all eleven tasks (1.417 to 1.311 in units of $s$), so the improvement of the mean does not come from adding noise that cancels.
+
+\paragraph{Against learned and simple alternatives.} Averaging the two estimates (0.296) and a cross-task linear map (0.294) do not help. Trees on standard uncertainty features reach 0.230 and trees on the two estimates and the $t$-statistic 0.186; the corrector is at 0.75 times the latter, lower on eight tasks (significantly on seven) and significantly higher on PullCube. An MLP on our inputs reaches 0.162: on development seeds it had matched the trees, on the held-out seeds it is worse on average and better on three tasks, so the learner matters less than the inputs but is not irrelevant.
+
+\subsection{Baselines that use only the target task}
+\label{sec:gain-baselines}
+
+One may ask whether twin outcomes from other tasks are needed at all. We added three baselines after the held-out scoring; they are evaluated on the development check split (corrector trained on seeds 0--4 of the other tasks, test seeds 5--9), where residual reuse has error 0.307 and the corrector 0.172 (Table~\ref{tab:gaindev}, Appendix~\ref{app:gaindev}). \emph{Matching} transfers the logged increments of the one or five nearest training transitions in state--action space and uses no world model; its error is 0.636 and 0.592. \emph{Proxy calibration} pairs each test transition with a neighbouring state from another demonstration, treats the neighbour's action as the alternative and its logged increment as the twin outcome, and fits a correction of $\hat g$ on these pairs: an additive shift (0.438), a linear map (0.478) or trees on the signed inputs (0.444). All of them are worse than no correction on average, although proxy calibration helps on PickCube and StackCube. The corrector is lower than each of them on all eleven tasks. Neighbours differ in state as well as action, and the difference enters the proxy gain as if it were an effect of the action.
+
+\subsection{Where the improvement comes from}
+\label{sec:gain-analysis}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gain_analysis.pdf}
+\caption{(a) Mean error against the number of source tasks (development seeds 0--4; band: standard deviation over five random source subsets; labels: targets on which the corrector is below residual reuse). (b) Calibration on the held-out seeds, pooled over tasks: mean true gain in bins of the residual-reuse estimate, plotted against the bin mean of each estimate. (c) Error by family of alternative actions (held-out seeds, mean over tasks).}
+\label{fig:gainanalysis}
+\end{figure}
+
+\paragraph{Number of source tasks.} With a single source task the corrector is worse than residual reuse on average (0.292 against 0.276 on development seeds) and better on only 4 of 11 targets. Two sources give 0.235, four 0.176, six 0.152, and ten 0.143 (Figure~\ref{fig:gainanalysis}a). The curve flattens between six and eight sources and the variation across source subsets shrinks. This is the opposite of what we found for ranking errors, where ten source tasks were no better than five (Section~\ref{sec:ranking}).
+
+\paragraph{What is corrected.} Both uncorrected estimates overstate the size of the gain: where residual reuse predicts a gain of $+2s$ the true mean gain is about $+1s$, and the model prediction is flatter still (Figure~\ref{fig:gainanalysis}b). The corrector's bins lie close to the diagonal, with a remaining overstatement of large negative gains. By family, the error is small for support and local actions, where there is little to correct (0.066 to 0.039 and 0.039 to 0.026), and is halved for uniform and flipped actions (0.507 to 0.236 and 0.470 to 0.254; Figure~\ref{fig:gainanalysis}c). The breakdown and the calibration curve were computed after the scoring from the same predictions.
+
+\paragraph{Inputs and loss (development seeds).} On the tuning seeds, trees on the signed inputs alone reach 0.194 and the full corrector 0.143 (residual reuse 0.276), so a learned nonlinear shrinkage of the two estimates gives about three fifths of the improvement and the nine ratios the rest. Replacing the ratios by within-file ranks of 26 uncertainty features gives 0.161 and makes RollBall three times worse than residual reuse; standard features without the gain-specific ones give 0.234. With a squared loss an earlier version became worse than residual reuse on PullCube; the pseudo-Huber loss removed this. Adding the matching estimator or the proxy calibration as further inputs does not change the error (0.171 and 0.179 against 0.172 on the check split).
+
+\paragraph{A test with the method fixed first.} Before the final inputs were chosen, the previous version of the corrector (rank inputs, pseudo-Huber loss) was trained on the six earlier tasks and applied once to the five others, which no gain experiment had used. Its error was 0.164 against 0.251 for residual reuse, with significant improvements on Tool Hang, PickCube and StackCube, none on PushCube, and a significant deterioration on RollBall (0.060 to 0.173). This is the cleanest evidence we have on tasks that played no part in the design, it concerns the previous version, and its failure on RollBall is what led to the scale-free inputs.
+
+\paragraph{Other world models and intervals.} With the target's world model replaced by a smaller network, a three-member ensemble, a model trained on a quarter of the data, or one trained for a quarter of the steps, while the corrector stays trained on the default models of the other tasks, the error ratio to residual reuse on the six tasks tested is between 0.50 and 0.60 (default 0.50); with the smaller network the corrector is above residual reuse on two tasks (Appendix~\ref{app:gaindev}). Cross-task quantile regression on the same inputs gives 90\% intervals that cover 89\% of the true gains on the left-out task on average, between 83\% and 95\% per task.
+
+\subsection{Where the corrector does not help}
+\label{sec:gain-limits-results}
+
+\paragraph{Tasks and families.} On PullCube the model prediction is more accurate than the corrector, and so are the simple learned baselines. On RollBall the mean error is unchanged, which hides opposite effects: support and uniform actions improve, and flipped actions become worse (0.056 to 0.192). On Lift, support actions become worse (0.009 to 0.102). Tool Hang has the largest per-seed variation and its improvement is not significant.
+
+\paragraph{Adoption decisions.} A planner adopts $\ap$ when the estimated gain exceeds a margin. With the rate of harmful adoptions ($g<0$) limited to 2\%, the realised gain is 0.0665 for residual reuse, 0.0751 for the average of the two estimates and 0.0768 for the corrector, in units of $s$; at 6\% the average is slightly ahead (0.0907 against 0.0898). The corrector improves the value estimate; for the binary decision, averaging the two estimates is as good.
+
+\paragraph{Actuation noise.} With Gaussian noise added to the executed actions of the target task (development seeds; the corrector trained on noise-free tasks), the error falls strongly on the three RoboMimic tasks tested (for example Can 0.604 to 0.299) and on LiftPeg, is unchanged on PokeCube, and rises on PullCube (0.052 to 0.127).
+
+\section{Ranking the errors: an earlier formulation}
+\label{sec:ranking}
+
+Before the corrector we studied a weaker goal: rank the queries by the error of residual reuse, so that the least reliable ones can be discarded. The detector, MetaCFR-S, is likewise trained on twin outcomes of other tasks; Appendix~\ref{app:rankpart} reproduces that study in full, including three held-out sets with their own frozen protocols. Its result is positive but small. On the six evaluation tasks MetaCFR-S ranks the top 20\% errors better than the best of ten uncertainty scores chosen per task in hindsight on every task of every held-out set (mean AUROC margin $+0.033$ to $+0.034$), and the criterion fixed in advance, a margin of 0.03 on four tasks, is met on two of the three sets. On seeds 50--59, scored once together with the corrector, the criterion is met again (mean $+0.034$, AUROC 0.866 against 0.832, at least 0.03 on four tasks). But a second rule set for those seeds, an advantage of at least 0.010 over gradient-boosted trees on standard features, is missed ($+0.008$, positive on all six tasks), the same trees on the detector's own inputs match it, and ten source tasks rank no better than five. Ranking the errors also translates poorly into decisions (Appendix~\ref{app:rankpart}). We therefore regard the corrector as the main result: it changes the estimate itself, its advantage over learned baselines is large, and it grows with the number of source tasks.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Counterfactual prediction with world models.} Counterfactuals in structural causal models condition on the realised exogenous noise~\citep{pearl2009causality}. Counterfactually guided policy search~\citep{buesing2019woulda} and Gumbel-max models~\citep{oberst2019gumbel} infer the noise of logged episodes and replay it under other actions; recent world models couple factual and counterfactual branches through shared noise or latent physics and evaluate against simulator interventions~\citep{ma2026twin,yang2026whatif}. \citet{balestriero2026counterfactual} show that factual training cannot identify counterfactual outcomes and derive residual reuse. These works improve or analyse the model of one system. We leave the model as it is and learn, from other systems, how its counterfactual value estimates err.
+
+\paragraph{Off-policy evaluation.} Doubly robust and blended estimators combine a model with importance weights~\citep{jiang2016doubly,thomas2016magic}; benchmarks show that no estimator is reliable across tasks~\citep{fu2021benchmarks}. Estimator selection chooses or reweights among given estimators~\citep{su2020slope,nie2024opera}, and AutoOPE learns the choice from synthetic bandit tasks~\citep{benigni2024autoope}; like us it transfers supervision across tasks, but it selects an estimator per task, whereas we correct each query's estimate. Semi-offline methods add counterfactual annotations or a small on-policy sample from the \emph{target} task~\citep{tang2023counterfactual,mandyam2024candor,morimura2026error}, as does prediction-powered inference~\citep{angelopoulos2023ppi}; Bellman calibration recalibrates value predictions on the target's own transitions~\citep{vanderlaan2025bellman}. Our target task provides neither annotations nor on-policy samples, and calibration on its own logs fails for counterfactual gains (Section~\ref{sec:gain-baselines}). Audits with a few real rollouts can rank policies under a wrong model~\citep{ariq2026rank}; we address the scale of the estimate without target rollouts.
+
+\paragraph{Model uncertainty and calibration.} Model-based reinforcement learning uses ensemble disagreement to penalise or truncate model rollouts~\citep{chua2018pets,janner2019mbpo,yu2020mopo,kidambi2020morel,lakshminarayanan2017ensembles}, and recalibration aligns predictive distributions with held-out factual data~\citep{malik2019calibrated}. Ensemble spread can order errors while being wrong in scale~\citep{singh2026scale} and can miss changes of dynamics~\citep{khan2026disagree}. We use ensemble statistics as inputs and learn their relation to the signed error of a counterfactual quantity, for which the target has no held-out data. Predicting accuracy on an unlabelled target domain~\citep{deng2021labels,garg2022leveraging} and selective prediction~\citep{geifman2017selective,geifman2019bias} are the analogues of our earlier ranking formulation.
+
+\paragraph{Amortised causal inference and simulators as supervision.} Prior-fitted networks trained on synthetic causal models predict interventional or counterfactual outcomes on new data sets in one forward pass~\citep{robertson2025dopfn,han2026cafe}. They amortise the estimator over a synthetic prior; we keep a world model fitted to the target and amortise only the correction of its estimate, with supervision from physical simulators of other tasks. Simulator rollouts under a target policy have been used to train forecasters that transfer to real deployments~\citep{wang2026forecasting}. Conformal methods give intervals for counterfactual outcomes when calibration data from the target distribution exist~\citep{lei2021conformal,tibshirani2019covariate,angelopoulos2021gentle}.
+
+\section{Limitations}\label{sec:limits}
+
+All tasks are simulated arm manipulation with low-dimensional state and one-step gains of action chunks; multi-step values, image observations, physical hardware and other domains are open. The inputs were selected on development seeds of the same eleven tasks, so the held-out result confirms new seeds, not new tasks; the only test on tasks that played no part in the design used the previous version of the corrector and failed on one of five tasks. The corrector needs at least four source tasks with twin outcomes and a batch of target queries to compute $s$. It does not improve adoption decisions over averaging the two estimates, it is worse than the model prediction on PullCube, and under actuation noise it fails on one task. A corrected estimate can give false confidence on a system unlike the source tasks, and nothing in that system's logs reveals this; the correction should complement, not replace, validation on the target system.
+
+\section{Conclusion}
+
+The error of a world model's counterfactual value estimate cannot be determined from the logs of the system it was trained on, but much of it can be learned from other tasks where twin outcomes exist. A small corrector with signed, scale-free inputs and a robust loss, trained on ten other tasks, halves the error of the mean gain on held-out seeds of eleven manipulation tasks and beats learned, matching and target-only alternatives. The benefit grows with the number of source tasks, which suggests that suites of simulated tasks can serve as supervision for the counterfactual reliability of world models, not only for the models themselves.
+
+\label{endmain}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+
+\section{Corrector: inputs and settings}
+\label{app:corr}
+
+Let $\hat c=\muh(z,\ap)-\muh(z,a)$ be the predicted effect in standardised increments and $\hat g_m$ the residual-reuse gain computed with ensemble member $m$ alone. The twelve inputs are: (1) $\hat g/s$; (2) $\hat g_O/s$; (3) $\hat g/\mathrm{sd}_m(\hat g_m)$, clipped to $\pm 20$; and the logarithms, clipped to $\pm 15$, of (4) the ensemble variance of $\hat c$ over $\|\hat c\|^2$, (5) the squared logged residual over $\|\hat c\|^2$, (6) $|\hat g-\hat g_O|/|\hat g|$, (7) $|\hat g|/c(y_{\mathrm{obs}})$, (8) $\mathrm{sd}_m(\hat g_m)/c(y_{\mathrm{obs}})$, (9) the ensemble variance of $\muh(z,\ap)$ over $\|\hat c\|^2$, (10) the predicted heteroscedastic variance at $(z,\ap)$ over $\|\hat c\|^2$, (11) $\mathrm{sd}_m(\hat g_m)/s$, (12) $c(y_{\mathrm{obs}})/s$. The scale $s$ is the standard deviation of $\hat g$ over the file. The model is XGBoost with 400 trees, depth 6, learning rate 0.05, row and column subsampling 0.8, pseudo-Huber loss with unit slope and seed 0. Averaged over the eleven leave-one-task-out models, the three signed inputs carry 79\% of the gain-based feature importance ($\hat g/s$ 36\%, $\hat g_O/s$ 26\%, $t$-statistic 17\%). The baselines ``trees, two estimates'' (inputs 1--3) and ``trees, base features'' use the same settings; the MLP has two hidden layers of 64 units and is trained on 200{,}000 sampled queries with standardised inputs.
+
+\section{Held-out seeds: all tasks and estimators}
+\label{app:gainfull}
+
+\begin{table}[h]
+\caption{Error of the mean gain on held-out seeds 50--59 (ten seeds for Lift, Can, Square, LiftPeg, PokeCube, PullCube; five for the others), mean over seeds and the four families; last two columns: per-query RMSE$/s$ of residual reuse (RR) and the corrector. Avg: average of the two estimates; Lin: cross-task linear map; Base: trees on standard uncertainty features; Signed: trees on the two estimates and the $t$-statistic. $^{*}$ corrector significantly below residual reuse, $^{\dagger}$ significantly below Signed, $^{\ddagger}$ significantly above Signed (paired $t$-test over seeds, Holm over eleven tasks, $p<0.05$). Bold: lowest in the row.}
+\label{tab:gainfull}
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & RR & $\TO$ & Avg & Lin & Base & Signed & MLP & Ours & \multicolumn{2}{c}{RMSE$/s$: RR, ours} \\
+\midrule
+\input{tab_gain}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Criteria.} K1: ratio 0.513, lower on 10 of 11, significantly higher on none. K2: ratio 0.748 to Signed, lower on 8. K3: ratio 0.373 to the model prediction and 0.469 to the average, lower than the model prediction on 10; the mean of the model prediction is dominated by Tool Hang. K4: per-query error lower on 11.
+
+\paragraph{Deviation.} The frozen pipeline computed one intermediate file, which also stores the world-model checkpoint, only for the six earlier tasks, so the last two steps failed for the other five. The same frozen scripts were run for those tasks by a helper outside the tagged tree; recomputed features were bit-identical where both existed. This was recorded before any held-out result was computed.
+
+\section{Development seeds: further baselines and robustness}
+\label{app:gaindev}
+
+\begin{table}[h]
+\caption{Baselines added after the held-out scoring, development check split (corrector trained on seeds 0--4 of the other ten tasks, test seeds 5--9). NN-1, NN-5: matching estimator with one or five neighbours; PC: calibration on the target's own proxy pairs (shift, linear, trees).}
+\label{tab:gaindev}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & RR & $\TO$ & NN-1 & NN-5 & PC shift & PC linear & PC trees & Ours \\
+\midrule
+\input{tab_gain_dev}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Development splits.} With the frozen scoring script, the tuning seeds give 0.276 for residual reuse and 0.143 for the corrector, and the check seeds 0.307 and 0.169; all four criteria would have been met on both.
+
+\paragraph{Other world models of the target.} Six tasks, seeds 0--4, corrector trained on the default models of the other ten tasks. Residual reuse and corrector: default 0.296 and 0.148; smaller network 0.310 and 0.155 (above residual reuse on LiftPeg and PokeCube); three members 0.329 and 0.197; a quarter of the data 0.345 and 0.193; a quarter of the steps 0.283 and 0.152.
+
+\paragraph{Actuation noise.} Noise of standard deviation 0.2 on the executed actions of the target, seeds 0--4. Residual reuse and corrector: Can 0.604 and 0.299, Lift 0.375 and 0.107, Square 0.768 and 0.516, LiftPeg 0.072 and 0.033, PokeCube 0.253 and 0.254, PullCube 0.052 and 0.127.
+
+\paragraph{Variants that did not help.} A nested choice of the shrinkage strength, James--Stein shrinkage, file-level context inputs, shallower trees, and a linear corrector were tried on development seeds before the final inputs and did not improve on the pseudo-Huber trees. A corrector with a squared loss was worse than residual reuse on PullCube.
+
+\section{The ranking formulation in full}
+\label{app:rankpart}
+
+This appendix reproduces the earlier study of error ranking as it stood before the corrector, with its own setup and three held-out sets (seeds 20--29, 30--39 and 40--49, each scored once under its own frozen protocol). The fourth set (seeds 50--59) is reported in Section~\ref{sec:ranking}. Sections, tables and figures below are unchanged apart from their position.
+

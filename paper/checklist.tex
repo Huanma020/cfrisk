@@ -8,7 +8,7 @@
 \item {\bf Claims}
     \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: The abstract and introduction state the held-out result with its exact margins, the tasks on which the pre-registered 0.03 margin was not reached, which zero-label and downstream results come from development seeds and which from held-out sets, that the pre-registered margin criterion was missed on the third held-out set, that tree ensembles on our inputs match our detector, and that transfer across simulators fails on two tasks (Sections 5--6).
+    \item[] Justification: The abstract and introduction state the held-out result of the gain correction with its exact numbers, the tasks on which it does not help, that the inputs were chosen on development seeds of the same tasks, which baselines and analyses use development seeds only, and the limited advantage of the earlier ranking formulation.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
@@ -20,7 +20,7 @@
 \item {\bf Limitations}
     \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Section 8 discusses the simulated, low-dimensional setting, the baselines, the two tasks below the margin, development-only variants, the absence of per-query guarantees, and the small downstream gain.
+    \item[] Justification: Section 8 discusses the simulated, low-dimensional, one-step setting, that the held-out seeds confirm new seeds and not new tasks, the need for several source tasks, the tasks and action families on which the correction fails, and the lack of benefit for adoption decisions.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper has no limitation while the answer \answerNo{} means that the paper has limitations, but those are not discussed in the paper. 
@@ -36,7 +36,7 @@
 \item {\bf Theory assumptions and proofs}
     \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Propositions 1--3 state their assumptions; complete proofs of Propositions 1 and 2 are in Appendix A, and the proof of Proposition 3 is given after its statement.
+    \item[] Justification: The paper's claims are empirical. The propositions of the earlier ranking study (Appendix D) state their assumptions, with proofs in the appendix.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include theoretical results. 
@@ -50,7 +50,7 @@
     \item {\bf Experimental result reproducibility}
     \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Sections 3--4 and Appendix B specify data, queries, world models, features, detector members, training steps and the protocol; the held-out code is fixed at a version-control tag.
+    \item[] Justification: Sections 3--4 and Appendices A--C specify data, queries, world models, inputs, the corrector's settings, baselines and the protocol; the held-out code is fixed at a version-control tag.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -87,7 +87,7 @@
 \item {\bf Experimental setting/details}
     \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Section 4 gives splits, query families, world-model schedule and how it was chosen, detector architectures, losses and steps, and the selection protocol.
+    \item[] Justification: Section 4 and Appendix A give splits, query families, the world-model schedule and how it was chosen, the corrector's inputs, loss and settings, and the selection protocol.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -98,7 +98,7 @@
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Section 5 and Appendix H report paired t-tests over ten held-out seeds with Holm correction across six tasks for each of three held-out sets; development differences are compared with the measured seed-to-seed variation of about 0.001.
+    \item[] Justification: Table 2 and Figure 2 report means and standard errors over held-out seeds and paired t-tests with Holm correction across the eleven tasks; Appendix D does the same for the ranking study.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -139,7 +139,7 @@
 \item {\bf Broader impacts}
     \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
     \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
-    \item[] Justification: Section 8 notes the risk of false confidence when the detector is applied to systems unlike its training systems; the work is otherwise foundational.
+    \item[] Justification: Section 8 notes the risk of false confidence when the corrector is applied to systems unlike its source tasks; the work is otherwise foundational.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that there is no societal impact of the work performed.
