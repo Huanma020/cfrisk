@@ -1,0 +1,2 @@
+{"exp": "proxy_dump", "task": "placesphere", "seed": 9, "n": 14100, "mean_e": 20.165562168143733, "mean_e_corr": 15.022975227674753, "med_state_dist": 2.297703981399536, "wall_s": 48.285608530044556, "gpu_name": "NVIDIA L40S", "git": "cc1d811dff04ebddb0f16e53af4ba99fa354874d", "git_dirty": true}
+placesphere s9: max |log diff| of recomputed base features vs dump = 0.00e+00

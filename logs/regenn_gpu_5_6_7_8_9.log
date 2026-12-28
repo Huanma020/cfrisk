@@ -4,3 +4,18 @@ gpu pullcubetool s5 gpu1 18:31:51
 done pullcubetool s5 18:34:38
 gpu placesphere s6 gpu2 18:49:57
 done placesphere s6 18:52:49
+gpu pullcubetool s6 gpu3 19:07:02
+done pullcubetool s6 19:09:37
+gpu placesphere s7 gpu0 19:25:38
+done placesphere s7 19:28:45
+gpu pullcubetool s7 gpu1 19:42:13
+done pullcubetool s7 19:44:35
+gpu placesphere s8 gpu2 19:53:18
+done placesphere s8 19:55:16
+gpu pullcubetool s8 gpu3 20:04:54
+done pullcubetool s8 20:06:39
+gpu placesphere s9 gpu0 20:15:29
+done placesphere s9 20:17:28
+gpu pullcubetool s9 gpu1 20:27:04
+done pullcubetool s9 20:28:44
+GPU DONE 20:28:44

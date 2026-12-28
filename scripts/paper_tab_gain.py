@@ -33,7 +33,7 @@ open(f"{ROOT}/paper/tab_gain.tex", "w").write(head + "\n".join(rows) + "\n\\bott
 B = [json.loads(l) for l in open(f"{ROOT}/results/gain_baselines2.jsonl")]; B = [b for b in B if b["args"]["seeds"] == "5,6,7,8,9"][-1]["per_task"]; K2 = ["gh", "goi", "nn1", "nn5", "pc_shift", "pc_lin", "pc_xgb", "method"]
 head = "\n".join([r"\begin{tabular}{l rr rr rrr >{\columncolor{oursbg}}r}", r"\toprule",
     r" & \multicolumn{2}{c}{Uncorrected} & \multicolumn{2}{c}{Matching (no model)} & \multicolumn{3}{c}{Calibration on the target's own logs} & \multicolumn{1}{>{\columncolor{oursbg}}c}{\textbf{Ours}} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}",
-    "Task & " + " & ".join([SS("Residual", "reuse"), SS("Model", "prediction"), SS("1 nearest", "neighbour"), SS("5 nearest", "neighbours"), SS("Additive", "shift"), SS("Linear", "map"), "Trees", SS(r"\textbf{TwinCorr}", r"\textbf{(ours)}")]) + r" \\", r"\midrule"]) + "\n"
+    "Task & " + " & ".join([SS("Residual", "reuse"), SS("Model", "prediction"), SS("1 nearest", "neighbour"), SS("5 nearest", "neighbours"), SS("Additive", "shift"), SS("Linear", "map"), SS("Boosted", "trees"), SS(r"\textbf{TwinCorr}", r"\textbf{(ours)}")]) + r" \\", r"\midrule"]) + "\n"
 rows = []
 for T in TASKS:
     v = {k: np.mean(B[T][k]) for k in K2}; best = min(v, key=v.get); rows.append(f"{NAME[T]} & " + " & ".join((r"\textbf{%.3f}" if k == best else "%.3f") % v[k] for k in K2) + r" \\")

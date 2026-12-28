@@ -27,7 +27,7 @@
 
 \title{Which Counterfactuals Can a World Model Trust?\\Detecting Unreliable Residual-Reuse Predictions from Factual Logs}
 
-\title{Correcting Counterfactual Value Estimates of World Models\\with Twin Outcomes from Other Tasks}
+\title{Correcting Counterfactual Value Estimates of\\World Models with Twin Outcomes from Other Tasks}
 
 \author{Anonymous Authors}
 
@@ -156,7 +156,16 @@ Figure~\ref{fig:gainmain} and Table~\ref{tab:gainfull} give the frozen evaluatio
 \subsection{Baselines that use only the target task}
 \label{sec:gain-baselines}
 
-One may ask whether twin outcomes from other tasks are needed at all. We added three baselines after the held-out scoring; they are evaluated on the development check split (corrector trained on seeds 0--4 of the other tasks, test seeds 5--9), where residual reuse has error 0.307 and the corrector 0.172 (Table~\ref{tab:gaindev}, Appendix~\ref{app:gaindev}). \emph{Matching} transfers the logged increments of the one or five nearest training transitions in state--action space and uses no world model; its error is 0.636 and 0.592. \emph{Proxy calibration} pairs each test transition with a neighbouring state from another demonstration, treats the neighbour's action as the alternative and its logged increment as the twin outcome, and fits a correction of $\hat g$ on these pairs: an additive shift (0.438), a linear map (0.478) or trees on the signed inputs (0.444). All of them are worse than no correction on average, although proxy calibration helps on PickCube and StackCube. The corrector is lower than each of them on all eleven tasks. Neighbours differ in state as well as action, and the difference enters the proxy gain as if it were an effect of the action.
+One may ask whether twin outcomes from other tasks are needed at all. We added three baselines after the held-out scoring; they are evaluated on the development check split (corrector trained on seeds 0--4 of the other tasks, test seeds 5--9), where residual reuse has error 0.307 and the corrector 0.172 (Table~\ref{tab:gaindev}). \emph{Matching} transfers the logged increments of the one or five nearest training transitions in state--action space and uses no world model; its error is 0.636 and 0.592. \emph{Proxy calibration} pairs each test transition with a neighbouring state from another demonstration, treats the neighbour's action as the alternative and its logged increment as the twin outcome, and fits a correction of $\hat g$ on these pairs: an additive shift (0.438), a linear map (0.478) or trees on the signed inputs (0.444). All of them are worse than no correction on average, although proxy calibration helps on PickCube and StackCube. The corrector is lower than each of them on all eleven tasks. Neighbours differ in state as well as action, and the difference enters the proxy gain as if it were an effect of the action.
+
+\begin{table}[t]
+\caption{Baselines added after the held-out scoring; error of the mean gain on the development check split (training seeds 0--4 of the other ten tasks, test seeds 5--9). \textbf{Our method is the shaded column}; the others are baselines. Matching uses no world model. Calibration on the target's own logs uses proxy pairs of neighbouring states and no twin outcome. Bold: lowest error in the row.}
+\label{tab:gaindev}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tab_gain_dev}
+\end{table}
 
 \subsection{Where the improvement comes from}
 \label{sec:gain-analysis}
@@ -236,14 +245,6 @@ Let $\hat c=\muh(z,\ap)-\muh(z,a)$ be the predicted effect in standardised incre
 \section{Development seeds: further baselines and robustness}
 \label{app:gaindev}
 
-\begin{table}[h]
-\caption{Baselines added after the held-out scoring; error of the mean gain on the development check split (training seeds 0--4 of the other ten tasks, test seeds 5--9). \textbf{Our method is the shaded column}; the others are baselines. Matching uses no world model. Calibration on the target's own logs uses proxy pairs of neighbouring states and no twin outcome. Bold: lowest error in the row.}
-\label{tab:gaindev}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\input{tab_gain_dev}
-\end{table}
 
 \paragraph{Development splits.} With the frozen scoring script, the tuning seeds give 0.276 for residual reuse and 0.143 for the corrector, and the check seeds 0.307 and 0.169; all four criteria would have been met on both.
 

@@ -32,3 +32,8 @@ def save(fig, name):
     prev = os.environ.get("CFRISK_FIG_PREVIEW")
     if prev: fig.savefig(f"{prev}/{name}.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
     plt.close(fig)
+
+
+if os.environ.get("CFRISK_FIG_STYLE") == "3":      # round 3: same look as figstyle2 (sans-serif, one accent colour for our method)
+    C.update(meta="#1F55D6", meta_fill="#C9D8F8", ens="#7C828B", ens_fill="#D4D7DC", act="#AEB3BA", act_fill="#E7E9EC", ink="#1B1D21", ink2="#5B616B", grid="#E7E9EC")
+    plt.rcParams.update({"font.family": "Nimbus Sans", "mathtext.fontset": "dejavusans", "axes.labelweight": "normal", "axes.titleweight": "normal", "font.size": 7.5, "axes.titlesize": 8})

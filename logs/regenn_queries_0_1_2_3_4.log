@@ -5,3 +5,17 @@ queries pullcubetool s0 18:13:15
 queries placesphere s1 18:33:55
 {"exp": "queries", "task": "placesphere", "seed": 1, "act_noise": 0.0, "args": {"task": "placesphere", "seed": 1, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/var/
 queries pullcubetool s1 18:53:39
+{"exp": "queries", "task": "pullcubetool", "seed": 1, "act_noise": 0.0, "args": {"task": "pullcubetool", "seed": 1, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/va
+queries placesphere s2 19:13:06
+{"exp": "queries", "task": "placesphere", "seed": 2, "act_noise": 0.0, "args": {"task": "placesphere", "seed": 2, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/var/
+queries pullcubetool s2 19:32:27
+{"exp": "queries", "task": "pullcubetool", "seed": 2, "act_noise": 0.0, "args": {"task": "pullcubetool", "seed": 2, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/va
+queries placesphere s3 19:51:52
+{"exp": "queries", "task": "placesphere", "seed": 3, "act_noise": 0.0, "args": {"task": "placesphere", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/var/
+queries pullcubetool s3 20:03:32
+{"exp": "queries", "task": "pullcubetool", "seed": 3, "act_noise": 0.0, "args": {"task": "pullcubetool", "seed": 3, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/va
+queries placesphere s4 20:15:29
+{"exp": "queries", "task": "placesphere", "seed": 4, "act_noise": 0.0, "args": {"task": "placesphere", "seed": 4, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/var/
+queries pullcubetool s4 20:27:32
+{"exp": "queries", "task": "pullcubetool", "seed": 4, "act_noise": 0.0, "args": {"task": "pullcubetool", "seed": 4, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/va
+QUERIES DONE 20:38:48
