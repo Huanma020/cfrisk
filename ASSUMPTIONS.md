@@ -950,3 +950,23 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   sampling over-states the cost on RoboMimic uniform actions (1.15 → 1.57). Sampling removes the Jensen problem on
   ManiSkill (also across families) but not in general. Gain-level use needs a better predictive distribution
   (heavy-tailed / quantile / residual resampling). State-level transfer is the robust finding so far.
+
+## A77. Stage 1 of the redesign: a population of systems (protocol written 2026-12-28 before any stage-1 data existed)
+- 240 systems on Meta-World (data/make_systems.py → data/systems_stage1.json, RandomState(20261229)); one system = one
+  draw over independent axes: task (50), behaviour data (low / mixed / high noise / half uniform-random policy), hidden
+  actuation disturbance (none; per-step additive noise; per-episode persistent gain + bias; strength 0.1 / 0.3 / 0.6;
+  shared by the factual and twin branch, never observed), observation noise (0 or 0.3 × increment std, shared
+  realisation), chunk length H (1, 4, 8), world-model quality (default / small / 25% data / 5k steps). 400 episodes of
+  120 steps, 4,000 queries with exact twin outcomes per system (data/collect_sys.py; replay check stored).
+- Per system: world model per spec, state-level alpha–beta quantities, and factual context (scripts/sys_ab.py):
+  tail-held-out slope (model trained without the 20% most extreme logged actions, calibration slope of its predicted
+  increment on them), residual persistence (correlation of consecutive cross-fitted residuals), ensemble calibration
+  ratio, query-level action coverage (nearest-neighbour distance to logged actions).
+- Unit of generalisation = system; splits by SERIES: leave one value of one axis out (behaviour, disturbance type,
+  H, world-model quality, observation noise), and leave tasks out (5 random folds of the 50 tasks).
+- Primary metric: state-level R2 against residual reuse and the model prediction; counterfactual part: R2 gain over the
+  best predictor that ignores the surprise (alpha fixed to 0, trained the same way), and the shuffled-pairing control.
+  Gain-level metrics (with a predictive distribution) are secondary until the variance model is fixed (A76).
+- This population is DEVELOPMENT data. A sealed set of new series will be generated only after method and criteria
+  are frozen (stage 3 of the note). The stop rule of the note applies: if leave-behaviour-out still fails and context
+  does not help, the claim is narrowed to "within-series prior plus a few target twins".
