@@ -1,0 +1,14 @@
+240 systems
+240 meta-world 63 maniskill
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [15:13:28] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+mw->ms n 63 median R2 {'oi': 0.376, 'rr': 0.493, 'gconst': 0.315, 'prior': 0.55, 'oracle': 0.639} prior>rr 48 prior>gconst 61 alpha* 0.66 beta* 0.71
+ms->mw n 240 median R2 {'oi': 0.046, 'rr': 0.566, 'gconst': 0.68, 'prior': 0.638, 'oracle': 0.801} prior>rr 183 prior>gconst 68 alpha* 0.91 beta* 0.29
+ms_task n 63 median R2 {'oi': 0.376, 'rr': 0.493, 'gconst': 0.59, 'prior': 0.632, 'oracle': 0.639} prior>rr 63 prior>gconst 61 alpha* 0.66 beta* 0.71
+both->ms_task n 63 median R2 {'oi': 0.376, 'rr': 0.493, 'gconst': 0.349, 'prior': 0.613, 'oracle': 0.639} prior>rr 58 prior>gconst 60 alpha* 0.66 beta* 0.71

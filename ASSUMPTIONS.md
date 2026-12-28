@@ -1096,3 +1096,22 @@ source systems. 21 splits; aggregation as A81 (median over systems, mean over sp
   1.91, 15/72). Keep-variant: gh above avg in only 9/21 splits.
 POSITIVE on development data for action selection and gain error; NOT for the order of gains; H=1 and H=8 fail. The head was
 designed after A81/A87 on the same development systems, so it must be confirmed on the sealed series (frozen with the method).
+
+## A83/A86 (2026-12-28) Second-engine population and leave-one-engine-out (dev; scripts/sys_xeng.py, sys_gain3_xeng.py)
+A83: 63 ManiSkill systems (data/make_systems_ms.py; 7 tasks x 9; axes as stage 1, wm default/small), collected with
+data/collect_sysms.py (240 episodes x 60 steps, 2000 events, canonical restore); replay max diff 0.0 on all 63
+(results/sysms_collect.jsonl). Median best constants per system (mean over families): alpha* 0.66, beta* 0.71
+(Meta-World: 0.91, 0.29); model prediction R2 0.376.
+A86, pooled state R2, medians (results/sys_xeng.jsonl, lines with "setting"; logs/sys_xeng_full.log):
+- Meta-World (240) -> ManiSkill (63): rr 0.493, Meta-World global constants 0.315, prior 0.550 (above rr 48/63, above the
+  constants 61/63), best constants 0.639; median share of the rr-to-best gap closed per system 0.63, of the median gap 0.39.
+  Per task prior above rr on 5-9 of 9 systems (liftpeg 5, pickcube 8, pokecube 9, pullcube 7, pushcube 6, rollball 7, stackcube 6).
+- Other ManiSkill tasks -> ManiSkill task: constants 0.590, prior 0.632 (63/63).
+- Meta-World + other ManiSkill tasks -> ManiSkill task: prior 0.613 (58/63); pooling with the large population is slightly
+  worse than ManiSkill sources alone (0.632).
+- ManiSkill (63) -> Meta-World (240): rr 0.566, prior 0.638 (183/240), but two ManiSkill constants 0.680 (prior above them on
+  68/240 only), best 0.801. NEGATIVE for the per-query model with a small source population.
+Gain level, Meta-World -> ManiSkill (results/sys_gain3_xeng.jsonl): gain head OPE ratio 1.35 (better on 15/63: WORSE),
+RMSE 0.847 -> 0.875 (26/63: no gain), Spearman 0.652 -> 0.660 (43/63), harm AUROC 0.828 -> 0.848 (55/63), selection
+0.214 -> 0.305 (48/63); with the option to keep the action rr 0.360, average of the two 0.516 (62/63), gh 0.431 (48/63).
+An early run on the first 29 systems (results/sys_xeng_early28.jsonl, sys_gain3_xeng_early.jsonl) was a rehearsal of the scripts.
