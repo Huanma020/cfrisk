@@ -895,3 +895,18 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
 - Every estimator, including the exact one-step gain, is below keeping the logged action (significantly on PullCubeTool,
   LiftPeg, PokeCube). The one-step progress gain is not aligned with episode success, so this test cannot separate the
   estimators; corrector vs residual reuse +0.003 (significant only on PullCubeTool). Goes into the limitations.
+
+## A74. Meta-World held-out tasks (PROTOCOL_MW.md, tag mw-protocol-1; scored once 2026-12-28; results/mw_heldout.jsonl)
+- A first invocation was killed by my own 115 s timeout while loading files; it printed nothing and wrote nothing. The
+  script was then run once to completion, unmodified.
+- 25 held-out tasks, corrector trained on the 25 MW-dev tasks. Mean error: residual reuse 0.1155, model prediction
+  0.1245, average 0.1191, trees on signed inputs 0.0887, corrector 0.0949, corrector trained on the eleven other-family
+  tasks 0.1386 (lower than rr on 5/25).
+- Criteria: H1 NOT met (ratio 0.82 > 0.75; lower on 13/25 < 17; Holm: significantly lower on 5, significantly HIGHER
+  on 8). H2 NOT met (ratio 1.07 to the signed trees; lower on 8/25). H3 NOT met (ratios 0.76 and 0.80; lower than the
+  model prediction on 14). H4 met (per-query RMSE lower on 23/25; 0.989 → 0.772). H5 NOT met (median ratio 0.91).
+- By family rr → corrector: support 0.008 → 0.004, local 0.004 → 0.002, uniform 0.054 → 0.068, flip 0.395 → 0.306.
+- Reading (after the fact): on most Meta-World tasks the mean of residual reuse is already almost unbiased (errors of
+  0.01–0.04 with per-query RMSE ≈ 1 s), so there is little bias to remove and the corrector's own small bias shows; the
+  per-query error falls by 22%. The headline claim (error of the mean halves) does NOT extend to this family's
+  held-out tasks. The MW-dev leave-one-task-out result (0.175 → 0.087) was dominated by two tasks.

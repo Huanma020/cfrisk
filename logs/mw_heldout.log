@@ -1,0 +1,27 @@
+mw_assembly                    gh 0.013  goi 0.024  avg 0.016  signed 0.026  method 0.029  zero11 0.030  rmse 1.351>1.296
+mw_bin_picking                 gh 0.018  goi 0.041  avg 0.029  signed 0.016  method 0.018  zero11 0.032  rmse 1.470>1.322
+mw_button_press                gh 0.038  goi 0.040  avg 0.039  signed 0.016  method 0.013  zero11 0.043  rmse 0.745>0.468
+mw_button_press_topdown        gh 0.019  goi 0.021  avg 0.020  signed 0.013  method 0.014  zero11 0.026  rmse 0.682>0.407
+mw_button_press_wall           gh 0.026  goi 0.025  avg 0.026  signed 0.012  method 0.009  zero11 0.044  rmse 0.719>0.561
+mw_door_close                  gh 0.008  goi 0.009  avg 0.008  signed 0.033  method 0.033  zero11 0.012  rmse 0.941>0.556
+mw_door_open                   gh 0.034  goi 0.033  avg 0.034  signed 0.012  method 0.013  zero11 0.015  rmse 0.930>0.456
+mw_door_unlock                 gh 0.058  goi 0.060  avg 0.058  signed 0.066  method 0.071  zero11 0.041  rmse 0.962>0.715
+mw_drawer_open                 gh 0.553  goi 0.556  avg 0.554  signed 0.407  method 0.558  zero11 0.598  rmse 0.961>1.183
+mw_faucet_close                gh 0.028  goi 0.027  avg 0.028  signed 0.038  method 0.043  zero11 0.018  rmse 0.892>0.561
+mw_faucet_open                 gh 0.009  goi 0.008  avg 0.009  signed 0.015  method 0.019  zero11 0.017  rmse 0.883>0.540
+mw_handle_press                gh 0.383  goi 0.391  avg 0.384  signed 0.405  method 0.348  zero11 0.367  rmse 1.036>0.986
+mw_handle_press_side           gh 0.018  goi 0.016  avg 0.015  signed 0.027  method 0.031  zero11 0.023  rmse 0.742>0.537
+mw_handle_pull                 gh 0.016  goi 0.021  avg 0.017  signed 0.025  method 0.038  zero11 0.020  rmse 0.776>0.537
+mw_handle_pull_side            gh 0.028  goi 0.028  avg 0.028  signed 0.037  method 0.040  zero11 0.011  rmse 0.917>0.719
+mw_pick_out_of_hole            gh 0.031  goi 0.057  avg 0.044  signed 0.020  method 0.008  zero11 0.054  rmse 0.675>0.495
+mw_pick_place                  gh 0.036  goi 0.066  avg 0.050  signed 0.016  method 0.020  zero11 0.078  rmse 1.553>1.195
+mw_plate_slide_back            gh 1.393  goi 1.404  avg 1.395  signed 0.916  method 0.948  zero11 1.690  rmse 0.929>1.005
+mw_plate_slide_back_side       gh 0.014  goi 0.014  avg 0.013  signed 0.032  method 0.033  zero11 0.042  rmse 0.714>0.710
+mw_push                        gh 0.042  goi 0.090  avg 0.066  signed 0.012  method 0.017  zero11 0.085  rmse 1.417>1.070
+mw_push_back                   gh 0.024  goi 0.058  avg 0.041  signed 0.010  method 0.005  zero11 0.032  rmse 0.765>0.573
+mw_push_wall                   gh 0.027  goi 0.050  avg 0.039  signed 0.012  method 0.013  zero11 0.071  rmse 1.412>1.102
+mw_soccer                      gh 0.031  goi 0.013  avg 0.019  signed 0.017  method 0.017  zero11 0.049  rmse 1.159>0.741
+mw_stick_push                  gh 0.009  goi 0.026  avg 0.017  signed 0.022  method 0.019  zero11 0.033  rmse 1.295>1.165
+mw_window_close                gh 0.031  goi 0.034  avg 0.033  signed 0.013  method 0.014  zero11 0.034  rmse 0.808>0.394
+{"gh": 0.11546799278745984, "goi": 0.124510033258745, "avg": 0.11913393810097862, "signed": 0.08870407938363072, "method": 0.0948760544397723, "zero11": 0.1386061288943292, "holm_lower_vs_gh": 5, "holm_higher_vs_gh": 8, "holm_lower_vs_signed": 1, "holm_higher_vs_signed": 1, "lower_vs_gh": 13, "lower_vs_goi": 14, "lower_vs_avg": 14, "lower_vs_signed": 8, "zero11_lower_vs_gh": 5, "median_ratio": 0.9105550638555724, "rmse_lower": 23, "rmse_gh": 0.9893877748279006, "rmse_method": 0.7717113750233474, "fam_gh": {"support": 0.008075633448518195, "local": 0.004289010242203855, "uniform": 0.05407256299195237, "flip": 0.39543476446716497}, "fam_method": {"support": 0.00421993947784375, "local": 0.0015490119781173786, "uniform": 0.06751486218097277, "flip": 0.3062204041221552}}
+CRITERIA {'H1': False, 'H2': False, 'H3': False, 'H4': True, 'H5': False}
