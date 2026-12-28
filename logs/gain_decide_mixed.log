@@ -1,0 +1,14 @@
+can       gh 0.419  k0 0.406  k1 0.299  k2 0.234  k3 0.181  same1 0.211  same2 0.170  same3 0.129
+lift      gh 0.358  k0 0.145  k1 0.149  k2 0.147  k3 0.156  same1 0.316  same2 0.272  same3 0.285
+liftpeg   gh 0.125  k0 0.249  k1 0.102  k2 0.044  k3 0.043  same1 0.066  same2 0.068  same3 0.072
+pokecube  gh 0.348  k0 0.619  k1 0.405  k2 0.332  k3 0.292  same1 0.212  same2 0.214  same3 0.259
+pullcube  gh 0.122  k0 0.082  k1 0.071  k2 0.072  k3 0.070  same1 0.152  same2 0.127  same3 0.105
+square    gh 0.487  k0 0.484  k1 0.375  k2 0.290  k3 0.217  same1 0.367  same2 0.258  same3 0.222
+tool_hang gh 0.743  k0 0.561  k1 0.577  k2 0.570  k3 0.560  same1 0.555  same2 0.549  same3 0.556
+pickcube  gh 0.340  k0 0.390  k1 0.212  k2 0.211  k3 0.163  same1 0.197  same2 0.161  same3 0.114
+pushcube  gh 0.144  k0 0.180  k1 0.102  k2 0.104  k3 0.072  same1 0.145  same2 0.100  same3 0.134
+stackcube gh 0.231  k0 0.383  k1 0.185  k2 0.201  k3 0.122  same1 0.125  same2 0.135  same3 0.113
+rollball  gh 0.064  k0 0.305  k1 0.174  k2 0.123  k3 0.098  same1 0.062  same2 0.074  same3 0.065
+MEAN      gh 0.3074  k0 0.3458  k1 0.2409  k2 0.2116  k3 0.1795  same1 0.2190  same2 0.1935  same3 0.1868
+RoboMimic targets gh 0.5017  k0 0.3989  k1 0.3499  k2 0.3101  k3 0.2783  same1 0.3623  same2 0.3122  same3 0.2983
+ManiSkill targets gh 0.1964  k0 0.3155  k1 0.1787  k2 0.1552  k3 0.1231  same1 0.1370  same2 0.1256  same3 0.1231

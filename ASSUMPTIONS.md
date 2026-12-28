@@ -832,3 +832,14 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   (10/10 seeds, p 1e-12); model prediction 0.164, average 0.157, trees on signed inputs 0.100 (method lower on 7/10
   seeds, p 0.18 → tie). Families rr → method: support 0.027 → 0.046 (worse), local 0.039 → 0.032, uniform
   0.329 → 0.182, flip 0.278 → 0.133. RMSE/s 1.100 → 1.056.
+
+## A70. Review points W1–W3 (2026-12-28; dev check split, train 0–4 / test 5–9, LOTO; scripts/gain_decide.py, no criterion)
+- Action selection (pick the best of the four alternatives of an event if its estimated gain > 0, else keep the logged
+  action; realised true gain / s): oracle 0.260; residual reuse 0.059, model prediction 0.085, average 0.085, trees on
+  signed inputs 0.095, method 0.097. Harmful picks: 0.236, 0.221, 0.222, 0.189, 0.188. Method above rr 11/11 tasks,
+  above goi 9/11, above avg 9/11, above signed 7/11 (tie). On Square every estimator realises a negative gain.
+- Mixed sources (other simulator + k same-simulator tasks, ≤4 random subsets): k=0 0.346, k=1 0.241, k=2 0.212,
+  k=3 0.180 (rr 0.307, all ten 0.172). Same-simulator tasks alone: 0.219, 0.194, 0.187 → other-simulator tasks add
+  little either way (hurt at k=1, help slightly at k=3).
+- From A67 (held-out): relative improvement by family 41% / 33% / 53% / 46%; 92% of the absolute improvement from
+  uniform + flip; per-query RMSE −7.5%. Stated in abstract, Sec. 5.4 and limitations.

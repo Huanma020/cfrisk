@@ -1,0 +1,16 @@
+can       oracle 0.157 | gh +0.041/0.25  goi +0.044/0.24  avg +0.044/0.25  signed +0.054/0.18  method +0.053/0.20
+lift      oracle 0.224 | gh +0.088/0.47  goi +0.090/0.47  avg +0.090/0.47  signed +0.114/0.38  method +0.111/0.36
+liftpeg   oracle 0.252 | gh +0.162/0.16  goi +0.177/0.15  avg +0.178/0.15  signed +0.183/0.13  method +0.187/0.12
+pokecube  oracle 0.204 | gh +0.101/0.15  goi +0.125/0.12  avg +0.125/0.12  signed +0.124/0.10  method +0.130/0.10
+pullcube  oracle 0.308 | gh +0.217/0.16  goi +0.241/0.13  avg +0.241/0.14  signed +0.239/0.12  method +0.239/0.12
+square    oracle 0.310 | gh -0.209/0.26  goi -0.216/0.27  avg -0.213/0.27  signed -0.190/0.21  method -0.189/0.21
+tool_hang oracle 0.724 | gh -0.053/0.36  goi +0.095/0.35  avg +0.090/0.36  signed +0.154/0.32  method +0.152/0.32
+pickcube  oracle 0.151 | gh +0.082/0.13  goi +0.095/0.12  avg +0.096/0.11  signed +0.102/0.08  method +0.104/0.08
+pushcube  oracle 0.123 | gh +0.071/0.16  goi +0.082/0.13  avg +0.083/0.14  signed +0.082/0.11  method +0.084/0.14
+stackcube oracle 0.200 | gh +0.052/0.23  goi +0.091/0.18  avg +0.090/0.19  signed +0.095/0.18  method +0.101/0.18
+rollball  oracle 0.210 | gh +0.095/0.25  goi +0.107/0.26  avg +0.107/0.26  signed +0.089/0.26  method +0.097/0.24
+MEAN      oracle 0.260 | gh +0.0589/0.236  goi +0.0845/0.221  avg +0.0846/0.222  signed +0.0950/0.189  method +0.0973/0.188
+method > gh on 11/11 tasks
+method > goi on 9/11 tasks
+method > avg on 9/11 tasks
+method > signed on 7/11 tasks
