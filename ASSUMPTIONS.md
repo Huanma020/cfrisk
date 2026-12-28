@@ -1066,3 +1066,10 @@ State R2 on 2,000 other target queries, median over target systems; 16 axis spli
   the global constants 171/240), best constants 0.801. Per family rr -> prior: support 0.72 -> 0.90, local 0.91 -> 0.96,
   uniform 0.44 -> 0.74, flip 0.42 -> 0.71.
 - The prior closes a median 92% of the gap between residual reuse and the best constants (behaviour splits).
+
+## A85 (2026-12-28) Coefficients chosen from the target's factual logs only (dev; scripts/sys_factual.py)
+240 systems, state R2 pooled over families, median: model prediction 0.046, residual reuse 0.566; alpha = temporal persistence
+of factual residuals (median 0.06), beta = 1: 0.212 (above rr on 2/240); alpha = 1, beta = factual calibration slope on
+held-out logged transitions (median 0.88): 0.636 (211/240); alpha = 1, beta = slope on the held-out action tail (0.91): 0.627
+(181/240); persistence + tail slope 0.261. Cross-system prior on unseen tasks: 0.778. Factual calibration finds a small part
+of the shrinkage of beta (slopes ~0.9 where beta* is 0.1-0.5) and no usable alpha.
