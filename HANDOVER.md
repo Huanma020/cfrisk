@@ -104,3 +104,22 @@ CWM process. Left behind by the rn00 runs (killed 12:27:11, nothing deleted): pa
 outputs/data/{hand,fetch}/population/{frames.npy,resolved.json}, and outputs/data/{hand,fetch}/features/dinov2s_cls.pt
 encoded from factual frames written while two collectors overlapped (12:25:34-12:26:07) -> verify against the re-collection
 in outputs_check before trusting; re-encode if they differ. scripts/aux/cwm_stageA.sh is the rn00 session's script (unused now).
+
+## Status at 13:40 CST (rn00 session)
+Done since the first version: A88 gain head finished (21 splits; ASSUMPTIONS A88; paper Section 5.4, abstract, limitations
+updated; builds, main text ends on p. 9). scripts/sys_xeng.py written (leave-one-engine-out, A86). PROTOCOL_POP_DRAFT.md written
+(sealed series; thresholds need the user's agreement; not binding).
+ManiSkill population: 29/63 systems collected and dumped (replay max diff 0.0 on all); second wave of 34 started ~13:25 and
+needs ~2 h, so it ends close to the rn00 expiry (16:13). If it is cut off, restart on rn04 (both scripts skip finished systems):
+```
+nohup setsid srun --jobid=19831 --overlap -N1 -n1 bash -c "NP=30 bash ~/cfrisk/scripts/aux/sysms_collect.sh" > logs/sysms_collect.log 2>&1 < /dev/null & disown
+nohup setsid srun --jobid=19831 --overlap -N1 -n1 bash -c "bash ~/cfrisk/scripts/aux/sysms_gpu.sh" > logs/sysms_gpu.log 2>&1 < /dev/null & disown
+```
+Then A86 (about 5 min on one GPU; appends results/sys_xeng.jsonl, prints medians):
+```
+srun --jobid=19831 --overlap -N1 -n1 bash -c "cd ~/cfrisk; CUDA_VISIBLE_DEVICES=0 ~/envs/cfrisk-gbdt/bin/python scripts/sys_xeng.py" | tee logs/sys_xeng_full.log
+```
+Early look with 29 systems (results/sys_xeng_early28.jsonl, not for the paper): Meta-World -> ManiSkill median R2 rr 0.515,
+prior 0.574 (22/29), best constants 0.639; leave-one-task-out inside ManiSkill 0.630 (29/29); ManiSkill -> Meta-World 0.641 vs
+rr 0.566 (198/240), but two global ManiSkill constants give 0.675. Then replace Table xeng / Section 5.5 of paper/main.tex
+(still the old 30+12-system numbers) and record A86 in ASSUMPTIONS.md.
