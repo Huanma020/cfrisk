@@ -992,3 +992,9 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   state-dependent model error shared by both actions, not exogenous noise. To be analysed (optimal alpha* per system
   against disturbance type and strength).
 - H=8 is the weakest split (57/72): longer chunks transfer less well from shorter ones.
+- Optimal per-system coefficients against the axes (medians; local / uniform actions): alpha* 0.99–1.00 / 0.78–0.97 on
+  every axis value, including disturbance none / step / episode (0.99 / 1.00 / 0.99 and 0.90 / 0.89 / 0.88) and strength
+  0 … 0.6 → the hidden-disturbance axis does not move alpha*. beta* (uniform): behaviour low 0.12, mixed 0.42, high 0.52,
+  rand 0.51; H = 1 / 4 / 8: 0.13 / 0.42 / 0.64 → beta tracks action coverage and chunk length, as the note assumed.
+  Counterfactual value (R2 gain over the best surprise-free constant): local ≈ 0.96 everywhere; uniform 0.82 (H=1),
+  0.45 (H=4), 0.23 (H=8).
