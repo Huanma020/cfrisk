@@ -151,3 +151,7 @@ PegInsertionSide-v1 it 1440 steps 147.5M success_once 0.268 ret 16.24 25111s
 PegInsertionSide-v1 it 1450 steps 148.5M success_once 0.253 ret 16.45 25345s
 PegInsertionSide-v1 it 1460 steps 149.5M success_once 0.301 ret 17.52 25577s
 PegInsertionSide-v1 it 1470 steps 150.5M success_once 0.314 ret 20.31 25812s
+PegInsertionSide-v1 it 1480 steps 151.6M success_once 0.353 ret 21.15 26023s
+PegInsertionSide-v1 it 1490 steps 152.6M success_once 0.324 ret 22.53 26235s
+PegInsertionSide-v1 it 1500 steps 153.6M success_once 0.311 ret 24.01 26467s
+PegInsertionSide-v1 it 1510 steps 154.6M success_once 0.323 ret 24.62 26698s

@@ -1,6 +1,10 @@
-\begin{tabular}{lrrrrrrrrrr}
+\begin{tabular}{l rr rr rrr >{\columncolor{oursbg}}r r >{\columncolor{oursbg}}r}
 \toprule
- & RR & $T_{\mathrm{O}}$ & Avg & Lin & Base & Signed & MLP & Ours & \multicolumn{2}{c}{RMSE$/s$: RR, ours} \\
+ & \multicolumn{8}{c}{Error of the mean gain} & \multicolumn{2}{c}{Per-query RMSE$/s$} \\
+\cmidrule(lr){2-9}\cmidrule(lr){10-11}
+ & \multicolumn{2}{c}{Uncorrected} & \multicolumn{2}{c}{Simple combination} & \multicolumn{3}{c}{Learned on other tasks} & \multicolumn{1}{>{\columncolor{oursbg}}c}{\textbf{Ours}} & & \multicolumn{1}{>{\columncolor{oursbg}}c}{\textbf{Ours}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Task & \shortstack{Residual\\reuse} & \shortstack{Model\\prediction} & \shortstack{Average\\of both} & \shortstack{Linear\\map} & \shortstack{Trees,\\base feat.} & \shortstack{Trees,\\2 estim.} & \shortstack{MLP,\\our inputs} & \shortstack{\textbf{Cross-task}\\\textbf{corrector}} & \shortstack{Residual\\reuse} & \shortstack{\textbf{Cross-task}\\\textbf{corrector}} \\
 \midrule
 Can & 0.402 & 0.434 & 0.418 & 0.409 & 0.309 & 0.244 & 0.216 & \textbf{0.160}$^{*}$$^{\dagger}$ & 1.048 & 0.781 \\
 Lift & 0.319 & 0.317 & 0.317 & 0.200 & 0.277 & 0.184 & \textbf{0.083} & 0.146$^{*}$$^{\dagger}$ & 0.557 & 0.556 \\
@@ -15,6 +19,6 @@ PushCube & 0.147 & 0.173 & 0.148 & 0.318 & 0.219 & \textbf{0.082} & 0.264 & 0.08
 StackCube & 0.236 & 0.174 & 0.201 & 0.271 & 0.232 & 0.175 & 0.153 & \textbf{0.148}$^{*}$$^{\dagger}$ & 1.385 & 1.297 \\
 RollBall & 0.056 & 0.086 & \textbf{0.031} & 0.078 & 0.063 & 0.116 & 0.049 & 0.057$^{\dagger}$ & 0.929 & 0.826 \\
 \midrule
-Mean & 0.271 & 0.372 & 0.296 & 0.294 & 0.230 & 0.186 & 0.162 & \textbf{0.139} & 1.417 & 1.311 \\
+\textbf{Mean} & 0.271 & 0.372 & 0.296 & 0.294 & 0.230 & 0.186 & 0.162 & \textbf{0.139} & 1.417 & \textbf{1.311} \\
 \bottomrule
 \end{tabular}

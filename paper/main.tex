@@ -12,6 +12,8 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{multirow}
+\usepackage{colortbl}
+\definecolor{oursbg}{RGB}{226,238,248}
 
 \newtheorem{proposition}{Proposition}
 \newcommand{\E}{\mathbb{E}}
@@ -139,11 +141,11 @@ RollBall & ManiSkill3, PPO expert with noise & 45 & 70{,}500 & 10{,}000 \\
 Figure~\ref{fig:gainmain} and Table~\ref{tab:gainfull} give the frozen evaluation. All four criteria are met.
 
 \begin{table}[t]
-\caption{Error of the mean gain on held-out seeds 50--59 (ten seeds for Lift, Can, Square, LiftPeg, PokeCube, PullCube; five for the others), mean over seeds and the four families; last two columns: per-query RMSE$/s$ of residual reuse (RR) and the corrector. Avg: average of the two estimates; Lin: cross-task linear map; Base: trees on standard uncertainty features; Signed: trees on the two estimates and the $t$-statistic. $^{*}$ corrector significantly below residual reuse, $^{\dagger}$ significantly below Signed, $^{\ddagger}$ significantly above Signed (paired $t$-test over seeds, Holm over eleven tasks, $p<0.05$). Bold: lowest in the row.}
+\caption{Held-out seeds 50--59 (ten seeds for Lift, Can, Square, LiftPeg, PokeCube, PullCube; five for the others), mean over seeds and the four families. \textbf{Our method is the shaded column ``Cross-task corrector''}; every other column is a baseline. Uncorrected: the two standard estimates. Simple combination: their average, and a cross-task linear map of the two. Learned on other tasks: the same training data as ours, with gradient-boosted trees on standard uncertainty features, trees on the two estimates and the $t$-statistic only (the strongest simple baseline), and an MLP on our twelve inputs. $^{*}$ ours significantly below residual reuse, $^{\dagger}$ significantly below ``Trees, 2 estim.'', $^{\ddagger}$ significantly above it (paired $t$-test over seeds, Holm over eleven tasks, $p<0.05$). Bold: lowest error in the row.}
 \label{tab:gainfull}
 \centering
-\small
-\setlength{\tabcolsep}{3.6pt}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
 \input{tab_gain}
 \end{table}
 
@@ -227,7 +229,7 @@ Let $\hat c=\muh(z,\ap)-\muh(z,a)$ be the predicted effect in standardised incre
 \label{app:gainfull}
 
 
-\paragraph{Criteria.} K1: ratio 0.513, lower on 10 of 11, significantly higher on none. K2: ratio 0.748 to Signed, lower on 8. K3: ratio 0.373 to the model prediction and 0.469 to the average, lower than the model prediction on 10; the mean of the model prediction is dominated by Tool Hang. K4: per-query error lower on 11.
+\paragraph{Criteria.} K1: ratio 0.513, lower on 10 of 11, significantly higher on none. K2: ratio 0.748 to the trees on the two estimates, lower on 8. K3: ratio 0.373 to the model prediction and 0.469 to the average, lower than the model prediction on 10; the mean of the model prediction is dominated by Tool Hang. K4: per-query error lower on 11.
 
 \paragraph{Deviation.} The frozen pipeline computed one intermediate file, which also stores the world-model checkpoint, only for the six earlier tasks, so the last two steps failed for the other five. The same frozen scripts were run for those tasks by a helper outside the tagged tree; recomputed features were bit-identical where both existed. This was recorded before any held-out result was computed.
 
@@ -235,11 +237,11 @@ Let $\hat c=\muh(z,\ap)-\muh(z,a)$ be the predicted effect in standardised incre
 \label{app:gaindev}
 
 \begin{table}[h]
-\caption{Baselines added after the held-out scoring, development check split (corrector trained on seeds 0--4 of the other ten tasks, test seeds 5--9). NN-1, NN-5: matching estimator with one or five neighbours; PC: calibration on the target's own proxy pairs (shift, linear, trees).}
+\caption{Baselines added after the held-out scoring; error of the mean gain on the development check split (training seeds 0--4 of the other ten tasks, test seeds 5--9). \textbf{Our method is the shaded column}; the others are baselines. Matching uses no world model. Calibration on the target's own logs uses proxy pairs of neighbouring states and no twin outcome. Bold: lowest error in the row.}
 \label{tab:gaindev}
 \centering
-\small
-\setlength{\tabcolsep}{4pt}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \input{tab_gain_dev}
 \end{table}
 
