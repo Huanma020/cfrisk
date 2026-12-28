@@ -31,7 +31,7 @@ Section 5.5 of paper/main.tex, record A86; then draft PROTOCOL_POP.md for a seal
 - Home `~/cfrisk_data` (quota 51.2G, 41.2G used): all derived dumps, queries, preds, ManiSkill assets, TeX toolchain
   (`tex/`), populations `sys1/` and `sysms/`. Manifest of rn00's local disk: `logs/rn00_files.tsv`.
 - rn05 `/var/tmp/cfrisk/rn00_backup` (15G, until Jan 3): raw `data`, `data_an`, `wm` of the pilot (held-out seeds 55-59, four
-  extra tasks, actuation noise). Not in home; the user has not decided whether `wm` (3.5G) goes to home.
+  extra tasks, actuation noise). `wm` (110 checkpoints, 3.5G) was copied to `~/cfrisk_data/rn00/wm` on the user's instruction (12:25 CST, sizes and MD5 verified); `data` and `data_an` stay on rn05 only.
 - rn05 `/var/tmp/cfrisk/cwm`: official CWM code (`repo`), venv (`venv`, torch 2.11 cu130), HF cache (`hf`: DINOv2-S, DINOv2-B,
   Ball-in-Cup policy). Use `. /var/tmp/cfrisk/cwm/venv/bin/activate; export HF_HOME=/var/tmp/cfrisk/cwm/hf MUJOCO_GL=egl`.
 - rn04 `/var/tmp/cfrisk` (until Jan 1 06:08): pilot data, PPO checkpoints, TeX toolchain used by `paper/check.sh`
