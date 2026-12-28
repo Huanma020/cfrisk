@@ -41,3 +41,58 @@ Section 5.5 of paper/main.tex, record A86; then draft PROTOCOL_POP.md for a seal
 - After A88 finishes: record it in ASSUMPTIONS.md and the paper (first splits: selection on unseen tasks 0.306 -> 0.400).
 - CWM alignment: generate HandReach / FetchReach / Ball-in-Cup data with the official code, train the DINOv2-S predictor,
   measure alpha*, beta* and TwinPrior on the latent model; then image-latent versions of 40-60 population systems.
+
+## New world-model experiment: alignment with CWM (plan written 12:40 CST; start it from rn05, not from rn00)
+Goal: test the two-coefficient picture and TwinPrior on the configuration used by the related papers: 224x224 images,
+frozen pretrained encoder, attention predictor in feature space (official CWM code, MIT). The user approved the install
+and downloads (2026-12-28) and said time is not pressing.
+
+Environment (rn05 only, node-local, gone Jan 3 unless copied):
+```
+cd /var/tmp/cfrisk/cwm/repo && . ../venv/bin/activate
+export CWM_OUTPUTS=/var/tmp/cfrisk/cwm/outputs HF_HOME=/var/tmp/cfrisk/cwm/hf MUJOCO_GL=egl PYOPENGL_PLATFORM=egl SDL_VIDEODRIVER=dummy
+```
+Verified so far: venv imports (torch 2.11.0+cu130, CUDA available, mujoco 3.11.0); `pytest` ran (pass count not captured);
+`reproduce.py results` prints the commands below; `collect.py hand --list` has 33 items (32 shards of 256 episodes + merge);
+`predictors.py final --list` has 37 fits, including {hand,cup,fetch}_dinov2s_cls_h1_s{0,1,2}.
+Not verified: wall time per stage on L40S, disk per dataset here (README: ~5 GB frames per factual collection, up to 70 GB
+per evaluation population; frames can be deleted after encoding), the exact layout of population features beyond the
+docstring "(parents x draws, 3 + actions, d)", and whether the readout stage needs extra arguments.
+
+Step A, three environments x DINOv2-S (order matters; every command skips finished work; shards can run in parallel with
+`--index I`, 32 CPUs per rn05 job):
+```
+for d in hand fetch cup; do
+  python experiments/2_data/collect.py $d            # or: for i in $(seq 0 32); do ... --index $i & done
+  python experiments/2_data/encode.py $d dinov2s_cls
+  python experiments/2_data/population.py $d
+  python experiments/2_data/encode.py $d dinov2s_cls --population
+done
+python experiments/3_train/readouts.py --help        # check usage first (not read yet)
+python experiments/3_train/predictors.py final --list   # run only the indices of {hand,cup,fetch}_dinov2s_cls_h1_s*
+python experiments/4_evaluate/score.py final --list     # same subset; gives the paper's counterfactual R2 (Tab. 5) to check against
+```
+Check: reproduce the paper's counterfactual R2 for these three (residual reuse 86-96% vs 38-46% for the model prediction on
+four simulators, per the abstract) before measuring anything of ours.
+
+Step B, our quantities on the CWM models (new script to write, e.g. scripts/cwm_ab.py, run with the CWM venv; read
+cwm/evaluate.py and cwm/counterfactual.py for how predictions and the population are loaded):
+- per dataset and seed, in feature space (standardised per coordinate by the factual increment) and in physical coordinates
+  through the frozen readout: r = z_next - mu(z,a), c = mu(z,a') - mu(z,a), t = z_cf(a') - mu(z,a);
+  best (alpha*, beta*), R2 of model prediction (0,1), residual reuse (1,1), best constants; permuted-surprise control.
+- the question that decides the paper's story: is beta* far below 1 on a latent model too, and where does alpha* sit.
+- then apply TwinPrior trained on the 240 Meta-World systems (zero-shot) and report R2; note that an ensemble is needed for two
+  of its inputs (three seeds of the predictor can serve as the ensemble).
+Step C, a small series inside CWM's benchmark: datasets hand_iid25/50/75, hand_affine50/100, hand_load, cup_iid50, fetch_iid50
+are different "systems" of the same simulators (share of fresh disturbance, gain fault, load). Collect + encode + fit them
+the same way (tags in experiments/configs/runs.yaml) and look at how alpha*, beta* move along these dials.
+Step D, image-latent version of part of our population (40-60 systems): render Meta-World frames at 224x224 in
+data/collect_sys.py (env `~/envs/cfrisk-mw`, MUJOCO_GL=egl), encode with DINOv2-S, fit CWM's predictor (cwm/predictor.py) per
+system, export the same ab-format files as scripts/sys_ab.py, rerun scripts/sys_eval.py-style leave-series-out.
+Not designed in detail yet; do it after A-C show what the coefficients look like.
+
+Disk rules: home has about 6.5 GB left. Frames, features, fits and populations stay under /var/tmp/cfrisk/cwm/outputs on rn05
+(527 GB free at 12:10); copy only small result files (JSON, per-query arrays of r, c, t in float16 if needed) to
+~/cfrisk_data/cwm. Delete nothing that was not produced by this experiment.
+Do not install anything else without asking the user (PassWater needs a separate Python 3.7 env: not approved, skip;
+MAE-B and DINOv3-B were not downloaded).
