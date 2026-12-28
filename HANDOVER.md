@@ -123,3 +123,23 @@ Early look with 29 systems (results/sys_xeng_early28.jsonl, not for the paper): 
 prior 0.574 (22/29), best constants 0.639; leave-one-task-out inside ManiSkill 0.630 (29/29); ManiSkill -> Meta-World 0.641 vs
 rr 0.566 (198/240), but two global ManiSkill constants give 0.675. Then replace Table xeng / Section 5.5 of paper/main.tex
 (still the old 30+12-system numbers) and record A86 in ASSUMPTIONS.md.
+
+## Final status of the rn00 session, 15:20 CST (supersedes the 13:40 block where they differ)
+Nothing started by the rn00 session is running any more on rn00, rn04 or rn05; nothing needs to be restarted.
+Finished and pushed (last commit "A83/A86"):
+- A88 gain head: all 21 splits; ASSUMPTIONS A88; paper Section 5.4 + Table gain.
+- A83 ManiSkill population: all 63 systems collected and dumped (~/cfrisk_data/sysms, 1.1 GB; replay diff 0.0).
+- A86 leave-one-engine-out (coefficients and gains): ASSUMPTIONS A83/A86; paper Section 5.5 + Table xeng, abstract,
+  contributions and limitations updated. Paper builds, main text ends on p. 9, no undefined references.
+- PROTOCOL_POP_DRAFT.md: sealed series, NOT binding; thresholds wait for the user's agreement.
+Remaining, in this order:
+1. CWM-aligned world model (owner: rn05 handover session; plan above and HANDOVER_CWM.md).
+2. Sealed series: get the user's agreement on thresholds; write scripts/pop_score.py and rehearse on development systems;
+   tag `pop-protocol-1`; generate S1 (Meta-World, rn05 CPUs, before Jan 3) and S2 (ManiSkill: experts are only on rn04
+   /var/tmp/cfrisk/maniskill, gone Jan 1 06:08: collect S2 raw data before that or copy the experts); score once.
+3. Paper: figures still show only the Meta-World population (a panel with the ManiSkill coefficients in fig_plane would
+   help); applicability diagnosis / failure taxonomy; synthetic demonstration of Proposition 1; per-system distributions
+   for the negative results (H=1 and H=8 for the gain head, ManiSkill -> Meta-World).
+4. Paper build after rn00 is gone: paper/check.sh uses /var/tmp/cfrisk/texenv, present on rn04; on rn05 restore from
+   ~/cfrisk_data/tex first.
+Home quota: 46.9 of 51.2 GB used.
