@@ -28,7 +28,7 @@ def one(sid, M, gc):
 def run(name, src, tgt, out):
     M = fit_mean(*gather(src)); gc = consts(src)
     for i in tgt:
-        rec = dict(exp="sys_xeng", setting=name, sys=i, n_src=len(src), gconst=[float(gc[0]), float(gc[1])], **one(i, M, gc)); out.append(rec); open(os.path.join(ROOT, "results/sys_xeng.jsonl"), "a").write(json.dumps(rec) + "\n")
+        rec = dict(exp="sys_xeng", setting=name, sys=i, n_src=len(src), gconst=[float(gc[0]), float(gc[1])], **one(i, M, gc)); out.append(rec); open(os.path.join(ROOT, os.environ.get("XENG_OUT", "results/sys_xeng.jsonl")), "a").write(json.dumps(rec) + "\n")
 def summ(name, R):
     R = [r for r in R if r["setting"] == name]; g = lambda k: np.array([r[k] for r in R])
     print(name, "n", len(R), "median R2", {k: round(float(np.median(g("r2_" + k))), 3) for k in ("oi", "rr", "gconst", "prior", "oracle")}, "prior>rr", int((g("r2_prior") > g("r2_rr")).sum()), "prior>gconst", int((g("r2_prior") > g("r2_gconst")).sum()),
