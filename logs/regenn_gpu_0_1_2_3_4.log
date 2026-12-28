@@ -2,3 +2,5 @@ gpu placesphere s0 gpu0 18:12:51
 done placesphere s0 18:16:18
 gpu pullcubetool s0 gpu1 18:33:27
 done pullcubetool s0 18:35:56
+gpu placesphere s1 gpu2 18:53:02
+done placesphere s1 18:55:53

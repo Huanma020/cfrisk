@@ -7,3 +7,7 @@ collect placesphere s1 18:07:51
 collect pullcubetool s1 18:19:33
 {"exp": "data_collect", "task": "pullcubetool", "seed": 1, "act_noise": 0.0, "args": {"task": "pullcubetool", "seed": 1, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenn_data
 collect placesphere s2 18:32:21
+{"exp": "data_collect", "task": "placesphere", "seed": 2, "act_noise": 0.0, "args": {"task": "placesphere", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenn_data_c
+collect pullcubetool s2 18:48:36
+{"exp": "data_collect", "task": "pullcubetool", "seed": 2, "act_noise": 0.0, "args": {"task": "pullcubetool", "seed": 2, "H": 4, "T": 50, "eps_per_sigma": 300, "procs": 32, "log": "results/regenn_data
+collect placesphere s3 19:01:35

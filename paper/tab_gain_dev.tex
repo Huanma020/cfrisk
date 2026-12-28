@@ -2,7 +2,7 @@
 \toprule
  & \multicolumn{2}{c}{Uncorrected} & \multicolumn{2}{c}{Matching (no model)} & \multicolumn{3}{c}{Calibration on the target's own logs} & \multicolumn{1}{>{\columncolor{oursbg}}c}{\textbf{Ours}} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
-Task & \shortstack{Residual\\reuse} & \shortstack{Model\\prediction} & \shortstack{1 nearest\\neighbour} & \shortstack{5 nearest\\neighbours} & \shortstack{Additive\\shift} & \shortstack{Linear\\map} & Trees & \shortstack{\textbf{Cross-task}\\\textbf{corrector}} \\
+Task & \shortstack{Residual\\reuse} & \shortstack{Model\\prediction} & \shortstack{1 nearest\\neighbour} & \shortstack{5 nearest\\neighbours} & \shortstack{Additive\\shift} & \shortstack{Linear\\map} & Trees & \shortstack{\textbf{TwinCorr}\\\textbf{(ours)}} \\
 \midrule
 Can & 0.419 & 0.457 & 2.396 & 1.782 & 1.808 & 1.987 & 1.789 & \textbf{0.181} \\
 Lift & 0.358 & 0.358 & 0.527 & 0.386 & 0.360 & 0.361 & 0.430 & \textbf{0.156} \\

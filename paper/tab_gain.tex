@@ -1,24 +1,26 @@
 \begin{tabular}{l rr rr rrr >{\columncolor{oursbg}}r r >{\columncolor{oursbg}}r}
 \toprule
- & \multicolumn{8}{c}{Error of the mean gain} & \multicolumn{2}{c}{Per-query RMSE$/s$} \\
+ & \multicolumn{8}{c}{Error of the mean gain ($\downarrow$)} & \multicolumn{2}{c}{Per-query RMSE$/s$ ($\downarrow$)} \\
 \cmidrule(lr){2-9}\cmidrule(lr){10-11}
  & \multicolumn{2}{c}{Uncorrected} & \multicolumn{2}{c}{Simple combination} & \multicolumn{3}{c}{Learned on other tasks} & \multicolumn{1}{>{\columncolor{oursbg}}c}{\textbf{Ours}} & & \multicolumn{1}{>{\columncolor{oursbg}}c}{\textbf{Ours}} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
-Task & \shortstack{Residual\\reuse} & \shortstack{Model\\prediction} & \shortstack{Average\\of both} & \shortstack{Linear\\map} & \shortstack{Trees,\\base feat.} & \shortstack{Trees,\\2 estim.} & \shortstack{MLP,\\our inputs} & \shortstack{\textbf{Cross-task}\\\textbf{corrector}} & \shortstack{Residual\\reuse} & \shortstack{\textbf{Cross-task}\\\textbf{corrector}} \\
+Task & \shortstack{Residual\\reuse} & \shortstack{Model\\prediction} & \shortstack{Average\\of both} & \shortstack{Linear\\map} & \shortstack{Trees,\\base feat.} & \shortstack{Trees,\\2 estim.} & \shortstack{MLP,\\our inputs} & \shortstack{\textbf{TwinCorr}\\\textbf{(ours)}} & \shortstack{Residual\\reuse} & \shortstack{\textbf{TwinCorr}\\\textbf{(ours)}} \\
 \midrule
-Can & 0.402 & 0.434 & 0.418 & 0.409 & 0.309 & 0.244 & 0.216 & \textbf{0.160}$^{*}$$^{\dagger}$ & 1.048 & 0.781 \\
-Lift & 0.319 & 0.317 & 0.317 & 0.200 & 0.277 & 0.184 & \textbf{0.083} & 0.146$^{*}$$^{\dagger}$ & 0.557 & 0.556 \\
-Square & 0.454 & 0.496 & 0.466 & 0.425 & 0.343 & 0.282 & 0.204 & \textbf{0.179}$^{*}$$^{\dagger}$ & 1.846 & 1.629 \\
-Tool Hang & 0.429 & 1.653 & 0.881 & 0.399 & 0.273 & 0.293 & 0.278 & \textbf{0.267} & 4.530 & 4.377 \\
+Can & 0.402 & 0.434 & 0.418 & 0.409 & 0.309 & 0.244 & \underline{0.216} & \textbf{0.160}$^{*}$$^{\dagger}$ & 1.048 & 0.781 \\
+Lift & 0.319 & 0.317 & 0.317 & 0.200 & 0.277 & 0.184 & \textbf{0.083} & \underline{0.146}$^{*}$$^{\dagger}$ & 0.557 & 0.556 \\
+Square & 0.454 & 0.496 & 0.466 & 0.425 & 0.343 & 0.282 & \underline{0.204} & \textbf{0.179}$^{*}$$^{\dagger}$ & 1.846 & 1.629 \\
+Tool Hang & 0.429 & 1.653 & 0.881 & 0.399 & \underline{0.273} & 0.293 & 0.278 & \textbf{0.267} & 4.530 & 4.377 \\
 \addlinespace[2pt]
-LiftPeg & 0.125 & 0.098 & 0.103 & 0.146 & 0.092 & \textbf{0.038} & 0.061 & 0.041$^{*}$ & 0.871 & 0.815 \\
-PokeCube & 0.329 & 0.294 & 0.295 & 0.433 & 0.328 & 0.313 & \textbf{0.184} & 0.242$^{*}$$^{\dagger}$ & 1.473 & 1.414 \\
-PullCube & 0.125 & \textbf{0.056} & 0.071 & 0.063 & 0.060 & 0.058 & 0.165 & 0.077$^{*}$$^{\ddagger}$ & 0.969 & 0.897 \\
-PickCube & 0.355 & 0.314 & 0.324 & 0.486 & 0.332 & 0.255 & \textbf{0.123} & 0.126$^{*}$$^{\dagger}$ & 1.140 & 1.043 \\
-PushCube & 0.147 & 0.173 & 0.148 & 0.318 & 0.219 & \textbf{0.082} & 0.264 & 0.082$^{*}$ & 0.844 & 0.790 \\
-StackCube & 0.236 & 0.174 & 0.201 & 0.271 & 0.232 & 0.175 & 0.153 & \textbf{0.148}$^{*}$$^{\dagger}$ & 1.385 & 1.297 \\
-RollBall & 0.056 & 0.086 & \textbf{0.031} & 0.078 & 0.063 & 0.116 & 0.049 & 0.057$^{\dagger}$ & 0.929 & 0.826 \\
+LiftPeg & 0.125 & 0.098 & 0.103 & 0.146 & 0.092 & \textbf{0.038} & 0.061 & \underline{0.041}$^{*}$ & 0.871 & 0.815 \\
+PokeCube & 0.329 & 0.294 & 0.295 & 0.433 & 0.328 & 0.313 & \textbf{0.184} & \underline{0.242}$^{*}$$^{\dagger}$ & 1.473 & 1.414 \\
+PullCube & 0.125 & \textbf{0.056} & 0.071 & 0.063 & 0.060 & \underline{0.058} & 0.165 & 0.077$^{*}$$^{\ddagger}$ & 0.969 & 0.897 \\
+PickCube & 0.355 & 0.314 & 0.324 & 0.486 & 0.332 & 0.255 & \textbf{0.123} & \underline{0.126}$^{*}$$^{\dagger}$ & 1.140 & 1.043 \\
+PushCube & 0.147 & 0.173 & 0.148 & 0.318 & 0.219 & \textbf{0.082} & 0.264 & \underline{0.082}$^{*}$ & 0.844 & 0.790 \\
+StackCube & 0.236 & 0.174 & 0.201 & 0.271 & 0.232 & 0.175 & \underline{0.153} & \textbf{0.148}$^{*}$$^{\dagger}$ & 1.385 & 1.297 \\
+RollBall & 0.056 & 0.086 & \textbf{0.031} & 0.078 & 0.063 & 0.116 & \underline{0.049} & 0.057$^{\dagger}$ & 0.929 & 0.826 \\
 \midrule
 \textbf{Mean} & 0.271 & 0.372 & 0.296 & 0.294 & 0.230 & 0.186 & 0.162 & \textbf{0.139} & 1.417 & \textbf{1.311} \\
+Improved & -- & 6 & 7 & 4 & 9 & 10 & 9 & 10 & & \\
+Relative & 1.00 & 1.38 & 1.09 & 1.08 & 0.85 & 0.69 & 0.60 & \textbf{0.51} & & \\
 \bottomrule
 \end{tabular}
