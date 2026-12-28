@@ -96,3 +96,11 @@ Disk rules: home has about 6.5 GB left. Frames, features, fits and populations s
 ~/cfrisk_data/cwm. Delete nothing that was not produced by this experiment.
 Do not install anything else without asking the user (PassWater needs a separate Python 3.7 env: not approved, skip;
 MAE-B and DINOv3-B were not downloaded).
+
+### CWM stage A ownership (12:30 CST)
+Both this rn00 session and the rn05 handover session launched stage A at 12:25; both stopped. Agreed division: the rn05
+handover session owns ALL CWM runs (hand, fetch, cup; its script scripts/aux/cwm_stepA.sh). The rn00 session starts no
+CWM process. Left behind by the rn00 runs (killed 12:27:11, nothing deleted): partial
+outputs/data/{hand,fetch}/population/{frames.npy,resolved.json}, and outputs/data/{hand,fetch}/features/dinov2s_cls.pt
+encoded from factual frames written while two collectors overlapped (12:25:34-12:26:07) -> verify against the re-collection
+in outputs_check before trusting; re-encode if they differ. scripts/aux/cwm_stageA.sh is the rn00 session's script (unused now).
