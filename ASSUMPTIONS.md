@@ -843,3 +843,18 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   little either way (hurt at k=1, help slightly at k=3).
 - From A67 (held-out): relative improvement by family 41% / 33% / 53% / 46%; 92% of the absolute improvement from
   uniform + flip; per-query RMSE −7.5%. Stated in abstract, Sec. 5.4 and limitations.
+
+## A72. Third simulator family: Meta-World (protocol written 2026-12-28, before any Meta-World data existed)
+- Install approved by the user 2026-12-28: new venv ~/envs/cfrisk-mw, metaworld 3.1.2 (+ mujoco 3.3.0, gymnasium 1.4.0).
+- 50 Sawyer tasks (goal-observable variants), scripted experts + action noise sigma {0,.1,.25,.5,1}, 100 episodes each,
+  120 steps, chunks of 4 steps; observation = 18 current-frame dims; 4-D actions stored zero-padded to 7-D so the frozen
+  GPU pipeline runs unchanged; twin outcomes by exact snapshot restore (replay check stored per unit). Seeds 0–4.
+  envs/metaworld_env.py, data/collect_mw.py. Goal/cost, families, split and event RNGs as for the other simulators.
+- Task split fixed by RandomState(20261228) in data/mw_split.json: 25 MW-dev tasks, 25 MW-held-out tasks.
+  MW-dev: any analysis and method change allowed. MW-held-out: no dump containing true gains is produced until the
+  method and criteria for it are frozen; then scored once.
+- First run on MW-dev with the corrector unchanged (inputs/settings of final-protocol-6), all reported whatever the
+  outcome: (a) sources = the eleven RoboMimic/ManiSkill tasks → MW-dev targets (new family, zero-shot);
+  (b) leave-one-task-out inside MW-dev; (c) as (b) plus the eleven; (d) RoboMimic / ManiSkill targets with sources from
+  the other simulator plus MW-dev (does a second source family repair the cross-simulator failure of A68?);
+  (e) error against the number of MW source tasks.
