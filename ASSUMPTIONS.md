@@ -1115,3 +1115,23 @@ Gain level, Meta-World -> ManiSkill (results/sys_gain3_xeng.jsonl): gain head OP
 RMSE 0.847 -> 0.875 (26/63: no gain), Spearman 0.652 -> 0.660 (43/63), harm AUROC 0.828 -> 0.848 (55/63), selection
 0.214 -> 0.305 (48/63); with the option to keep the action rr 0.360, average of the two 0.516 (62/63), gh 0.431 (48/63).
 An early run on the first 29 systems (results/sys_xeng_early28.jsonl, sys_gain3_xeng_early.jsonl) was a rehearsal of the scripts.
+
+## A90 (2026-12-28) Review W1: is learning alpha necessary? (dev; scripts/sys_w1.py, sys_w1_ms.py; results/sys_w1*.jsonl)
+Pooled state R2 per target system, medians. Variants: (alpha, beta) fixed, learned on the sources, or oracle per family.
+Meta-World, five task folds, n = 240 (difference to the full model with a 95% bootstrap interval over tasks):
+  (0,1) 0.046; (1,1) 0.566; (1,0) 0.543; (1,0.25) 0.644; (1,0.5) 0.689; (1, one source beta) 0.605; two source constants 0.610;
+  (alpha(x), 1) 0.644 [full better by +0.125, CI +0.090..+0.175]; (1, beta(x)) 0.774 [full - this = -0.002, CI -0.005..-0.001;
+  full better on 96/240]; full 0.772; (1, oracle beta) 0.791; oracle pair 0.801.
+  -> On Meta-World learning alpha is NOT needed: alpha = 1 with a learned beta is as good as the full model (the reviewer is right).
+     Fixed shrinkage (1, 0.5) already gives 0.689; the learned beta adds +0.08 over it (full better on 213/240, CI +0.033..+0.055).
+ManiSkill, n = 63 (alpha* median 0.66):
+  Meta-World sources: (1,1) 0.493; (1,0.5) 0.489; (1, beta(x)) 0.512; (alpha(x), 1) 0.569; full 0.550 (above (1, beta(x)) on 60/63,
+  level with (alpha(x),1): 31/63); (1, oracle beta) 0.549; oracle pair 0.639.
+  Other ManiSkill tasks as sources: (1, beta(x)) 0.560; (alpha(x), 1) 0.607; full 0.628 (above them on 61/63 and 54/63);
+  (1, oracle beta) 0.549; oracle pair 0.639. Both populations as sources: 0.530, 0.593, full 0.616 (61/63, 43/63).
+  -> On ManiSkill the surprise coefficient carries the improvement: with alpha = 1 even the oracle beta stops at 0.549.
+Conclusion: which coefficient matters differs between the two populations (beta in Meta-World, alpha in ManiSkill). A
+one-coefficient method that is right for one population loses 0.07-0.13 on the other; the two-coefficient model is at or within
+0.002 of the best one-coefficient variant in every setting except Meta-World -> ManiSkill, where it is level with (alpha(x), 1).
+The paper must (i) report these rows, (ii) stop implying that alpha is learned usefully on Meta-World, (iii) state the claim
+as "which of the two coefficients matters is system-dependent and not visible in the logs".

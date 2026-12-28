@@ -1,0 +1,48 @@
+240 systems
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [15:21:23] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+mw->ms 63
+  oi          median R2 0.376  full better on 53/63  median(full - this) +0.159
+  rr          median R2 0.493  full better on 48/63  median(full - this) +0.068
+  a1_b0       median R2 0.202  full better on 62/63  median(full - this) +0.320
+  a1_b025     median R2 0.379  full better on 60/63  median(full - this) +0.168
+  a1_b05      median R2 0.489  full better on 42/63  median(full - this) +0.071
+  a1_bsrc     median R2 0.299  full better on 61/63  median(full - this) +0.233
+  a1_blearn   median R2 0.512  full better on 60/63  median(full - this) +0.047
+  alearn_b1   median R2 0.569  full better on 31/63  median(full - this) -0.001
+  gconst      median R2 0.316  full better on 61/63  median(full - this) +0.210
+  full        median R2 0.550  full better on 0/63  median(full - this) +0.000
+  a1_boracle  median R2 0.549  full better on 40/63  median(full - this) +0.041
+  oracle      median R2 0.639  full better on 2/63  median(full - this) -0.053
+ms_task 63
+  oi          median R2 0.376  full better on 63/63  median(full - this) +0.247
+  rr          median R2 0.493  full better on 63/63  median(full - this) +0.116
+  a1_b0       median R2 0.202  full better on 63/63  median(full - this) +0.399
+  a1_b025     median R2 0.379  full better on 62/63  median(full - this) +0.220
+  a1_b05      median R2 0.489  full better on 62/63  median(full - this) +0.123
+  a1_bsrc     median R2 0.521  full better on 62/63  median(full - this) +0.091
+  a1_blearn   median R2 0.560  full better on 61/63  median(full - this) +0.059
+  alearn_b1   median R2 0.607  full better on 54/63  median(full - this) +0.017
+  gconst      median R2 0.590  full better on 60/63  median(full - this) +0.040
+  full        median R2 0.628  full better on 0/63  median(full - this) +0.000
+  a1_boracle  median R2 0.549  full better on 61/63  median(full - this) +0.070
+  oracle      median R2 0.639  full better on 27/63  median(full - this) -0.002
+both->ms_task 63
+  oi          median R2 0.376  full better on 59/63  median(full - this) +0.223
+  rr          median R2 0.493  full better on 58/63  median(full - this) +0.101
+  a1_b0       median R2 0.202  full better on 63/63  median(full - this) +0.368
+  a1_b025     median R2 0.379  full better on 61/63  median(full - this) +0.208
+  a1_b05      median R2 0.489  full better on 58/63  median(full - this) +0.108
+  a1_bsrc     median R2 0.324  full better on 61/63  median(full - this) +0.257
+  a1_blearn   median R2 0.530  full better on 61/63  median(full - this) +0.059
+  alearn_b1   median R2 0.593  full better on 43/63  median(full - this) +0.012
+  gconst      median R2 0.350  full better on 61/63  median(full - this) +0.231
+  full        median R2 0.616  full better on 0/63  median(full - this) +0.000
+  a1_boracle  median R2 0.549  full better on 53/63  median(full - this) +0.061
+  oracle      median R2 0.639  full better on 17/63  median(full - this) -0.015

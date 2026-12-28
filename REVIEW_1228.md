@@ -1,0 +1,34 @@
+# Review received 2026-12-28 (score 3) and plan per point
+
+Passed on by the user through another session at 12:35 CST with the words: "这是给metacfr-s的review，让他跑完实验看一下这些问题怎么改".
+The review was written against the paper before the A88/A86 updates. Summary of its points (full text: transcript of the
+rn00 session / the user's chat) and what to do. Status as of 15:25 CST, rn00 session.
+
+## W1 Missing simple baseline (alpha = 1, learn beta only; fixed shrinkage) : EXPERIMENT DONE (A90), paper NOT yet updated
+Result: the reviewer is right on Meta-World ((1, beta(x)) 0.774 vs full 0.772), but on ManiSkill the roles swap: alpha = 1 stops
+at 0.549 even with the oracle beta, (alpha(x), 1) 0.607, full 0.628. To do in the paper:
+- add a table "one coefficient or two" with the rows (1,0), (1,0.25), (1,0.5), (1, beta(x)), (alpha(x),1), full, for both
+  populations (numbers in ASSUMPTIONS A90); put it in Section 5.1 or 5.5 and move something to the appendix for space;
+- reposition: the contribution is not "alpha must be learned everywhere" but "which coefficient matters depends on the system
+  and cannot be read from its logs; a cross-system prior over both is right in both populations";
+- abstract/intro: say that on Meta-World the gain comes from beta.
+## W2 Rigor of the propositions : TEXT, not done
+- Prop. 1: write the assumptions into the statement (behaviour policy independent of the disturbance given z; exact model on
+  logged actions; finite second moments); add the remark that with model error alpha* also absorbs model error.
+- Prop. 2: either include the term (1/2) E[d' H d] with d = beta c - delta, or state the order assumption under which it is
+  dropped (d = O(sigma^2)); restrict the statement to alpha in [0,1] (for alpha > 1, (1 - alpha^2) Sigma is not a covariance)
+  and say that the method's clip at 1.5 is outside the proposition.
+- Prop. 3: call it an idealised random-effects analysis of sample complexity; say it does not cover boosted trees or the
+  alternating fit.
+## W3 No comparison with ART (arXiv 2612.09871) : NOT done; needs reading ART and implementing its linear optimal correction
+from factual data; remove "We did not implement adaptive residual transport" only when it is in the main table.
+## W4 All 240 systems are development results; task-clustered intervals : PARTLY
+- sealed series: PROTOCOL_POP_DRAFT.md (thresholds need the user's agreement);
+- task-clustered bootstrap: implemented in scripts/sys_w1.py (2000 resamples over the 50 tasks): full - residual reuse
+  +0.197, 95% CI [+0.151, +0.249]; add these intervals to Section 5.2 and Figure fig_lso.
+## W5 State gains do not become better decisions : ADDRESSED by A88 (gain head: selection 0.240 -> 0.290, 76% of evaluations;
+paper Section 5.4 updated), with its limits (H=1, H=8, order of gains, development data only).
+## W6 "Three engines" is wrong (Meta-World and RoboMimic are both MuJoCo) : MOSTLY FIXED
+Table xeng now is Meta-World (MuJoCo) <-> ManiSkill (PhysX) with a 63-system population (0.493 -> 0.550, 48/63). Still to fix:
+appendix paragraph "Coefficients on three engines" -> "three benchmarks (two engines)"; any other "third engine" wording
+(grep "engine" in paper/main.tex, e.g. the contributions item about the pilot); RoboMimic row is a leave-one-benchmark-out result.
