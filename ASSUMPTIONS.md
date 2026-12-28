@@ -910,3 +910,30 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   0.01–0.04 with per-query RMSE ≈ 1 s), so there is little bias to remove and the corrector's own small bias shows; the
   per-query error falls by 22%. The headline claim (error of the mean halves) does NOT extend to this family's
   held-out tasks. The MW-dev leave-one-task-out result (0.175 → 0.087) was dominated by two tasks.
+
+## A75. Redesign, stage 0 (user's design note of 2026-12-28: alpha–beta transport; existing data only)
+- Form: Y^(a') = mu(z,a) + alpha r + beta c, r = surprise, c = predicted action effect, coordinates in units of the
+  training-increment std. scripts/ab_dump.py (six tasks seeds 0–9, MW-dev seeds 0–1), scripts/ab_stage0.py, scripts/ab_method.py.
+- Per-file optimal coefficients (pooled least squares). alpha* is clearly non-zero and the shuffled control is 0
+  (|alpha_shuffled| ≤ 0.011): RoboMimic support/local/uniform/flip 0.66/0.96/0.64/0.49; ManiSkill 0.51/0.79/0.40/0.34;
+  MW 0.86/0.99/0.87/0.81. beta*: RoboMimic 0.77/0.44/0.44/0.93; ManiSkill 0.91/0.79/0.87/0.91; MW 0.57/0.26/0.58/0.70.
+  → beta for uniform actions is 0.44 on RoboMimic (human demos) against 0.87 on ManiSkill (noisy expert): compatible
+  with the coverage hypothesis of the note.
+- Counterfactual added value, R2(alpha*,beta*) − R2(0,beta0*): large for local actions (+0.47 to +0.95) and support
+  (+0.06 to +0.56); small for uniform/flip on RoboMimic and ManiSkill (+0.004 to +0.07); MW uniform +0.35, flip +0.17.
+  → Gate 1: the surprise carries transferable event information, concentrated in actions near the logged one. The
+  counterfactual claim can be kept for those; for far actions on the two original families it is mostly beta.
+- Two global constants fitted on the other tasks of the family (LOTO): gain OPE RoboMimic 0.408 → 0.313, ManiSkill
+  0.198 → 0.325 (worse), MW 0.193 → 0.352 (worse); per-query RMSE/s slightly better on RoboMimic and MW. Constants are
+  not enough; coefficients must depend on the query.
+- Per-query alpha(x), beta(x) (boosted trees on eight dimensionless features, alternating weighted least squares; no
+  batch scale s). STATE-level R2, residual reuse → alpha–beta:
+    within family:        RoboMimic 0.454 → 0.620, ManiSkill 0.549 → 0.638, MW-dev 0.613 → 0.783
+    leave-family-out:     RoboMimic 0.454 → 0.584, ManiSkill 0.549 → 0.615, MW-dev 0.613 → 0.661
+    all other tasks:      0.613, 0.601, 0.773
+  → at the state level the coefficients transfer ACROSS families in all three directions (first positive cross-family
+  result). Small numbers of tasks for RoboMimic/ManiSkill here (3 each).
+- GAIN level through the nonlinear cost the same predictor is worse than residual reuse (within: ManiSkill 0.199 →
+  0.275; leave-family-out worse on ManiSkill and MW): a shrunk mean prediction under-states distances (Jensen term).
+  As the note says, the gain needs the predictive residual variance and sampling; not yet implemented.
+- Not done from stage 0: gain-level corrector without surprise inputs; replacing s (moot for alpha–beta, which has no s).
