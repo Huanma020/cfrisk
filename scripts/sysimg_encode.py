@@ -1,0 +1,16 @@
+"""A89 step D: DINOv2-S features of one image system (CWM venv, rn05). Reads $CFRISK_SYSIMG/<id>/{frames.npy, cf_*.npy},
+writes /var/tmp/cfrisk/sysimg/feat/<id>.pt (z (episodes, T+1, d), cf_<family> (events, d); float16) and <id>_sample.npz
+(a few frames for figures), then removes the frames it encoded (8.5 GB per system; produced by data/collect_sysimg.py)."""
+import os, sys, numpy as np, torch
+from cwm import encoders
+B = os.environ.get("CFRISK_SYSIMG", "/var/tmp/cfrisk/sysimg/data"); F = os.path.join(os.path.dirname(B), "feat"); os.makedirs(F, exist_ok=True); FAMS = ("support", "local", "uniform", "flip"); enc = None
+for sid in sys.argv[1:]:
+    d = f"{B}/{sid}"
+    if os.path.exists(f"{F}/{sid}.pt") or not os.path.exists(f"{d}/meta.npz"): continue
+    enc = enc or encoders.load("dinov2s_cls", "cuda"); fr = np.load(f"{d}/frames.npy", mmap_mode="r"); cf = {f: np.load(f"{d}/cf_{f}.npy", mmap_mode="r") for f in FAMS}
+    out = dict(z=encoders.encode(enc, fr.reshape(-1, *fr.shape[2:]), 256).reshape(*fr.shape[:2], -1), encoder="dinov2s_cls", **{f"cf_{f}": encoders.encode(enc, cf[f], 256) for f in FAMS})
+    assert all(torch.isfinite(v.float()).all() for v in out.values() if torch.is_tensor(v)) and int((np.asarray(fr[:, ::40, ::16, ::16]).reshape(-1, 14 * 14 * 3).max(1) == 0).sum()) == 0
+    np.savez_compressed(f"{F}/{sid}_sample.npz", frames=np.asarray(fr[:2, ::20]), **{f"cf_{f}": np.asarray(cf[f][:8]) for f in FAMS})
+    torch.save(out, f"{F}/{sid}.tmp"); os.replace(f"{F}/{sid}.tmp", f"{F}/{sid}.pt"); del fr, cf
+    for n in ["frames.npy"] + [f"cf_{f}.npy" for f in FAMS]: os.remove(f"{d}/{n}")
+    print("encoded", sid, tuple(out["z"].shape), flush=True)
