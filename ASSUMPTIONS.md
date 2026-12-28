@@ -1014,3 +1014,42 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   correction across simulators), but most of the in-engine benefit (ManiSkill within-family 0.638, A75) is not reached:
   the population has only one engine and one robot. Per family the cross-engine gain is in support/uniform; flip on
   RoboMimic gets worse (0.51 → 0.46).
+
+## A80 (2026-12-28) Context form for the population model (dev; leave-series-out, clip alpha,beta to [0,1.5])
+Four variants on axes behaviour, H, wm, obs_noise (results/sys_eval.jsonl, logs/sys_eval_v0..v3.log): v0 no context, v1 all nine
+context features, v2 tail + coverage, v3 coverage only (nn_logged_med, nn_logged_q90).
+- behaviour=low median state R2 (rr -0.395): v0 0.406 (43/74 above rr), v1 0.582 (71/74), v2 0.559 (71/74), v3 0.576 (71/74).
+- Mean outliers: v1/v2 break H=1 (mean -1.27 / -2.65; v0 0.822), steps5k (0.50 / 0.65; v0 0.755), obs_noise=0 (0.01 / -0.22; v0 0.752).
+  v3 keeps these (H=1 0.798, steps5k 0.788, obs_noise=0 0.745). v3 is lower than v0 on wm=default mean (0.614 vs 0.786) and
+  H=8 mean (0.641 vs 0.677); medians equal within 0.01. behaviour=low mean stays negative in every variant (v3 -0.056; rr -3.79):
+  a few systems with uniform actions far outside the logged support.
+- Decision: use v3 (coverage-only context) from here on. Calibration/persistence/tail features are dropped: they help
+  behaviour=low no more than coverage does and cause the outliers. Clipping alone does not remove the outliers.
+
+## A81 (2026-12-28) Gain level and action selection on the population (dev; leave-series-out; scripts/sys_gain.py)
+Mean model: A80 choice. Predictive spread from cross-fitted residuals (two halves of the source systems): tree model of
+log residual power + resampled normalised radius (abr); Gaussian (abg); target surprise profile per dimension (abp); ab = plug-in.
+21 splits (16 axis values, n = 1200 system evaluations; 5 task folds, n = 240). results/sys_gain.jsonl.
+- Per-query gain RMSE / std(g), median over systems, mean over axis splits: rr 2.06, oi 4.69, avg 3.06, ab 1.31, abr 1.36.
+  abr below rr on 1002/1200; task folds 1.91 -> 1.25 (207/240). All values exceed 1: single-block gains are noisier than they vary.
+- OPE error (four-family mean), median ratio to rr: ab 1.03 (582/1200 lower), abg 0.89 (672), abr 0.86 (698/1200 = 58%),
+  abp 0.88; task folds abr 0.79 (155/240). Sampling removes the plug-in bias; the improvement over rr is modest and not uniform
+  (H=4 1.06, H=8 1.18, disturbance=none 1.02).
+- Variance calibration (residual power / predicted), median per split: 0.49-1.77 (was 3.5-40 without cross-fitting, A76).
+- Action selection among the four alternatives, fraction of oracle gain (median): rr 0.240, avg 0.224, abr 0.224 (above rr on
+  586/1200 = 49%), plug-in 0.167. With the option to keep the logged action: rr 0.265, avg 0.307 (905/1200), abr 0.249 (561/1200).
+  NEGATIVE: better state and gain estimates do not select better actions. The surprise term is common to all alternatives of
+  a query, and shrinking beta for far actions makes the choice conservative; rr takes the model's change at face value.
+## A82 (2026-12-28) Value of target twins (dev; leave-series-out; scripts/sys_fewshot.py; results/sys_fewshot.jsonl)
+State R2 on 2,000 other target queries, median over target systems; 16 axis splits.
+- Two constants per (system, family) carry the prior: per-query alpha0(x), beta0(x) vs their system-level averages
+  (priorconst) differ by <= 0.02 in every split. Oracle constants (fitted on the test queries): typically 0.79-0.82.
+- Zero twins: rr 0.44-0.70, prior 0.66-0.86, oracle constants 0.69-0.94: the prior closes roughly 70-90% of the gap
+  (behaviour=low: rr -0.70, prior 0.36, oracle 0.65; H=1: 0.56, 0.86, 0.94).
+- Target-only constants from k twins: k=10 already matches the prior in the median (prior above target-only on 4-62% of
+  systems at k=10; clearly below at k>=30). The cross-system prior is worth about ten twin queries (40 restores).
+- Prior + k twins: multiplicative correction of alpha0(x), beta0(x) with K0=30 (fixed in advance) is not better than target-only
+  (above it on 3-57% of systems at k=10). Empirical-Bayes constants (least squares shrunk to the prior's constants; K1 = 3, 10, 30
+  compared on dev) at K1=3, k=10: above target-only on 64-78% of systems in 11 of 16 splits, 25% for H=1 and 47% for
+  behaviour=low; no difference from k=100 on. rr + k twins is far below at small k (0.62-0.72 at k=10).
+- Reading: the prior matters when the target has no twins at all (the deployment case); with >= 30 twins it adds nothing.
