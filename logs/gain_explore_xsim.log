@@ -1,0 +1,20 @@
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [18:25:31] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+can       OPE gh 0.419  method 0.406  +nn 0.718  +pc 0.390  +nn+pc 0.741 | RMSE gh 1.058  method 0.978  +nn 1.142  +pc 0.995  +nn+pc 1.227 | cov90 0.793 width 2.24
+lift      OPE gh 0.358  method 0.145  +nn 0.281  +pc 0.207  +nn+pc 0.217 | RMSE gh 0.549  method 0.504  +nn 0.543  +pc 0.521  +nn+pc 0.547 | cov90 0.927 width 1.41
+liftpeg   OPE gh 0.125  method 0.249  +nn 0.130  +pc 0.233  +nn+pc 0.159 | RMSE gh 0.860  method 1.021  +nn 0.946  +pc 1.008  +nn+pc 0.961 | cov90 0.840 width 2.43
+pokecube  OPE gh 0.348  method 0.619  +nn 0.483  +pc 0.594  +nn+pc 0.514 | RMSE gh 1.535  method 1.773  +nn 1.654  +pc 1.751  +nn+pc 1.681 | cov90 0.752 width 2.70
+pullcube  OPE gh 0.122  method 0.082  +nn 0.107  +pc 0.076  +nn+pc 0.094 | RMSE gh 0.954  method 1.039  +nn 1.033  +pc 1.034  +nn+pc 1.038 | cov90 0.862 width 2.70
+square    OPE gh 0.487  method 0.484  +nn 0.820  +pc 0.480  +nn+pc 0.814 | RMSE gh 1.806  method 1.690  +nn 1.829  +pc 1.683  +nn+pc 1.830 | cov90 0.764 width 1.92
+tool_hang OPE gh 0.743  method 0.561  +nn 0.707  +pc 0.599  +nn+pc 0.671 | RMSE gh 11.084  method 11.015  +nn 11.037  +pc 11.017  +nn+pc 11.034 | cov90 0.841 width 2.06
+pickcube  OPE gh 0.340  method 0.390  +nn 0.285  +pc 0.370  +nn+pc 0.305 | RMSE gh 1.174  method 1.339  +nn 1.246  +pc 1.318  +nn+pc 1.269 | cov90 0.841 width 2.62
+pushcube  OPE gh 0.144  method 0.180  +nn 0.075  +pc 0.170  +nn+pc 0.081 | RMSE gh 0.863  method 0.995  +nn 0.929  +pc 0.979  +nn+pc 0.949 | cov90 0.857 width 3.09
+stackcube OPE gh 0.231  method 0.383  +nn 0.254  +pc 0.368  +nn+pc 0.280 | RMSE gh 1.350  method 1.499  +nn 1.391  +pc 1.483  +nn+pc 1.407 | cov90 0.777 width 2.85
+rollball  OPE gh 0.064  method 0.305  +nn 0.219  +pc 0.294  +nn+pc 0.233 | RMSE gh 0.924  method 0.968  +nn 0.891  +pc 0.961  +nn+pc 0.903 | cov90 0.885 width 4.09
+MEAN OPE gh 0.3074  method 0.3458  +nn 0.3709  +pc 0.3437  +nn+pc 0.3737 | RMSE gh 2.0143  method 2.0745  +nn 2.0584  +pc 2.0681  +nn+pc 2.0769 | cov90 0.831 width 2.55

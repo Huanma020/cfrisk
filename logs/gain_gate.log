@@ -1,0 +1,12 @@
+can       gh 0.419  loto_gate 0.153  loto_free 0.176  xsim_gate 0.405  xsim_free 0.450
+lift      gh 0.358  loto_gate 0.257  loto_free 0.127  xsim_gate 0.267  xsim_free 0.167
+liftpeg   gh 0.125  loto_gate 0.095  loto_free 0.038  xsim_gate 0.242  xsim_free 0.223
+pokecube  gh 0.348  loto_gate 0.348  loto_free 0.269  xsim_gate 0.593  xsim_free 0.615
+pullcube  gh 0.122  loto_gate 0.048  loto_free 0.085  xsim_gate 0.114  xsim_free 0.096
+square    gh 0.487  loto_gate 0.218  loto_free 0.240  xsim_gate 0.466  xsim_free 0.507
+tool_hang gh 0.743  loto_gate 0.568  loto_free 0.558  xsim_gate 0.606  xsim_free 0.573
+pickcube  gh 0.340  loto_gate 0.311  loto_free 0.119  xsim_gate 0.469  xsim_free 0.408
+pushcube  gh 0.144  loto_gate 0.161  loto_free 0.084  xsim_gate 0.305  xsim_free 0.108
+stackcube gh 0.231  loto_gate 0.209  loto_free 0.133  xsim_gate 0.365  xsim_free 0.345
+rollball  gh 0.064  loto_gate 0.100  loto_free 0.069  xsim_gate 0.279  xsim_free 0.283
+MEAN      gh 0.3074  loto_gate 0.2244  loto_free 0.1725  xsim_gate 0.3737  xsim_free 0.3431

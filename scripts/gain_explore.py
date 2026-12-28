@@ -34,7 +34,7 @@ def load(T, s):
     return out
 TR = [d for T in TASKS for s in TRS for d in load(T, s)]; TE = [d for T in TASKS for s in TES for d in load(T, s)]; KEYS = ["gh", "method", "+nn", "+pc", "+nn+pc"]; out = {}
 for T in TASKS:
-    tr = [d for d in TR if d["task"] != T]; te = [d for d in TE if d["task"] == T]; ytr = np.concatenate([d["g"] / d["sc"] for d in tr]); acc = {}
+    RM = ["can", "lift", "square", "tool_hang"]; tr = [d for d in TR if (d["task"] != T if not os.environ.get("XSIM") else (d["task"] in RM) != (T in RM))]; te = [d for d in TE if d["task"] == T]; ytr = np.concatenate([d["g"] / d["sc"] for d in tr]); acc = {}
     for k in KEYS[1:]:
         m = xgb.XGBRegressor(**P).fit(np.concatenate([d["I"][k] for d in tr]), ytr)
         for d in te:
@@ -50,4 +50,4 @@ for T in TASKS:
     print(f"{T:9s} OPE " + "  ".join(f"{k} {np.mean(out[T]['ope_' + k]):.3f}" for k in KEYS) + " | RMSE " + "  ".join(f"{k} {np.mean(out[T]['rmse_' + k]):.3f}" for k in KEYS) + f" | cov90 {np.mean(out[T]['cov']):.3f} width {np.mean(out[T]['width']):.2f}", flush=True)
 M = lambda k: float(np.mean([np.mean(out[T][k]) for T in TASKS]))
 print("MEAN OPE " + "  ".join(f"{k} {M('ope_' + k):.4f}" for k in KEYS) + " | RMSE " + "  ".join(f"{k} {M('rmse_' + k):.4f}" for k in KEYS) + f" | cov90 {M('cov'):.3f} width {M('width'):.2f}")
-open(os.path.join(ROOT, "results/gain_explore.jsonl"), "a").write(json.dumps(dict(exp="gain_explore", args=vars(a), per_task=out)) + "\n")
+open(os.path.join(ROOT, "results/gain_explore.jsonl"), "a").write(json.dumps(dict(exp="gain_explore", xsim=bool(os.environ.get("XSIM")), args=vars(a), per_task=out)) + "\n")

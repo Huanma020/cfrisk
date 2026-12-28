@@ -1,1 +1,3 @@
 queries placesphere s5 17:56:55
+{"exp": "queries", "task": "placesphere", "seed": 5, "act_noise": 0.0, "args": {"task": "placesphere", "seed": 5, "n_events": 10000, "procs": 32, "log": "results/regenn_queries.jsonl"}, "path": "/var/
+queries pullcubetool s5 18:15:11

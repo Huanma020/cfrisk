@@ -801,3 +801,18 @@ Results copied from the worktrees: results/final3*.jsonl, logs/final3/. Six eval
   criterion, no selection. By family (mean over tasks, residual reuse → method): support 0.066 → 0.039, local 0.039 →
   0.026, uniform 0.507 → 0.236, flip 0.470 → 0.254. RollBall flip 0.056 → 0.192 (worse), Lift support 0.009 → 0.102 (worse).
 - Used for Figure (calibration curve, families) in the paper.
+
+## A68. Limits of transfer for the frozen corrector (dev: train 0–4, test 5–9; scripts/gain_xsim.py, gain_xsim_diag.py)
+- Mean OPE error over eleven targets: residual reuse 0.307; ten other tasks 0.172; sources from the SAME simulator only
+  0.173; sources from the OTHER simulator only **0.346 (worse than residual reuse)**. RoboMimic targets with ManiSkill
+  sources 0.399 (rr 0.502, LOTO 0.278); ManiSkill targets with RoboMimic sources 0.316 (rr 0.196, LOTO 0.111).
+  Worse than residual reuse on LiftPeg, PokeCube, PickCube, PushCube, StackCube, RollBall; no gain on Can, Square.
+  The failure sits in the uniform and flip families. No input subset repairs it (signed only 0.381, without s-ratios
+  0.347, without cost ratios 0.392, without g^_O 0.343); extra inputs (+nn 0.371, +pc 0.344) do not either.
+  → The correction transfers across tasks of a simulator family, not across the two families. Must be in the paper.
+- Label efficiency (ten other tasks): 10% of the source queries 0.172, 1% (23k queries) 0.175, 0.1% (2.4k) 0.184;
+  one source seed 0.173. The number of tasks matters, not the number of twin outcomes.
+
+## A69. Structured corrector (exploratory; scripts/gain_gate.py)
+- Output constrained to w1(x) g^ + w2(x) g^_O with softmax weights (shrinkage only): LOTO 0.224 (unconstrained MLP
+  0.173, trees 0.172), other-simulator sources 0.374 (unconstrained MLP 0.343). Negative; dropped.

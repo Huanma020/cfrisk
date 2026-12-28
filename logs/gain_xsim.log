@@ -1,0 +1,23 @@
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [18:19:11] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+can       gh 0.419  loto 0.181  xsim 0.406  samesim 0.129  frac0.1 0.185  frac0.01 0.223  frac0.001 0.239  seeds1 0.166
+lift      gh 0.358  loto 0.156  xsim 0.145  samesim 0.285  frac0.1 0.154  frac0.01 0.158  frac0.001 0.120  seeds1 0.166
+liftpeg   gh 0.125  loto 0.038  xsim 0.249  samesim 0.045  frac0.1 0.038  frac0.01 0.035  frac0.001 0.043  seeds1 0.035
+pokecube  gh 0.348  loto 0.268  xsim 0.619  samesim 0.204  frac0.1 0.269  frac0.01 0.267  frac0.001 0.275  seeds1 0.295
+pullcube  gh 0.122  loto 0.080  xsim 0.082  samesim 0.101  frac0.1 0.079  frac0.01 0.086  frac0.001 0.116  seeds1 0.068
+square    gh 0.487  loto 0.217  xsim 0.484  samesim 0.222  frac0.1 0.222  frac0.01 0.231  frac0.001 0.251  seeds1 0.190
+tool_hang gh 0.743  loto 0.560  xsim 0.561  samesim 0.556  frac0.1 0.556  frac0.01 0.545  frac0.001 0.503  seeds1 0.560
+pickcube  gh 0.340  loto 0.119  xsim 0.390  samesim 0.112  frac0.1 0.119  frac0.01 0.115  frac0.001 0.141  seeds1 0.127
+pushcube  gh 0.144  loto 0.074  xsim 0.180  samesim 0.082  frac0.1 0.073  frac0.01 0.083  frac0.001 0.176  seeds1 0.072
+stackcube gh 0.231  loto 0.134  xsim 0.383  samesim 0.114  frac0.1 0.133  frac0.01 0.121  frac0.001 0.091  seeds1 0.148
+rollball  gh 0.064  loto 0.065  xsim 0.305  samesim 0.055  frac0.1 0.068  frac0.01 0.065  frac0.001 0.073  seeds1 0.073
+MEAN      gh 0.3074  loto 0.1719  xsim 0.3458  samesim 0.1733  frac0.1 0.1724  frac0.01 0.1753  frac0.001 0.1844  seeds1 0.1728
+RoboMimic targets gh 0.5017  loto 0.2783  xsim 0.3989  samesim 0.2983  frac0.1 0.2792  frac0.01 0.2892  frac0.001 0.2781  seeds1 0.2707
+ManiSkill targets gh 0.1964  loto 0.1111  xsim 0.3155  samesim 0.1019  frac0.1 0.1114  frac0.01 0.1102  frac0.001 0.1308  seeds1 0.1169
+{'loto': 2332912, 'xsim': 1400000, 'samesim': 932912, 'frac0.1': 233138, 'frac0.01': 23234, 'frac0.001': 2395, 'seeds1': 464776}

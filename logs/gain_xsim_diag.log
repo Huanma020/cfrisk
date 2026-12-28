@@ -1,0 +1,20 @@
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [18:24:30] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+can       rr 0.419 | all 0.406 (0.03 0.02 1.55 0.03) | signed 0.433 | no_s 0.419 | no_cost 0.408 | gh_t 0.417 | no_goi 0.394
+lift      rr 0.358 | all 0.145 (0.05 0.01 0.38 0.15) | signed 0.218 | no_s 0.166 | no_cost 0.192 | gh_t 0.245 | no_goi 0.136
+liftpeg   rr 0.125 | all 0.249 (0.08 0.04 0.33 0.55) | signed 0.251 | no_s 0.252 | no_cost 0.279 | gh_t 0.371 | no_goi 0.250
+pokecube  rr 0.348 | all 0.619 (0.10 0.05 0.87 1.46) | signed 0.600 | no_s 0.614 | no_cost 0.643 | gh_t 0.740 | no_goi 0.629
+pullcube  rr 0.122 | all 0.082 (0.09 0.09 0.11 0.04) | signed 0.133 | no_s 0.083 | no_cost 0.108 | gh_t 0.265 | no_goi 0.091
+square    rr 0.487 | all 0.484 (0.02 0.01 1.29 0.62) | signed 0.486 | no_s 0.495 | no_cost 0.494 | gh_t 0.474 | no_goi 0.485
+tool_hang rr 0.743 | all 0.561 (0.29 0.03 0.57 1.35) | signed 0.579 | no_s 0.542 | no_cost 0.523 | gh_t 0.562 | no_goi 0.572
+pickcube  rr 0.340 | all 0.390 (0.15 0.04 0.71 0.66) | signed 0.510 | no_s 0.381 | no_cost 0.557 | gh_t 0.826 | no_goi 0.369
+pushcube  rr 0.144 | all 0.180 (0.03 0.09 0.26 0.34) | signed 0.359 | no_s 0.178 | no_cost 0.418 | gh_t 0.630 | no_goi 0.162
+stackcube rr 0.231 | all 0.383 (0.14 0.14 0.72 0.53) | signed 0.363 | no_s 0.385 | no_cost 0.398 | gh_t 0.515 | no_goi 0.389
+rollball  rr 0.064 | all 0.305 (0.04 0.04 0.31 0.84) | signed 0.264 | no_s 0.301 | no_cost 0.294 | gh_t 0.270 | no_goi 0.300
+MEAN rr 0.3074 all 0.3458  signed 0.3814  no_s 0.3469  no_cost 0.3924  gh_t 0.4834  no_goi 0.3434
