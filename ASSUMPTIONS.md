@@ -1073,3 +1073,11 @@ of factual residuals (median 0.06), beta = 1: 0.212 (above rr on 2/240); alpha =
 held-out logged transitions (median 0.88): 0.636 (211/240); alpha = 1, beta = slope on the held-out action tail (0.91): 0.627
 (181/240); persistence + tail slope 0.261. Cross-system prior on unseen tasks: 0.778. Factual calibration finds a small part
 of the shrinkage of beta (slopes ~0.9 where beta* is 0.1-0.5) and no usable alpha.
+
+## A87 (2026-12-28) Ranking of gains and harm detection (dev; scripts/sys_gain_rank.py; results/sys_gain_rank.jsonl)
+NEGATIVE. Median over target systems of the per-family Spearman correlation between estimated and true gain, and AUROC for
+flagging harmful alternatives (g < -0.5 std): task folds 0-2 residual reuse 0.445/0.430/0.456 vs sampled prior 0.416/0.391/0.420
+(above rr on 10/45, 11/50, 13/51 systems); AUROC 0.754/0.708/0.737 vs 0.727/0.714/0.719. Same picture for behaviour and H
+splits (e.g. H=1 0.299 vs 0.239). The prior corrects the magnitude of predicted changes (RMSE, state R2), not their order:
+two scalar coefficients cannot change the direction of the predicted effect, and per-query variation of beta adds rank noise.
+This explains A81 (no better action selection).
