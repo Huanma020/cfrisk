@@ -1,0 +1,36 @@
+240 systems
+H=1                  n= 77
+   OPE ratio   rr 1.000(0) oi 1.460(19) avg 1.207(21) abr 0.899(44) gh 0.859(49)
+   RMSE/s      rr 4.159(0) oi 9.964(0) avg 5.932(0) abr 2.664(59) gh 1.411(74)
+   spearman    rr 0.299(0) oi 0.236(8) avg 0.274(24) abr 0.239(7) gh 0.275(24)
+   harm AUROC  rr 0.658(0) oi 0.625(11) avg 0.660(33) abr 0.633(18) gh 0.681(54)
+   select      rr 0.184(0) oi 0.155(7) avg 0.174(23) abr 0.124(28) gh 0.148(40)
+   select+stay rr 0.187(0) oi 0.212(45) avg 0.232(59) abr 0.138(26) gh 0.162(31)
+H=4                  n= 91
+   OPE ratio   rr 1.000(0) oi 1.089(28) avg 1.036(35) abr 1.056(41) gh 0.879(55)
+   RMSE/s      rr 1.660(0) oi 4.087(0) avg 2.741(2) abr 1.236(74) gh 0.964(90)
+   spearman    rr 0.474(0) oi 0.415(13) avg 0.458(25) abr 0.456(15) gh 0.470(56)
+   harm AUROC  rr 0.769(0) oi 0.726(15) avg 0.766(29) abr 0.764(23) gh 0.783(74)
+   select      rr 0.306(0) oi 0.241(11) avg 0.294(31) abr 0.314(51) gh 0.376(68)
+   select+stay rr 0.336(0) oi 0.349(52) avg 0.391(72) abr 0.345(51) gh 0.384(66)
+H=8                  n= 72
+   OPE ratio   rr 1.000(0) oi 1.231(11) avg 1.082(14) abr 1.180(30) gh 1.907(15)
+   RMSE/s      rr 1.038(0) oi 2.273(0) avg 1.440(3) abr 1.024(43) gh 0.898(57)
+   spearman    rr 0.613(0) oi 0.523(6) avg 0.593(19) abr 0.605(22) gh 0.571(44)
+   harm AUROC  rr 0.809(0) oi 0.772(10) avg 0.815(25) abr 0.818(31) gh 0.822(50)
+   select      rr 0.399(0) oi 0.236(12) avg 0.389(28) abr 0.424(48) gh 0.379(53)
+   select+stay rr 0.431(0) oi 0.447(35) avg 0.497(50) abr 0.454(46) gh 0.407(48)
+obs_noise=0.0        n=146
+   OPE ratio   rr 1.000(0) oi 1.375(26) avg 1.133(33) abr 0.926(81) gh 0.695(96)
+   RMSE/s      rr 1.642(0) oi 4.435(0) avg 2.968(5) abr 1.222(127) gh 0.953(139)
+   spearman    rr 0.465(0) oi 0.366(15) avg 0.419(36) abr 0.420(17) gh 0.442(65)
+   harm AUROC  rr 0.756(0) oi 0.706(23) avg 0.735(56) abr 0.726(37) gh 0.760(102)
+   select      rr 0.275(0) oi 0.193(17) avg 0.251(41) abr 0.267(62) gh 0.325(100)
+   select+stay rr 0.297(0) oi 0.330(82) avg 0.342(114) abr 0.287(61) gh 0.347(94)
+obs_noise=0.3        n= 94
+   OPE ratio   rr 1.000(0) oi 1.089(32) avg 1.024(37) abr 0.738(66) gh 0.502(73)
+   RMSE/s      rr 2.433(0) oi 4.714(0) avg 3.271(0) abr 1.292(86) gh 0.996(85)
+   spearman    rr 0.355(0) oi 0.280(12) avg 0.341(32) abr 0.340(32) gh 0.361(64)
+   harm AUROC  rr 0.687(0) oi 0.669(13) avg 0.691(31) abr 0.681(30) gh 0.704(77)
+   select      rr 0.227(0) oi 0.178(13) avg 0.220(41) abr 0.211(49) gh 0.253(79)
+   select+stay rr 0.253(0) oi 0.249(50) avg 0.271(67) abr 0.230(42) gh 0.279(78)

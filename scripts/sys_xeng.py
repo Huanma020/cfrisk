@@ -1,19 +1,43 @@
-"""Stage 1b: leave-one-ENGINE-out with the system population. Engines: mw (240 Meta-World systems, MuJoCo/Sawyer),
-ms (ManiSkill3 tasks, PhysX/Panda), rm (RoboMimic tasks, MuJoCo robosuite/Panda, human demonstrations).
-Settings: target engine E, sources = all systems of the other engines; also sources = Meta-World population only.
-Same model and metrics as scripts/sys_eval.py (env CTX, CLIP, CTXSEL)."""
-import os, sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-exec(open(os.path.join(ROOT, "scripts/sys_eval.py")).read().split("splits = [")[0])
-RM = ("can", "lift", "square", "tool_hang")
-for p in sorted(glob.glob(f"{B}/ab_x/*.npz")): ALL["x_" + os.path.basename(p)[:-4]] = [dict(d, sid="x_" + d["sid"]) for d in load(p)]
-eng = lambda i: "mw" if not i.startswith("x_") else ("rm" if i[2:].rsplit("_s", 1)[0] in RM else "ms"); ids = sorted(ALL); print({e: sum(eng(i) == e for i in ids) for e in ["mw", "ms", "rm"]}, flush=True); res = {}
-for name, tgt_e, src_e in [("mw->ms", "ms", ["mw"]), ("mw->rm", "rm", ["mw"]), ("mw+rm->ms", "ms", ["mw", "rm"]), ("mw+ms->rm", "rm", ["mw", "ms"]), ("ms+rm->mw", "mw", ["ms", "rm"])]:
-    tgt = [i for i in ids if eng(i) == tgt_e]; src = [i for i in ids if eng(i) in src_e]; M = {mode: fit(src, mode) for mode in ["ab", "b0"]}; R = {i: {mode: r2s(i, M[mode]) for mode in M} for i in tgt}
-    ps = {i: dict(ab=float(np.mean([R[i]["ab"][f]["m"] for f in FAMS])), b0=float(np.mean([R[i]["b0"][f]["m"] for f in FAMS])), rr=float(np.mean([R[i]["ab"][f]["rr"] for f in FAMS])), oi=float(np.mean([R[i]["ab"][f]["oi"] for f in FAMS]))) for i in tgt}
-    fam = {f: {k: float(np.mean([R[i]["ab"][f][k] for i in tgt])) for k in ["m", "rr", "oi", "alpha", "beta"]} for f in FAMS}; res[name] = dict(per_sys=ps, fam=fam)
-    md = lambda k: np.median([v[k] for v in ps.values()]); mn = lambda k: np.mean([v[k] for v in ps.values()])
-    print(f"{name:10s} n={len(tgt):3d} src={len(src):3d} | mean rr {mn('rr'):.3f} oi {mn('oi'):.3f} b0 {mn('b0'):.3f} ab {mn('ab'):.3f} | median rr {md('rr'):.3f} ab {md('ab'):.3f} | ab>rr {sum(v['ab'] > v['rr'] for v in ps.values())}/{len(tgt)} ab>oi {sum(v['ab'] > v['oi'] for v in ps.values())} ab>b0 {sum(v['ab'] > v['b0'] for v in ps.values())} | " + " ".join(f"{f[:3]} {fam[f]['rr']:.2f}>{fam[f]['m']:.2f}(a{fam[f]['alpha']:.2f},b{fam[f]['beta']:.2f})" for f in FAMS), flush=True)
-    if tgt_e != "mw":
-        tasks_ = sorted({i[2:].rsplit("_s", 1)[0] for i in tgt}); print("    " + "  ".join(f"{t} {np.mean([ps[i]['rr'] for i in tgt if i[2:].rsplit('_s', 1)[0] == t]):.2f}>{np.mean([ps[i]['ab'] for i in tgt if i[2:].rsplit('_s', 1)[0] == t]):.2f}" for t in tasks_), flush=True)
-open(os.path.join(ROOT, "results/sys_xeng.jsonl"), "a").write(json.dumps(dict(exp="sys_xeng", ctx=CTX, clip=CLIP, ctxsel=CTXSEL, res=res)) + "\n")
+"""A86: leave-one-engine-out. Populations: 240 Meta-World systems (MuJoCo) and the ManiSkill systems (PhysX) available in
+~/cfrisk_data/sysms/ab. Settings (source -> target): mw->ms, ms->mw, ms_task (leave-one-task-out inside ManiSkill),
+both->ms_task (Meta-World + other ManiSkill tasks -> held-out ManiSkill task). Per target system, pooled state R2 over the
+four families: oi (0,1), rr (1,1), two global constants fitted on the source systems, prior (alpha(x), beta(x)), oracle
+constants per family. One JSON line per (setting, system) -> results/sys_xeng.jsonl; medians printed."""
+import json, os, sys, glob
+import numpy as np
+src_ = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sys_gain.py")).read(); exec(src_[:src_.index("def fit(src):")])
+mw = list(ids); MSB = os.path.expanduser("~/cfrisk_data/sysms"); SPM = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data/systems_ms.json")))}
+for p in sorted(glob.glob(f"{MSB}/ab/*.npz")):
+    try: ALL[os.path.basename(p)[:-4]] = load(p)
+    except Exception as e: print("skip", p, repr(e)[:80])
+ms = sorted(i for i in ALL if i.startswith("ms")); print(len(mw), "meta-world", len(ms), "maniskill", flush=True)
+def consts(src):
+    A = np.zeros((2, 2)); b = np.zeros(2)
+    for i in src:
+        for f in FAMS:
+            d = ALL[i]["fam"][f]; w = 1.0 / (d["tt"].mean() + 1e-9); A += w * np.array([[d["rr"].mean(), d["rc"].mean()], [d["rc"].mean(), d["cc"].mean()]]); b += w * np.array([d["rt"].mean(), d["ct"].mean()])
+    return np.linalg.solve(A, b)
+def one(sid, M, gc):
+    num = {k: 0.0 for k in ("oi", "rr", "gconst", "prior", "oracle")}; sst = 0.0; ab = {}
+    for f in FAMS:
+        d = ALL[sid]["fam"][f]; al, be = pab(M, d["X"]); sse = lambda a_, b_: float((d["tt"] - 2 * a_ * d["rt"] - 2 * b_ * d["ct"] + a_ ** 2 * d["rr"] + b_ ** 2 * d["cc"] + 2 * a_ * b_ * d["rc"]).sum())
+        th = np.linalg.solve(np.array([[d["rr"].sum(), d["rc"].sum()], [d["rc"].sum(), d["cc"].sum()]]) + 1e-12 * np.eye(2), np.array([d["rt"].sum(), d["ct"].sum()]))
+        for k, v in (("oi", sse(0, 1)), ("rr", sse(1, 1)), ("gconst", sse(*gc)), ("prior", sse(al, be)), ("oracle", sse(*th))): num[k] += v
+        sst += float(d["tt"].sum()); ab[f] = [float(th[0]), float(th[1]), float((al * d["rr"]).sum() / d["rr"].sum()), float((be * d["cc"]).sum() / d["cc"].sum())]
+    return {**{f"r2_{k}": 1 - v / sst for k, v in num.items()}, "ab": ab}
+def run(name, src, tgt, out):
+    M = fit_mean(*gather(src)); gc = consts(src)
+    for i in tgt:
+        rec = dict(exp="sys_xeng", setting=name, sys=i, n_src=len(src), gconst=[float(gc[0]), float(gc[1])], **one(i, M, gc)); out.append(rec); open(os.path.join(ROOT, "results/sys_xeng.jsonl"), "a").write(json.dumps(rec) + "\n")
+def summ(name, R):
+    R = [r for r in R if r["setting"] == name]; g = lambda k: np.array([r[k] for r in R])
+    print(name, "n", len(R), "median R2", {k: round(float(np.median(g("r2_" + k))), 3) for k in ("oi", "rr", "gconst", "prior", "oracle")}, "prior>rr", int((g("r2_prior") > g("r2_rr")).sum()), "prior>gconst", int((g("r2_prior") > g("r2_gconst")).sum()),
+          "alpha*", round(float(np.median([np.mean([r["ab"][f][0] for f in FAMS]) for r in R])), 2), "beta*", round(float(np.median([np.mean([r["ab"][f][1] for f in FAMS]) for r in R])), 2), flush=True)
+R = []
+run("mw->ms", mw, ms, R); summ("mw->ms", R)
+run("ms->mw", ms, mw, R); summ("ms->mw", R)
+for t in sorted({SPM[i]["task"] for i in ms}):
+    tg = [i for i in ms if SPM[i]["task"] == t]; rest = [i for i in ms if SPM[i]["task"] != t]
+    if len(rest) >= 5: run("ms_task", rest, tg, R)
+    run("both->ms_task", mw + rest, tg, R)
+summ("ms_task", R); summ("both->ms_task", R)

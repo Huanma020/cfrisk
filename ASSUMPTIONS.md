@@ -1081,3 +1081,18 @@ flagging harmful alternatives (g < -0.5 std): task folds 0-2 residual reuse 0.44
 splits (e.g. H=1 0.299 vs 0.239). The prior corrects the magnitude of predicted changes (RMSE, state R2), not their order:
 two scalar coefficients cannot change the direction of the predicted effect, and per-query variation of beta adds rank noise.
 This explains A81 (no better action selection).
+
+## A88 (2026-12-28) Gain head on top of the transport prior (dev; leave-series-out; scripts/sys_gain3.py; results/sys_gain3.jsonl)
+Second stage: XGBoost (pseudo-Huber, 400 trees) maps [rr/s, oi/s, plug-in/s, sampled/s, (sampled-rr)/s, c(y_obs)/s, 12 query
+features] to g/s, s = std of the rr gain over the system's queries; source rows use stage-1 models from the other half of the
+source systems. 21 splits; aggregation as A81 (median over systems, mean over splits; rr/abr numbers reproduce A81 exactly).
+- 16 axis splits (n = 1200): RMSE/std(g) rr 2.06, abr 1.36, gh 1.01 (below rr on 1130/1200 = 94%); OPE ratio abr 0.86, gh 0.78
+  (777/1200 = 65%); Spearman rr 0.437, gh 0.424 (above rr on 695/1200 = 58%; median not higher); harm AUROC rr 0.734, gh 0.747
+  (927/1200; higher in 21/21 splits); action selection rr 0.240, avg 0.224, abr 0.224, gh 0.290 (909/1200 = 76%; above avg on
+  949/1200); with the option to keep the logged action rr 0.265, avg 0.307, gh 0.310 (above rr 873/1200 = 73%, above avg 749/1200 = 62%).
+- 5 task folds (n = 240): RMSE 1.91 -> 0.95 (234/240); OPE 0.65 (167/240); Spearman 0.410 -> 0.426 (160/240); AUROC 0.723 -> 0.742;
+  selection 0.237 -> 0.284 (193/240 = 80%); with keep rr 0.271, avg 0.320, gh 0.301 (above rr 183/240, above avg 156/240).
+- Selection higher than rr in 19/21 splits. Exceptions: H=1 (0.184 -> 0.148; 40/77 systems) and H=8 (0.399 -> 0.379; OPE ratio
+  1.91, 15/72). Keep-variant: gh above avg in only 9/21 splits.
+POSITIVE on development data for action selection and gain error; NOT for the order of gains; H=1 and H=8 fail. The head was
+designed after A81/A87 on the same development systems, so it must be confirmed on the sealed series (frozen with the method).

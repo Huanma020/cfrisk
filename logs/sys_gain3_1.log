@@ -1,0 +1,29 @@
+240 systems
+behaviour=high       n= 54
+   OPE ratio   rr 1.000(0) oi 1.355(18) avg 1.078(20) abr 0.882(32) gh 0.660(40)
+   RMSE/s      rr 1.259(0) oi 3.167(0) avg 2.033(2) abr 1.091(47) gh 0.888(51)
+   spearman    rr 0.520(0) oi 0.419(2) avg 0.480(8) abr 0.507(11) gh 0.524(46)
+   harm AUROC  rr 0.769(0) oi 0.712(4) avg 0.747(11) abr 0.764(15) gh 0.777(49)
+   select      rr 0.397(0) oi 0.276(3) avg 0.382(18) abr 0.454(31) gh 0.459(42)
+   select+stay rr 0.446(0) oi 0.433(21) avg 0.479(41) abr 0.479(26) gh 0.488(39)
+behaviour=low        n= 74
+   OPE ratio   rr 1.000(0) oi 1.042(18) avg 1.020(25) abr 0.647(48) gh 0.982(42)
+   RMSE/s      rr 3.688(0) oi 6.357(0) avg 4.585(2) abr 1.906(71) gh 1.544(74)
+   spearman    rr 0.234(0) oi 0.224(23) avg 0.241(37) abr 0.216(28) gh 0.214(21)
+   harm AUROC  rr 0.643(0) oi 0.622(19) avg 0.635(31) abr 0.618(16) gh 0.651(43)
+   select      rr -0.400(0) oi -0.446(22) avg -0.412(33) abr -0.422(20) gh -0.105(59)
+   select+stay rr -0.347(0) oi -0.282(61) avg -0.297(58) abr -0.364(23) gh -0.070(57)
+behaviour=mixed      n= 54
+   OPE ratio   rr 1.000(0) oi 1.172(18) avg 1.067(21) abr 0.816(32) gh 0.648(40)
+   RMSE/s      rr 1.678(0) oi 4.202(0) avg 2.785(0) abr 1.348(39) gh 0.982(52)
+   spearman    rr 0.444(0) oi 0.361(1) avg 0.426(18) abr 0.393(7) gh 0.428(29)
+   harm AUROC  rr 0.764(0) oi 0.715(10) avg 0.750(25) abr 0.735(21) gh 0.776(45)
+   select      rr 0.272(0) oi 0.191(5) avg 0.245(23) abr 0.189(20) gh 0.323(37)
+   select+stay rr 0.290(0) oi 0.324(34) avg 0.345(48) abr 0.263(21) gh 0.331(37)
+behaviour=rand       n= 58
+   OPE ratio   rr 1.000(0) oi 3.475(4) avg 2.046(4) abr 0.925(31) gh 0.576(41)
+   RMSE/s      rr 1.202(0) oi 3.160(0) avg 1.898(1) abr 1.020(45) gh 0.878(58)
+   spearman    rr 0.571(0) oi 0.465(1) avg 0.552(5) abr 0.556(7) gh 0.585(41)
+   harm AUROC  rr 0.785(0) oi 0.737(3) avg 0.783(20) abr 0.778(21) gh 0.805(53)
+   select      rr 0.440(0) oi 0.416(0) avg 0.444(8) abr 0.439(27) gh 0.464(52)
+   select+stay rr 0.464(0) oi 0.449(16) avg 0.504(34) abr 0.431(23) gh 0.485(50)

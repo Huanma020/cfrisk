@@ -1,0 +1,36 @@
+240 systems
+taskfold=0           n= 45
+   OPE ratio   rr 1.000(0) oi 1.188(9) avg 1.081(11) abr 0.679(30) gh 0.592(31)
+   RMSE/s      rr 2.076(0) oi 4.875(0) avg 3.087(1) abr 1.339(35) gh 0.927(43)
+   spearman    rr 0.445(0) oi 0.345(8) avg 0.397(12) abr 0.416(10) gh 0.442(25)
+   harm AUROC  rr 0.754(0) oi 0.682(9) avg 0.711(18) abr 0.727(13) gh 0.768(34)
+   select      rr 0.306(0) oi 0.261(6) avg 0.295(9) abr 0.293(19) gh 0.400(38)
+   select+stay rr 0.344(0) oi 0.336(18) avg 0.382(32) abr 0.317(19) gh 0.401(38)
+taskfold=1           n= 50
+   OPE ratio   rr 1.000(0) oi 1.250(15) avg 1.062(17) abr 0.724(37) gh 0.575(37)
+   RMSE/s      rr 1.839(0) oi 4.076(0) avg 2.891(1) abr 1.198(47) gh 0.920(50)
+   spearman    rr 0.430(0) oi 0.325(4) avg 0.397(11) abr 0.391(11) gh 0.444(35)
+   harm AUROC  rr 0.708(0) oi 0.671(5) avg 0.707(14) abr 0.714(12) gh 0.724(40)
+   select      rr 0.298(0) oi 0.244(5) avg 0.260(19) abr 0.248(25) gh 0.330(46)
+   select+stay rr 0.319(0) oi 0.292(21) avg 0.346(35) abr 0.252(22) gh 0.345(45)
+taskfold=2           n= 51
+   OPE ratio   rr 1.000(0) oi 1.379(7) avg 1.189(8) abr 0.818(32) gh 0.616(35)
+   RMSE/s      rr 2.116(0) oi 4.926(0) avg 3.310(1) abr 1.304(48) gh 0.933(51)
+   spearman    rr 0.456(0) oi 0.407(2) avg 0.423(13) abr 0.420(13) gh 0.466(35)
+   harm AUROC  rr 0.737(0) oi 0.703(4) avg 0.722(15) abr 0.719(21) gh 0.746(39)
+   select      rr 0.309(0) oi 0.200(4) avg 0.301(15) abr 0.331(23) gh 0.328(37)
+   select+stay rr 0.339(0) oi 0.335(32) avg 0.377(42) abr 0.362(23) gh 0.347(34)
+taskfold=3           n= 45
+   OPE ratio   rr 1.000(0) oi 1.073(15) avg 1.031(19) abr 0.948(25) gh 0.799(29)
+   RMSE/s      rr 1.949(0) oi 4.919(0) avg 3.158(0) abr 1.224(38) gh 1.004(43)
+   spearman    rr 0.343(0) oi 0.292(8) avg 0.337(15) abr 0.353(19) gh 0.395(31)
+   harm AUROC  rr 0.691(0) oi 0.666(7) avg 0.689(16) abr 0.701(19) gh 0.719(36)
+   select      rr 0.022(0) oi -0.074(8) avg 0.047(21) abr 0.061(28) gh 0.083(37)
+   select+stay rr 0.080(0) oi 0.150(31) avg 0.164(35) abr 0.071(25) gh 0.126(34)
+taskfold=4           n= 49
+   OPE ratio   rr 1.000(0) oi 1.378(12) avg 1.111(15) abr 0.794(31) gh 0.681(35)
+   RMSE/s      rr 1.589(0) oi 4.287(0) avg 2.820(2) abr 1.206(39) gh 0.964(47)
+   spearman    rr 0.379(0) oi 0.340(5) avg 0.379(17) abr 0.363(12) gh 0.384(34)
+   harm AUROC  rr 0.727(0) oi 0.697(11) avg 0.738(24) abr 0.752(17) gh 0.754(35)
+   select      rr 0.250(0) oi 0.180(7) avg 0.217(18) abr 0.236(21) gh 0.281(35)
+   select+stay rr 0.273(0) oi 0.309(30) avg 0.330(37) abr 0.272(22) gh 0.285(32)
