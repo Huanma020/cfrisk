@@ -1214,3 +1214,7 @@ Reading: on CWM-type models the prior still beats residual reuse on every system
 where beta-only ties), but most of the gain is reached by two population constants (+0.018 over them in physd, +0.055 in feat),
 and decisions improve more than on MLP in relative terms (from a low base). NOT in the paper yet: waiting for the user's choice
 (CWM as main experiment, or side by side with MLP).
+
+Addendum to A93 (2026-12-29, user: "cwm为主吧"): the image population is the main experiment of the paper; state/MLP results are
+secondary (Appendix B, Sec. 5.5). No new experiments were run for this; all numbers in the main text come from
+results/sysimg_main.jsonl, sysimg_gain.jsonl, sysimg_coef_*.json. The image results remain development results (nothing sealed).

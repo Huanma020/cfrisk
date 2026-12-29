@@ -192,5 +192,9 @@ User: MLP world models are "too toy"; rerun with CWM-type models. Done for state
 reports/sysimg_main_tables.md). Pipeline: scripts/aux/sysimg240_node.sh on rn04 (job 19831, ends Jan 1); dumps copied to rn05
 /var/tmp/cfrisk/sysimg240 (gone Jan 3) and ab_physd/ab_phys to ~/cfrisk_data/cwm/sysimg240. Analysis: scripts/sysimg_main.py,
 sysimg_main_report.py, sysimg_gain.py (run on a node that has /var/tmp/cfrisk/sysimg; set SYSIMG to another base if needed).
-NOT in paper/main.tex yet: the user must choose between CWM as the main experiment and MLP + CWM side by side.
+User decision 2026-12-29 ("cwm为主吧"): the CWM image population is now the MAIN experiment of paper/main.tex (Figs 1-3,
+Tables 1-3, Sec. 5.1-5.4); all former MLP/state results moved verbatim to Appendix B (app:mlp), Sec. 5.5 summarises them and the
+sealed test (state models only). Main text 9 pages, no warnings. Figures: scripts/paper_figs_cwm.py (old ones kept as
+paper/figures/fig_*_mlp.pdf); per-system coefficients: scripts/sysimg_coef.py -> results/sysimg_coef_{physd,feat}.json.
+Open: no sealed test exists for image world models; fig_lso_cwm y-label still reads "state R2".
 rn05 GPUs of job 19849 are lent to another project; rn03 job 19943 not used (ownership unclear). Home quota 49.8 / 51.2 GB.

@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-A world model trained on logged transitions is asked what an alternative action would have done in a logged situation. Its two standard answers differ in two numbers: how much of the logged surprise to carry over to the alternative action, and how much of the predicted action effect to believe. The model's own prediction sets them to $(0,1)$, residual reuse to $(1,1)$. We show that the first number is not determined by the system's logs under any amount of data, and the second is not determined for actions outside the logged support. Both are dimensionless, so they can be compared across systems, and in simulation they can be measured exactly by restoring a logged state and executing the alternative action. We therefore treat the \emph{system} as the unit of learning: a prior, TwinPrior, is trained on the twin outcomes of many source systems and predicts the two coefficients of a new system from its factual logs alone. On 240 systems that vary task, behaviour data, block length, hidden actuation disturbance, observation noise and world-model quality, the prior raises the median state-level $R^2$ on unseen tasks from 0.57 (residual reuse) to 0.78, against 0.80 for the best coefficients fitted with the target's own twins, and it improves on residual reuse on 222 of 240 systems. It holds when a whole value of each axis is left out, it is worth about ten twin queries of the target, and it meets all seven criteria frozen before a sealed series of 148 new systems was generated and scored once. In this population the correction comes from the second coefficient alone; in a second population on another physics engine it comes mainly from the first. For gains, a second stage trained on the same source systems maps the transported predictions to the cost scale; it lowers the per-query gain error on 94\% of system evaluations and raises the share of the oracle's gain realised by action selection from 0.24 to 0.29, where the two coefficients alone give no improvement. We also report where it stops: the order of gain estimates is not improved, block lengths 1 and 8 are exceptions for decisions, across physics engines the prior recovers about two fifths of the gap to the best coefficients, and on image world models it adds little over two constants and fails on a published benchmark.
+A world model trained on logged transitions is asked what an alternative action would have done in a logged situation. Its two standard answers differ in two numbers: how much of the logged surprise to carry over to the alternative action, and how much of the predicted action effect to believe. The model's own prediction sets them to $(0,1)$, residual reuse to $(1,1)$. We show that the first number is not determined by the system's logs under any amount of data, and the second is not determined for actions outside the logged support. Both are dimensionless, and in simulation they can be measured exactly by restoring a logged state and executing the alternative action. We therefore treat the \emph{system} as the unit of learning: a prior, TwinPrior, is trained on the twin outcomes of many source systems and predicts the two coefficients of a new system from its factual logs alone. We test it on image world models: per system, a predictor on frozen DINOv2 features, evaluated after a readout to physical coordinates. On 240 such systems that vary task, behaviour data, block length and hidden actuation disturbance, the prior raises the median $R^2$ on unseen tasks from 0.51 (residual reuse) to 0.60, against 0.61 for the best coefficients fitted with the target's own twins; it improves on residual reuse on all 240 systems and for every left-out value of every axis. Both coefficients are needed: learning either one alone is worse on 181 to 207 systems. Most of the improvement, however, is a correction common to the population: two constants shared by all systems reach 0.56, and the prior is worth thirty to one hundred twin queries of the target. For gains, a second stage trained on the same source systems maps the transported predictions to the cost scale; it raises the share of the oracle's gain realised by action selection from 0.08 to 0.19. With MLP ensembles on simulator state the same prior gives larger improvements (0.59 to 0.78 on the same data) and meets all seven criteria frozen before a sealed series of 148 new systems was scored once. We also report where it stops: the image predictors alone explain almost none of the action effect, mean gains get worse for one-step and eight-step blocks, transfer across physics engines is partial, and on the published benchmarks of counterfactual world models residual reuse is nearly optimal and a prior trained on our state population fails.
 \end{abstract}
 
 \section{Introduction}
@@ -54,21 +54,21 @@ Neither coefficient can be read from the logs of the system. The best $\alpha$ i
 
 They can be tested elsewhere. A simulator restores a logged state and executes $\ap$, which yields the exact twin outcome and hence the best coefficients of that system. After standardising increments, $\alpha$ and $\beta$ carry no units, so their values on one system are comparable with those on another. This suggests learning them across systems. What must be large is then the number of \emph{systems}, not the number of labelled queries or random seeds, and the question to answer is which differences between systems the learned relation survives.
 
-We build a population of 240 systems (50 Meta-World tasks crossed with behaviour data, block length, hidden actuation disturbance, observation noise and world-model quality), train a prior on the twins of source systems and evaluate it on systems that differ from every source system in the value of one axis. The prior, TwinPrior, reads only dimensionless quantities computable from logs: sizes of the surprise, the predicted effect and the ensemble's disagreement relative to one another, and how far $\ap$ lies from logged actions (Figure~\ref{fig:plane}).
+We build a population of 240 systems (50 Meta-World tasks crossed with behaviour data, block length and hidden actuation disturbance), each with its own image world model in the configuration of \citet{balestriero2026counterfactual}: frozen DINOv2 features, a learned predictor and a readout to physical coordinates. We train a prior on the twins of source systems and evaluate it on systems that differ from every source system in the value of one axis; a second population with MLP ensembles on simulator state, on which the method was developed and tested once on sealed systems, shows how the picture depends on the world model. The prior, TwinPrior, reads only dimensionless quantities computable from logs: sizes of the surprise, the predicted effect and the ensemble's disagreement relative to one another, and how far $\ap$ lies from logged actions (Figure~\ref{fig:plane}).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_plane.pdf}
-\caption{\textbf{The two coefficients, measured and predicted.} (a) Best coefficients of 240 systems for four families of alternative actions, computed from exact twin outcomes. The model prediction and residual reuse fix one point each for every system; the best values are spread out, mostly through the effect coefficient. (b, c) TwinPrior predicts the coefficients of systems whose task was never seen in training from factual logs only (five task folds; each point is one system and family).}
+\includegraphics[width=\linewidth]{figures/fig_plane_cwm.pdf}
+\caption{\textbf{The two coefficients, measured and predicted.} (a) Best coefficients of 240 systems with image world models for four families of alternative actions, computed from exact twin outcomes. The model prediction and residual reuse fix one point each for every system; the best values lie below both, in the surprise coefficient and in the effect coefficient. (b, c) TwinPrior predicts the coefficients of systems whose task was never seen in training from factual logs only (five task folds; each point is one system and family).}
 \label{fig:plane}
 \end{figure}
 
 \paragraph{Contributions.}
 \begin{itemize}
 \item We formulate counterfactual prediction with a world model as transport with two dimensionless coefficients, show that factual data do not identify them, separate what each is needed for (per-query counterfactuals need $\alpha$; mean values need $\beta$ and the noise law), and state why the number of source systems governs the error of a cross-system prior (Section~\ref{sec:theory}).
-\item TwinPrior learns the coefficients across systems. On unseen tasks it closes most of the gap between residual reuse and the coefficients fitted with the target's own twins (median $R^2$ 0.57, 0.78, 0.80), holds under leave-one-value-out shifts of every axis, and meets seven criteria frozen before a sealed series of 148 new systems was generated (Section~\ref{sec:results}).
-\item We measure the value of the prior in target twins: about ten twin queries match it, and beyond thirty it adds nothing (Section~\ref{sec:fewshot}).
-\item We report the limits with the same protocol: the two coefficients alone correct the size of gain estimates but not action selection, which improves only with a second stage at the gain level and not for every block length, the order of gain estimates does not improve, transfer to another engine is partial, and in an earlier pilot on eleven tasks a gain-level corrector met its frozen criteria on new seeds but not on a held-out set of tasks from other benchmarks (Sections~\ref{sec:gainlevel}--\ref{sec:pilot}).
+\item TwinPrior learns the coefficients across systems. On 240 systems with image world models it is better than residual reuse on every system for unseen tasks (median $R^2$ 0.51, 0.60, and 0.61 with the target's own twins) and under leave-one-value-out shifts of every axis; both coefficients are needed, and an adaptation of ART is below residual reuse (Section~\ref{sec:results}).
+\item We separate what is learned: two population constants give most of the improvement with image world models (0.56), the query-level prior adds a small consistent part and is worth thirty to one hundred target twins (Section~\ref{sec:fewshot}); with state models the query-level part dominates, and seven criteria frozen before a sealed series of 148 new systems are met (Section~\ref{sec:xeng}).
+\item We report the limits with the same protocol: the image predictors explain almost none of the action effect, action selection improves only with a second stage at the gain level and stays far from the oracle, mean gains fail for two block lengths, transfer to another engine is partial, the prior fails on published benchmarks, and an earlier gain-level pilot missed a held-out criterion (Sections~\ref{sec:gainlevel}--\ref{sec:xeng}).
 \end{itemize}
 
 \section{Transport with two coefficients}
@@ -139,6 +139,198 @@ Once $n$ exceeds $\sigma_\theta^2/\tau^2$, more twin labels per source system ch
 \small
 \begin{tabular}{lll}
 \toprule
+Axis & Values & Systems \\
+\midrule
+Task & 50 Meta-World tasks (Sawyer arm, scripted experts) & at least 4 each \\
+Behaviour data & expert; mixed noise levels; noisy; noisy and random & 74 / 54 / 54 / 58 \\
+Block length $H$ & 1, 4, 8 steps & 77 / 91 / 72 \\
+Hidden disturbance & none; per-step noise; per-episode gain and bias & 55 / 94 / 91 \\
+Disturbance strength & 0; 0.1; 0.3; 0.6 & 55 / 56 / 60 / 69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Systems.} Table~\ref{tab:axes} lists the axes; the 240 systems were drawn independently over them with a fixed random seed. Each system has 400 episodes of 120 steps in a Meta-World task~\citep{yu2019metaworld} on MuJoCo~\citep{todorov2012mujoco}, rendered at $224\times224$; 20\% of the episodes are held out, and 2{,}000 held-out transitions serve as queries. For each query we form four alternative actions: a fresh draw from the behaviour policy at the restored state (\emph{policy redraw}), the logged action plus Gaussian noise of 0.3 logged standard deviations (\emph{local}), a uniform draw from the action box (\emph{uniform}) and the negated action (\emph{sign flip}). Twin outcomes come from restoring the full simulator state, including the realised disturbance, and are rendered as well; replaying the logged action reproduces the logged outcome exactly on all 240 systems.
+
+\paragraph{World models.} Each system has its own world model in the configuration of \citet{balestriero2026counterfactual}, with their code and settings unchanged: frames are encoded by a frozen DINOv2-S~\citep{oquab2023dinov2} (384 features), their one-frame predictor maps features and the action block to the features after the block, and its three seeds form the ensemble. A readout fitted on training frames maps features to the simulator's active coordinates (median held-out $R^2$ 0.98). As they do, we evaluate in readout coordinates: surprise, predicted effect and twin outcome (the readout of the rendered twin frame) pass through the same readout. We also report the feature space and, as a second model family, ensembles of five MLPs on the simulator state fitted to the same episodes and queries (\emph{state models}).
+
+\paragraph{Evaluation.} For each value of an axis, the systems with that value are targets and all systems with other values are sources, so the target differs from every source in that respect; for tasks we use five folds of the 50 tasks. The score is the $R^2$ of the counterfactual increment of a target system pooled over the four families, and we report the median over target systems and the number of systems on which a method is better. Intervals are 95\% task-clustered bootstrap intervals. Results in Sections~\ref{sec:coef}--\ref{sec:gainlevel} are development results; the learner, its inputs and settings were fixed earlier on state models (Section~\ref{sec:xeng}) and are used unchanged.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Where the best coefficients lie}
+\label{sec:coef}
+
+Figure~\ref{fig:plane}a shows the best constants of each system and family. The surprise coefficient is below one: its median is 0.92 for local changes, 0.85 for policy redraws, 0.76 for uniform actions and 0.63 for sign flips (10th percentile 0.43). The effect coefficient is about one half in every family (medians 0.43 to 0.50), with 10th to 90th percentile ranges as wide as 0.03 to 1.02. The predictors alone explain almost none of the counterfactual increment (median $R^2$ of the model prediction 0.00), so an estimate is carried by the logged surprise; what matters is how much of it to carry.
+
+\subsection{Predicting the coefficients of a new system}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_lso_cwm.pdf}
+\caption{\textbf{Leave-one-value-out transfer} (image world models, readout coordinates). Median $R^2$ over the target systems when all systems with one value of an axis are removed from training (first column: five folds of unseen tasks). The horizontal bar is the best pair of constants per family fitted on the target's own twin outcomes. Error bars: 95\% intervals of the medians, task-clustered bootstrap.}
+\label{fig:lso}
+\end{figure}
+
+\begin{table}[t]
+\caption{\textbf{Main comparison} on unseen tasks (five folds, 240 systems): median $R^2$ over target systems; in parentheses, systems on which TwinPrior is above the row. Image world models in readout coordinates and in feature space; state models are MLP ensembles on the simulator state of the same episodes. Learned rows are clipped to $[0,1.5]$. CI: median per-system difference, task-clustered bootstrap. ``--'': not run.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{2}{c}{Image world models} & State models \\
+\cmidrule(lr){2-3}
+ & readout & features & (same data) \\
+\midrule
+\multicolumn{4}{l}{\emph{From the target's own logs only}} \\
+Model prediction $(0,1)$ & $-0.001$ (240) & 0.002 (240) & 0.057 (232) \\
+Residual reuse $(1,1)$ & 0.505 (240) & 0.206 (240) & 0.586 (225) \\
+ART~\citep{ning2026art}, adapted & 0.464 (240) & -- & 0.526 (228) \\
+\midrule
+\multicolumn{4}{l}{\emph{Fixed or one learned coefficient $(\alpha,\beta)$}} \\
+$(1,0)$, copy the logged outcome & 0.403 (227) & 0.200 (240) & 0.507 (196) \\
+$(1,0.5)$, fixed shrinkage & 0.513 (228) & 0.233 (240) & 0.689 (209) \\
+$(1,\beta(x))$, learned $\beta$ only & 0.561 (207) & 0.245 (240) & \textbf{0.779} (108) \\
+$(\alpha(x),1)$, learned $\alpha$ only & 0.568 (181) & 0.396 (230) & 0.649 (214) \\
+\midrule
+\multicolumn{4}{l}{\emph{Both coefficients, trained on twins of the source systems}} \\
+Two source constants & 0.556 (214) & 0.361 (240) & 0.532 (188) \\
+\rowcolor{oursbg} TwinPrior $(\alpha(x),\beta(x))$ (ours) & \textbf{0.602} & \textbf{0.413} & \textbf{0.779} \\
+\quad minus residual reuse, 95\% CI & {[}.07, .10{]} & {[}.19, .21{]} & {[}.14, .21{]} \\
+\quad minus two source constants, 95\% CI & {[}.013, .022{]} & {[}.050, .058{]} & {[}.05, .17{]} \\
+\midrule
+\multicolumn{4}{l}{\emph{Reference: fitted on the target's own twins}} \\
+$\alpha=1$, best $\beta$ & 0.560 (204) & 0.242 (240) & 0.790 (84) \\
+Best constants & 0.609 (25) & 0.408 (201) & 0.801 (40) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Unseen tasks.} With the task left out (five folds, Table~\ref{tab:main}), the median $R^2$ in readout coordinates is 0.51 for residual reuse and 0.60 for TwinPrior (median difference $+0.09$, interval $[+0.07,+0.10]$), which is better than residual reuse on all 240 systems and closes a median 93\% of the gap to the best constants fitted on each target's own twins (0.61). The predicted constants correlate with the best ones at 0.84 for $\alpha$ and 0.70 for $\beta$ (Figure~\ref{fig:plane}b,c). In feature space, where residual reuse is weak (0.21), the prior reaches 0.41, level with the target-fitted constants.
+
+\paragraph{How much is a population effect.} Two constants per family, fitted on the source systems and applied to every target, already reach 0.56 and beat residual reuse on 209 systems. TwinPrior is above them on 214 systems, but by a median of 0.018 $[0.013,0.022]$ (0.055 in feature space). Most of the gain over residual reuse is thus a correction common to the population, which a system's own logs still do not reveal; predicting how the coefficients differ between systems adds a small, consistent part. With state models on the same data it is the larger part (0.53 and 0.78).
+
+\paragraph{One coefficient or two.} With image world models both coefficients are needed: learning only $\beta$ with $\alpha=1$ gives 0.56 and learning only $\alpha$ gives 0.57, and the full prior is above them on 207 and 181 systems (240 and 230 in feature space); even the best $\beta$ from the target's own twins stops at 0.56 when $\alpha=1$. With state models learning $\beta$ alone is as good as the full prior (0.779 for both). Which coefficient matters depends on the world model, and the logs do not say which (Proposition~\ref{prop:nonid}).
+
+\paragraph{Adaptive residual transport.} ART~\citep{ning2026art} keeps $\beta=1$ and replaces $\alpha$ by a matrix $K=(B+A_{\ap a}D_a)(B+D_a)^{-1}$ fitted on the target's factual residuals (shared model error $B$, disturbance covariance $D_a$, and its map $A_{\ap a}$ to the alternative; Appendix~\ref{app:art}). It is below residual reuse (0.46; above it on 33 of 240 systems): the errors it cannot reach are the overstated effect and the unshared part of the surprise, which factual covariances do not reveal.
+
+\paragraph{Shifts along each axis.} Figure~\ref{fig:lso} gives the leave-one-value-out results. TwinPrior improves on residual reuse for every left-out value, with intervals that exclude zero, and stays within 0.03 of the target-fitted constants. The improvement is largest for expert behaviour data (0.24 to 0.54) and smallest for one-step blocks (0.69 to 0.73), where it is no better than two source constants (above them on 38 of 77 systems).
+
+\paragraph{The surprise is used; state systems as sources.} With $\alpha$ fixed to zero the same learner reaches 0.11, below the full prior on all 240 systems. When every model is trained on 240 systems with state models only, without any image system, TwinPrior still reaches 0.58 in readout coordinates and beats residual reuse on 230 systems, while two constants from those sources fall to 0.48.
+
+\subsection{How many target twins the prior is worth}
+\label{sec:fewshot}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_fewshot_cwm.pdf}
+\caption{\textbf{Value of target twins} (image world models, readout coordinates). (a) Median $R^2$ over 240 systems with $k$ twin queries of the target, each with four alternatives. (b) Share of systems on which the prior without twins, or with $k$ twins, beats a fit to the $k$ twins alone. Bars and bands: 95\% task-clustered intervals.}
+\label{fig:fewshot}
+\end{figure}
+
+A simulator of the target could supply a few twins (Figure~\ref{fig:fewshot}). With no twins the prior scores 0.60. Two constants per family fitted on ten twin queries of the target alone reach 0.56, on thirty 0.59 and on one hundred 0.60; the zero-twin prior beats them on 82\%, 63\% and 36\% of systems. In the terms of Proposition~\ref{prop:systems}, $k^\star$ is between thirty and one hundred twin queries (ten with state models). Shrinking the twin fit towards the prior beats twins alone on 97\% of systems at ten queries and 85\% at one hundred, but at ten queries it is still below the prior used alone (0.58): the shrinkage weight, set on state models, is too small here.
+
+\subsection{Gains and decisions}
+\label{sec:gainlevel}
+
+\begin{table}[t]
+\caption{Gain level (image world models, readout coordinates), leave-one-value-out over all axes (720 system evaluations) and five task folds (240). Gain: $c(y_{\mathrm{obs}})-c(Y(\ap))$, $c$ the distance to the final state of the episode. RMSE is per query, in units of the standard deviation of the true gain; the error of the mean gain is its median ratio to residual reuse; action selection picks, per query, the alternative with the highest estimated gain and is scored by the share of the oracle's gain it realises. In parentheses: share of system evaluations on which the method beats residual reuse.}
+\label{tab:gain}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+ & RMSE$\,\downarrow$ & Mean-gain error$\,\downarrow$ & Rank corr.$\,\uparrow$ & Selection$\,\uparrow$ & Selection or keep $a$$\,\uparrow$ \\
+\midrule
+Model prediction & 1.80 (1\%) & 1.75 (18\%) & 0.333 (85\%) & 0.075 (22\%) & 0.174 (92\%) \\
+Residual reuse & 1.01 & 1.00 & 0.243 & 0.083 & 0.079 \\
+Average of the two & 1.22 (15\%) & 1.29 (26\%) & \textbf{0.350} (96\%) & 0.082 (46\%) & 0.168 (98\%) \\
+\rowcolor{oursbg} TwinPrior, sampled (ours) & 1.01 (58\%) & 1.52 (37\%) & 0.263 (72\%) & 0.142 (76\%) & 0.161 (79\%) \\
+\rowcolor{oursbg} TwinPrior + gain head (ours) & \textbf{0.95} (91\%) & \textbf{0.88} (56\%) & 0.346 (96\%) & \textbf{0.183} (89\%) & \textbf{0.215} (92\%) \\
+\midrule
+\multicolumn{6}{l}{\emph{Unseen tasks (five folds)}} \\
+Residual reuse & 1.01 & 1.00 & 0.243 & 0.083 & 0.079 \\
+\rowcolor{oursbg} TwinPrior, sampled (ours) & 1.01 (59\%) & 1.54 (36\%) & 0.255 (71\%) & 0.138 (75\%) & 0.161 (78\%) \\
+\rowcolor{oursbg} TwinPrior + gain head (ours) & \textbf{0.93} (98\%) & \textbf{0.71} (68\%) & \textbf{0.356} (98\%) & \textbf{0.188} (95\%) & \textbf{0.220} (96\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:gain} uses the distance to the final state of the episode as cost. With image world models every estimate of the gain is poor: residual reuse has a per-query error as large as the spread of the true gains and realises 8\% of the gain an oracle would obtain by choosing among the four alternatives. The transport with the two predicted coefficients and the predictive spread raises this share to 0.14 (better on 76\% of system evaluations) at the same per-query error, but its mean gain is worse than that of residual reuse (ratio 1.52), as Proposition~\ref{prop:split} warns for a shrunk mean under a convex cost.
+
+The gain head is the best estimator on every measure but one. It realises 18 to 19\% of the oracle's gain and beats residual reuse on 89\% of the evaluations (95\% on unseen tasks), has the lowest per-query error, and lowers the error of the mean gain (ratio 0.88; 0.71 on unseen tasks). Three limits remain. Four fifths of the attainable gain are still lost. In rank correlation with the true gain it is level with the plain average of the two standard estimates (0.35 for both). And block length is an exception at both ends for the mean gain: the error ratio is 1.63 for one-step blocks and 2.44 for eight-step blocks (better on 29\% and 35\% of systems), and at eight steps selection improves on only 44 of 72 systems.
+
+\subsection{State models, another engine, and a sealed test}
+\label{sec:xeng}
+
+The method was developed on state models (Appendix~\ref{app:mlp}): an earlier population of 240 Meta-World systems that also varies observation noise and world-model quality, and 63 systems in ManiSkill. First, the improvements are larger there: on unseen tasks TwinPrior raises the median $R^2$ from 0.57 to 0.78 (222 of 240 systems; best constants 0.80), two source constants reach 0.61, and the prior is worth about ten target twins. Second, learning $\beta$ alone is as good as the full prior there, while in ManiSkill learning $\alpha$ carries the improvement; across engines the transfer is partial (ManiSkill from Meta-World sources: 0.49 to 0.55, two fifths of the gap). Third, a sealed test: after freezing the method, seven criteria and the scoring script, we generated 148 new systems with state models and scored once (Appendix~\ref{app:sealed}). All seven criteria hold: 0.77 against 0.59 for residual reuse on 120 new Meta-World systems (above it on 114), 0.78 against 0.49 on the 60 with axis values unused in development, and 0.55 against 0.46 on 28 new ManiSkill systems (25 of 28); learning only $\beta$ again equals the full prior on Meta-World (0.772 against 0.771). The sealed series has no new tasks, and the image world models have no sealed test.
+
+\paragraph{Published benchmarks.} On the three benchmarks of \citet{balestriero2026counterfactual} with their own models (Appendix~\ref{app:image}), residual reuse is nearly optimal ($\alpha^\star$ 0.93 to 0.99), $\beta^\star$ is above one, and two constants add 0.01 to 0.04. The prior trained on our state population fails there (0.34 to 0.70 against 0.89 to 0.97 for residual reuse): those predictors explain 40 to 46\% of the counterfactual increment and ours almost none. An earlier gain-level pilot on eleven tasks (Appendix~\ref{app:pilot})\label{sec:pilot} met four pre-set criteria on held-out seeds but missed its criterion on 25 held-out Meta-World tasks.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Counterfactual prediction with world models.} Counterfactuals in structural causal models condition on the realised exogenous noise~\citep{pearl2009causality}; counterfactually guided policy search~\citep{buesing2019woulda} and Gumbel-max models~\citep{oberst2019gumbel} infer and replay it. \citet{balestriero2026counterfactual} derive residual reuse for learned world models, bound its error for short transitions and show failure at discontinuities; this is the point $(1,1)$ of our family. Adaptive residual transport~\citep{ning2026art} fits a linear correction of the residual from factual data under shared-error assumptions (Table~\ref{tab:main}); by Proposition~\ref{prop:nonid} such a choice cannot be validated on the system itself, so we learn the coefficients on other systems. Other work couples the two branches inside the model~\citep{ma2026twin,yang2026whatif}.
+
+\paragraph{Counterfactual supervision from simulators.} MeTAPlan~\citep{inoue2026metaplan} meta-learns how strongly to apply test-time updates of a latent world model, supervised by simulator-branched futures, and reports planning success; \citet{sengupta2026onetouch} calibrate the update of a contact model with replayed alternatives. Both adapt the model of one family of environments; we learn two coefficients on top of a frozen model and ask along which differences between systems they transfer.
+
+\paragraph{Off-policy evaluation and paired evaluation.} Doubly robust estimators combine a model with importance weights~\citep{jiang2016doubly,thomas2016magic}, and estimator selection can be learned across synthetic tasks~\citep{benigni2024autoope,su2020slope,nie2024opera}. Semi-offline methods add counterfactual annotations or a small on-policy sample from the target~\citep{tang2023counterfactual,mandyam2024candor}, and prediction-powered inference corrects a large biased sample with a small paired one~\citep{angelopoulos2023ppi,badithela2025suresim}.
+
+\paragraph{Model uncertainty and amortised inference.} Ensemble disagreement penalises or truncates model rollouts~\citep{chua2018pets,janner2019mbpo,yu2020mopo,kidambi2020morel,lakshminarayanan2017ensembles} but can be wrong in scale~\citep{singh2026scale,khan2026disagree}; it is one of our inputs. Prior-fitted networks amortise causal inference over synthetic models~\citep{robertson2025dopfn,han2026cafe}.
+
+\section{Limitations}\label{sec:limits}
+
+Everything is simulated arm manipulation. The image world models use one encoder and one predictor recipe; these predictors explain almost none of the counterfactual increment, so the conclusions concern the use of the logged surprise with a weak effect model, and on published benchmarks with stronger predictors our prior fails (Appendix~\ref{app:image}). With image world models the prior is only 0.02 above two population constants; against the simulator state instead of the readout of the twin frame it has no advantage over them. The image results are development results; the sealed series uses state models and reuses the development tasks, and in the pilot one frozen test failed. Decisions improve only with the gain head, realise a fifth of the attainable gain, and the mean gain fails for one-step and eight-step blocks. Transfer across engines is partial (state models only). The prior is worth at most one hundred twin queries of the target. A predicted coefficient can be wrong on a system unlike the sources, and nothing in its logs reveals it.
+
+\section{Conclusion}
+
+The two coefficients between a world model's prediction and residual reuse are not identified by a system's logs but can be learned across simulated systems. With image world models the prior beats residual reuse on every system, mostly through a correction shared by the population; with state models the system-specific part is larger and holds on sealed systems.
+
+\label{endmain}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+
+\section{Proofs}
+\label{app:proofs}
+
+Throughout, the behaviour policy and the rule that chooses $\ap$ may depend on $z$ (and $\ap$ on $a$) but not on the disturbance given $z$, all second moments are finite, and $\hat c=\muh(z,\ap)-\muh(z,a)$ and $\delta$ are functions of the query $q=(z,a,\ap)$. Hence $\E[\varepsilon_a\mid q]=\E[\varepsilon_{\ap}\mid q]=0$ whenever $\E[\varepsilon_b\mid z]=0$ for each action $b$.
+
+\paragraph{Equation~\eqref{eq:decomp}.} With $r=\varepsilon_a$ and $t=\delta+\varepsilon_{\ap}$, $t-\alpha r-\beta\hat c=(\delta-\beta\hat c)+(\varepsilon_{\ap}-\alpha\varepsilon_a)$. The cross term $\E\langle\delta-\beta\hat c,\varepsilon_{\ap}-\alpha\varepsilon_a\rangle$ vanishes by conditioning on $q$, and $\E\|\varepsilon_{\ap}-\alpha\varepsilon_a\|^2=\sigma^2(1-2\alpha\rho+\alpha^2)$. The objective separates into a function of $\alpha$ and a function of $\beta$, so the joint minimiser is $\alpha^\star=\rho$, with value $(1-\rho^2)\sigma^2$, and $\beta^\star=\E\langle\hat c,\delta\rangle/\E\|\hat c\|^2$. If $\hat c=\delta+\nu$ with $\nu$ uncorrelated with $\delta$ and $\E\|\nu\|^2>0$, then $\beta^\star=\E\|\delta\|^2/(\E\|\delta\|^2+\E\|\nu\|^2)<1$.
+
+\paragraph{Proposition~\ref{prop:nonid}.} \emph{Representation.} Every conditional law of $Y(b)$ given $(z,b)$ on $\mathbb R^D$ is the image of the uniform law on $[0,1]^D$ under the Rosenblatt map $G(z,b,\cdot)$ (successive conditional quantile functions of the coordinates), so $Y(b)=G(z,b,U_b)$ with $U_b$ uniform. \emph{Coupling.} For the fixed pair, let $U_a$ and $U'$ be independent uniforms, $B\sim\mathrm{Bernoulli}(\rho)$ independent of both, and $U_{\ap}=B\,U_a+(1-B)\,U'$; other actions keep any noise source with the prescribed marginal. $U_{\ap}$ is uniform for every $\rho$, so every potential outcome has its prescribed conditional law. The factual data show one potential outcome per transition, chosen by a policy that does not depend on $(U_a,U',B)$ given $z$, so their law is the same for every $\rho$. \emph{Value of $\alpha^\star$.} Let $\varepsilon_b=Y(b)-\E[Y(b)\mid z]$ and let $\tilde\varepsilon_{\ap}$ be the disturbance of $\ap$ under the common-source coupling ($B=1$). Given $B=0$ the two disturbances are independent given $z$ with conditional mean zero, so $\E\langle\varepsilon_a,\varepsilon_{\ap}\rangle=\rho\,\E\langle\varepsilon_a,\tilde\varepsilon_{\ap}\rangle$. For a model exact on logged actions, $r=\varepsilon_a$ and $t=\delta+\varepsilon_{\ap}$; as in the proof of \eqref{eq:decomp}, $\E\langle r,\hat c\rangle=\E\langle r,\delta\rangle=0$, so the normal equations decouple and $\alpha^\star=\E\langle\varepsilon_a,\varepsilon_{\ap}\rangle/\E\|\varepsilon_a\|^2=\rho\,\alpha_1$ with $\alpha_1=\E\langle\varepsilon_a,\tilde\varepsilon_{\ap}\rangle/\E\|\varepsilon_a\|^2$ (finite second moments make both expectations finite; $\E\|\varepsilon_a\|^2>0$ unless the system is deterministic). If the disturbance is additive with an action-independent law, $G(z,b,u)=m(z,b)+g(z,u)$, then $\tilde\varepsilon_{\ap}=\varepsilon_a$ and $\alpha_1=1$. \emph{Second claim.} If $\ap$ has no support at $z$ under the behaviour policy, on a set of $z$ of positive probability, then $m(z,\ap)$ can be changed there without changing the factual law; this changes $\delta$, and with it $\beta^\star=\E\langle\hat c,\delta\rangle/\E\|\hat c\|^2$ for the fixed model whenever the change is not orthogonal to $\hat c$. \emph{Model error (remark after the proposition).} If $\muh$ errs on logged actions by $e_a=m(z,a)-\muh(z,a)$, a function of $(z,a)$, then $r=e_a+\varepsilon_a$ and $t=\delta+e_a+\varepsilon_{\ap}$, so $t-\alpha r-\beta\hat c=(1-\alpha)e_a+u+(\varepsilon_{\ap}-\alpha\varepsilon_a)$ with $u=\delta-\beta\hat c$. Minimising over $\alpha$ for fixed $\beta$ gives
+\[
+\alpha^\star=\frac{\E\|e_a\|^2+\E\langle e_a,u\rangle+\E\langle\varepsilon_a,\varepsilon_{\ap}\rangle}{\E\|e_a\|^2+\E\|\varepsilon_a\|^2}:
+\]
+error of the model shared by the two actions pulls $\alpha^\star$ towards one, so $\alpha^\star$ is no longer the coupling alone.
+
+\paragraph{Proposition~\ref{prop:split}.} Let $H=\nabla^2c(\bar y)$ and $g=\nabla c(\bar y)$ at $\bar y=m(z,\ap)$, functions of $q$. The twin outcome is $Y(\ap)=\bar y+\varepsilon_{\ap}$ and the prediction $\hat Y=\bar y+d+\alpha\varepsilon_a$ with $d=\beta\hat c-\delta$, since $\muh(z,a)+r=m(z,a)+\varepsilon_a$ for a model exact on logged actions. A second-order expansion around $\bar y$ gives $\E\,c(Y(\ap))=\E\,c(\bar y)+\tfrac12\E\tr(H\Sigma)+R_1$ and
+\[
+\E\,c(\hat Y)=\E\,c(\bar y)+\E\langle g,d\rangle+\tfrac12\E\,d^\top Hd+\alpha\,\E\,d^\top H\varepsilon_a+\tfrac12\alpha^2\E\tr(H\Sigma)+R_2 ,
+\]
+where the linear terms in $\varepsilon_a$ vanish by conditioning on $q$, the cross term $\alpha\E\,d^\top H\varepsilon_a$ vanishes for the same reason, and $\operatorname{Cov}(\varepsilon_a\mid q)=\Sigma$ by the equal-covariance assumption. The term $\tfrac12\E\,d^\top Hd$ is the one dropped in the statement: it is of second order in the mean error, negligible when $\|d\|=O(\sigma^2)$ with $\sigma^2=\tr\Sigma$, and otherwise it adds to the right-hand side. With bounded third derivatives of $c$, $R_1$ and $R_2$ are $O(\E\|\varepsilon\|^3+\E\|d\|^3)$; for a merely twice differentiable $c$ the statement is the formal second-order expansion. Subtracting gives the stated expression for every $\alpha$, and no term contains $\rho$. The restriction $\alpha\in[0,1]$ concerns the remedy: adding independent noise of covariance $(1-\alpha^2)\Sigma$ to $\hat Y$ restores the trace term, which is possible only for $\alpha\le1$; for $\alpha>1$ the plug-in spread is too large and no added noise corrects it.
+
+\paragraph{Proposition~\ref{prop:systems}.} This is an idealised random-effects analysis. It assumes that the $K_x$ comparable source systems have the target's input value, $h(x_k)=h(x_{\mathrm{new}})$, that $\eta_k$, $\eta_{\mathrm{new}}$ and the estimation errors $\xi_k$ are independent with mean zero, and that $\theta_k$ is the per-system best constant, so that $\theta_{\mathrm{new}}$ minimises the target's state error. It does not describe boosted trees, which share information across inputs, or the alternating fit of Section~\ref{sec:method}. The estimate is $\hat\theta=K_x^{-1}\sum_k\hat\theta_k$ with $\hat\theta_k=h(x)+\eta_k+\xi_k$, $\E\|\xi_k\|^2=\sigma_\theta^2/n$. Then $\hat\theta-\theta_{\mathrm{new}}=K_x^{-1}\sum_k(\eta_k+\xi_k)-\eta_{\mathrm{new}}$, whose expected squared norm is $\tau^2/K_x+\sigma_\theta^2/(K_xn)+\tau^2$. The state error of coefficients $\theta$ on the target, $\sum\|t-\theta_1r-\theta_2\hat c\|^2$, is a quadratic in $\theta$ with Hessian $2G$, $G$ the Gram matrix of $(r,\hat c)$ over the target's queries, minimised at $\theta_{\mathrm{new}}$; it therefore exceeds its minimum by $(\theta-\theta_{\mathrm{new}})^\top G(\theta-\theta_{\mathrm{new}})$, and $\hat\theta$ is independent of the target's queries. An unbiased fit on $k$ target twins has error $\sigma_\theta^2/k$ and is better than the prior when $k>\sigma_\theta^2/(\tau^2(1+1/K_x)+\sigma_\theta^2/(K_xn))\approx\sigma_\theta^2/\tau^2$.
+
+\section{State world models: MLP ensembles on simulator state}
+\label{app:mlp}
+
+The method was developed on the population of this appendix, before the image world models of the main text were built. It has the same design as the main population plus two axes, observation noise and world-model quality, and its world models are ensembles of MLPs on the simulator state. Sections and numbers are those of the earlier version of the paper; in this appendix ``Meta-World'' and ``the population'' mean these 240 state systems. The sealed series of Appendix~\ref{app:sealed} extends it.
+
+\subsection{Population}
+\label{sec:setup_mlp}
+
+\begin{table}[h]
+\caption{The system population. One system is one draw; a world model is trained per system. \emph{Hidden} disturbances act on the executed action, are shared by both branches, and are never observed.}
+\label{tab:axes_mlp}
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
 Axis & Values & Share of systems \\
 \midrule
 Task & 50 Meta-World tasks (Sawyer arm, scripted experts) & at least 4 each \\
@@ -151,33 +343,38 @@ World model & default; narrower; quarter of the data; quarter of the steps & 99 
 \end{tabular}
 \end{table}
 
-\paragraph{Systems.} Table~\ref{tab:axes} lists the axes; the 240 systems were drawn independently over them with a fixed random seed. Each system has 400 episodes of 120 steps in a Meta-World task~\citep{yu2019metaworld} on MuJoCo~\citep{todorov2012mujoco}; 20\% of the episodes are held out, and 4{,}000 held-out transitions serve as queries. For each query we form four alternative actions: a fresh draw from the behaviour policy at the restored state (\emph{policy redraw}), the logged action plus Gaussian noise of 0.3 logged standard deviations (\emph{local}), a uniform draw from the action box (\emph{uniform}) and the negated action (\emph{sign flip}). Twin outcomes come from restoring the full simulator state, including the realised disturbance; replaying the logged action reproduces the logged outcome exactly on all 240 systems.
+\paragraph{Systems.} Table~\ref{tab:axes_mlp} lists the axes; the 240 systems were drawn independently over them with a fixed random seed. Each system has 400 episodes of 120 steps in a Meta-World task~\citep{yu2019metaworld} on MuJoCo~\citep{todorov2012mujoco}; 20\% of the episodes are held out, and 4{,}000 held-out transitions serve as queries. For each query we form four alternative actions: a fresh draw from the behaviour policy at the restored state (\emph{policy redraw}), the logged action plus Gaussian noise of 0.3 logged standard deviations (\emph{local}), a uniform draw from the action box (\emph{uniform}) and the negated action (\emph{sign flip}). Twin outcomes come from restoring the full simulator state, including the realised disturbance; replaying the logged action reproduces the logged outcome exactly on all 240 systems.
 
 \paragraph{World models.} Each system has an ensemble of five MLPs (three layers of 512 units by default) trained on bootstrap samples to predict the standardised increment.
 
-\paragraph{Evaluation.} For each value of an axis, the systems with that value are targets and all systems with other values are sources, so the target differs from every source in that respect; for tasks we use five folds of the 50 tasks. The score is the state-level $R^2$ of a target system pooled over the four families, and we report the median over target systems and the number of systems on which a method is better. All results in Sections~\ref{sec:results}--\ref{sec:xeng} are development results: no data set was sealed for them, and the choices in Section~\ref{sec:method} were made on this population.
+\paragraph{Evaluation.} For each value of an axis, the systems with that value are targets and all systems with other values are sources, so the target differs from every source in that respect; for tasks we use five folds of the 50 tasks. The score is the state-level $R^2$ of a target system pooled over the four families, and we report the median over target systems and the number of systems on which a method is better. All results in Sections~\ref{app:mlp}--\ref{sec:xeng_mlp} are development results: no data set was sealed for them, and the choices in Section~\ref{sec:method} were made on this population.
 
-\section{Results}
-\label{sec:results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_plane_mlp.pdf}
+\caption{\textbf{The two coefficients, measured and predicted.} (a) Best coefficients of 240 systems for four families of alternative actions, computed from exact twin outcomes. The model prediction and residual reuse fix one point each for every system; the best values are spread out, mostly through the effect coefficient. (b, c) TwinPrior predicts the coefficients of systems whose task was never seen in training from factual logs only (five task folds; each point is one system and family).}
+\label{fig:plane_mlp}
+\end{figure}
 
 \subsection{Where the best coefficients lie}
 
-Figure~\ref{fig:plane}a shows the best constants of each system and family. The surprise coefficient is close to one for local changes (median 0.99) and lower for uniform actions and sign flips (0.89 and 0.83, 10th percentile 0.73 and 0.58). The effect coefficient is far below one: its median is 0.09 for local changes, 0.24 for policy redraws, 0.33 for uniform actions and 0.47 for sign flips, with 10th to 90th percentile ranges as wide as 0.06 to 0.98. In this population the surprise transfers almost fully and the model's predicted change of outcome is overstated, by a factor that differs from system to system. Other benchmarks give lower surprise coefficients and the same direction for $\beta$ (Appendix~\ref{app:pop}).
+Figure~\ref{fig:plane_mlp}a shows the best constants of each system and family. The surprise coefficient is close to one for local changes (median 0.99) and lower for uniform actions and sign flips (0.89 and 0.83, 10th percentile 0.73 and 0.58). The effect coefficient is far below one: its median is 0.09 for local changes, 0.24 for policy redraws, 0.33 for uniform actions and 0.47 for sign flips, with 10th to 90th percentile ranges as wide as 0.06 to 0.98. In this population the surprise transfers almost fully and the model's predicted change of outcome is overstated, by a factor that differs from system to system. Other benchmarks give lower surprise coefficients and the same direction for $\beta$ (Appendix~\ref{app:pop}).
 
 \subsection{Predicting the coefficients of a new system}
 
-\begin{figure}[t]
+\begin{figure}[h]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_lso.pdf}
+\includegraphics[width=\linewidth]{figures/fig_lso_mlp.pdf}
 \caption{\textbf{Leave-one-value-out transfer.} Median state-level $R^2$ over the target systems when all systems with one value of an axis are removed from training (first column: five folds of unseen tasks). The horizontal bar is the best pair of constants per family fitted on the target's own twin outcomes. Error bars: 95\% intervals of the medians, task-clustered bootstrap. For expert behaviour data the residual-reuse median is $-0.70$.}
-\label{fig:lso}
+\label{fig:lso_mlp}
 \end{figure}
 
-\paragraph{Unseen tasks.} With the task left out (five folds), the median $R^2$ over the 240 systems is 0.05 for the model prediction, 0.57 for residual reuse and 0.78 for TwinPrior (median difference to residual reuse $+0.20$, task-clustered 95\% interval $[+0.14,+0.25]$), better than residual reuse on 222 systems. The best constants fitted on each target's own twins reach 0.80. Two global constants per family, fitted on the source systems and applied to every target, reach 0.61 and beat residual reuse on only 155 systems, so most of the improvement comes from predicting how the coefficients differ between systems. Choosing the coefficients from the target's own logs does little (Table~\ref{tab:main}): the calibration slope of the model on held-out logged transitions (median 0.88, where the best $\beta$ is 0.1 to 0.5) gives 0.64. The predicted constants correlate with the best ones at 0.67 for $\alpha$ and 0.75 for $\beta$ (Figure~\ref{fig:plane}b,c). Averaging the predicted coefficients per system and family changes $R^2$ by at most 0.02.
+\paragraph{Unseen tasks.} With the task left out (five folds), the median $R^2$ over the 240 systems is 0.05 for the model prediction, 0.57 for residual reuse and 0.78 for TwinPrior (median difference to residual reuse $+0.20$, task-clustered 95\% interval $[+0.14,+0.25]$), better than residual reuse on 222 systems. The best constants fitted on each target's own twins reach 0.80. Two global constants per family, fitted on the source systems and applied to every target, reach 0.61 and beat residual reuse on only 155 systems, so most of the improvement comes from predicting how the coefficients differ between systems. Choosing the coefficients from the target's own logs does little (Table~\ref{tab:mlp}): the calibration slope of the model on held-out logged transitions (median 0.88, where the best $\beta$ is 0.1 to 0.5) gives 0.64. The predicted constants correlate with the best ones at 0.67 for $\alpha$ and 0.75 for $\beta$ (Figure~\ref{fig:plane_mlp}b,c). Averaging the predicted coefficients per system and family changes $R^2$ by at most 0.02.
 
-\begin{table}[t]
-\caption{\textbf{Main comparison}, median state-level $R^2$ over target systems (in parentheses: systems above residual reuse). Meta-World: five folds of unseen tasks; ManiSkill: PhysX, Franka arm, seven tasks. Rows that span columns use only the target. Learned rows are clipped to $[0,1.5]$; ``--'': not run. CI: median per-system difference, task-clustered bootstrap (2000 resamples; ManiSkill has seven tasks). One run per column (TwinPrior 0.772 here, 0.78 in Figure~\ref{fig:lso}).}
-\label{tab:main}
+\begin{table}[h]
+\caption{\textbf{Main comparison}, median state-level $R^2$ over target systems (in parentheses: systems above residual reuse). Meta-World: five folds of unseen tasks; ManiSkill: PhysX, Franka arm, seven tasks. Rows that span columns use only the target. Learned rows are clipped to $[0,1.5]$; ``--'': not run. CI: median per-system difference, task-clustered bootstrap (2000 resamples; ManiSkill has seven tasks). One run per column (TwinPrior 0.772 here, 0.78 in Figure~\ref{fig:lso_mlp}).}
+\label{tab:mlp}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -212,30 +409,30 @@ Best constants & \multicolumn{2}{c}{0.801} & \multicolumn{3}{c}{0.639} \\
 \end{tabular}
 \end{table}
 
-\paragraph{Adaptive residual transport.} ART~\citep{ning2026art} keeps $\beta=1$ and replaces $\alpha$ by a matrix $K=(B+A_{\ap a}D_a)(B+D_a)^{-1}$ fitted on the target's factual residuals ($B$: model error shared across actions; $D_a$: disturbance covariance at the logged action; $A_{\ap a}$: its map to the alternative, chosen by factual likelihood; adaptation in Appendix~\ref{app:art}). It is at most level with residual reuse (Table~\ref{tab:main}), also with hindsight choice of its map. The error it cannot reach is the overstated effect, which factual covariances do not reveal (Proposition~\ref{prop:nonid}).
+\paragraph{Adaptive residual transport.} ART~\citep{ning2026art} keeps $\beta=1$ and replaces $\alpha$ by a matrix $K=(B+A_{\ap a}D_a)(B+D_a)^{-1}$ fitted on the target's factual residuals ($B$: model error shared across actions; $D_a$: disturbance covariance at the logged action; $A_{\ap a}$: its map to the alternative, chosen by factual likelihood; adaptation in Appendix~\ref{app:art}). It is at most level with residual reuse (Table~\ref{tab:mlp}), also with hindsight choice of its map. The error it cannot reach is the overstated effect, which factual covariances do not reveal (Proposition~\ref{prop:nonid}).
 
-\paragraph{Shifts along each axis.} Figure~\ref{fig:lso} gives the leave-one-value-out results. TwinPrior improves on residual reuse for every left-out value and stays within 0.08 of the target-fitted constants, with one exception. For expert behaviour data, where uniform actions lie far outside the logged support and residual reuse is worse than predicting no change (median $-0.70$), the prior reaches 0.36 against 0.65 for the best constants. Here the two system-level coverage inputs matter: without them only 43 of 74 systems improve on residual reuse, with them 71 of 74. The interval of the difference excludes zero for every left-out value (smallest for block length 8, $[+0.02,+0.08]$).
+\paragraph{Shifts along each axis.} Figure~\ref{fig:lso_mlp} gives the leave-one-value-out results. TwinPrior improves on residual reuse for every left-out value and stays within 0.08 of the target-fitted constants, with one exception. For expert behaviour data, where uniform actions lie far outside the logged support and residual reuse is worse than predicting no change (median $-0.70$), the prior reaches 0.36 against 0.65 for the best constants. Here the two system-level coverage inputs matter: without them only 43 of 74 systems improve on residual reuse, with them 71 of 74. The interval of the difference excludes zero for every left-out value (smallest for block length 8, $[+0.02,+0.08]$).
 
 \paragraph{The surprise is used.} With $\alpha$ fixed to zero, or trained on permuted surprises, the same model reaches a mean $R^2$ of 0.11 to 0.34 across the splits against 0.68 to 0.85 for the full model (expert-data targets excluded): the improvement over the model prediction comes from pairing a logged surprise with its twin.
 
 \subsection{How many target twins the prior is worth}
-\label{sec:fewshot}
+\label{sec:fewshot_mlp}
 
-\begin{figure}[t]
+\begin{figure}[h]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_fewshot.pdf}
+\includegraphics[width=\linewidth]{figures/fig_fewshot_mlp.pdf}
 \caption{\textbf{Value of target twins.} (a) Median $R^2$ over 240 systems with $k$ twin queries of the target, each with four alternatives. (b) Share of systems on which the prior without twins, or with $k$ twins, beats a fit to the $k$ twins alone. Bars and bands: 95\% task-clustered intervals.}
-\label{fig:fewshot}
+\label{fig:fewshot_mlp}
 \end{figure}
 
-A deployed system has no twins, but a simulator of the target could supply a few (Figure~\ref{fig:fewshot}). With no twins the prior scores 0.75 against 0.56 for residual reuse and 0.80 for the best constants: it closes a median 92\% of the gap. Two constants per family fitted on ten twin queries of the target alone reach 0.78, already above the prior on 59\% of systems, and thirty reach 0.79. Shrinking towards the prior beats twins alone on 69\% of systems at ten queries and makes no difference from one hundred on; starting from residual reuse instead needs about three hundred queries to come within 0.02. In the terms of Proposition~\ref{prop:systems}, $k^\star$ is about ten twin queries, or forty simulator restores: the prior matters when the target cannot be branched at all, and little once it can.
+A deployed system has no twins, but a simulator of the target could supply a few (Figure~\ref{fig:fewshot_mlp}). With no twins the prior scores 0.75 against 0.56 for residual reuse and 0.80 for the best constants: it closes a median 92\% of the gap. Two constants per family fitted on ten twin queries of the target alone reach 0.78, already above the prior on 59\% of systems, and thirty reach 0.79. Shrinking towards the prior beats twins alone on 69\% of systems at ten queries and makes no difference from one hundred on; starting from residual reuse instead needs about three hundred queries to come within 0.02. In the terms of Proposition~\ref{prop:systems}, $k^\star$ is about ten twin queries, or forty simulator restores: the prior matters when the target cannot be branched at all, and little once it can.
 
 \subsection{Gains and decisions}
-\label{sec:gainlevel}
+\label{sec:gainlevel_mlp}
 
-\begin{table}[t]
+\begin{table}[h]
 \caption{Gain level, leave-one-value-out over all axes (1{,}200 system evaluations) and five task folds (240). The gain is $c(y_{\mathrm{obs}})-c(Y(\ap))$ with $c$ the distance to the final state of the episode. RMSE is per query, in units of the standard deviation of the true gain; the error of the mean gain is given as its median ratio to residual reuse; action selection picks, per query, the alternative with the highest estimated gain and is scored by the share of the oracle's gain it realises. In parentheses: share of system evaluations on which the method beats residual reuse.}
-\label{tab:gain}
+\label{tab:gain_mlp}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -259,74 +456,23 @@ Average of the two & 3.05 (2\%) & 1.10 (29\%) & 0.224 (34\%) & \textbf{0.320} (7
 \end{tabular}
 \end{table}
 
-Users usually want the cost of the alternative, not its state. Table~\ref{tab:gain} uses the distance to the final state of the episode as cost. Per query, TwinPrior reduces the error of the gain by about a third on 84 to 87\% of the system evaluations (task-clustered intervals in Appendix~\ref{app:pop}). For the mean gain, the plug-in prediction is no better than residual reuse, as Proposition~\ref{prop:split} predicts for a shrunk mean under a convex cost; sampling from the predictive spread lowers the median error ratio to 0.86, with an improvement on 58\% of the evaluations and none for block lengths 4 and 8.
+Users usually want the cost of the alternative, not its state. Table~\ref{tab:gain_mlp} uses the distance to the final state of the episode as cost. Per query, TwinPrior reduces the error of the gain by about a third on 84 to 87\% of the system evaluations (task-clustered intervals in Appendix~\ref{app:pop}). For the mean gain, the plug-in prediction is no better than residual reuse, as Proposition~\ref{prop:split} predicts for a shrunk mean under a convex cost; sampling from the predictive spread lowers the median error ratio to 0.86, with an improvement on 58\% of the evaluations and none for block lengths 4 and 8.
 
 The two coefficients alone do not improve decisions: choosing among the four alternatives by estimated gain, residual reuse realises 24\% of the oracle's gain and the sampled transport 22\%. The surprise term is common to the alternatives of a query and cancels, and shrinking far effects makes the choice conservative: two scalars correct the size of a change, not its direction.
 
 The gain head changes this. It realises 29\% of the oracle's gain and beats residual reuse on 76\% of the system evaluations (80\% on unseen tasks), in 19 of the 21 splits (median difference $+0.042$, interval $[+0.029,+0.059]$); its per-query error is the lowest (RMSE 1.01, the only estimator near the spread of the true gains) and its mean-gain error ratio is 0.78. Three limits remain. The rank correlation between estimated and true gain is unchanged (0.42 against 0.44 for residual reuse). When the logged action may be kept, the head is level with the plain average of the two standard estimates (0.310 against 0.307; better on 62\% of evaluations, and behind it on unseen tasks). And block length is an exception at both ends: selection is worse than residual reuse for one-step blocks (0.15 against 0.18) and eight-step blocks (0.38 against 0.40; mean-gain error ratio 1.9).
 
 \subsection{Another engine and robot}
-\label{sec:xeng}
+\label{sec:xeng_mlp}
 
-To leave out the engine and the robot we built a second population of 63 systems in ManiSkill, with the same axes and exact twins (replay error zero on all systems). Its median best constants are $(0.66, 0.71)$, against $(0.91, 0.29)$ in Meta-World. In Table~\ref{tab:main}, TwinPrior trained on Meta-World only raises ManiSkill from 0.49 to 0.55 (two fifths of the gap to the best constants; 48 of 63 systems), while Meta-World's two global constants fall to 0.32; with ManiSkill sources of other tasks it reaches 0.62 to 0.63. In reverse, ManiSkill sources lift Meta-World to 0.64, but two constants do better (0.68). The gain head trained on Meta-World keeps its advantage in action selection on ManiSkill (0.21 to 0.31 of the oracle's gain, 48 of 63 systems) and loses it for the mean gain (error ratio 1.35).
+To leave out the engine and the robot we built a second population of 63 systems in ManiSkill, with the same axes and exact twins (replay error zero on all systems). Its median best constants are $(0.66, 0.71)$, against $(0.91, 0.29)$ in Meta-World. In Table~\ref{tab:mlp}, TwinPrior trained on Meta-World only raises ManiSkill from 0.49 to 0.55 (two fifths of the gap to the best constants; 48 of 63 systems), while Meta-World's two global constants fall to 0.32; with ManiSkill sources of other tasks it reaches 0.62 to 0.63. In reverse, ManiSkill sources lift Meta-World to 0.64, but two constants do better (0.68). The gain head trained on Meta-World keeps its advantage in action selection on ManiSkill (0.21 to 0.31 of the oracle's gain, 48 of 63 systems) and loses it for the mean gain (error ratio 1.35).
 
-\paragraph{One coefficient or two.} In Meta-World the best surprise coefficient is close to one, so a simpler rule suggests itself: keep $\alpha=1$ and learn only $\beta$. On unseen Meta-World tasks it is as good as the full prior (Table~\ref{tab:main}: 0.774 against 0.772, difference $-0.002$ $[-0.005,-0.001]$), better than fixed shrinkage and than learning only $\alpha$: there the correction comes from $\beta$ alone. In ManiSkill it is the reverse: with $\alpha=1$ even the best $\beta$ from the target's own twins stops at 0.549, and learning $\alpha$ carries the improvement; with ManiSkill sources the full prior is above both one-coefficient rules (on 61 and 54 of 63 systems). A one-coefficient rule right for one population loses 0.06 to 0.13 on the other, the logs do not say which applies (Proposition~\ref{prop:nonid}), and the two-coefficient prior is at or next to the best rule in both.
+\paragraph{One coefficient or two.} In Meta-World the best surprise coefficient is close to one, so a simpler rule suggests itself: keep $\alpha=1$ and learn only $\beta$. On unseen Meta-World tasks it is as good as the full prior (Table~\ref{tab:mlp}: 0.774 against 0.772, difference $-0.002$ $[-0.005,-0.001]$), better than fixed shrinkage and than learning only $\alpha$: there the correction comes from $\beta$ alone. In ManiSkill it is the reverse: with $\alpha=1$ even the best $\beta$ from the target's own twins stops at 0.549, and learning $\alpha$ carries the improvement; with ManiSkill sources the full prior is above both one-coefficient rules (on 61 and 54 of 63 systems). A one-coefficient rule right for one population loses 0.06 to 0.13 on the other, the logs do not say which applies (Proposition~\ref{prop:nonid}), and the two-coefficient prior is at or next to the best rule in both.
 
-\paragraph{Image world models.} With the image models of \citet{balestriero2026counterfactual} the picture changes (Appendix~\ref{app:image}). On their three benchmarks residual reuse is nearly optimal ($\alpha^\star$ 0.93 to 0.99) and $\beta^\star$ is above one; two constants add 0.01 to 0.04, and TwinPrior trained on our state population fails (0.34 to 0.70 against 0.89 to 0.97 for residual reuse). On 48 image versions of our systems it beats residual reuse on 43 to 48, but is only 0.01 to 0.04 above two source constants.
+\paragraph{Published image benchmarks.} With the image models of \citet{balestriero2026counterfactual} the picture changes (Appendix~\ref{app:image}). On their three benchmarks residual reuse is nearly optimal ($\alpha^\star$ 0.93 to 0.99) and $\beta^\star$ is above one; two constants add 0.01 to 0.04, and TwinPrior trained on our state population fails (0.34 to 0.70 against 0.89 to 0.97 for residual reuse). On 48 image versions of our systems it beats residual reuse on 43 to 48, but is only 0.01 to 0.04 above two source constants.
 
-\subsection{Pilot within one series of tasks}
-\label{sec:pilot}
 
-This work began with TwinCorr, boosted trees that correct the two standard gain estimates using the twins of other tasks (Appendix~\ref{app:pilot}). On eleven RoboMimic and ManiSkill tasks it met its four pre-set criteria on held-out seeds (error of the mean gain 0.271 to 0.139), but it failed with sources from another engine (0.346 against 0.307) and missed its criterion on 25 held-out Meta-World tasks (0.116 to 0.095).
-
-\section{Related work}\label{sec:related}
-
-\paragraph{Counterfactual prediction with world models.} Counterfactuals in structural causal models condition on the realised exogenous noise~\citep{pearl2009causality}; counterfactually guided policy search~\citep{buesing2019woulda} and Gumbel-max models~\citep{oberst2019gumbel} infer and replay it. \citet{balestriero2026counterfactual} derive residual reuse for learned world models, bound its error for short transitions and show failure at discontinuities; this is the point $(1,1)$ of our family. Adaptive residual transport~\citep{ning2026art} fits a linear correction of the residual from factual data under shared-error assumptions (Table~\ref{tab:main}); by Proposition~\ref{prop:nonid} such a choice cannot be validated on the system itself, so we learn the coefficients on other systems. Other work couples the two branches inside the model~\citep{ma2026twin,yang2026whatif}.
-
-\paragraph{Counterfactual supervision from simulators.} MeTAPlan~\citep{inoue2026metaplan} meta-learns how strongly to apply test-time updates of a latent world model, supervised by simulator-branched futures, and reports planning success; \citet{sengupta2026onetouch} calibrate the update of a contact model with replayed alternatives. Both use branched simulation as supervision; they adapt the model of one family of environments, we learn two coefficients on top of a frozen model and ask along which differences between systems they transfer.
-
-\paragraph{Off-policy evaluation and paired evaluation.} Doubly robust estimators combine a model with importance weights~\citep{jiang2016doubly,thomas2016magic}, and estimator selection can be learned across synthetic tasks~\citep{benigni2024autoope,su2020slope,nie2024opera}. Semi-offline methods add counterfactual annotations or a small on-policy sample from the target~\citep{tang2023counterfactual,mandyam2024candor}, and prediction-powered inference corrects a large biased sample with a small paired one~\citep{angelopoulos2023ppi,badithela2025suresim}. Section~\ref{sec:fewshot} measures our prior in paired queries of the target.
-
-\paragraph{Model uncertainty and amortised inference.} Ensemble disagreement penalises or truncates model rollouts~\citep{chua2018pets,janner2019mbpo,yu2020mopo,kidambi2020morel,lakshminarayanan2017ensembles} but can be wrong in scale~\citep{singh2026scale,khan2026disagree}; it is one of our inputs. Prior-fitted networks amortise causal inference over synthetic models~\citep{robertson2025dopfn,han2026cafe}.
-
-\paragraph{Sealed test.}\label{sec:sealed} All results above are development results. We then froze the method, seven criteria and the scoring script, generated 148 new systems and scored once (Appendix~\ref{app:sealed}). All seven criteria hold. On 120 new Meta-World systems, with the 240 development systems as sources, TwinPrior reaches a median $R^2$ of 0.77 against 0.59 for residual reuse (above it on 114 systems), and 0.78 against 0.49 on the 60 systems with axis values unused in development. On 28 new ManiSkill systems it reaches 0.55 against 0.46 (25 of 28). The gain head lowers the per-query gain error on 115 of 120 systems and selects better actions on 99. Two comparisons were added after the freeze and before the scoring, without thresholds: ART reaches 0.53, and learning only $\beta$ reaches 0.772 against TwinPrior's 0.771 (above it on 67 of 120 systems; in ManiSkill 0.50, below it on 25 of 28). The series has no new tasks, and on ManiSkill the gain head's mean-gain error exceeds that of residual reuse (ratio 1.38).
-
-\section{Limitations}\label{sec:limits}
-
-Everything is simulated arm manipulation with low-dimensional state; on image world models the prior adds little over two constants and fails on published benchmarks (Appendix~\ref{app:image}). Transfer across engines is partial, with a second population of 63 systems only. The sealed series reuses the development tasks, so unseen tasks rest on development folds, and in the pilot one frozen test failed. The improvement is in predicted states and per-query gains: mean gains improve modestly, the ranking of alternatives not at all, and action selection only with the gain head, which failed for one-step and eight-step blocks in development and for the mean gain across engines. The prior is worth about ten twin queries, so it is of use only where the target cannot be branched. A predicted coefficient can be wrong on a system unlike the sources, and nothing in its logs reveals it; for expert-only logs the prior recovers half of the twin-fitted accuracy.
-
-\section{Conclusion}
-
-The two coefficients between a world model's prediction and residual reuse are not identified by a system's logs but can be learned across simulated systems. A prior over both recovers most of the target-fitted accuracy within a state population, part of it across engines, and little on image models.
-
-\label{endmain}
-\bibliographystyle{plainnat}
-\bibliography{refs}
-
-\appendix
-
-\section{Proofs}
-\label{app:proofs}
-
-Throughout, the behaviour policy and the rule that chooses $\ap$ may depend on $z$ (and $\ap$ on $a$) but not on the disturbance given $z$, all second moments are finite, and $\hat c=\muh(z,\ap)-\muh(z,a)$ and $\delta$ are functions of the query $q=(z,a,\ap)$. Hence $\E[\varepsilon_a\mid q]=\E[\varepsilon_{\ap}\mid q]=0$ whenever $\E[\varepsilon_b\mid z]=0$ for each action $b$.
-
-\paragraph{Equation~\eqref{eq:decomp}.} With $r=\varepsilon_a$ and $t=\delta+\varepsilon_{\ap}$, $t-\alpha r-\beta\hat c=(\delta-\beta\hat c)+(\varepsilon_{\ap}-\alpha\varepsilon_a)$. The cross term $\E\langle\delta-\beta\hat c,\varepsilon_{\ap}-\alpha\varepsilon_a\rangle$ vanishes by conditioning on $q$, and $\E\|\varepsilon_{\ap}-\alpha\varepsilon_a\|^2=\sigma^2(1-2\alpha\rho+\alpha^2)$. The objective separates into a function of $\alpha$ and a function of $\beta$, so the joint minimiser is $\alpha^\star=\rho$, with value $(1-\rho^2)\sigma^2$, and $\beta^\star=\E\langle\hat c,\delta\rangle/\E\|\hat c\|^2$. If $\hat c=\delta+\nu$ with $\nu$ uncorrelated with $\delta$ and $\E\|\nu\|^2>0$, then $\beta^\star=\E\|\delta\|^2/(\E\|\delta\|^2+\E\|\nu\|^2)<1$.
-
-\paragraph{Proposition~\ref{prop:nonid}.} \emph{Representation.} Every conditional law of $Y(b)$ given $(z,b)$ on $\mathbb R^D$ is the image of the uniform law on $[0,1]^D$ under the Rosenblatt map $G(z,b,\cdot)$ (successive conditional quantile functions of the coordinates), so $Y(b)=G(z,b,U_b)$ with $U_b$ uniform. \emph{Coupling.} For the fixed pair, let $U_a$ and $U'$ be independent uniforms, $B\sim\mathrm{Bernoulli}(\rho)$ independent of both, and $U_{\ap}=B\,U_a+(1-B)\,U'$; other actions keep any noise source with the prescribed marginal. $U_{\ap}$ is uniform for every $\rho$, so every potential outcome has its prescribed conditional law. The factual data show one potential outcome per transition, chosen by a policy that does not depend on $(U_a,U',B)$ given $z$, so their law is the same for every $\rho$. \emph{Value of $\alpha^\star$.} Let $\varepsilon_b=Y(b)-\E[Y(b)\mid z]$ and let $\tilde\varepsilon_{\ap}$ be the disturbance of $\ap$ under the common-source coupling ($B=1$). Given $B=0$ the two disturbances are independent given $z$ with conditional mean zero, so $\E\langle\varepsilon_a,\varepsilon_{\ap}\rangle=\rho\,\E\langle\varepsilon_a,\tilde\varepsilon_{\ap}\rangle$. For a model exact on logged actions, $r=\varepsilon_a$ and $t=\delta+\varepsilon_{\ap}$; as in the proof of \eqref{eq:decomp}, $\E\langle r,\hat c\rangle=\E\langle r,\delta\rangle=0$, so the normal equations decouple and $\alpha^\star=\E\langle\varepsilon_a,\varepsilon_{\ap}\rangle/\E\|\varepsilon_a\|^2=\rho\,\alpha_1$ with $\alpha_1=\E\langle\varepsilon_a,\tilde\varepsilon_{\ap}\rangle/\E\|\varepsilon_a\|^2$ (finite second moments make both expectations finite; $\E\|\varepsilon_a\|^2>0$ unless the system is deterministic). If the disturbance is additive with an action-independent law, $G(z,b,u)=m(z,b)+g(z,u)$, then $\tilde\varepsilon_{\ap}=\varepsilon_a$ and $\alpha_1=1$. \emph{Second claim.} If $\ap$ has no support at $z$ under the behaviour policy, on a set of $z$ of positive probability, then $m(z,\ap)$ can be changed there without changing the factual law; this changes $\delta$, and with it $\beta^\star=\E\langle\hat c,\delta\rangle/\E\|\hat c\|^2$ for the fixed model whenever the change is not orthogonal to $\hat c$. \emph{Model error (remark after the proposition).} If $\muh$ errs on logged actions by $e_a=m(z,a)-\muh(z,a)$, a function of $(z,a)$, then $r=e_a+\varepsilon_a$ and $t=\delta+e_a+\varepsilon_{\ap}$, so $t-\alpha r-\beta\hat c=(1-\alpha)e_a+u+(\varepsilon_{\ap}-\alpha\varepsilon_a)$ with $u=\delta-\beta\hat c$. Minimising over $\alpha$ for fixed $\beta$ gives
-\[
-\alpha^\star=\frac{\E\|e_a\|^2+\E\langle e_a,u\rangle+\E\langle\varepsilon_a,\varepsilon_{\ap}\rangle}{\E\|e_a\|^2+\E\|\varepsilon_a\|^2}:
-\]
-error of the model shared by the two actions pulls $\alpha^\star$ towards one, so $\alpha^\star$ is no longer the coupling alone.
-
-\paragraph{Proposition~\ref{prop:split}.} Let $H=\nabla^2c(\bar y)$ and $g=\nabla c(\bar y)$ at $\bar y=m(z,\ap)$, functions of $q$. The twin outcome is $Y(\ap)=\bar y+\varepsilon_{\ap}$ and the prediction $\hat Y=\bar y+d+\alpha\varepsilon_a$ with $d=\beta\hat c-\delta$, since $\muh(z,a)+r=m(z,a)+\varepsilon_a$ for a model exact on logged actions. A second-order expansion around $\bar y$ gives $\E\,c(Y(\ap))=\E\,c(\bar y)+\tfrac12\E\tr(H\Sigma)+R_1$ and
-\[
-\E\,c(\hat Y)=\E\,c(\bar y)+\E\langle g,d\rangle+\tfrac12\E\,d^\top Hd+\alpha\,\E\,d^\top H\varepsilon_a+\tfrac12\alpha^2\E\tr(H\Sigma)+R_2 ,
-\]
-where the linear terms in $\varepsilon_a$ vanish by conditioning on $q$, the cross term $\alpha\E\,d^\top H\varepsilon_a$ vanishes for the same reason, and $\operatorname{Cov}(\varepsilon_a\mid q)=\Sigma$ by the equal-covariance assumption. The term $\tfrac12\E\,d^\top Hd$ is the one dropped in the statement: it is of second order in the mean error, negligible when $\|d\|=O(\sigma^2)$ with $\sigma^2=\tr\Sigma$, and otherwise it adds to the right-hand side. With bounded third derivatives of $c$, $R_1$ and $R_2$ are $O(\E\|\varepsilon\|^3+\E\|d\|^3)$; for a merely twice differentiable $c$ the statement is the formal second-order expansion. Subtracting gives the stated expression for every $\alpha$, and no term contains $\rho$. The restriction $\alpha\in[0,1]$ concerns the remedy: adding independent noise of covariance $(1-\alpha^2)\Sigma$ to $\hat Y$ restores the trace term, which is possible only for $\alpha\le1$; for $\alpha>1$ the plug-in spread is too large and no added noise corrects it.
-
-\paragraph{Proposition~\ref{prop:systems}.} This is an idealised random-effects analysis. It assumes that the $K_x$ comparable source systems have the target's input value, $h(x_k)=h(x_{\mathrm{new}})$, that $\eta_k$, $\eta_{\mathrm{new}}$ and the estimation errors $\xi_k$ are independent with mean zero, and that $\theta_k$ is the per-system best constant, so that $\theta_{\mathrm{new}}$ minimises the target's state error. It does not describe boosted trees, which share information across inputs, or the alternating fit of Section~\ref{sec:method}. The estimate is $\hat\theta=K_x^{-1}\sum_k\hat\theta_k$ with $\hat\theta_k=h(x)+\eta_k+\xi_k$, $\E\|\xi_k\|^2=\sigma_\theta^2/n$. Then $\hat\theta-\theta_{\mathrm{new}}=K_x^{-1}\sum_k(\eta_k+\xi_k)-\eta_{\mathrm{new}}$, whose expected squared norm is $\tau^2/K_x+\sigma_\theta^2/(K_xn)+\tau^2$. The state error of coefficients $\theta$ on the target, $\sum\|t-\theta_1r-\theta_2\hat c\|^2$, is a quadratic in $\theta$ with Hessian $2G$, $G$ the Gram matrix of $(r,\hat c)$ over the target's queries, minimised at $\theta_{\mathrm{new}}$; it therefore exceeds its minimum by $(\theta-\theta_{\mathrm{new}})^\top G(\theta-\theta_{\mathrm{new}})$, and $\hat\theta$ is independent of the target's queries. An unbiased fit on $k$ target twins has error $\sigma_\theta^2/k$ and is better than the prior when $k>\sigma_\theta^2/(\tau^2(1+1/K_x)+\sigma_\theta^2/(K_xn))\approx\sigma_\theta^2/\tau^2$.
-
-\section{Population: details and further results}
+\section{State population: details and further results}
 \label{app:pop}
 
 \paragraph{Generation.} Behaviour data: scripted Meta-World experts with Gaussian action noise of standard deviation 0 or 0.1 (expert), one of 0, 0.1, 0.25, 0.5, 1 per episode (mixed), 0.5 or 1 (noisy), or noise 1 alternating with uniformly random episodes (random). Hidden disturbance of strength $d\in\{0.1,0.3,0.6\}$: the executed action is $\mathrm{clip}(a(1+\kappa)+b+\xi)$ with $\kappa\sim N(0,d^2)$ and $b\sim N(0,d^2/4)$ drawn once per episode, or $\xi\sim N(0,d^2)$ drawn per step. Observation noise is one realisation per episode and time step, shared by the factual and twin outcomes. Goal-observable task variants are used so that the scripted experts work; the observation is the first 18 coordinates. The snapshot contains positions, velocities, mocap bodies, controls, time, the warm start of the solver and the model fields that a reset changes.
@@ -345,7 +491,7 @@ where the linear terms in $\varepsilon_a$ vanish by conditioning on $q$, the cro
 
 \paragraph{Target twins by split.} At ten twin queries, the shrunk combination of prior and twins beats twins alone on 64 to 78\% of systems in 11 of the 16 leave-one-value-out splits, on 25\% for block length 1 and on 47\% for expert data. A multiplicative correction of the per-query coefficients with thirty pseudo-queries, the form we fixed first, was not better than twins alone and is replaced by the shrunk constants; the weight of three pseudo-queries was chosen among 3, 10 and 30 on the same data.
 
-\paragraph{Gain level by split.} The median ratio of mean-gain errors (sampled prediction over residual reuse) ranges from 0.60 (quarter of the data) and 0.65 (expert data) to 1.06 (block length 4) and 1.18 (block length 8). A Gaussian predictive distribution gives 0.89 overall and a per-coordinate scale taken from the target's factual surprises 0.88, against 0.86 for the resampled radius. Harmful alternatives ($g$ below $-0.5$ standard deviations of the true gain) are flagged slightly better by the gain head than by residual reuse in every split (AUROC 0.75 against 0.73); cross-fitting brings the ratio of residual power to predicted power to 0.5--1.8 per split. Task-clustered 95\% bootstrap intervals over the 50 tasks for Table~\ref{tab:gain} (all axes, 1{,}200 evaluations; scripts/tab\_gain\_ci.py), against residual reuse: RMSE difference $-0.37$ $[-0.59,-0.22]$ for the sampled transport and $-0.79$ $[-1.10,-0.53]$ for the gain head; median ratio of mean-gain errors 0.86 $[0.76,0.98]$ and 0.77 $[0.65,0.86]$; selection difference $-0.001$ $[-0.010,+0.008]$ and $+0.042$ $[+0.029,+0.059]$; selection or keeping $a$, $-0.004$ $[-0.013,+0.004]$ and $+0.033$ $[+0.022,+0.049]$. On unseen tasks the gain head's ratio is 0.64 $[0.50,0.78]$ and its selection difference $+0.049$ $[+0.038,+0.069]$. The sampled transport's selection interval contains zero, as stated in Section~\ref{sec:gainlevel}.
+\paragraph{Gain level by split.} The median ratio of mean-gain errors (sampled prediction over residual reuse) ranges from 0.60 (quarter of the data) and 0.65 (expert data) to 1.06 (block length 4) and 1.18 (block length 8). A Gaussian predictive distribution gives 0.89 overall and a per-coordinate scale taken from the target's factual surprises 0.88, against 0.86 for the resampled radius. Harmful alternatives ($g$ below $-0.5$ standard deviations of the true gain) are flagged slightly better by the gain head than by residual reuse in every split (AUROC 0.75 against 0.73); cross-fitting brings the ratio of residual power to predicted power to 0.5--1.8 per split. Task-clustered 95\% bootstrap intervals over the 50 tasks for Table~\ref{tab:gain_mlp} (all axes, 1{,}200 evaluations; scripts/tab\_gain\_ci.py), against residual reuse: RMSE difference $-0.37$ $[-0.59,-0.22]$ for the sampled transport and $-0.79$ $[-1.10,-0.53]$ for the gain head; median ratio of mean-gain errors 0.86 $[0.76,0.98]$ and 0.77 $[0.65,0.86]$; selection difference $-0.001$ $[-0.010,+0.008]$ and $+0.042$ $[+0.029,+0.059]$; selection or keeping $a$, $-0.004$ $[-0.013,+0.004]$ and $+0.033$ $[+0.022,+0.049]$. On unseen tasks the gain head's ratio is 0.64 $[0.50,0.78]$ and its selection difference $+0.049$ $[+0.038,+0.069]$. The sampled transport's selection interval contains zero, as stated in Section~\ref{sec:gainlevel_mlp}.
 
 \section{Sealed series: protocol, criteria and all results}
 \label{app:sealed}
@@ -383,7 +529,7 @@ P7 & share above residual reuse (S2, Meta-World sources) & $\ge 65\%$ & 89\% \\
 \section{Image world models and the benchmarks of counterfactual world models}
 \label{app:image}
 
-The population of the main text uses low-dimensional states and MLP ensembles. Here we repeat the measurements on the configuration of \citet{balestriero2026counterfactual}: $224\times224$ images, a frozen DINOv2-S encoder~\citep{oquab2023dinov2}, and their attention predictor in feature space, with their released code and settings (one-frame history, three seeds, which serve as the ensemble). All results are development results; nothing was sealed. Not done: other encoders, longer histories, their fourth simulator.
+The image world models of the main text follow \citet{balestriero2026counterfactual}: $224\times224$ images, a frozen DINOv2-S encoder~\citep{oquab2023dinov2}, and their predictor in feature space, with their released code and settings (one-frame history, three seeds, which serve as the ensemble). This appendix gives the measurements on their own benchmarks and further results on our image population. All results are development results; nothing was sealed. Not done: other encoders, longer histories, their fourth simulator.
 
 \begin{table}[h]
 \caption{Benchmarks of \citet{balestriero2026counterfactual}, counterfactual $R^2$ in physical coordinates through their frozen readout. $\alpha^\star,\beta^\star$: best constants on all queries. ``Constants'': two constants fitted on half of the parents and scored on the other half, or fitted on the base datasets of the other two simulators (no target twin). ``State prior'': TwinPrior trained on the 240 state systems, applied unchanged. Gain fault $\lambda$: the benchmark's variants of HandReach in which a share $\lambda$ of the hidden actuator bias scales with the commanded action, so the disturbance differs between the logged and the alternative action.}
@@ -407,32 +553,33 @@ HandReach, gain fault $\lambda=1$ & $-0.01$ & 1.12 & 0.444 & $-0.115$ & \textbf{
 \paragraph{Their benchmarks (Table~\ref{tab:cwm}).} The published numbers reproduce: residual reuse through the readout reaches 0.86, 0.96 and 0.92 under their scoring against 0.40 to 0.46 for the predictor alone. In our coordinates the best surprise coefficient is close to one (0.93 to 0.99; with the residual of another draw it is 0.03 to 0.06), so residual reuse is nearly optimal where it was proposed. The best effect coefficient is \emph{above} one (1.16 to 1.26, intervals over parents exclude one): this predictor understates the effect of the action, the opposite of our state population ($\beta^\star$ 0.1 to 0.5). Two constants gain 0.01 to 0.04 over residual reuse and transfer across the three simulators without target twins. When the disturbance scales with the action (gain-fault variants), so that the two branches no longer share it, $\alpha^\star$ falls to 0.71 and to zero, residual reuse falls to 0.67 and $-0.12$, and constants from the other simulators do not repair it (their $\alpha$ is 0.98). \textbf{TwinPrior trained on the state population fails here}: applied unchanged it scores 0.67, 0.70 and 0.34, far below residual reuse; it predicts $\alpha$ of 0.55 to 0.8 and $\beta$ of 0.2 to 0.5, values of $\beta$ above one do not occur in its training population, and most of its inputs lie outside the source range. The same learner trained on the other simulators' datasets is at or below residual reuse (0.87, 0.95, 0.94): with two to eight source datasets a query-level prior has nothing to learn from. In DINOv2 feature space, before the readout, residual reuse is worse than the model alone on all three ($-0.38$, 0.20, $-0.01$ against 0.17, 0.46, 0.30; $\alpha^\star$ 0.17 to 0.27): most of the feature residual is rendering detail that twins do not share and the readout discards.
 
 \begin{table}[h]
-\caption{Population of 48 image systems (Meta-World, 40 tasks, behaviour, block length and disturbance varied; DINOv2-S features, predictor of \citet{balestriero2026counterfactual} per system). Median $R^2$ over systems. ``Constants'': two constants per family fitted on the same training systems as TwinPrior. Leave-tasks-out: five folds inside the image population; transfer: TwinPrior and constants fitted on the 240 state systems only. Last column: median difference to the constants with a 95\% bootstrap interval, and systems on which TwinPrior is above them.}
+\caption{Image population (240 systems), all comparison spaces. Median $R^2$ over systems. ``Constants'': two constants per family fitted on the same training systems as TwinPrior. ``Sim.\ target'': readout coordinates scored against the simulator state. ``State model'': MLP ensembles on the simulator state, trained on the same episodes. Other image tasks: five task folds inside the image population; state systems: every model fitted on the 240 state systems of Appendix~\ref{app:mlp} only. Last column: median difference to the constants with a 95\% task-clustered interval, and systems on which TwinPrior is above them.}
 \label{tab:img}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{llccccc}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llccccc@{}}
 \toprule
 Space & Sources & \shortstack{Model\\$(0,1)$} & \shortstack{Residual\\reuse} & Constants & \shortstack{TwinPrior\\(ours)} & TwinPrior $-$ constants \\
 \midrule
-Features & other image tasks & 0.021 & 0.190 & 0.388 & \textbf{0.409} & $+0.031$ $[+0.024,+0.036]$, 48/48 \\
-Features & state systems & 0.021 & 0.190 & 0.251 & \textbf{0.295} & $+0.044$ $[+0.007,+0.070]$, 35/48 \\
-Readout & other image tasks & 0.005 & 0.509 & 0.548 & \textbf{0.585} & $+0.011$ $[+0.004,+0.020]$, 35/48 \\
-Readout & state systems & 0.005 & 0.509 & 0.463 & \textbf{0.576} & $+0.028$ $[-0.004,+0.091]$, 27/48 \\
-Readout, sim.\ target & other image tasks & 0.001 & 0.070 & \textbf{0.122} & 0.120 & $-0.001$ $[-0.006,+0.008]$, 22/48 \\
+Readout & other image tasks & $-0.001$ & 0.505 & 0.556 & \textbf{0.602} & $+0.018$ $[+0.013,+0.022]$, 214/240 \\
+Readout & state systems & $-0.001$ & 0.505 & 0.479 & \textbf{0.580} & $+0.026$ $[+0.005,+0.054]$, 156/240 \\
+Features & other image tasks & 0.002 & 0.206 & 0.361 & \textbf{0.413} & $+0.055$ $[+0.050,+0.058]$, 240/240 \\
+Features & state systems & 0.002 & 0.206 & 0.257 & \textbf{0.304} & $+0.046$ $[+0.031,+0.056]$, 193/240 \\
+Sim.\ target & other image tasks & $-0.004$ & 0.056 & 0.142 & 0.143 & $+0.003$ $[+0.000,+0.005]$, 143/240 \\
+Sim.\ target & state systems & $-0.004$ & 0.056 & 0.107 & 0.115 & $+0.004$ $[+0.001,+0.011]$, 145/240 \\
 \midrule
-State model, same data & other tasks & 0.126 & 0.621 & 0.551 & \textbf{0.743} & $+0.127$ $[+0.027,+0.207]$, 41/48 \\
+State model & other tasks & 0.057 & 0.586 & 0.532 & \textbf{0.779} & $+0.120$ $[+0.052,+0.170]$, 188/240 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{A population of image systems (Table~\ref{tab:img}).} We rendered 48 systems of the population's design, encoded the frames, and fitted the predictor per system (about 34{,}000 transitions; readout to the active state coordinates with median $R^2$ 0.97). TwinPrior is above residual reuse on 46 to 48 of the 48 systems in feature space and after the readout (43 to 48 with the simulator state as target), also when it is trained on the state systems alone and has never seen an image system. But most of this is a population-level shrinkage: two constants per family fitted on the same training systems come within 0.01 to 0.04, and with the simulator state as target (dominated by readout error) the prior has no advantage over them. On the state world model with the same episodes and queries the prior's advantage over constants is $+0.13$. The image predictors are weak here (the model prediction alone explains 0.5 to 2\% of the counterfactual increment, against 40 to 46\% on the benchmarks above), so the two image studies sit in different regimes. Read together: residual reuse is not the right default outside clean shared-noise benchmarks, also for image models; that a query-level learned prior is needed is supported for state models and only weakly for image models; and a prior does not transfer from our state population to the benchmarks of Table~\ref{tab:cwm}.
+\paragraph{Image population: further results (Table~\ref{tab:img}).} The 240 image systems are new realisations of the specifications of the state population (Meta-World resets are not reproducible across processes), with observation noise set to zero and one predictor recipe for all; each predictor is trained on about 34{,}000 transitions, and the validation loss selects an early checkpoint (median step 800 of 20{,}000). The predictor alone explains almost none of the counterfactual increment in any space, against 40 to 46\% on the benchmarks of Table~\ref{tab:cwm}, so the two image studies sit in different regimes. Median best constants in readout coordinates: $\alpha^\star$ 0.85, 0.92, 0.76, 0.63 and $\beta^\star$ 0.50, 0.45, 0.43, 0.48 for policy redraws, local changes, uniform actions and sign flips; in feature space $\alpha^\star$ is 0.78, 0.83, 0.50, 0.37. With the simulator state as target instead of the readout of the twin frame, the score is dominated by readout error (residual reuse 0.06, best constants 0.16) and the prior has no advantage over two constants. Other rows of the main comparison in readout coordinates: $(1,0.25)$ 0.482; control with $\alpha=0$ 0.112; best of ART's three candidates per system 0.507. Target twins, readout coordinates: prior alone 0.599; twins alone 0.563, 0.592, 0.604, 0.608 for 10, 30, 100, 300 queries; prior and twins 0.579, 0.592, 0.604, 0.608. Gain head by block length (five task folds are in Table~\ref{tab:gain}): selection 0.12 against 0.04 for residual reuse at one step (74 of 77 systems), 0.23 against 0.11 at four steps (84 of 91), 0.33 against 0.31 at eight steps (44 of 72); mean-gain error ratio 1.63, 0.74 and 2.44. With state models on the same data the gain head selects 0.36 against 0.31 (187 of 240 systems) with a mean-gain error ratio of 0.57. Read together with Table~\ref{tab:cwm}: residual reuse is not the right default outside clean shared-noise benchmarks; a population-level correction of both coefficients is needed with image models, and a query-level prior adds much with state models and little with image models; no prior of ours transfers to the benchmarks of Table~\ref{tab:cwm}.
 
 \section{Pilot: a gain-level corrector on eleven tasks}
 \label{app:pilot}
 
-This appendix reproduces the pilot study summarised in Section~\ref{sec:pilot}, as it was written before the population study. The gain of an alternative action is $g=c(y_{\mathrm{obs}})-c(Y(\ap))$ with $c(s)=\|(s-s_{\mathrm{goal}})/\sigma_{\mathrm{obs}}\|_2$ the distance to the final logged state of the demonstration; its two factual estimates are $\hat g=c(y_{\mathrm{obs}})-c(\TR)$ and $\hat g_O=c(y_{\mathrm{obs}})-c(\TO)$ with $\TO=\muh(z,\ap)$.
+This appendix reproduces the pilot study summarised in Section~\ref{sec:xeng}, as it was written before the population study. The gain of an alternative action is $g=c(y_{\mathrm{obs}})-c(Y(\ap))$ with $c(s)=\|(s-s_{\mathrm{goal}})/\sigma_{\mathrm{obs}}\|_2$ the distance to the final logged state of the demonstration; its two factual estimates are $\hat g=c(y_{\mathrm{obs}})-c(\TR)$ and $\hat g_O=c(y_{\mathrm{obs}})-c(\TO)$ with $\TO=\muh(z,\ap)$.
 
 \subsection{TwinCorr: cross-task correction}
 \label{sec:gain-method}

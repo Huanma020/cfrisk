@@ -67,3 +67,9 @@ Not a review point, but it bears on the scope claims: Appendix C + paragraph "Im
 benchmarks residual reuse is nearly optimal, beta* > 1, and the state-population TwinPrior fails zero-shot (0.34-0.70 vs 0.89-0.97);
 (ii) on 48 image systems TwinPrior beats residual reuse on 43-48/48 but is only 0.01-0.04 above constants fitted on the same sources.
 Limitations, abstract and conclusion say so.
+
+Update 2026-12-29 (user: "cwm为主吧"): the paper's main experiment is now the 240-system CWM image population (A93); the MLP
+state population is Appendix B plus Sec. 5.5. Effect on the review points: W1 (alpha,beta rows) and W3 (ART) are answered in the new
+Table 2 for image models and state models side by side (both coefficients needed with image models; beta-only suffices with state
+models; ART below residual reuse in both); W4 intervals are task-clustered throughout. Claim is smaller: +0.018 over two source
+constants with image models; sealed evidence exists for state models only.
