@@ -169,3 +169,8 @@ State at the end of this round: all four items pushed; main text ends on p. 9; n
 Home quota ~46.9 of 51.2 GB used; this round added only small result/report files. Node-local data that are only on rn05 until Jan 3
 are unchanged from HANDOVER_CWM.md (sysimg fits 11 GB, CWM outputs, rn00_backup data/data_an); nothing new was written there except
 the TeX toolchain copy (/var/tmp/cfrisk/{texenv,texcache}, restorable from ~/cfrisk_data/tex).
+- 2026-12-28 evening: A89 (CWM benchmarks + 48 image systems) written into the paper, failures included: main-text paragraph
+  "Image world models" (5.5), Appendix C (Tables tab:cwm, tab:img), limitations, abstract, conclusion; A89 recorded in ASSUMPTIONS.md.
+  Numbers copied from reports/cwm_alignment.md and reports/sysimg_tables.md, no rerun. Main text ends on p. 9 (pilot subsection and a
+  few sentences shortened again; the hidden-disturbance remark is now only in Appendix B). P1-P7 of PROTOCOL_POP_DRAFT.md were listed
+  to the user for a decision; still no tag, no sealed data.

@@ -1152,3 +1152,18 @@ Median state R2 (same per-system scores as A90):
 -> ART is at most level with residual reuse here. Reason: its correction reshapes how the residual is carried across actions
    but keeps the model's predicted effect at full weight; in Meta-World the dominant error is the overstated effect (beta* 0.1-0.5),
    which no factual covariance reveals (Proposition 1). Where the disturbance follows ART's model it works (synthetic check).
+
+## A89 (2026-12-28; recorded here 2026-12-28 evening by the rn05 session) CWM alignment and 48 image systems (dev; run by the session "MetaCFR-S 项目交接"; report reports/cwm_alignment.md, tables reports/cwm_alignment_tables.md, reports/sysimg_tables.md; results/cwm_*.jsonl, results/sysimg_*.jsonl)
+Not rerun by the rn05 session; numbers below are copied from the report.
+CWM official benchmarks (HandReach, FetchReach, Ball-in-Cup + 8 variants; frozen DINOv2-S, one-frame history, 3 seeds), physical
+coordinates through the readout: official numbers reproduced (reuse 0.86/0.96/0.92 vs predictor 0.40/0.46/0.42 in their scoring);
+alpha* 0.93/0.99/0.97, beta* 1.26/1.16/1.26 (> 1); two constants (cv) 0.927/0.976/0.963 vs reuse 0.886/0.966/0.925; constants from
+the other simulators 0.924/0.972/0.962; tree prior from the other simulators 0.868/0.954/0.937 (<= reuse); state-population
+TwinPrior zero-shot 0.668/0.700/0.338 (FAILS); gain-fault variants (hand_affine50/100: a share lambda of the actuator bias scales
+with the command) alpha* 0.71 / -0.01, reuse 0.670 / -0.115. In DINOv2 feature space reuse is below the model alone.
+48 image systems (median R2; TwinPrior vs constants fitted on the same training systems): features, leave tasks out 0.409 vs 0.388
+(+0.031 [+0.024,+0.036], 48/48), reuse 0.190; features, transfer from state systems 0.295 vs 0.251; readout (twin-frame target)
+0.585 vs 0.548 (+0.011), reuse 0.509; readout with simulator-state target 0.120 vs 0.122 (no advantage); state world model on the
+same data 0.743 vs 0.551 (+0.127). TwinPrior above reuse on 43-48 of 48 in every version.
+-> In the paper since this commit: paragraph "Image world models" (Section 5.5), Appendix C with Tables tab:cwm and tab:img,
+   limitations, abstract and conclusion. Not done: PassWater (fourth simulator, env not approved), other encoders, history > 1.

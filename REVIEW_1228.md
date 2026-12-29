@@ -59,3 +59,9 @@ idealised status of Prop. 3) in the main text only: the appendix proofs still ne
 ("benchmarks", RoboMimic also MuJoCo). To fit the page limit, "Context that did not help" moved to Appendix B and the
 RoboMimic transfer sentence was removed from Section 5.5 (numbers remain in ASSUMPTIONS and the old table in git history).
 Open: W1 table, W2 appendix, W3 ART baseline, W4 sealed series + task-clustered intervals in the figures.
+
+## Added 2026-12-28 evening (rn05 session): image world models and CWM benchmarks (A89) in the paper
+Not a review point, but it bears on the scope claims: Appendix C + paragraph "Image world models" report that (i) on the CWM
+benchmarks residual reuse is nearly optimal, beta* > 1, and the state-population TwinPrior fails zero-shot (0.34-0.70 vs 0.89-0.97);
+(ii) on 48 image systems TwinPrior beats residual reuse on 43-48/48 but is only 0.01-0.04 above constants fitted on the same sources.
+Limitations, abstract and conclusion say so.
