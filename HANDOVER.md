@@ -186,3 +186,11 @@ the TeX toolchain copy (/var/tmp/cfrisk/{texenv,texcache}, restorable from ~/cfr
 - The old lines above saying the sealed test must not be run are superseded.
 - GPUs: the user lent the GPUs of rn05 job 19849 to another project (2026-12-28); use rn04 (job 19831, ends Jan 1) for GPU work
   or ask. Home quota about 49.3 of 51.2 GB.
+
+## 2026-12-29 (rn05 session): A93, CWM predictors on all 240 systems
+User: MLP world models are "too toy"; rerun with CWM-type models. Done for state level and gain level (ASSUMPTIONS A93,
+reports/sysimg_main_tables.md). Pipeline: scripts/aux/sysimg240_node.sh on rn04 (job 19831, ends Jan 1); dumps copied to rn05
+/var/tmp/cfrisk/sysimg240 (gone Jan 3) and ab_physd/ab_phys to ~/cfrisk_data/cwm/sysimg240. Analysis: scripts/sysimg_main.py,
+sysimg_main_report.py, sysimg_gain.py (run on a node that has /var/tmp/cfrisk/sysimg; set SYSIMG to another base if needed).
+NOT in paper/main.tex yet: the user must choose between CWM as the main experiment and MLP + CWM side by side.
+rn05 GPUs of job 19849 are lent to another project; rn03 job 19943 not used (ownership unclear). Home quota 49.8 / 51.2 GB.
