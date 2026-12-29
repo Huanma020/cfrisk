@@ -4,14 +4,14 @@ Passed on by the user through another session at 12:35 CST with the words: "è¿™æ
 The review was written against the paper before the A88/A86 updates. Summary of its points (full text: transcript of the
 rn00 session / the user's chat) and what to do. Status as of 15:25 CST, rn00 session.
 
-## W1 Missing simple baseline (alpha = 1, learn beta only; fixed shrinkage) : EXPERIMENT DONE (A90); paper has a paragraph "One coefficient or two" (Section 5.5) + abstract sentence; a table with all rows is still to add
-Result: the reviewer is right on Meta-World ((1, beta(x)) 0.774 vs full 0.772), but on ManiSkill the roles swap: alpha = 1 stops
-at 0.549 even with the oracle beta, (alpha(x), 1) 0.607, full 0.628. To do in the paper:
-- add a table "one coefficient or two" with the rows (1,0), (1,0.25), (1,0.5), (1, beta(x)), (alpha(x),1), full, for both
-  populations (numbers in ASSUMPTIONS A90); put it in Section 5.1 or 5.5 and move something to the appendix for space;
-- reposition: the contribution is not "alpha must be learned everywhere" but "which coefficient matters depends on the system
-  and cannot be read from its logs; a cross-system prior over both is right in both populations";
-- abstract/intro: say that on Meta-World the gain comes from beta.
+## W1 Missing simple baseline (alpha = 1, learn beta only; fixed shrinkage) : DONE 2026-12-28 (rn05 session)
+Experiment A90 (rn00). Table now in the paper: the block "Fixed or one learned coefficient" of tab:main (Section 5.2) with
+(1,0), (1,0.25), (1,0.5), (1,beta(x)), (alpha(x),1) and TwinPrior (alpha(x),beta(x)) for Meta-World unseen tasks and the three
+ManiSkill source settings (MW <- ManiSkill: not run for these rows, marked "--"), plus reference row "alpha = 1, best beta"
+(0.791 / 0.549). Bold = best learned row per column: (1,beta(x)) 0.774 on Meta-World, (alpha(x),1) 0.569 for ManiSkill <- MW;
+TwinPrior is not bolded there. Paragraph "One coefficient or two" (5.5) rewritten around the table, with the task-clustered
+interval of full - (1,beta(x)) = -0.002 [-0.005, -0.001]; abstract already says the Meta-World gain comes from beta alone.
+Repositioned claim kept: which coefficient matters depends on the system and the logs do not say which.
 ## W2 Rigor of the propositions : TEXT, not done
 - Prop. 1: write the assumptions into the statement (behaviour policy independent of the disturbance given z; exact model on
   logged actions; finite second moments); add the remark that with model error alpha* also absorbs model error.

@@ -162,3 +162,4 @@ cfrisk was running on rn05 (no python/srun steps, GPUs idle). TeX toolchain rest
 Order given by the user: W3 (ART baseline) -> W1 (six-row table) -> W2 (appendix proofs) -> W4 (task-clustered CIs in figures).
 NOT to do: the sealed test of PROTOCOL_POP_DRAFT.md (thresholds not agreed; no tag, no sealed data).
 - W3 done (A91, REVIEW_1228.md): ART at most level with residual reuse; main table tab:main replaces Table xeng.
+- W1 done: six (alpha, beta) rows + 'alpha = 1, best beta' in tab:main; paragraph 'One coefficient or two' rewritten. Main text p. 9 (some 5.x sentences shortened; the harmful-alternative AUROC and cross-fit power ratio moved to Appendix B 'Gain level by split').
