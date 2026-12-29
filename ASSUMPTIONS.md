@@ -1187,3 +1187,30 @@ Added after the tag, before scoring, at the user's request (amendment 2, no thre
 Deviations: amendment 1 (S2 seeds 5200+i overflow the collector; changed to 4200+i before any S2 data existed), amendment 2.
 Caveats written in the paper: no new tasks in S1 (all 50 in development); S2 keeps the seven development tasks.
 -> Paper: abstract, contributions, paragraph "Sealed test" (Section 5.5), limitations, Appendix C (Table tab:sealed). Main text 9 pages.
+
+## A93 Image population with CWM predictors, all 240 systems (user 2026-12-29: "the current model is too toy; switch to CWM-type models and rerun")
+Image versions of all 240 specs (data/systems_img.json: the 48 of A89 + 192 new; obs-noise axis dropped (pixels), no world-model
+axis: every system uses the official CWM recipe, three seeds, DINOv2-S CLS features, one-frame history). New realisations of
+the episodes; twins exact. Pipeline scripts/aux/sysimg240_node.sh (rn04), dumps /var/tmp/cfrisk/sysimg (rn04) and
+/var/tmp/cfrisk/sysimg240 (rn05 copy, 41 GB, gone Jan 3); ab_physd/ab_phys in ~/cfrisk_data/cwm/sysimg240.
+Predictor: counterfactual-increment R2 of the model alone about 0 (median -0.001 physd), selected step median 800 of 20,000,
+best beta about 0.45; readout R2 median 0.978 (10th percentile 0.862). Median best constants physd: alpha 0.85/0.92/0.76/0.63,
+beta 0.50/0.45/0.43/0.48 (support/local/uniform/flip).
+Unseen tasks, five folds, median R2 (scripts/sysimg_main.py, results/sysimg_main.jsonl, reports/sysimg_main_tables.md):
+ physd: reuse 0.505, ART 0.464, beta-only 0.561, alpha-only 0.568, two source constants 0.556, TwinPrior 0.602, best constants 0.609.
+   TwinPrior above reuse 240/240 (+0.089 [+0.074,+0.099]), above constants 214 (+0.018 [+0.013,+0.022]), above beta-only 207
+   (+0.027), above alpha-only 181 (+0.008). Control alpha=0: 0.112. Twins: prior alone 0.599; 10/30/100 twins 0.563/0.592/0.604.
+ feat: reuse 0.206, beta-only 0.245, alpha-only 0.396, constants 0.361, TwinPrior 0.413 (240/240 above reuse, constants, beta-only), best 0.408.
+ phys (simulator-state target): reuse 0.056, constants 0.142, TwinPrior 0.143 (above constants 143/240: NO advantage), best 0.160.
+ state (MLP ensemble, same data): reuse 0.586, constants 0.532, beta-only 0.779, TwinPrior 0.779 (225 above reuse, 188 above
+   constants, 108 above beta-only), best 0.801, ART 0.526.
+Leave one value out (physd): TwinPrior above reuse for every value, CI excludes zero; smallest H=1 (+0.025), above constants only 38/77 at H=1.
+Transfer from the 240 MLP state systems (no image system in training): physd 0.580 (230/240 above reuse; constants 0.479), feat 0.304 (239/240).
+Gain level (scripts/sysimg_gain.py, results/sysimg_gain.jsonl; five task folds, medians): physd gain head RMSE/s 0.934 vs 1.006
+ (234/240), mean-gain error ratio 0.72 (162/240), Spearman 0.356 vs 0.243 (235), harm AUROC 0.682 vs 0.628 (236), selection
+ 0.188 vs 0.083 of the oracle's gain (227/240); sampled transport alone 0.138 (181/240). Exceptions: mean-gain ratio 1.63 at H=1
+ and 2.44 at H=8; selection at H=8 0.327 vs 0.308 (44/72). state (MLP, same data): selection 0.361 vs 0.312 (187/240), ratio 0.57.
+Reading: on CWM-type models the prior still beats residual reuse on every system and both coefficients are needed (unlike MLP,
+where beta-only ties), but most of the gain is reached by two population constants (+0.018 over them in physd, +0.055 in feat),
+and decisions improve more than on MLP in relative terms (from a low base). NOT in the paper yet: waiting for the user's choice
+(CWM as main experiment, or side by side with MLP).
