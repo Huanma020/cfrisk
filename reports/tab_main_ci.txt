@@ -1,0 +1,5 @@
+MW <- other MW tasks     median diff +0.197  95% CI [+0.147, +0.252]  (50 task clusters)
+MW <- ManiSkill          median diff +0.067  95% CI [+0.045, +0.097]  (50 task clusters)
+MS <- Meta-World         median diff +0.068  95% CI [+0.053, +0.103]  (7 task clusters)
+MS <- both               median diff +0.101  95% CI [+0.078, +0.139]  (7 task clusters)
+MS <- other MS tasks     median diff +0.116  95% CI [+0.093, +0.161]  (7 task clusters)

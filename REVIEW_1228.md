@@ -33,10 +33,19 @@ Paper: new main table tab:main (Section 5.2) holds the factual-only rows (model,
 TwinPrior and best constants for all five transfer settings; it replaces Table xeng. Paragraph "Adaptive residual transport"
 in 5.2; related work and limitations updated ("We did not implement ART" removed). To keep 9 pages the pilot subsection 5.6 was
 compressed (details stay in Appendix C) and a few paragraphs shortened.
-## W4 All 240 systems are development results; task-clustered intervals : PARTLY
-- sealed series: PROTOCOL_POP_DRAFT.md (thresholds need the user's agreement);
-- task-clustered bootstrap: implemented in scripts/sys_w1.py (2000 resamples over the 50 tasks): full - residual reuse
-  +0.197, 95% CI [+0.151, +0.249]; add these intervals to Section 5.2 and Figure fig_lso.
+## W4 All 240 systems are development results; task-clustered intervals : INTERVALS DONE 2026-12-28 (rn05); sealed series NOT done
+- Task-clustered bootstrap (2000 resamples over tasks, all systems of a drawn task kept) now in:
+  * Figure fig_lso: 95% intervals of the residual-reuse and TwinPrior medians for every column (scripts/paper_figs_ab.py, helper tci).
+    The interval of TwinPrior - residual reuse excludes zero for every left-out value; narrowest block length 8 [+0.018, +0.080];
+    unseen tasks [+0.141, +0.252] (log: logs/paper_figs_ab_w4.log).
+  * Figure fig_fewshot: error bars on the median curves (a) and bands on the shares (b).
+  * Table tab:main: row "minus residual reuse, 95% CI" for all five columns (scripts/tab_main_ci.py -> reports/tab_main_ci.txt;
+    ManiSkill has only 7 task clusters, stated in the caption).
+  * Section 5.2/5.4 text and Appendix B "Gain level by split": intervals for Table tab:gain (scripts/tab_gain_ci.py ->
+    reports/tab_gain_ci.txt): gain head vs rr RMSE -0.79 [-1.10, -0.53], mean-gain error ratio 0.77 [0.65, 0.86], selection
+    +0.042 [+0.029, +0.059]; sampled transport selection -0.001 [-0.010, +0.008] (contains zero).
+- Sealed series (PROTOCOL_POP_DRAFT.md): NOT started, on the user's instruction (thresholds not agreed; no tag, no sealed data).
+  The paper still says the population results are development results.
 ## W5 State gains do not become better decisions : ADDRESSED by A88 (gain head: selection 0.240 -> 0.290, 76% of evaluations;
 paper Section 5.4 updated), with its limits (H=1, H=8, order of gains, development data only).
 ## W6 "Three engines" is wrong (Meta-World and RoboMimic are both MuJoCo) : MOSTLY FIXED

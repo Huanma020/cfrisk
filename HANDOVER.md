@@ -164,3 +164,8 @@ NOT to do: the sealed test of PROTOCOL_POP_DRAFT.md (thresholds not agreed; no t
 - W3 done (A91, REVIEW_1228.md): ART at most level with residual reuse; main table tab:main replaces Table xeng.
 - W1 done: six (alpha, beta) rows + 'alpha = 1, best beta' in tab:main; paragraph 'One coefficient or two' rewritten. Main text p. 9 (some 5.x sentences shortened; the harmful-alternative AUROC and cross-fit power ratio moved to Appendix B 'Gain level by split').
 - W2 done: Appendix A proofs rewritten to match the main-text assumptions (details in REVIEW_1228.md); main text p. 9.
+- W4 (intervals) done: task-clustered CIs in fig_lso, fig_fewshot, tab:main, gain text + Appendix B (REVIEW_1228.md). Sealed series not started (user: wait for thresholds).
+State at the end of this round: all four items pushed; main text ends on p. 9; nothing of cfrisk is running on rn05.
+Home quota ~46.9 of 51.2 GB used; this round added only small result/report files. Node-local data that are only on rn05 until Jan 3
+are unchanged from HANDOVER_CWM.md (sysimg fits 11 GB, CWM outputs, rn00_backup data/data_an); nothing new was written there except
+the TeX toolchain copy (/var/tmp/cfrisk/{texenv,texcache}, restorable from ~/cfrisk_data/tex).

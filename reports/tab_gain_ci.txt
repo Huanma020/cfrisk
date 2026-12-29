@@ -1,0 +1,18 @@
+== all axes (16 splits, as the first block of tab:gain): 1200 system evaluations, 50 task clusters
+  abr vs rr  RMSE/s diff            median -0.370  95% CI [-0.586, -0.224]
+  abr vs rr  mean-gain error ratio  median +0.857  95% CI [+0.759, +0.975]
+  abr vs rr  selection diff         median -0.001  95% CI [-0.010, +0.008]
+  abr vs rr  select-or-keep diff    median -0.004  95% CI [-0.013, +0.004]
+  gh  vs rr  RMSE/s diff            median -0.788  95% CI [-1.097, -0.529]
+  gh  vs rr  mean-gain error ratio  median +0.771  95% CI [+0.653, +0.858]
+  gh  vs rr  selection diff         median +0.042  95% CI [+0.029, +0.059]
+  gh  vs rr  select-or-keep diff    median +0.033  95% CI [+0.022, +0.049]
+== unseen tasks (5 folds): 240 system evaluations, 50 task clusters
+  abr vs rr  RMSE/s diff            median -0.434  95% CI [-0.648, -0.258]
+  abr vs rr  mean-gain error ratio  median +0.791  95% CI [+0.686, +0.868]
+  abr vs rr  selection diff         median -0.002  95% CI [-0.010, +0.009]
+  abr vs rr  select-or-keep diff    median -0.004  95% CI [-0.013, +0.005]
+  gh  vs rr  RMSE/s diff            median -0.879  95% CI [-1.277, -0.562]
+  gh  vs rr  mean-gain error ratio  median +0.640  95% CI [+0.502, +0.779]
+  gh  vs rr  selection diff         median +0.049  95% CI [+0.038, +0.069]
+  gh  vs rr  select-or-keep diff    median +0.041  95% CI [+0.027, +0.062]

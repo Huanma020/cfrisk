@@ -1,0 +1,35 @@
+a corr 0.672 med abs err 0.095 per family corr {'support': 0.67, 'local': 0.09, 'uniform': 0.6, 'flip': 0.61}
+b corr 0.751 med abs err 0.12 per family corr {'support': 0.82, 'local': 0.72, 'uniform': 0.77, 'flip': 0.59}
+support alpha* q10/50/90 [0.78 0.96 1.  ] beta* [0.01 0.24 0.7 ]
+local alpha* q10/50/90 [0.98 0.99 1.  ] beta* [0.01 0.09 0.44]
+uniform alpha* q10/50/90 [0.73 0.89 0.98] beta* [0.06 0.33 0.77]
+flip alpha* q10/50/90 [0.58 0.83 0.97] beta* [0.06 0.47 0.98]
+taskfold pooled medians {'r2_oi': 0.046, 'r2_rr': 0.566, 'r2_prior': 0.778, 'r2_const': 0.768, 'r2_oracle': 0.801} prior>rr 222 prior>oi 230 240
+  fam support {'r2_oi': 0.064, 'r2_rr': 0.719, 'r2_prior': 0.902, 'r2_oracle': 0.926} prior>rr 230
+  fam local {'r2_oi': -0.006, 'r2_rr': 0.911, 'r2_prior': 0.964, 'r2_oracle': 0.983} prior>rr 223
+  fam uniform {'r2_oi': -0.001, 'r2_rr': 0.442, 'r2_prior': 0.736, 'r2_oracle': 0.762} prior>rr 227
+  fam flip {'r2_oi': 0.089, 'r2_rr': 0.423, 'r2_prior': 0.713, 'r2_oracle': 0.747} prior>rr 215
+rows [('New tasks', '5 folds', 0.566, 0.778, 0.801), ('Behaviour data', 'expert', -0.698, 0.358, 0.647), ('Behaviour data', 'mixed', 0.514, 0.724, 0.761), ('Behaviour data', 'noisy', 0.662, 0.781, 0.818), ('Behaviour data', 'random', 0.695, 0.83, 0.857), ('Block length (steps)', '1', 0.558, 0.862, 0.936), ('Block length (steps)', '4', 0.534, 0.741, 0.765), ('Block length (steps)', '8', 0.604, 0.658, 0.685), ('Hidden disturbance', 'none', 0.561, 0.762, 0.789), ('Hidden disturbance', 'step', 0.545, 0.787, 0.814), ('Hidden disturbance', 'episode', 0.571, 0.716, 0.785), ('World model', 'default', 0.579, 0.786, 0.817), ('World model', 'small', 0.588, 0.729, 0.78), ('World model', '¼ data', 0.442, 0.825, 0.846), ('World model', '¼ steps', 0.522, 0.759, 0.789), ('Observation noise', 'none', 0.584, 0.759, 0.789), ('Observation noise', '0.3 sd', 0.541, 0.782, 0.822)]
+  CI New tasks            5 folds  rr [0.503,0.614]  prior [0.744,0.805]  prior-rr median diff CI [+0.141,+0.252]
+  CI Behaviour data       expert   rr [-1.994,-0.372]  prior [0.182,0.558]  prior-rr median diff CI [+0.839,+1.927]
+  CI Behaviour data       mixed    rr [0.447,0.551]  prior [0.676,0.752]  prior-rr median diff CI [+0.126,+0.251]
+  CI Behaviour data       noisy    rr [0.621,0.703]  prior [0.759,0.850]  prior-rr median diff CI [+0.071,+0.169]
+  CI Behaviour data       random   rr [0.664,0.738]  prior [0.798,0.882]  prior-rr median diff CI [+0.087,+0.166]
+  CI Block length (steps) 1        rr [0.394,0.630]  prior [0.841,0.873]  prior-rr median diff CI [+0.229,+0.485]
+  CI Block length (steps) 4        rr [0.442,0.613]  prior [0.703,0.761]  prior-rr median diff CI [+0.102,+0.268]
+  CI Block length (steps) 8        rr [0.509,0.647]  prior [0.581,0.689]  prior-rr median diff CI [+0.018,+0.080]
+  CI Hidden disturbance   none     rr [0.336,0.664]  prior [0.713,0.811]  prior-rr median diff CI [+0.103,+0.273]
+  CI Hidden disturbance   step     rr [0.446,0.624]  prior [0.748,0.822]  prior-rr median diff CI [+0.157,+0.274]
+  CI Hidden disturbance   episode  rr [0.463,0.624]  prior [0.677,0.801]  prior-rr median diff CI [+0.096,+0.264]
+  CI World model          default  rr [0.482,0.629]  prior [0.732,0.816]  prior-rr median diff CI [+0.103,+0.278]
+  CI World model          small    rr [0.454,0.681]  prior [0.652,0.813]  prior-rr median diff CI [+0.104,+0.239]
+  CI World model          ¼ data   rr [0.244,0.651]  prior [0.712,0.899]  prior-rr median diff CI [+0.082,+0.426]
+  CI World model          ¼ steps  rr [0.397,0.614]  prior [0.689,0.810]  prior-rr median diff CI [+0.161,+0.286]
+  CI Observation noise    none     rr [0.494,0.621]  prior [0.710,0.784]  prior-rr median diff CI [+0.110,+0.230]
+  CI Observation noise    0.3 sd   rr [0.415,0.620]  prior [0.741,0.841]  prior-rr median diff CI [+0.174,+0.304]
+zero-twin CIs {'prior': (0.724, 0.778), 'rr': (0.498, 0.613), 'oracleconst': (0.78, 0.825)}
+share CI prior [(34, 49), (19, 33), (10, 20), (8, 18), (6, 15)]
+share CI eb3_ [(63, 75), (61, 74), (53, 66), (46, 56), (44, 60)]
+fewshot medians {'rr': 0.563, 'prior': 0.748, 'priorconst': 0.744, 'oracleconst': 0.798, 'target10': 0.775, 'target30': 0.79, 'target100': 0.79, 'target300': 0.795, 'target1000': 0.796, 'eb3_10': 0.774, 'eb3_30': 0.786, 'eb3_100': 0.791, 'eb3_300': 0.795, 'eb3_1000': 0.796, 'rr+10': 0.644, 'rr+30': 0.707, 'rr+100': 0.754, 'rr+300': 0.781, 'rr+1000': 0.794}
+prior>target % [41, 25, 15, 12, 10] eb3>target % [69, 67, 60, 51, 52]
+gap closed (median of systems) 0.922
