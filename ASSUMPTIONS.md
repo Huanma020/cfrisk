@@ -1167,3 +1167,23 @@ with the command) alpha* 0.71 / -0.01, reuse 0.670 / -0.115. In DINOv2 feature s
 same data 0.743 vs 0.551 (+0.127). TwinPrior above reuse on 43-48 of 48 in every version.
 -> In the paper since this commit: paragraph "Image world models" (Section 5.5), Appendix C with Tables tab:cwm and tab:img,
    limitations, abstract and conclusion. Not done: PassWater (fourth simulator, env not approved), other encoders, history > 1.
+
+## A92 Sealed series of the population results (PROTOCOL_POP.md, tags pop-protocol-1/-1a/-1b; scored ONCE 2026-12-28)
+Thresholds adopted by the user as drafted. Sources: 240 Meta-World development systems. S1 = 120 new Meta-World systems
+(60 same values, 60 new values), S2 = 28 new ManiSkill systems (same seven tasks, new seeds). Replay exact on all 148.
+results/pop_score.jsonl (git da23fc7, clean tree), reports/pop_sealed_score.txt.
+P1 PASS +0.179 (0.771 vs 0.592), 114/120 above rr. P2 PASS gap closed 90%. P3 PASS above two source constants 70% (84/120;
+threshold 60%), above calibration slope 91%. P4 PASS above both controls 93%. P5 PASS gain head RMSE below rr 96%, mean-gain
+error ratio 0.60, selection above rr 83%. P6 PASS (new values) +0.289 (0.775 vs 0.486), 57/60. P7 PASS (S2) 25/28 (0.555 vs 0.463).
+Without thresholds: S1 best constants 0.790, two source constants 0.571, slope 0.640, controls 0.318/0.350. S2 best 0.620,
+source constants 0.244; M+S sources: S1 0.746 (112/120), S2 0.609 (28/28). Target twins S1: k0 0.769, twins alone 0.776/0.785/0.788,
+prior+twins 0.783/0.787/0.788 at 10/30/100; S2: k0 0.548, twins 0.606/0.613/0.614, prior+twins 0.604/0.613/0.615.
+Gains S1: RMSE 0.93 vs 1.84, AUROC 0.757 vs 0.743, Spearman 0.445 vs 0.432, captured gain 0.305 vs 0.303 (medians; new-value
+systems 0.266 vs 0.273; H=4 0.292 vs 0.386). S2: selection 0.294 vs 0.111, but mean-gain error ratio 1.38 (NEGATIVE, as in dev).
+Added after the tag, before scoring, at the user's request (amendment 2, no thresholds):
+- beta only (alpha = 1): S1 0.772 vs TwinPrior 0.771, TwinPrior above on only 53/120 (new values 0.778 vs 0.775, 25/60) ->
+  NEGATIVE for "alpha must be learned" in Meta-World, same as A90. S2: 0.503 vs 0.555, TwinPrior above on 25/28.
+- ART: S1 0.526 (above rr on 11/120; TwinPrior above ART 115/120; best of its 3 candidates 0.595); S2 0.463 (TwinPrior above 25/28).
+Deviations: amendment 1 (S2 seeds 5200+i overflow the collector; changed to 4200+i before any S2 data existed), amendment 2.
+Caveats written in the paper: no new tasks in S1 (all 50 in development); S2 keeps the seven development tasks.
+-> Paper: abstract, contributions, paragraph "Sealed test" (Section 5.5), limitations, Appendix C (Table tab:sealed). Main text 9 pages.

@@ -174,3 +174,15 @@ the TeX toolchain copy (/var/tmp/cfrisk/{texenv,texcache}, restorable from ~/cfr
   Numbers copied from reports/cwm_alignment.md and reports/sysimg_tables.md, no rerun. Main text ends on p. 9 (pilot subsection and a
   few sentences shortened again; the hidden-disturbance remark is now only in Appendix B). P1-P7 of PROTOCOL_POP_DRAFT.md were listed
   to the user for a decision; still no tag, no sealed data.
+
+## 2026-12-28 night (rn05 session): sealed series DONE (A92)
+- User adopted the P1-P7 thresholds unchanged. PROTOCOL_POP.md is binding (tags pop-protocol-1, -1a: S2 seeds amended before any
+  S2 data, -1b: beta-only and ART comparisons added before scoring at the user's request, no thresholds).
+- Sealed data in home: ~/cfrisk_data/pop/{s1,s2}/{data,ab} (about 2.4 GB). Scored ONCE: results/pop_score.jsonl,
+  reports/pop_sealed_score.txt. scripts/pop_score.py refuses a second run; do NOT delete the result and rerun.
+- Result: P1-P7 all pass (S1 0.771 vs 0.592 rr, 114/120; new values 57/60; S2 25/28). Negative points reported in the paper:
+  beta-only equals TwinPrior on Meta-World (0.772 vs 0.771), no new tasks in the series, gain head mean-gain ratio 1.38 on S2.
+- Paper updated (abstract, Section 5.5 "Sealed test", limitations, Appendix C); main text ends on p. 9, no warnings.
+- The old lines above saying the sealed test must not be run are superseded.
+- GPUs: the user lent the GPUs of rn05 job 19849 to another project (2026-12-28); use rn04 (job 19831, ends Jan 1) for GPU work
+  or ask. Home quota about 49.3 of 51.2 GB.

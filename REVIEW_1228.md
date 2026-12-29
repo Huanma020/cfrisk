@@ -33,7 +33,7 @@ Paper: new main table tab:main (Section 5.2) holds the factual-only rows (model,
 TwinPrior and best constants for all five transfer settings; it replaces Table xeng. Paragraph "Adaptive residual transport"
 in 5.2; related work and limitations updated ("We did not implement ART" removed). To keep 9 pages the pilot subsection 5.6 was
 compressed (details stay in Appendix C) and a few paragraphs shortened.
-## W4 All 240 systems are development results; task-clustered intervals : INTERVALS DONE 2026-12-28 (rn05); sealed series NOT done
+## W4 All 240 systems are development results; task-clustered intervals : DONE 2026-12-28 (rn05); sealed series scored once, P1-P7 all pass (A92)
 - Task-clustered bootstrap (2000 resamples over tasks, all systems of a drawn task kept) now in:
   * Figure fig_lso: 95% intervals of the residual-reuse and TwinPrior medians for every column (scripts/paper_figs_ab.py, helper tci).
     The interval of TwinPrior - residual reuse excludes zero for every left-out value; narrowest block length 8 [+0.018, +0.080];
@@ -44,7 +44,9 @@ compressed (details stay in Appendix C) and a few paragraphs shortened.
   * Section 5.2/5.4 text and Appendix B "Gain level by split": intervals for Table tab:gain (scripts/tab_gain_ci.py ->
     reports/tab_gain_ci.txt): gain head vs rr RMSE -0.79 [-1.10, -0.53], mean-gain error ratio 0.77 [0.65, 0.86], selection
     +0.042 [+0.029, +0.059]; sampled transport selection -0.001 [-0.010, +0.008] (contains zero).
-- Sealed series (PROTOCOL_POP_DRAFT.md): NOT started, on the user's instruction (thresholds not agreed; no tag, no sealed data).
+- Sealed series (PROTOCOL_POP.md): DONE 2026-12-28. User adopted the draft thresholds; tags pop-protocol-1/-1a/-1b; 148 systems;
+  scored once; P1-P7 all pass; beta-only and ART added before scoring without thresholds (beta-only ties TwinPrior on
+  Meta-World: 0.772 vs 0.771; ART 0.526). Numbers: ASSUMPTIONS.md A92; paper Section 5.5 and Appendix C.
   The paper still says the population results are development results.
 ## W5 State gains do not become better decisions : ADDRESSED by A88 (gain head: selection 0.240 -> 0.290, 76% of evaluations;
 paper Section 5.4 updated), with its limits (H=1, H=8, order of gains, development data only).
