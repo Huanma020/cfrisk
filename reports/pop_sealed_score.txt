@@ -1,0 +1,260 @@
+240 systems
+sealed sources 240 S1 120 new 60 S2 28
+ART done 148
+/home/hmn2q/envs/cfrisk-gbdt/lib/python3.11/site-packages/xgboost/core.py:751: UserWarning: [20:44:31] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+models fitted
+written /home/hmn2q/cfrisk/results/pop_score.jsonl
+{
+ "P1": {
+  "diff_of_medians": 0.17879034864282284,
+  "median_of_diffs": 0.17456398679709523,
+  "share_above_rr": 0.95,
+  "thresholds": [
+   0.1,
+   0.75
+  ],
+  "passed": true
+ },
+ "P2": {
+  "gap_closed": 0.9028101130796782,
+  "threshold": 0.6,
+  "passed": true
+ },
+ "P3": {
+  "above_constants": 0.7,
+  "above_slope": 0.9083333333333333,
+  "thresholds": [
+   0.6,
+   0.7
+  ],
+  "passed": true
+ },
+ "P4": {
+  "above_both_controls": 0.9333333333333333,
+  "above_b0": 0.9416666666666667,
+  "above_shuf": 0.9583333333333334,
+  "threshold": 0.8,
+  "passed": true
+ },
+ "P5": {
+  "rmse_below_rr": 0.9583333333333334,
+  "mean_gain_error_ratio": 0.5950686459666437,
+  "selection_above_rr": 0.825,
+  "thresholds": [
+   0.8,
+   0.9,
+   0.65
+  ],
+  "passed": true
+ },
+ "P6": {
+  "diff_of_medians": 0.2890651559257962,
+  "median_of_diffs": 0.23570733411560957,
+  "share_above_rr": 0.95,
+  "thresholds": [
+   0.05,
+   0.65
+  ],
+  "passed": true
+ },
+ "P7": {
+  "share_above_rr": 0.8928571428571429,
+  "threshold": 0.65,
+  "passed": true
+ }
+}
+{
+ "S1_medians": {
+  "oi": 0.09680557226395092,
+  "rr": 0.5924460555438926,
+  "prior": 0.7712364041867155,
+  "gconst": 0.5711406772043797,
+  "slope": 0.6395548248474269,
+  "b0": 0.31836458119021904,
+  "shuf": 0.3501820729173149,
+  "oracle": 0.7904836562005033
+ },
+ "S2_medians": {
+  "oi": 0.3596171011862875,
+  "rr": 0.4630095004728682,
+  "prior": 0.5548235568005581,
+  "gconst": 0.24399156407452716,
+  "oracle": 0.6197650942126424
+ },
+ "gain": {
+  "S1": {
+   "rm_rr": 1.8351272710999051,
+   "rm_abr": 1.173867896003447,
+   "rm_gh": 0.9338636712343871,
+   "sp_rr": 0.43182717670679416,
+   "sp_gh": 0.4448845727211431,
+   "au_rr": 0.7431335016619411,
+   "au_gh": 0.7567072062710926,
+   "cap_rr": 0.3032885225211258,
+   "cap_abr": 0.2939654612968789,
+   "cap_gh": 0.30514894206231435,
+   "caps_rr": 0.33960756630443467,
+   "caps_gh": 0.32734696826026555,
+   "ratio_abr": 0.6585741184807422,
+   "ratio_gh": 0.5950686459666437
+  },
+  "S2": {
+   "rm_rr": 0.8794195044860829,
+   "rm_abr": 0.81104315401527,
+   "rm_gh": 0.8406135066224141,
+   "sp_rr": 0.5914809642452411,
+   "sp_gh": 0.6320233514433378,
+   "au_rr": 0.7956019217540107,
+   "au_gh": 0.8235522076713706,
+   "cap_rr": 0.11106113303825417,
+   "cap_abr": 0.25805119422523154,
+   "cap_gh": 0.2944228947490961,
+   "caps_rr": 0.27550061321573777,
+   "caps_gh": 0.3950011974027457,
+   "ratio_abr": 0.9627595155719799,
+   "ratio_gh": 1.383594138501095
+  }
+ },
+ "few": {
+  "S1": {
+   "k0": 0.7694200532740388,
+   "target10": 0.77603784322128,
+   "prior+10": 0.7827038542196882,
+   "target30": 0.7852281137484005,
+   "prior+30": 0.7867134291840225,
+   "target100": 0.7880196154516927,
+   "prior+100": 0.7882452160712441
+  },
+  "S2": {
+   "k0": 0.5477057969099767,
+   "target10": 0.6060452181864061,
+   "prior+10": 0.6043971009741349,
+   "target30": 0.6125567049824994,
+   "prior+30": 0.6125120858247374,
+   "target100": 0.6142809099541249,
+   "prior+100": 0.6145124789782129
+  }
+ },
+ "added_comparisons": {
+  "S1": {
+   "n": 120,
+   "rr": 0.5924460555438926,
+   "prior": 0.7712364041867155,
+   "beta_only": 0.7721699071829247,
+   "prior_above_beta_only": 53,
+   "prior_minus_beta_only_diff_of_medians": -0.0009335029962092012,
+   "prior_minus_beta_only_median_of_diffs": -0.0007442562609154546,
+   "beta_only_best": 0.7795820112073276,
+   "prior_above_beta_only_best": 42,
+   "prior_minus_beta_only_best_diff_of_medians": -0.008345607020612156,
+   "prior_minus_beta_only_best_median_of_diffs": -0.008128238798161436,
+   "art": 0.5259033475327307,
+   "prior_above_art": 115,
+   "prior_minus_art_diff_of_medians": 0.24533305665398475,
+   "prior_minus_art_median_of_diffs": 0.20451265636203775,
+   "art_best3": 0.5948097047435404,
+   "prior_above_art_best3": 114,
+   "prior_minus_art_best3_diff_of_medians": 0.17642669944317502,
+   "prior_minus_art_best3_median_of_diffs": 0.17351492529800489,
+   "beta_only_above_rr": 115,
+   "art_above_rr": 11
+  },
+  "S1_new": {
+   "n": 60,
+   "rr": 0.48583005872387686,
+   "prior": 0.774895214649673,
+   "beta_only": 0.7778823384830453,
+   "prior_above_beta_only": 25,
+   "prior_minus_beta_only_diff_of_medians": -0.002987123833372296,
+   "prior_minus_beta_only_median_of_diffs": -0.001519464901225398,
+   "beta_only_best": 0.782377578103886,
+   "prior_above_beta_only_best": 17,
+   "prior_minus_beta_only_best_diff_of_medians": -0.007482363454212937,
+   "prior_minus_beta_only_best_median_of_diffs": -0.009401393093259547,
+   "art": 0.4125150789836236,
+   "prior_above_art": 58,
+   "prior_minus_art_diff_of_medians": 0.36238013566604943,
+   "prior_minus_art_median_of_diffs": 0.2690972556235769,
+   "art_best3": 0.4858300587238768,
+   "prior_above_art_best3": 57,
+   "prior_minus_art_best3_diff_of_medians": 0.28906515592579624,
+   "prior_minus_art_best3_median_of_diffs": 0.23570733411560968,
+   "beta_only_above_rr": 57,
+   "art_above_rr": 5
+  },
+  "S2": {
+   "n": 28,
+   "rr": 0.4630095004728682,
+   "prior": 0.5548235568005581,
+   "beta_only": 0.5033484108875648,
+   "prior_above_beta_only": 25,
+   "prior_minus_beta_only_diff_of_medians": 0.05147514591299329,
+   "prior_minus_beta_only_median_of_diffs": 0.04745460706722804,
+   "beta_only_best": 0.5277009385261935,
+   "prior_above_beta_only_best": 19,
+   "prior_minus_beta_only_best_diff_of_medians": 0.027122618274364574,
+   "prior_minus_beta_only_best_median_of_diffs": 0.04033078607097851,
+   "art": 0.46300950047286804,
+   "prior_above_art": 25,
+   "prior_minus_art_diff_of_medians": 0.09181405632769002,
+   "prior_minus_art_median_of_diffs": 0.08318845632854038,
+   "art_best3": 0.4854635599344942,
+   "prior_above_art_best3": 24,
+   "prior_minus_art_best3_diff_of_medians": 0.06935999686606387,
+   "prior_minus_art_best3_median_of_diffs": 0.06880436946825597,
+   "beta_only_above_rr": 23,
+   "art_above_rr": 11
+  }
+ },
+ "variant_M+S": {
+  "S1": {
+   "rr": 0.5924460555438926,
+   "prior": 0.7463031230815781,
+   "gconst": 0.5664397485204911,
+   "above_rr": 112,
+   "n": 120
+  },
+  "S2": {
+   "rr": 0.4630095004728682,
+   "prior": 0.6094095203257838,
+   "gconst": 0.2819106594746767,
+   "above_rr": 28,
+   "n": 28
+  }
+ }
+}
+  group=new              n= 60 rr 0.486 prior 0.775 best 0.794 above rr  57 | gain head: rmse wins  57 ratio 0.56 select 0.273->0.266
+  group=same             n= 60 rr 0.616 prior 0.769 best 0.790 above rr  57 | gain head: rmse wins  58 ratio 0.62 select 0.325->0.369
+  behaviour=high         n= 31 rr 0.616 prior 0.750 best 0.766 above rr  30 | gain head: rmse wins  30 ratio 0.66 select 0.407->0.437
+  behaviour=low          n= 26 rr -0.268 prior 0.399 best 0.499 above rr  23 | gain head: rmse wins  24 ratio 0.67 select -0.227->-0.021
+  behaviour=mixed        n= 29 rr 0.484 prior 0.790 best 0.841 above rr  28 | gain head: rmse wins  28 ratio 0.31 select 0.282->0.262
+  behaviour=rand         n= 34 rr 0.698 prior 0.840 best 0.853 above rr  33 | gain head: rmse wins  33 ratio 0.61 select 0.457->0.523
+  disturbance=episode    n= 38 rr 0.399 prior 0.792 best 0.818 above rr  37 | gain head: rmse wins  36 ratio 0.58 select 0.189->0.248
+  disturbance=none       n= 43 rr 0.617 prior 0.775 best 0.804 above rr  41 | gain head: rmse wins  42 ratio 0.62 select 0.415->0.421
+  disturbance=step       n= 39 rr 0.654 prior 0.742 best 0.766 above rr  36 | gain head: rmse wins  37 ratio 0.59 select 0.325->0.411
+  strength=0.0           n= 43 rr 0.617 prior 0.775 best 0.804 above rr  41 | gain head: rmse wins  42 ratio 0.62 select 0.415->0.421
+  strength=0.1           n=  8 rr 0.430 prior 0.726 best 0.728 above rr   7 | gain head: rmse wins   8 ratio 0.83 select 0.210->0.255
+  strength=0.2           n= 20 rr 0.474 prior 0.792 best 0.830 above rr  19 | gain head: rmse wins  18 ratio 0.57 select 0.356->0.289
+  strength=0.3           n= 20 rr 0.655 prior 0.723 best 0.753 above rr  20 | gain head: rmse wins  20 ratio 0.53 select 0.333->0.436
+  strength=0.45          n= 19 rr 0.112 prior 0.762 best 0.766 above rr  17 | gain head: rmse wins  18 ratio 0.52 select -0.034->0.117
+  strength=0.6           n= 10 rr 0.599 prior 0.847 best 0.857 above rr  10 | gain head: rmse wins   9 ratio 0.65 select 0.257->0.325
+  obs_noise=0.0          n= 34 rr 0.655 prior 0.769 best 0.804 above rr  31 | gain head: rmse wins  32 ratio 0.63 select 0.383->0.424
+  obs_noise=0.15         n= 60 rr 0.486 prior 0.775 best 0.794 above rr  57 | gain head: rmse wins  57 ratio 0.56 select 0.273->0.266
+  obs_noise=0.3          n= 26 rr 0.589 prior 0.742 best 0.782 above rr  26 | gain head: rmse wins  26 ratio 0.58 select 0.286->0.320
+  H=1                    n= 18 rr 0.619 prior 0.917 best 0.935 above rr  17 | gain head: rmse wins  17 ratio 0.26 select 0.234->0.285
+  H=2                    n= 31 rr 0.239 prior 0.836 best 0.850 above rr  30 | gain head: rmse wins  29 ratio 0.53 select -0.018->0.109
+  H=4                    n= 15 rr 0.589 prior 0.768 best 0.794 above rr  14 | gain head: rmse wins  15 ratio 0.64 select 0.386->0.292
+  H=6                    n= 29 rr 0.635 prior 0.714 best 0.717 above rr  27 | gain head: rmse wins  28 ratio 0.70 select 0.457->0.518
+  H=8                    n= 27 rr 0.617 prior 0.698 best 0.709 above rr  26 | gain head: rmse wins  26 ratio 0.66 select 0.394->0.470
+  wm=default             n= 51 rr 0.585 prior 0.765 best 0.794 above rr  47 | gain head: rmse wins  48 ratio 0.53 select 0.248->0.270
+  wm=e3                  n= 31 rr 0.464 prior 0.775 best 0.780 above rr  31 | gain head: rmse wins  31 ratio 0.60 select 0.302->0.316
+  wm=frac25              n= 17 rr 0.634 prior 0.771 best 0.846 above rr  15 | gain head: rmse wins  15 ratio 0.63 select 0.379->0.459
+  wm=small               n= 14 rr 0.544 prior 0.722 best 0.760 above rr  14 | gain head: rmse wins  14 ratio 0.58 select 0.309->0.320
+  wm=steps5k             n=  7 rr 0.387 prior 0.810 best 0.829 above rr   7 | gain head: rmse wins   7 ratio 0.62 select 0.596->0.619
