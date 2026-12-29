@@ -79,3 +79,18 @@ written and nothing about a sealed system had been computed (S1: raw simulator d
 4200+i instead of 5200+i (development ManiSkill seeds are 1000-1062, so still no shared seed). Every other field of the 28
 specifications, all 120 S1 specifications, the method, the scoring script and the thresholds are unchanged. The collector
 code is not changed. This deviation is reported in the paper's account of the sealed series.
+
+## Amendment 2 (2026-12-28, after the tags `pop-protocol-1`/`-1a`, before the scoring; tag `pop-protocol-1b`)
+At the user's request two comparisons are added to the one scoring run. They answer review points W1 and W3. They were
+added after the tag and before any scoring: at this point the sealed raw data of S1 and the per-system world-model fits of
+S1 existed (S2 was still being collected), and no method, baseline or metric had been computed on any sealed system.
+- "beta only": alpha fixed to 1, beta(x) learned on the sources (same rows and trees as the mean model; identical to
+  a1_blearn of scripts/sys_w1.py, A90), and as an upper reference the best beta per family with alpha = 1.
+- ART (adaptive residual transport, A91): scripts/sys_art.py per target system, default k = 128, selected candidate, and the
+  best of its three candidates as an upper reference. It uses no source systems.
+Reported for S1, the 60 "new values" systems and S2: medians, number of systems where TwinPrior is above each, differences.
+No threshold is attached; the outcome is reported as it is and cannot change the verdict of P1-P7. The thresholds, the
+frozen method, the system specifications and the existing tags are unchanged; the code computing P1-P7 is unchanged
+(rehearsal on development systems: criteria, report and per-system values identical to the rehearsal under the first tag;
+the two added columns reproduce results/sys_w1.jsonl and results/sys_art.jsonl exactly on the rehearsal systems).
+The scoring is still run once, with these comparisons inside it.
