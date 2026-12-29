@@ -12,14 +12,17 @@ ManiSkill source settings (MW <- ManiSkill: not run for these rows, marked "--")
 TwinPrior is not bolded there. Paragraph "One coefficient or two" (5.5) rewritten around the table, with the task-clustered
 interval of full - (1,beta(x)) = -0.002 [-0.005, -0.001]; abstract already says the Meta-World gain comes from beta alone.
 Repositioned claim kept: which coefficient matters depends on the system and the logs do not say which.
-## W2 Rigor of the propositions : TEXT, not done
-- Prop. 1: write the assumptions into the statement (behaviour policy independent of the disturbance given z; exact model on
-  logged actions; finite second moments); add the remark that with model error alpha* also absorbs model error.
-- Prop. 2: either include the term (1/2) E[d' H d] with d = beta c - delta, or state the order assumption under which it is
-  dropped (d = O(sigma^2)); restrict the statement to alpha in [0,1] (for alpha > 1, (1 - alpha^2) Sigma is not a covariance)
-  and say that the method's clip at 1.5 is outside the proposition.
-- Prop. 3: call it an idealised random-effects analysis of sample complexity; say it does not cover boosted trees or the
-  alternating fit.
+## W2 Rigor of the propositions : DONE 2026-12-28 (rn05 session)
+Main-text statements (done on rn00) plus two missing assumptions added in a few words: Prop. 1 "for a model exact on logged
+actions" (alpha* = rho alpha_1 needs it); Prop. 2 "Sigma the common covariance of eps_a and eps_a'" (the proof uses it).
+Appendix A rewritten to match: common assumptions stated once (policy and choice of a' independent of the disturbance given z,
+finite second moments); Eq. (3) with explicit decoupling of the alpha and beta problems; Prop. 1 with the Rosenblatt
+representation (the old coordinate-wise quantile transform did not give the joint law), the coupling, decoupled normal equations,
+positive-probability no-support condition for beta*, and a derivation of the model-error remark (shared model error pulls
+alpha* towards 1); Prop. 2 with the full expansion including (1/2) E d'Hd, the order condition ||d|| = O(sigma^2) under which it is
+dropped, remainder under bounded third derivatives, and why the statement is restricted to alpha in [0,1] (the add-back noise
+(1 - alpha^2) Sigma exists only for alpha <= 1); Prop. 3 labelled an idealised random-effects analysis with its assumptions
+(exact comparability, independence, per-system best constants) and that it does not cover boosted trees or the alternating fit.
 ## W3 No comparison with ART (arXiv 2612.09871) : DONE 2026-12-28 (rn05 session; A91)
 Implemented ART's linear correction K = (B + A D_a)(B + D_a + N)^-1 from factual residuals only (scripts/sys_art.py; adaptation
 to continuous actions / state observations listed in its docstring and in Appendix B "Adaptive residual transport"; checks in
