@@ -70,3 +70,12 @@ the decision claim only if P5 holds; each failed criterion is stated in the abst
    P2 78%, P3 60% / 82%, P4 98%, P5 93% / 0.67 / 82%, P6 +0.031 / 75% (fails its 0.05 threshold on this pseudo-set),
    P7 75%. These are development numbers and only check the mechanics; the P6 threshold is not changed.
 10. Cost: about 148 collections on CPUs (rn05 job 19849) and about one GPU-minute per system for scripts/sys_ab.py.
+
+## Amendment 1 (2026-12-28, after the tag `pop-protocol-1`, before any S2 data existed; tag `pop-protocol-1a`)
+The S2 simulator seeds 5200+i cannot be used: data/collect_sysms.py resets the simulator with 10^6 (seed + 1) + episode,
+which exceeds 2^32 for seeds above 4293, and all 28 collections stopped at start-up (16 with this error; 12 because three
+expert files were missing on the rn05 local disk, restored from the home copy, byte-identical files). No S2 file was
+written and nothing about a sealed system had been computed (S1: raw simulator data only, no model). Change: S2 seeds are
+4200+i instead of 5200+i (development ManiSkill seeds are 1000-1062, so still no shared seed). Every other field of the 28
+specifications, all 120 S1 specifications, the method, the scoring script and the thresholds are unchanged. The collector
+code is not changed. This deviation is reported in the paper's account of the sealed series.
