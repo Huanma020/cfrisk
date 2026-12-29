@@ -41,7 +41,7 @@ for t, *_ in rows:
 for (t, nm, rr, pr, orc, gc, n, crr, cpr, cdf), x in zip(rows, xs):
     a.errorbar([x - 0.17], [rr], yerr=[[rr - crr[0]], [crr[1] - rr]], fmt="none", ecolor=G3, elinewidth=0.8, capsize=1.5, zorder=3); a.errorbar([x + 0.17], [pr], yerr=[[pr - cpr[0]], [cpr[1] - pr]], fmt="none", ecolor=OURS, elinewidth=0.8, capsize=1.5, zorder=4)
     a.plot([x, x], [rr, pr], color=OURS_L, lw=3.2, solid_capstyle="butt", zorder=1); a.scatter([x], [rr], s=20, color=G3, zorder=3); a.scatter([x], [pr], s=26, color=OURS, zorder=5); a.plot([x - 0.32, x + 0.32], [orc, orc], color=INK, lw=0.9, zorder=2); a.scatter([x], [gc], s=16, marker="D", facecolor="white", edgecolor=ORANGE, lw=0.9, zorder=4)
-a.set_xticks(xs); a.set_xticklabels([r[1] for r in rows], fontsize=6.5, rotation=28, ha="right", rotation_mode="anchor"); a.set_ylim(0.1, 0.95); a.set_ylabel(r"state $R^2$ (median over target systems)"); grid(a)
+a.set_xticks(xs); a.set_xticklabels([r[1] for r in rows], fontsize=6.5, rotation=28, ha="right", rotation_mode="anchor"); a.set_ylim(0.1, 0.95); a.set_ylabel(r"$R^2$ (median over target systems)"); grid(a)
 for c_ in cuts: a.axvline(c_, color=GRID, lw=0.8)
 gx = {}
 for (t, *_), x in zip(rows, xs): gx.setdefault(t, []).append(x)
@@ -57,7 +57,7 @@ a.axhline(med("k0"), color=OURS, lw=1.4, label=f"{METHOD} (ours), zero twins"); 
 for key, col, off in (("target{}", ORANGE, 0.95), ("prior+{}", OURS, 1.05)):
     c_ = [tci(ids, lambda i: P[i][key.format(k)]) for k in KS]; m_ = [med(key.format(k)) for k in KS]; a.errorbar([k * off for k in KS], m_, yerr=[[m - c[0] for m, c in zip(m_, c_)], [c[1] - m for m, c in zip(m_, c_)]], fmt="none", ecolor=col, elinewidth=0.7, capsize=1.3, zorder=2)
 a.plot(KS, [med(f"target{k}") for k in KS], color=ORANGE, marker="o", ms=3.5, label="target twins only"); a.plot(KS, [med(f"prior+{k}") for k in KS], color=OURS, marker="o", ms=3.5, ls=(0, (3, 1.5)), label=f"{METHOD} + twins (ours)")
-a.set_xscale("log"); a.set_xticks(KS); a.set_xticklabels(KS); a.minorticks_off(); a.set_xlim(8, 380); a.set_ylim(0.47, 0.66); a.set_xlabel("twin queries from the target system"); a.set_ylabel(r"state $R^2$ (median, 240 systems)"); grid(a); a.legend(loc="lower right", fontsize=6.5, bbox_to_anchor=(1.0, 0.22)); letter(a, "a", "Accuracy against target twins", dx=0.05)
+a.set_xscale("log"); a.set_xticks(KS); a.set_xticklabels(KS); a.minorticks_off(); a.set_xlim(8, 380); a.set_ylim(0.47, 0.66); a.set_xlabel("twin queries from the target system"); a.set_ylabel(r"$R^2$ (median, 240 systems)"); grid(a); a.legend(loc="lower right", fontsize=6.5, bbox_to_anchor=(1.0, 0.22)); letter(a, "a", "Accuracy against target twins", dx=0.05)
 a = ax[1]
 def sci(fn, nb=500):
     tk = sorted({TASK[i] for i in ids}); ix = {t: [i for i in ids if TASK[i] == t] for t in tk}; rs = np.random.default_rng(0); o = []
