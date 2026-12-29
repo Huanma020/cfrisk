@@ -7,7 +7,7 @@ from models.world_model import WorldModel
 FAMS = ("support", "local", "uniform", "flip"); B = os.path.expanduser(os.environ.get("CFRISK_SYS_BASE", "~/cfrisk_data/sys1"))
 ap = argparse.ArgumentParser(); ap.add_argument("--sys", required=True); a = ap.parse_args()
 S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, os.environ.get("SYSFILE", "data/systems_stage1.json"))))}[a.sys]; D = dict(np.load(f"{B}/data/{a.sys}.npz")); H = S["H"]
-cfg = {"default": {}, "small": dict(width=128), "frac25": {}, "steps5k": dict(steps=5000)}[S["wm"]]; kw = dict(seed=S["seed"], steps=20000, batch=512, lr=3e-3); kw.update(cfg)
+cfg = {"default": {}, "small": dict(width=128), "frac25": {}, "steps5k": dict(steps=5000), "e3": dict(E=3)}[S["wm"]]; kw = dict(seed=S["seed"], steps=20000, batch=512, lr=3e-3); kw.update(cfg)
 tr = np.where(~D["is_test"])[0]
 if S["wm"] == "frac25": tr = np.sort(np.random.default_rng(777 + S["seed"]).choice(tr, len(tr) // 4, replace=False))
 obs, act, nxt = D["obs"], D["act"], D["nxt"]; wm = WorldModel(**kw).fit(obs[tr], act[tr], nxt[tr]); ev = D["ev"]; z, ac, y = obs[ev], act[ev], nxt[ev]

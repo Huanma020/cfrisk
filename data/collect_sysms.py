@@ -6,10 +6,10 @@ import argparse, json, os, sys, time, warnings
 warnings.filterwarnings("ignore")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 import numpy as np, torch
-FAMS = ("support", "local", "uniform", "flip"); OUT = os.path.expanduser("~/cfrisk_data/sysms/data"); NA = 7
+FAMS = ("support", "local", "uniform", "flip"); OUT = os.path.expanduser(os.environ.get("CFRISK_SYS", "~/cfrisk_data/sysms/data")); NA = 7
 BEH = {"low": [(0.0, 0), (0.1, 0)], "mixed": [(0.0, 0), (0.1, 0), (0.25, 0), (0.5, 0), (1.0, 0)], "high": [(0.5, 0), (1.0, 0)], "rand": [(1.0, 0), (1.0, 1)]}
 ap = argparse.ArgumentParser(); ap.add_argument("--sys", required=True); ap.add_argument("--episodes", type=int, default=240); ap.add_argument("--T", type=int, default=60); ap.add_argument("--n_events", type=int, default=2000); a = ap.parse_args()
-S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data/systems_ms.json")))}[a.sys]; H, T = S["H"], a.T; t0 = time.time()
+S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, os.environ.get("SYSFILE", "data/systems_ms.json"))))}[a.sys]; H, T = S["H"], a.T; t0 = time.time()
 from envs.maniskill_env import ManiSkillEnv, TASKS, to_np
 from data.collect import load_actor
 E = ManiSkillEnv(S["task"]); actor = load_actor(TASKS[S["task"]], E.env.observation_space.shape[-1]); rs = np.random.RandomState(S["seed"] + 777)
@@ -49,4 +49,4 @@ for f in FAMS:
 os.makedirs(OUT, exist_ok=True)
 np.savez_compressed(f"{OUT}/{a.sys}.npz", obs=D["obs"] + n0, nxt=D["nxt"] + n1, act=D["act"], demo=D["demo"], t=D["t"], sigma=D["sigma"], rnd=D["rnd"], is_test=is_test, ev=ev, obs_true_std=D["obs"].std(0), **Q)
 rec = dict(exp="collect_sysms", **S, n=int(N), n_events=len(ev), replay_maxdiff=chk, success=float(D["success"].mean()), wall_s=time.time() - t0)
-print(json.dumps(rec)); open(os.path.join(ROOT, "results/sysms_collect.jsonl"), "a").write(json.dumps(rec) + "\n")
+print(json.dumps(rec)); open(os.path.join(ROOT, os.environ.get("CFRISK_COLLECT_LOG", "results/sysms_collect.jsonl")), "a").write(json.dumps(rec) + "\n")

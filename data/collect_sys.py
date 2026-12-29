@@ -9,7 +9,7 @@ import numpy as np
 FAMS = ("support", "local", "uniform", "flip"); OUT = os.path.expanduser(os.environ.get("CFRISK_SYS", "~/cfrisk_data/sys1/data"))
 BEH = {"low": [(0.0, 0), (0.1, 0)], "mixed": [(0.0, 0), (0.1, 0), (0.25, 0), (0.5, 0), (1.0, 0)], "high": [(0.5, 0), (1.0, 0)], "rand": [(1.0, 0), (1.0, 1)]}   # (sigma, uniform-random policy)
 ap = argparse.ArgumentParser(); ap.add_argument("--sys", required=True); ap.add_argument("--episodes", type=int, default=400); ap.add_argument("--T", type=int, default=120); ap.add_argument("--n_events", type=int, default=4000); a = ap.parse_args()
-S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data/systems_stage1.json")))}[a.sys]; H, T = S["H"], a.T; t0 = time.time()
+S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, os.environ.get("SYSFILE", "data/systems_stage1.json"))))}[a.sys]; H, T = S["H"], a.T; t0 = time.time()
 from envs.metaworld_env import MetaWorldEnv
 E = MetaWorldEnv(S["task"]); rs = np.random.RandomState(S["seed"] + 777)
 def exec_a(act, kap, bias, xi): return np.clip(act * (1 + kap) + bias + xi, -1, 1)
@@ -44,4 +44,4 @@ for f in FAMS:
 os.makedirs(OUT, exist_ok=True)
 np.savez_compressed(f"{OUT}/{a.sys}.npz", obs=D["obs"] + n0, nxt=D["nxt"] + n1, act=D["act"], demo=D["demo"], t=D["t"], sigma=D["sigma"], rnd=D["rnd"], is_test=is_test, ev=ev, obs_true_std=D["obs"].std(0), **Q)
 rec = dict(exp="collect_sys", **S, n=int(N), n_events=len(ev), replay_maxdiff=chk, success=float(D["success"].mean()), wall_s=time.time() - t0)
-print(json.dumps(rec)); open(os.path.join(ROOT, "results/sys1_collect.jsonl"), "a").write(json.dumps(rec) + "\n")
+print(json.dumps(rec)); open(os.path.join(ROOT, os.environ.get("CFRISK_COLLECT_LOG", "results/sys1_collect.jsonl")), "a").write(json.dumps(rec) + "\n")

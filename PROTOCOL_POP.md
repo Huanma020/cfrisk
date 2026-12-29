@@ -1,9 +1,11 @@
-# Sealed series for the population results: DRAFT, not binding
+# Sealed series for the population results: BINDING under the tag `pop-protocol-1`
 
-Status: draft written 2026-12-28 by the rn00 session. It becomes binding only when (i) the user has agreed to the
-thresholds and (ii) the method, this file (renamed PROTOCOL_POP.md) and the scoring script are committed under the tag
-`pop-protocol-1`. Until then nothing below may be generated beyond raw simulator data, and no model, feature, coefficient
-or metric may be computed on the sealed systems. After the tag: one scoring run, everything reported, no threshold changed.
+Status: draft written 2026-12-28 by the rn00 session. On 2026-12-28 the user adopted the thresholds below unchanged
+("直接采用"). This file, the frozen method, the sealed system specifications (data/systems_pop_s1.json,
+data/systems_pop_s2.json, written by data/make_systems_pop.py) and the scoring script (scripts/pop_score.py) are committed
+under the tag `pop-protocol-1`. Before the tag nothing was generated for the sealed systems (no simulator data, no model).
+After the tag: generate, one scoring run (`MODE=sealed CFRISK_POP_SEALED=1 scripts/pop_score.py`, which refuses to run
+twice), everything reported, no threshold changed, no method change.
 
 ## Why
 All population results (A77-A88) are development results: 240 Meta-World systems and 63 ManiSkill systems on which the
@@ -29,7 +31,7 @@ Sources: variant M = the 240 Meta-World systems; variant M+S = plus the 63 ManiS
 No sealed system shares a simulator seed with a development system. Tasks are not new in S1 (all 50 are in the population);
 the paper must say so, and the unseen-task evidence stays the development five-fold result.
 
-## Criteria (proposed; development values in brackets; the user decides the thresholds)
+## Criteria (agreed 2026-12-28; development values in brackets)
 Pooled state R2 over the four query families, per system; medians over systems.
 - P1 (state level, S1): median R2 of TwinPrior minus residual reuse >= 0.10, and TwinPrior above residual reuse on >= 75%
   of systems. [dev, unseen tasks: +0.21, 222/240 = 92%]
@@ -46,8 +48,25 @@ Reported without a threshold: every number per axis value, block lengths 2 and 6
 Wording rule: the main claim (cross-system prior for the two coefficients) is written as confirmed only if P1-P4 hold;
 the decision claim only if P5 holds; each failed criterion is stated in the abstract or the limitations.
 
-## Open points before the tag
-1. Thresholds above: need the user's agreement (they were set by me below the development values).
-2. Cost of generating S1 + S2: 240 development systems took the CPUs of rn04/rn05 for several hours; rn05 ends Jan 3.
-   ManiSkill experts are only on rn04 (ends Jan 1 06:08): S2 raw data must be collected before that, or the experts copied.
-3. The scoring script (scripts/pop_score.py) is not written yet; it must be rehearsed on development systems only.
+## Points settled before the tag
+1. Thresholds: adopted by the user as drafted (2026-12-28).
+2. P1 and P6 "median R2 of TwinPrior minus residual reuse" = difference of the two medians (as in the paper's tables); the
+   median of per-system differences is reported next to it without a threshold.
+3. P2 gap closed = (median TwinPrior - median residual reuse) / (median best constants - median residual reuse) on S1.
+4. P3 "above the two global constants": constants fitted on the sources as in scripts/sys_xeng.py.
+5. P5 "action selection above residual reuse": per system, the share of the best attainable gain captured by the action the gain head chooses is
+   above that of residual reuse (ties count as not above), computed by the evaluation code of scripts/sys_gain3.py.
+6. S2 experts: the seven released ManiSkill experts are in ~/cfrisk_data/rn00/maniskill (home copy), so S2 is collected on
+   rn05. S2 keeps the seven development tasks with new seeds; the paper must say so.
+7. S3 (image systems) is not part of this series.
+8. Systems: S1 ids pa0000-pa0119 (simulator seeds 5000+i; pa0000-0059 "same", pa0060-0119 "new"), S2 ids pb0000-pb0027
+   (seeds 5200+i). Pipeline per system: data/collect_sys.py or data/collect_sysms.py (unchanged apart from path
+   overrides by environment variable), then scripts/sys_ab.py (unchanged apart from the three-member setting "e3").
+   A system enters the scoring only if its replay check is exact (replay_maxdiff = 0); the scoring refuses to run unless all
+   148 systems are present. If a system cannot be generated (simulator failure), it is regenerated with the same
+   specification; no specification is changed or dropped after the tag.
+9. Rehearsal (scripts/pop_score.py MODE=rehearse, development systems only: pseudo-S1 = one task fold of 45 systems,
+   pseudo "new values" = its 12 systems with H = 8, pseudo-S2 = the 63 development ManiSkill systems): P1 +0.180 / 84%,
+   P2 78%, P3 60% / 82%, P4 98%, P5 93% / 0.67 / 82%, P6 +0.031 / 75% (fails its 0.05 threshold on this pseudo-set),
+   P7 75%. These are development numbers and only check the mechanics; the P6 threshold is not changed.
+10. Cost: about 148 collections on CPUs (rn05 job 19849) and about one GPU-minute per system for scripts/sys_ab.py.
