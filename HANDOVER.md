@@ -154,3 +154,11 @@ rn04 /var/tmp/cfrisk/maniskill (299 MB, PPO checkpoints and assets) has an ident
 (same file list; MD5 identical for every file except download .metadata/.lock stubs). To collect ManiSkill data on another
 node: `MS_ASSET_DIR=~/cfrisk_data/rn00/maniskill` (envs/maniskill_env.py uses setdefault), or copy it to the node's /var/tmp.
 So the sealed ManiSkill series does not depend on rn04 (the Jan 1 warning above no longer applies).
+
+## rn05 session (started 2026-12-28 18:07 CST, after rn00 expired)
+Runs on rn05 (shell in job 19891, 1 CPU; compute via `srun --jobid=19849 --overlap -N1 -n1 -c 32`). Checked at start: nothing of
+cfrisk was running on rn05 (no python/srun steps, GPUs idle). TeX toolchain restored from ~/cfrisk_data/tex to rn05
+/var/tmp/cfrisk/{texenv,texcache}; paper/check.sh works on rn05.
+Order given by the user: W3 (ART baseline) -> W1 (six-row table) -> W2 (appendix proofs) -> W4 (task-clustered CIs in figures).
+NOT to do: the sealed test of PROTOCOL_POP_DRAFT.md (thresholds not agreed; no tag, no sealed data).
+- W3 done (A91, REVIEW_1228.md): ART at most level with residual reuse; main table tab:main replaces Table xeng.

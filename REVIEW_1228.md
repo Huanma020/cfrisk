@@ -20,8 +20,16 @@ at 0.549 even with the oracle beta, (alpha(x), 1) 0.607, full 0.628. To do in th
   and say that the method's clip at 1.5 is outside the proposition.
 - Prop. 3: call it an idealised random-effects analysis of sample complexity; say it does not cover boosted trees or the
   alternating fit.
-## W3 No comparison with ART (arXiv 2612.09871) : NOT done; needs reading ART and implementing its linear optimal correction
-from factual data; remove "We did not implement adaptive residual transport" only when it is in the main table.
+## W3 No comparison with ART (arXiv 2612.09871) : DONE 2026-12-28 (rn05 session; A91)
+Implemented ART's linear correction K = (B + A D_a)(B + D_a + N)^-1 from factual residuals only (scripts/sys_art.py; adaptation
+to continuous actions / state observations listed in its docstring and in Appendix B "Adaptive residual transport"; checks in
+tests/test_sys_art.py: b = a gives residual reuse, ART's own synthetic model 0.42 -> 0.68). Result (negative for ART): median R2
+Meta-World 0.521 (rr 0.566, above rr on 5/240), ManiSkill 0.503 (rr 0.493, 13/63); hindsight best of its three maps 0.569 / 0.515.
+TwinPrior better on 220/240 (+0.237, task-clustered CI [+0.174, +0.296]) and 48/63 (Meta-World sources).
+Paper: new main table tab:main (Section 5.2) holds the factual-only rows (model, rr, calibration slope, ART), source constants,
+TwinPrior and best constants for all five transfer settings; it replaces Table xeng. Paragraph "Adaptive residual transport"
+in 5.2; related work and limitations updated ("We did not implement ART" removed). To keep 9 pages the pilot subsection 5.6 was
+compressed (details stay in Appendix C) and a few paragraphs shortened.
 ## W4 All 240 systems are development results; task-clustered intervals : PARTLY
 - sealed series: PROTOCOL_POP_DRAFT.md (thresholds need the user's agreement);
 - task-clustered bootstrap: implemented in scripts/sys_w1.py (2000 resamples over the 50 tasks): full - residual reuse

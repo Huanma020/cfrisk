@@ -1135,3 +1135,20 @@ one-coefficient method that is right for one population loses 0.07-0.13 on the o
 0.002 of the best one-coefficient variant in every setting except Meta-World -> ManiSkill, where it is level with (alpha(x), 1).
 The paper must (i) report these rows, (ii) stop implying that alpha is learned usefully on Meta-World, (iii) state the claim
 as "which of the two coefficients matters is system-dependent and not visible in the logs".
+
+## A91 (2026-12-28, rn05) Review W3: Adaptive Residual Transport (ART, arXiv 2612.09871) as a factual-only baseline (dev; scripts/sys_art.py, sys_art_report.py; results/sys_art.jsonl, sys_art_k512.jsonl; reports/sys_art_summary.txt; check tests/test_sys_art.py)
+ART: Y(b) = mu(b) + K r_a, K = (B + A_ba D_a)(B + D_a + N)^-1, fitted on the target's factual residuals only (beta fixed at 1, alpha a
+matrix). Adaptation (all listed in the script docstring): N = 0 (no readout); B0 = diagonal ensemble variance, ART's gamma rule;
+per-action covariances from the 128 nearest logged actions of held-out factual residuals (ART: 128 per grid action); candidates
+A = I / gain sqrt(tau_b/tau_a) / Gaussian transport map D_a -> D_b (multi-dimensional gain x rotation); ART's NLL + one-SE selection
+on disjoint factual validation; two-fold cross-fitting; no frame guard (2-D only). Check: b = a gives K = I exactly; on data from
+ART's own model (shared error + action-dependent gain and direction) ART lifts R2 0.42 -> 0.68 and selects the full map.
+Median state R2 (same per-system scores as A90):
+  Meta-World (240): rr 0.566; ART 0.521 (above rr on 5/240; selected const 253, gain 57, full 170 of 480 folds); per-system best of
+    the three ART candidates 0.569; k = 512: 0.523 (24/240). TwinPrior 0.772, better than ART on 220/240, median diff +0.237,
+    task-clustered 95% CI [+0.174, +0.296].
+  ManiSkill (63): rr 0.493; ART 0.503 (13/63), best of three 0.515; k = 512: 0.497. TwinPrior (Meta-World sources) 0.550, better on
+    48/63, +0.062 [+0.042, +0.092]; (other ManiSkill tasks) 0.628, better on 63/63, +0.116 [+0.100, +0.160].
+-> ART is at most level with residual reuse here. Reason: its correction reshapes how the residual is carried across actions
+   but keeps the model's predicted effect at full weight; in Meta-World the dominant error is the overstated effect (beta* 0.1-0.5),
+   which no factual covariance reveals (Proposition 1). Where the disturbance follows ART's model it works (synthetic check).
