@@ -50,6 +50,9 @@ if not REDUMP: torch.save(dict(state_dict=ro.state_dict(), xm=xm, xs=xs, ym=ym, 
 A = D["act"]; trn = is_tr.numpy(); asd = A[trn].std(0) + 1e-6; ref = torch.tensor(A[trn][np.random.default_rng(0).choice(int(trn.sum()), min(8000, int(trn.sum())), replace=False)] / asd, dtype=torch.float32, device=dev)
 nnd = lambda A_: (torch.cdist(torch.tensor(A_ / asd, dtype=torch.float32, device=dev), ref).min(1).values.cpu().numpy() / np.sqrt(A_.shape[1])).astype(np.float32)
 nl = nnd(A[ev]); names = ["log_calib", "log_mse_fact", "persist", "tail_slope", "tail_r2", "core_slope", "core_r2", "nn_logged_med", "nn_logged_q90"]; ctxv = np.full(9, np.nan, np.float32); ctxv[7:] = np.median(nl), np.quantile(nl, .9)
+_last = {}
+for _k, _dm in enumerate(D["demo"]): _last[_dm] = _k
+GOAL = D["nxt"][[_last[_dm] for _dm in D["demo"][ev]]][:, active]; SDO = D["obs"][~D["is_test"]].std(0)[active] + 1e-8      # A93: for the gain level (cost = distance to the episode's final state, as scripts/sys_ab.py)
 def dump(space, sd, base, mu, obs_next, cf):   # mu (3, n, 5, D): predictions; all increments from `base`, in units of sd
     q = lambda x: ((x - base) / sd).numpy(); Pa = np.stack([q(m[:, 0]) for m in mu]); mu_a = Pa.mean(0); Dm = Pa.shape[-1]
     out = dict(r=(q(obs_next) - mu_a).astype(np.float16), active=np.ones(Dm, bool), ens_a=Pa.std(0).astype(np.float16), n_act=A.shape[1], sd_d=sd.numpy(), nn_logged=nl, ctx=ctxv, ctx_names=np.array(names)); res = {}
@@ -58,6 +61,8 @@ def dump(space, sd, base, mu, obs_next, cf):   # mu (3, n, 5, D): predictions; a
         out.update({f"c_{f}": c.astype(np.float16), f"t_{f}": t.astype(np.float16), f"ens_{f}": (Pb - Pa).std(0).astype(np.float16), f"adist_{f}": np.linalg.norm(D[f"{f}_ap"] - A[ev], axis=1).astype(np.float32), f"nn_{f}": nnd(D[f"{f}_ap"])})
         G = np.array([[(r * r).sum(), (r * c).sum()], [(r * c).sum(), (c * c).sum()]]); th = np.linalg.solve(G + 1e-9 * np.eye(2), [(r * t).sum(), (c * t).sum()]); e = lambda a_, b_: float(1 - ((t - a_ * r - b_ * c) ** 2).sum() / (t * t).sum())
         res[f] = dict(alpha=float(th[0]), beta=float(th[1]), model=e(0, 1), reuse=e(1, 1), best=e(th[0], th[1]))
+        if space != "feat": out[f"ycf_{f}"] = cf[f].numpy()
+    if space != "feat": out.update(base=(base + torch.tensor(mu_a) * sd).numpy(), y=obs_next.numpy(), goal=GOAL, sdo=SDO)      # A93: outcomes as this space defines them (y = base + r sd; ycf = base + t sd) and the true goal
     os.makedirs(f"{S}/ab_{space}", exist_ok=True); np.savez_compressed(f"{S}/ab_{space}/{sid}.tmp.npz", **out); os.replace(f"{S}/ab_{space}/{sid}.tmp.npz", f"{S}/ab_{space}/{sid}.npz"); return res
 sd_f = (z1[rows] - z0[rows]).std(0).clamp_min(1e-6); sd_p = torch.tensor(inc[:, active].std(0)).float(); cfz = {f: F[f"cf_{f}"].float() for f in FAMS}; cfs = {f: torch.tensor(D[f"{f}_y_cf"][:, active]).float() for f in FAMS}
 with torch.no_grad(): cfd = {f: dec(cfz[f]) for f in FAMS}
