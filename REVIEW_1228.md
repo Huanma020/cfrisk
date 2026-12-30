@@ -73,3 +73,8 @@ state population is Appendix B plus Sec. 5.5. Effect on the review points: W1 (a
 Table 2 for image models and state models side by side (both coefficients needed with image models; beta-only suffices with state
 models; ART below residual reuse in both); W4 intervals are task-clustered throughout. Claim is smaller: +0.018 over two source
 constants with image models; sealed evidence exists for state models only.
+
+Update 2026-12-30: image population now 340 systems with block lengths up to 32 (predictor alone explains 0 to 0.36 of the
+counterfactual increment). W1: with image models alpha-only is within 0.005 of the full prior, beta-only is 0.04 below; with state
+models the reverse (Table 2). W3: ART 0.475, above residual reuse on 60/340. New honest limits: 10/340 systems below residual reuse;
+image-trained prior still below residual reuse on the three clean published benchmarks.
