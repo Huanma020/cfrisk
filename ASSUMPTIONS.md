@@ -1278,3 +1278,11 @@ default on the clean ones (k=3: 0.925 / 0.973 / 0.956). Paper: one sentence in "
 The user adopted criteria I1-I6 of the draft as proposed ("采用"). PROTOCOL_IMG.md (was PROTOCOL_IMG_DRAFT.md) is binding from tag
 img-protocol-1, which also fixes data/make_systems_img_s3.py, scripts/img_score.py and scripts/aux/sysimg_spec_node.sh (tested
 end to end on two development systems, outputs deleted). No sealed specification or data existed at the tag.
+
+## A99 (2026-12-30) Sealed image series scored once: I1-I6 all pass
+See PROTOCOL_IMG.md "Outcome". 120 systems (s3i0000-0119), 0 failures, replay exact. TwinPrior 0.584 vs residual reuse 0.519
+(113/120; +0.066 [+0.052, +0.076]), constants 0.526 (105/120), best 0.604; new values 55/60; feature space 120/120 twice; gap
+closed 88 %; gain-head selection 117/120. Honest notes: alpha-only 0.576 is within 0.004 of the full prior (prior above on 76);
+ART 0.502 below residual reuse; sealed tasks are the development tasks. Paper: abstract, contributions, Section 5.5 (new
+paragraph "Sealed test"), limitations, conclusion, new Appendix "Sealed image series" (Table tab:sealedimg); main text 9 pages.
+Sealed dumps: rn03 /scratch/hmn2q_cfrisk/s3 (8.9 GB, no fits); rn05 and rn04 /var/tmp/cfrisk/s3 (with fits; node-local).

@@ -78,3 +78,10 @@ Update 2026-12-30: image population now 340 systems with block lengths up to 32 
 counterfactual increment). W1: with image models alpha-only is within 0.005 of the full prior, beta-only is 0.04 below; with state
 models the reverse (Table 2). W3: ART 0.475, above residual reuse on 60/340. New honest limits: 10/340 systems below residual reuse;
 image-trained prior still below residual reuse on the three clean published benchmarks.
+
+## Added 2026-12-30: sealed image series (A98/A99) and benchmark follow-ups (A97)
+- The image population (main experiment) now has its own sealed test: criteria I1-I6 adopted by the user, tag img-protocol-1,
+  120 new systems, scored once, all six pass (TwinPrior 0.584 vs residual reuse 0.519, 113/120; constants 105/120; new values
+  55/60; feature space 120/120; gap closed 88 %; gain-head selection 117/120). This closes the remaining part of W4 for images.
+- Still true and stated in the paper: alpha-only is within 0.004 of the full prior on image models; no new tasks in either
+  sealed series; residual reuse stays best on the clean CWM benchmarks without twins (30 target twins beat it).

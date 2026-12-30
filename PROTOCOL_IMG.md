@@ -68,3 +68,22 @@ that the script runs and agrees with scripts/sysimg_main.py. Specification scrip
 Generation: scripts/aux/sysimg_spec_node.sh with IMGFILE=data/systems_img_s3.json (tested end to end on two development
 systems before the tag; outputs deleted). Scoring: MODE=sealed CFRISK_IMG_SEALED=1 scripts/img_score.py, once, with the
 development dumps as sources and the sealed dumps as targets.
+
+## Outcome (2026-12-30, scored once; results/img_score.jsonl, log logs/sysimg/img_score_sealed.log)
+Generation: 120 systems on rn05 and rn04 (60 each), 0 failures, replay_maxdiff = 0 on all 120. Scoring on rn03 with the
+development base /scratch/hmn2q_cfrisk/sysimg240 and the sealed base /scratch/hmn2q_cfrisk/s3; sources per fold 269-275.
+- I1 PASS: median difference +0.066 (interval [+0.052, +0.076]); above residual reuse on 113/120 = 94 %.
+- I2 PASS: above two source constants on 105/120 = 88 %; median difference +0.037, interval [+0.025, +0.052].
+- I3 PASS: new values: above residual reuse on 55/60 = 92 %; median difference +0.064.
+- I4 PASS: feature space: above residual reuse 120/120, above constants 120/120.
+- I5 PASS: median gap closed 88 % (119 systems with a denominator above 0.01).
+- I6 PASS: gain-head selection above residual reuse on 117/120 = 98 % (share 0.098 -> 0.219).
+Without thresholds (readout medians): model 0.175, residual reuse 0.519, constants 0.526, beta only 0.553, alpha only 0.576,
+TwinPrior 0.584, best constants 0.604, ART 0.502 (above reuse on 25). TwinPrior above beta only on 99, above alpha only on 76
+(+0.004 [+0.002, +0.005]). Without system context 0.583 (above reuse 111, above constants 94; context higher on 83).
+Feature space: 0.153 / 0.308 / 0.384. State MLPs on the same episodes: reuse 0.533, constants 0.227, beta only 0.654,
+TwinPrior 0.676 (above reuse 109, above beta only 70), best 0.724. Gain head: RMSE 0.885 vs 0.949, mean-gain ratio 0.62.
+Seven systems below residual reuse (all H >= 12; five with expert data).
+Deviations: none in method, criteria or systems. The scoring record has git_dirty = true because the generation appended run
+records to two tracked files (results/sysimg_ab.jsonl, results/sysimg_collect.jsonl); code and protocol equal the tag
+(git diff img-protocol-1 on the scoring code: empty). The scoring must not be rerun and results/img_score.jsonl not deleted.
