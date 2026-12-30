@@ -1218,3 +1218,22 @@ and decisions improve more than on MLP in relative terms (from a low base). NOT 
 Addendum to A93 (2026-12-29, user: "cwm为主吧"): the image population is the main experiment of the paper; state/MLP results are
 secondary (Appendix B, Sec. 5.5). No new experiments were run for this; all numbers in the main text come from
 results/sysimg_main.jsonl, sysimg_gain.jsonl, sysimg_coef_*.json. The image results remain development results (nothing sealed).
+
+## A94 Why the image predictors are weak (2026-12-29/30; user: "is the paper at 5? if not, keep iterating"; all 12 GPUs released)
+Diagnosis on the 240 image systems (scripts/sysimg_diag_effect.py -> results/sysimg_diag_effect.json): the predicted action effect
+correlates with the true effect (twin minus logged outcome) at 0.07-0.40 for the image predictors and 0.26-0.60 for the state MLPs
+on the same data; even on hand position the image residual is about 0.8 sd of the logged increment. Two candidate fixes were
+tested on 24 systems (every tenth), official recipe otherwise, paired with the A93 fits (scripts/sysimg_hist_cmp.py):
+- longer predictor history (2, 4, 8 consecutive frame/action tokens; sysimg_ab.py HIST): held-out error ratio 0.99 (h2, n=24) and
+  0.98 (h4, n=12); model-alone R2 and best constants unchanged. NEGATIVE.
+- narrower predictor (width 256 instead of 1024; HID): ratio 1.01, later checkpoint (1800 vs 550), nothing else changes. NEGATIVE.
+  (width 64 was started and stopped by me after one system; h8 results are in results/sysimg_ab_h8.jsonl.)
+So the weakness is not history or capacity. It follows block length: model-alone R2 (uniform + sign flip) is -0.02 at H=1 and 4 and
+0.26 at H=8; beta* 0.23 / 0.47 / 0.72. Decision (mine): extend the population along block length (A95) instead of changing the recipe.
+sysimg_ab.py got env options HIST, HID, WD, TAG, SYSIMG_IN/OUT, SAVEFIT; defaults reproduce A93 (predict_h equals the official
+predict within float16 rounding at history 1).
+
+## A95 Image population extended to H = 16 and 32 (100 new systems img0240-img0339)
+data/make_systems_img_h.py: every task once with H=16 and once with H=32, other axes drawn as before, simulator seeds 6000+i,
+appended to data/systems_img.json (first 240 entries unchanged). Collection, encoding, state models on rn04 (sysimg240_node.sh);
+CWM fits shared between rn04, rn05 and rn03 (scripts/aux/sysimg_fit_extra.sh, shared claims). These are development systems.

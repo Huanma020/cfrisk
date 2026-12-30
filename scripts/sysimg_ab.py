@@ -11,32 +11,39 @@ import json, os, socket, subprocess, sys, time
 import numpy as np, torch
 import stable_pretraining as spt
 from cwm import predictor, train
-t0 = time.time(); sid = sys.argv[1]; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = "/var/tmp/cfrisk/sysimg"; FAMS = ("support", "local", "uniform", "flip"); dev = "cuda"
+t0 = time.time(); sid = sys.argv[1]; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SI = os.environ.get("SYSIMG_IN", "/var/tmp/cfrisk/sysimg"); S = os.environ.get("SYSIMG_OUT", SI); HIST = int(os.environ.get("HIST", 1)); HID = [int(os.environ.get("HID", 1024))] * 2; WD = float(os.environ.get("WD", .3)); TAG = os.environ.get("TAG", ""); FAMS = ("support", "local", "uniform", "flip"); dev = "cuda"
 REDUMP = os.environ.get("REDUMP") == "1"      # recompute the dumps from the stored fits and readout (no training, no claim)
 if not REDUMP and os.path.exists(f"{S}/ab_phys/{sid}.npz"): print("exists", sid); sys.exit(0)
 if REDUMP and not (os.path.exists(f"{S}/fits/{sid}/fits.pt") and os.path.exists(f"{S}/fits/{sid}/readout.pt")): print("no fits", sid); sys.exit(0)
-CL = f"{ROOT}/logs/sysimg/claim/{sid}"; os.makedirs(os.path.dirname(CL), exist_ok=True)      # one worker per system across nodes (shared home); a claim older than 90 min is stale
+CL = f"{ROOT}/logs/sysimg/claim{TAG}/{sid}"; os.makedirs(os.path.dirname(CL), exist_ok=True)      # one worker per system across nodes (shared home); a claim older than 90 min is stale
 try:
     if not REDUMP: os.mkdir(CL)
 except FileExistsError:
     if time.time() - os.path.getmtime(CL) < 5400 and os.environ.get("FORCE") != "1": print("claimed elsewhere", sid); sys.exit(0)
     os.utime(CL)
 if not REDUMP: open(f"{CL}/host", "w").write(socket.gethostname())
-spec = {s["id"]: s for s in json.load(open(f"{ROOT}/data/systems_img.json"))}[sid]; H = spec["H"]; D = dict(np.load(f"{S}/data/{sid}/meta.npz")); F = torch.load(f"{S}/feat/{sid}.pt")
+spec = {s["id"]: s for s in json.load(open(f"{ROOT}/data/systems_img.json"))}[sid]; H = spec["H"]; D = dict(np.load(f"{SI}/data/{sid}/meta.npz")); F = torch.load(f"{SI}/feat/{sid}.pt")
 Z = F["z"].float(); demo, tt = torch.tensor(D["demo"]), torch.tensor(D["t"]); z0, z1 = Z[demo, tt], Z[demo, tt + H]; act = torch.tensor(D["act"]).float(); N, d = z0.shape
 tr_d = np.unique(D["demo"][~D["is_test"]]); val_d = set(np.random.default_rng(spec["seed"]).permutation(tr_d)[: max(1, len(tr_d) // 10)].tolist())
 is_val = torch.tensor(np.isin(D["demo"], list(val_d))); is_tr = torch.tensor(~D["is_test"]) & ~is_val; rows, held = torch.where(is_tr)[0], torch.where(is_val)[0]
 ctx = torch.cat((z0, act), -1); cm, cs = ctx[rows].mean(0), ctx[rows].std(0).clamp_min(1e-4); ctxn = (ctx - cm) / cs; scale = (z1[rows] - z0[rows]).std(0).square().mean().sqrt().clamp_min(1e-4)
-inputs = torch.cat((torch.arange(1, N + 1).float()[:, None], ctxn[:, d:]), -1); bank = torch.cat((torch.zeros_like(ctxn[:1]), ctxn)); fits, held_mse = [], []
+# A94: HIST > 1 = the last HIST consecutive (frame, action block) tokens of the same episode (0 = padding), as cwm.predictor.history_indices
+_j = torch.arange(HIST - 1, -1, -1); hidx = torch.where((tt[:, None] - _j) >= 0, torch.arange(1, N + 1)[:, None] - _j, 0); assert HIST == 1 or bool((demo[(hidx - 1).clamp_min(0)] == demo[:, None])[hidx > 0].all())
+inputs = torch.cat((hidx.float(), ctxn[:, d:]), -1); bank = torch.cat((torch.zeros_like(ctxn[:1]), ctxn)); fits, held_mse = [], []
 for seed in ([] if REDUMP else range(3)):
-    torch.manual_seed(seed); m = predictor.HistoryPredictor(d, act.shape[1], [1024, 1024], 1, bank).to(dev)
-    run = train.fit(m, inputs, (z1 - z0) / scale, rows=rows, held=held, steps=int(os.environ.get("STEPS", 20000)), batch_size=256, lr=3e-4, weight_decay=.3, seed=seed, out=f"{S}/fits/{sid}/s{seed}", device=dev, validation_interval=100, shuffle_validation=True)
+    torch.manual_seed(seed); m = predictor.HistoryPredictor(d, act.shape[1], HID, HIST, bank).to(dev)
+    run = train.fit(m, inputs, (z1 - z0) / scale, rows=rows, held=held, steps=int(os.environ.get("STEPS", 20000)), batch_size=256, lr=3e-4, weight_decay=WD, seed=seed, out=f"{S}/fits/{sid}/s{seed}", device=dev, validation_interval=100, shuffle_validation=True)
     held_mse.append(run["validation_loss"] * float(scale.square())); m.cpu()
-    fits.append(dict(meta=dict(history=1, hidden=[1024, 1024], seed=seed, selected_step=run["selected_step"]), cm=cm, cs=cs, scale=scale, predictor=m.state_dict()))
+    fits.append(dict(meta=dict(history=HIST, hidden=HID, seed=seed, selected_step=run["selected_step"]), cm=cm, cs=cs, scale=scale, predictor=m.state_dict()))
 if REDUMP: fits = torch.load(f"{S}/fits/{sid}/fits.pt", weights_only=False)["fits"]; held_mse = None
-else: torch.save(dict(fits=fits, spec=spec), f"{S}/fits/{sid}/fits.pt")
+elif os.environ.get("SAVEFIT", "1") == "1": torch.save(dict(fits=fits, spec=spec), f"{S}/fits/{sid}/fits.pt")
 ev = D["ev"]; ze = z0[ev]; ae = act[ev]; qa = torch.stack([ae] + [torch.tensor(D[f"{f}_ap"]).float() for f in FAMS], 1)           # (n, 5, a): logged action, then the four alternatives
-P = torch.stack([predictor.predict(f, ze[:, None], ae[:, None], qa, dev) for f in fits])                                              # (3, n, 5, d)
+def predict_h(f):      # as cwm.predictor.predict, with the episode history of each query taken from the bank of logged tokens
+    mm = predictor.HistoryPredictor(d, act.shape[1], HID, HIST, bank).to(dev).eval(); mm.load_state_dict(f["predictor"]); a_ = (qa - cm[d:]) / cs[d:]
+    x = torch.cat((hidx[ev].float()[:, None].expand(len(ev), qa.shape[1], -1), a_), -1).reshape(len(ev) * qa.shape[1], -1)
+    with torch.no_grad(): o = torch.cat([mm(b.to(dev)).cpu() for b in x.split(512)])
+    return ze[:, None] + f["scale"] * o.reshape(len(ev), qa.shape[1], d)
+P = torch.stack([predictor.predict(f, ze[:, None], ae[:, None], qa, dev) if HIST == 1 and os.environ.get("PH") != "1" else predict_h(f) for f in fits])                                              # (3, n, 5, d)
 # readout to the simulator coordinates (training frames; selection on the validation episodes)
 st = torch.tensor(D["state"]).float(); ep_tr = torch.tensor(sorted(set(tr_d.tolist()) - val_d)); ep_va = torch.tensor(sorted(val_d)); T1 = st.shape[1]
 xf, xv, yf, yv = Z[ep_tr].reshape(-1, d), Z[ep_va].reshape(-1, d), st[ep_tr].reshape(-1, 18), st[ep_va].reshape(-1, 18); inc = (D["nxt"] - D["obs"])[is_tr.numpy()]; active = inc.std(0) > 1e-6; pa = int(active.sum())
@@ -68,5 +75,5 @@ sd_f = (z1[rows] - z0[rows]).std(0).clamp_min(1e-6); sd_p = torch.tensor(inc[:, 
 with torch.no_grad(): cfd = {f: dec(cfz[f]) for f in FAMS}
 res = dict(feat=dump("feat", sd_f, ze, P, z1[ev], cfz), phys=dump("phys", sd_p, zp, Pp, ynp, cfs), physd=dump("physd", sd_p, zp, Pp, ynp, cfd))
 git = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-line = dict(exp="sysimg_ab", redump=REDUMP, **spec, n_fit=int(len(rows)), n_events=len(ev), held_mse=held_mse, selected_steps=[f["meta"]["selected_step"] for f in fits], readout_r2_median=float(np.median(ro_r2)), readout_r2_min=float(ro_r2.min()), D_phys=pa, res=res, wall_s=round(time.time() - t0, 1), gpu=torch.cuda.get_device_name(), host=socket.gethostname(), git=git)
-open(f"{ROOT}/results/sysimg_ab.jsonl", "a").write(json.dumps(line) + "\n"); print(json.dumps(line), flush=True)
+line = dict(exp="sysimg_ab", hist=HIST, hid=HID[0], wd=WD, tag=TAG, redump=REDUMP, **spec, n_fit=int(len(rows)), n_events=len(ev), held_mse=held_mse, selected_steps=[f["meta"]["selected_step"] for f in fits], readout_r2_median=float(np.median(ro_r2)), readout_r2_min=float(ro_r2.min()), D_phys=pa, res=res, wall_s=round(time.time() - t0, 1), gpu=torch.cuda.get_device_name(), host=socket.gethostname(), git=git)
+open(f"{ROOT}/results/sysimg_ab{TAG}.jsonl", "a").write(json.dumps(line) + "\n"); print(json.dumps(line), flush=True)
