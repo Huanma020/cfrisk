@@ -22,7 +22,7 @@ except FileExistsError:
     if time.time() - os.path.getmtime(CL) < 5400 and os.environ.get("FORCE") != "1": print("claimed elsewhere", sid); sys.exit(0)
     os.utime(CL)
 if not REDUMP: open(f"{CL}/host", "w").write(socket.gethostname())
-spec = {s["id"]: s for s in json.load(open(f"{ROOT}/data/systems_img.json"))}[sid]; H = spec["H"]; D = dict(np.load(f"{SI}/data/{sid}/meta.npz")); F = torch.load(f"{SI}/feat/{sid}.pt")
+spec = {s["id"]: s for s in json.load(open(f"{ROOT}/{os.environ.get('IMGFILE', 'data/systems_img.json')}"))}[sid]; H = spec["H"]; D = dict(np.load(f"{SI}/data/{sid}/meta.npz")); F = torch.load(f"{SI}/feat/{sid}.pt")
 Z = F["z"].float(); demo, tt = torch.tensor(D["demo"]), torch.tensor(D["t"]); z0, z1 = Z[demo, tt], Z[demo, tt + H]; act = torch.tensor(D["act"]).float(); N, d = z0.shape
 tr_d = np.unique(D["demo"][~D["is_test"]]); val_d = set(np.random.default_rng(spec["seed"]).permutation(tr_d)[: max(1, len(tr_d) // 10)].tolist())
 is_val = torch.tensor(np.isin(D["demo"], list(val_d))); is_tr = torch.tensor(~D["is_test"]) & ~is_val; rows, held = torch.where(is_tr)[0], torch.where(is_val)[0]
