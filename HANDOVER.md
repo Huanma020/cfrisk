@@ -198,3 +198,8 @@ sealed test (state models only). Main text 9 pages, no warnings. Figures: script
 paper/figures/fig_*_mlp.pdf); per-system coefficients: scripts/sysimg_coef.py -> results/sysimg_coef_{physd,feat}.json.
 Open: no sealed test exists for image world models; fig_lso_cwm y-label still reads "state R2".
 rn05 GPUs of job 19849 are lent to another project; rn03 job 19943 not used (ownership unclear). Home quota 49.8 / 51.2 GB.
+
+2026-12-29: full copy of the image-population data (features, CWM checkpoints, all dumps, state models; 56 GB, 1926 files,
+size and file count equal to the rn05 copy) is on rn03 at /scratch/hmn2q_cfrisk/sysimg240 (persistent scratch disk, not /var/tmp,
+which is full with another account's data). User allowed use of rn03 job 19943 (4 GPUs, to ~Jan 5). For the analysis scripts set
+SYSIMG=/scratch/hmn2q_cfrisk/sysimg240.
