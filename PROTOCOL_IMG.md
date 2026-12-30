@@ -1,6 +1,7 @@
-# Sealed test for image world models (DRAFT, not binding, no tag, no sealed data yet)
+# Sealed test for image world models (binding from tag img-protocol-1)
 
-Status 2026-12-30: draft by the assistant. Thresholds need the user's decision. Nothing below has been generated or scored.
+Status 2026-12-30: the user adopted the criteria I1-I6 below as proposed ("采用"). This file, data/make_systems_img_s3.py,
+scripts/img_score.py and scripts/aux/sysimg_spec_node.sh are tagged img-protocol-1 before any sealed system is specified or simulated.
 
 ## Why
 The paper's main experiment is now the image population (CWM predictors on frozen DINOv2-S features). All of its results
@@ -29,7 +30,7 @@ S3: 120 Meta-World image systems, tasks cycled over the 50 tasks.
 Everything else as for the development systems (400 episodes of 120 steps, 2,000 queries, four families, 224x224 frames,
 observation noise 0). A system counts if its replay check is exact (replay_maxdiff = 0); failed systems are reported.
 
-## Criteria (PROPOSED; development values in brackets are for unseen tasks on the 340 systems, results/sysimg_main340c.jsonl)
+## Criteria (adopted; development values in brackets are for unseen tasks on the 340 systems, results/sysimg_main340c.jsonl)
 - I1 Readout coordinates, all 120: median over systems of (TwinPrior - residual reuse) >= +0.03, and TwinPrior above
   residual reuse on >= 85 % of systems. [dev: +0.081; 330/340 = 97 %]
 - I2 Readout coordinates, all 120: TwinPrior above two source constants on >= 70 % of systems, and the 95 % task-clustered
@@ -61,4 +62,9 @@ scripts/img_score.py MODE=rehearse: pseudo-sealed = the 170 development systems 
 development systems outside the target's task fold (122 to 149 per fold, less than half of what the sealed run will use),
 pseudo "new values" = the 50 pseudo-sealed systems with H in {16, 32}. Values: I1 +0.086 and 96 %; I2 88 %, interval
 [+0.020, +0.037]; I3 +0.083 and 86 %; I4 100 % and 100 %; I5 92 %; I6 94 %. These are development numbers; they only show
-that the script runs and agrees with scripts/sysimg_main.py. Specification script: data/make_systems_img_s3.py (not run yet).
+that the script runs and agrees with scripts/sysimg_main.py. Specification script: data/make_systems_img_s3.py (run only after the tag).
+
+## Execution
+Generation: scripts/aux/sysimg_spec_node.sh with IMGFILE=data/systems_img_s3.json (tested end to end on two development
+systems before the tag; outputs deleted). Scoring: MODE=sealed CFRISK_IMG_SEALED=1 scripts/img_score.py, once, with the
+development dumps as sources and the sealed dumps as targets.

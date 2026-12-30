@@ -1273,3 +1273,8 @@ with benchmark-only sources); a larger benchmark-like population is not expected
 k=30. Shrinking toward the image prior hurts at k<=10 on the clean benchmarks (k=3: 0.904 / 0.919 / 0.821) and helps on the
 gain-fault variants (k=3: 0.468 / 0.763 against twins 0.266 / 0.726, reuse 0.140 / 0.734); shrinking toward (1,1) is the better
 default on the clean ones (k=3: 0.925 / 0.973 / 0.956). Paper: one sentence in "Published benchmarks", details in Appendix E.
+
+## A98 (2026-12-30) Sealed image series: criteria adopted, protocol tagged
+The user adopted criteria I1-I6 of the draft as proposed ("采用"). PROTOCOL_IMG.md (was PROTOCOL_IMG_DRAFT.md) is binding from tag
+img-protocol-1, which also fixes data/make_systems_img_s3.py, scripts/img_score.py and scripts/aux/sysimg_spec_node.sh (tested
+end to end on two development systems, outputs deleted). No sealed specification or data existed at the tag.

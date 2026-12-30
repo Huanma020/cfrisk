@@ -209,5 +209,5 @@ H = 16, 32); TwinPrior for images now uses six system-level medians (SYSCTX=1); 
 Main numbers: reuse 0.507, constants 0.553, TwinPrior 0.596 (330/340 above reuse, 307 above constants), best 0.607.
 All data for the 340 systems: rn03 /scratch/hmn2q_cfrisk/sysimg240 (use as SYSIMG). CWM venv on rn03: /var/tmp/cfrisk/cwm is a
 symlink to /scratch/hmn2q_cfrisk/cwm. User released all 12 GPUs and wants iteration to continue without stopping (target >= 5).
-NEXT: sealed image series (PROTOCOL_IMG_DRAFT.md) - thresholds I1-I6 need the user's decision before tagging; then write
+NEXT: sealed image series (PROTOCOL_IMG.md) - thresholds I1-I6 need the user's decision before tagging; then write
 scripts/img_score.py (rehearse on dev), tag, generate 120 systems (data/make_systems_img_s3.py to be written), score once.
