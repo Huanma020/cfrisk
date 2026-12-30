@@ -69,5 +69,13 @@
 - 复现：`SYSCTX=1 SYSIMG=/scratch/hmn2q_cfrisk/sysimg240 OUT=results/sysimg_main340c.jsonl python scripts/sysimg_main.py`
   （cfrisk-gbdt 环境，rn03）；图：`SUF=340c python scripts/paper_figs_cwm.py`。
 
+## 8b. 基准上的补充检验（A97，事后、探索性）
+- 原因：三个干净基准上 α* 为 0.93–0.99、β* 为 1.16–1.26，残差复用已达 0.91–0.97；而 340 个系统里没有一个残差复用超过 0.9。
+- 把其他两个环境的基准转储加入训练源（目标环境不参与）：0.887 / 0.954 / 0.904，对残差复用 0.906 / 0.966 / 0.940，
+  差距缩小到 0.01–0.04，但仍未超过；只用基准源时为 0.881 / 0.956 / 0.948。结论：零样本在干净基准上最多持平，不再为此扩充群体。
+- 目标孪生：30 个孪生拟合两个常数即在全部抽样中超过残差复用（0.936 / 0.975 / 0.968）。向图像先验收缩在干净基准的小 k 时
+  反而更差（先验在那里是错的），在增益故障变体上更好（k=3：0.468 / 0.763，孪生 0.266 / 0.726，残差复用 0.140 / 0.734）。
+- 脚本与结果：scripts/cwm_prior_mix.py、scripts/cwm_fewshot.py；results/cwm_prior_mix.jsonl、results/cwm_fewshot.jsonl。
+
 ## 9. 待定
 封存检验的门槛（PROTOCOL_IMG_DRAFT.md 中 I1–I6）需要用户确认后才打标签、生成 120 个封存系统并打分一次。

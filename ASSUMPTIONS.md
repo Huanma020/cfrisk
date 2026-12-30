@@ -1258,3 +1258,18 @@ n_sys 340, sysctx true): gain head best on every measure; selection 0.201 vs 0.1
 exception one-step blocks (ratio 1.52). Benchmarks (scripts/cwm_prior_img.py, results/cwm_prior_img.jsonl): image-trained prior
 0.89 / 0.78 / 0.58 in readout coordinates against residual reuse 0.91 / 0.97 / 0.94: still below. Paper rewritten for the 340
 systems (main text 9 pages). PROTOCOL_IMG_DRAFT.md proposes a sealed image series; thresholds await the user.
+
+## A97 (2026-12-30) Benchmarks: sources from other benchmark environments, and target twins (post hoc, exploratory)
+Why the image-trained prior stays below residual reuse on the clean CWM benchmarks: there alpha* is 0.93–0.99 and beta* 1.16–1.26
+with residual reuse at 0.91–0.97, while no system of the 340 has residual reuse above 0.9 (4 above 0.8) and the population's
+best constants reach 0.55–0.76. Two checks, both after the benchmark numbers were known:
+(1) scripts/cwm_prior_mix.py (results/cwm_prior_mix.jsonl): sources = 340 image systems + the benchmark dumps of the OTHER
+environments (each added REP times). REP=20: hand 0.887, fetch 0.954, cup 0.904 (reuse 0.906 / 0.966 / 0.940); gain-fault variants
+0.756 and 0.314 (reuse 0.728, 0.151). REP=100: 0.895 / 0.955 / 0.839. Benchmark sources only (ONLYBM=1): 0.881 / 0.956 / 0.948,
+gain-fault 0.714 / 0.120. Zero-shot therefore stays at or just below residual reuse on the clean benchmarks (one exception, cup
+with benchmark-only sources); a larger benchmark-like population is not expected to change this and is not built.
+(2) scripts/cwm_fewshot.py (results/cwm_fewshot.jsonl): half of the queries test, k query events of the other half as twins,
+20 draws. Two constants from twins alone: k=10 0.931 / 0.971 / 0.965, k=30 0.936 / 0.975 / 0.968, above reuse in all draws at
+k=30. Shrinking toward the image prior hurts at k<=10 on the clean benchmarks (k=3: 0.904 / 0.919 / 0.821) and helps on the
+gain-fault variants (k=3: 0.468 / 0.763 against twins 0.266 / 0.726, reuse 0.140 / 0.734); shrinking toward (1,1) is the better
+default on the clean ones (k=3: 0.925 / 0.973 / 0.956). Paper: one sentence in "Published benchmarks", details in Appendix E.
