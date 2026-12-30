@@ -55,3 +55,10 @@ Reported without thresholds: learned alpha only, learned beta only, ART, TwinPri
 
 ## Cost
 About 4 hours on three nodes (collection is CPU-bound; 120 systems x 3 predictor seeds).
+
+## Rehearsal (2026-12-30, development systems only; results/img_rehearse.jsonl)
+scripts/img_score.py MODE=rehearse: pseudo-sealed = the 170 development systems with an odd index, sources = even-index
+development systems outside the target's task fold (122 to 149 per fold, less than half of what the sealed run will use),
+pseudo "new values" = the 50 pseudo-sealed systems with H in {16, 32}. Values: I1 +0.086 and 96 %; I2 88 %, interval
+[+0.020, +0.037]; I3 +0.083 and 86 %; I4 100 % and 100 %; I5 92 %; I6 94 %. These are development numbers; they only show
+that the script runs and agrees with scripts/sysimg_main.py. Specification script: data/make_systems_img_s3.py (not run yet).
