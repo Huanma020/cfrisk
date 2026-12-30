@@ -3,7 +3,7 @@ task-clustered bootstrap intervals (2000 resamples of tasks). -> reports/sysimg_
 import json, os
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V = {}
-for l in open(os.path.join(ROOT, "results/sysimg_main.jsonl")):
+for l in open(os.path.join(ROOT, os.environ.get("IN", "results/sysimg_main.jsonl"))):
     d = json.loads(l); V[d["version"]] = d["systems"]
 NAME = dict(physd="CWM predictor, readout coordinates (twin frame through the readout)", feat="CWM predictor, DINOv2 feature space", phys="CWM predictor, readout coordinates, simulator-state target", state="MLP ensemble on simulator state, same episodes and queries")
 ROWS = [("oi", "model prediction (0,1)"), ("rr", "residual reuse (1,1)"), ("a1_b0", "(1,0)"), ("a1_b025", "(1,0.25)"), ("a1_b05", "(1,0.5)"), ("a1_blearn", "(1,beta(x)) beta only"), ("alearn_b1", "(alpha(x),1) alpha only"), ("gconst", "two source constants"), ("full", "TwinPrior"), ("a1_boracle", "alpha=1, best beta (target twins)"), ("oracle", "best constants (target twins)")]
@@ -28,4 +28,4 @@ for ver in ("physd", "feat", "phys", "state"):
             T = [s for s in S if s[ax] == val]; g = lambda k: np.array([s[f"lovo_{ax}"][k] for s in T])
             P(f"| {ax} = {val} | {len(T)} | {np.median(g('rr')):.3f} | {np.median(g('gconst')):.3f} | {np.median(g('full')):.3f} | {np.median(g('oracle')):.3f} | {int((g('full') > g('rr')).sum())} | {int((g('full') > g('gconst')).sum())} | {ci(T, g('full') - g('rr'))} |")
     P()
-open(os.path.join(ROOT, "reports/sysimg_main_tables.md"), "w").write("\n".join(out)); print("\n".join(out))
+open(os.path.join(ROOT, os.environ.get("REP", "reports/sysimg_main_tables.md")), "w").write("\n".join(out)); print("\n".join(out))

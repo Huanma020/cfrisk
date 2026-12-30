@@ -15,5 +15,5 @@ for v in range(5):
             o[f] = dict(a_star=float(th[0]), b_star=float(th[1]), a_prior=float(np.average(al, weights=d["rr"])), b_prior=float(np.average(be, weights=d["cc"])))
         out[i] = o
     print("fold", v, len(tgt), flush=True)
-json.dump(out, open(os.path.join(sm.ROOT, f"results/sysimg_coef_{VER}.json"), "w"))
+json.dump(out, open(os.path.join(sm.ROOT, f"results/sysimg_coef_{VER}{os.environ.get('SUF', '')}.json"), "w"))
 for f in FAMS: print(f, "alpha* q10/50/90", np.round(np.quantile([out[i][f]["a_star"] for i in out], [.1, .5, .9]), 2), "beta*", np.round(np.quantile([out[i][f]["b_star"] for i in out], [.1, .5, .9]), 2), "corr a", round(float(np.corrcoef([out[i][f]["a_star"] for i in out], [out[i][f]["a_prior"] for i in out])[0, 1]), 2), "corr b", round(float(np.corrcoef([out[i][f]["b_star"] for i in out], [out[i][f]["b_prior"] for i in out])[0, 1]), 2))

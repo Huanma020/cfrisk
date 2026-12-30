@@ -6,9 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figstyle2 import *
 from matplotlib.lines import Line2D
 METHOD = "TwinPrior"; FAMS = ["support", "local", "uniform", "flip"]; FC = {"support": TEAL, "local": G3, "uniform": ORANGE, "flip": RED}; FN = {"support": "policy redraw", "local": "local", "uniform": "uniform", "flip": "sign flip"}
-R = json.load(open(f"{ROOT}/results/sysimg_coef_physd.json")); ids = sorted(R); TASK = {i: R[i]["task"] for i in ids}; NB = 2000
+SUF = os.environ.get("SUF", ""); R = json.load(open(f"{ROOT}/results/sysimg_coef_physd{SUF}.json")); ids = sorted(R); TASK = {i: R[i]["task"] for i in ids}; NB = 2000
 S = {}
-for l in open(f"{ROOT}/results/sysimg_main.jsonl"):
+for l in open(f"{ROOT}/results/sysimg_main{SUF}.jsonl"):
     d = json.loads(l)
     if d["version"] == "physd": S = {s["id"]: s for s in d["systems"]}
 def tci(sids, f, nb=NB, seed=0):
@@ -20,7 +20,7 @@ for f in FAMS: a.scatter([R[i][f]["a_star"] for i in ids], [R[i][f]["b_star"] fo
 a.scatter([1], [1], marker="s", s=34, color=INK, zorder=5); a.annotate("residual reuse\n(1, 1)", (1, 1), xytext=(1.06, 1.25), fontsize=6.5, ha="left", va="center", arrowprops=dict(arrowstyle="-", lw=0.5, color=INK2))
 a.scatter([0], [1], marker="D", s=28, color=INK, zorder=5); a.annotate("model prediction\n(0, 1)", (0, 1), xytext=(-0.1, 1.3), fontsize=6.5, ha="left", va="center", arrowprops=dict(arrowstyle="-", lw=0.5, color=INK2))
 a.set_xlim(-0.15, 1.45); a.set_ylim(-0.15, 1.5); a.set_xlabel(r"surprise coefficient $\alpha^\star$"); a.set_ylabel(r"effect coefficient $\beta^\star$"); grid(a, "both"); a.legend(loc="lower left", ncol=1, handletextpad=0.2, markerscale=2.4, borderaxespad=0.0, fontsize=6.5, bbox_to_anchor=(0.03, 0.02), scatterpoints=1)
-letter(a, "a", "Best coefficients of 240 systems", dx=0.07)
+letter(a, "a", f"Best coefficients of {len(ids)} systems", dx=0.07)
 for k, (key, lab, t) in enumerate((("a", r"$\alpha$", "Surprise coefficient"), ("b", r"$\beta$", "Effect coefficient"))):
     a = ax[k + 1]; x = np.array([R[i][f][key + "_star"] for f in FAMS for i in ids]); y = np.array([R[i][f][key + "_prior"] for f in FAMS for i in ids]); col = [FC[f] for f in FAMS for i in ids]
     a.plot([-0.1, 1.5], [-0.1, 1.5], color=G2, lw=0.8, ls=(0, (4, 3)), zorder=1); a.scatter(x, y, s=4, c=col, alpha=0.5, lw=0, rasterized=True, zorder=2); ok = np.isfinite(x) & np.isfinite(y) & (np.abs(x) < 3)
@@ -28,7 +28,7 @@ for k, (key, lab, t) in enumerate((("a", r"$\alpha$", "Surprise coefficient"), (
     a.set_xlim(-0.15, 1.45); a.set_ylim(-0.15, 1.45); a.set_xlabel(f"best {lab} (needs twins)"); a.set_ylabel(f"{METHOD} {lab} (no twins)"); grid(a, "both"); letter(a, "bc"[k], t, dx=0.09); print(key, "corr", round(rho, 3), "med abs err", round(float(mae), 3))
 save(fig, "fig_plane_cwm")
 # ---------------- fig_lso_cwm
-AX = [("behaviour", "Behaviour data", {"low": "expert", "mixed": "mixed", "high": "noisy", "rand": "random"}), ("H", "Block length (steps)", {1: "1", 4: "4", 8: "8"}), ("disturbance", "Hidden disturbance", {"none": "none", "step": "step", "episode": "episode"}), ("strength", "Disturbance strength", {0.1: "0.1", 0.3: "0.3", 0.6: "0.6"})]
+AX = [("behaviour", "Behaviour data", {"low": "expert", "mixed": "mixed", "high": "noisy", "rand": "random"}), ("H", "Block length (steps)", {h: str(h) for h in sorted({S[i]["H"] for i in ids})}), ("disturbance", "Hidden disturbance", {"none": "none", "step": "step", "episode": "episode"}), ("strength", "Disturbance strength", {0.1: "0.1", 0.3: "0.3", 0.6: "0.6"})]
 def row(title, nm, sd, part):
     g = lambda k: np.array([S[i][part][k] for i in sd]); return (title, nm, float(np.median(g("rr"))), float(np.median(g("full"))), float(np.median(g("oracle"))), float(np.median(g("gconst"))), len(sd), tci(sd, lambda i: S[i][part]["rr"]), tci(sd, lambda i: S[i][part]["full"]), tci(sd, lambda i: S[i][part]["full"] - S[i][part]["rr"]))
 rows = [row("New tasks", "5 folds", ids, "tasks")]
@@ -57,7 +57,7 @@ a.axhline(med("k0"), color=OURS, lw=1.4, label=f"{METHOD} (ours), zero twins"); 
 for key, col, off in (("target{}", ORANGE, 0.95), ("prior+{}", OURS, 1.05)):
     c_ = [tci(ids, lambda i: P[i][key.format(k)]) for k in KS]; m_ = [med(key.format(k)) for k in KS]; a.errorbar([k * off for k in KS], m_, yerr=[[m - c[0] for m, c in zip(m_, c_)], [c[1] - m for m, c in zip(m_, c_)]], fmt="none", ecolor=col, elinewidth=0.7, capsize=1.3, zorder=2)
 a.plot(KS, [med(f"target{k}") for k in KS], color=ORANGE, marker="o", ms=3.5, label="target twins only"); a.plot(KS, [med(f"prior+{k}") for k in KS], color=OURS, marker="o", ms=3.5, ls=(0, (3, 1.5)), label=f"{METHOD} + twins (ours)")
-a.set_xscale("log"); a.set_xticks(KS); a.set_xticklabels(KS); a.minorticks_off(); a.set_xlim(8, 380); a.set_ylim(0.47, 0.66); a.set_xlabel("twin queries from the target system"); a.set_ylabel(r"$R^2$ (median, 240 systems)"); grid(a); a.legend(loc="lower right", fontsize=6.5, bbox_to_anchor=(1.0, 0.22)); letter(a, "a", "Accuracy against target twins", dx=0.05)
+a.set_xscale("log"); a.set_xticks(KS); a.set_xticklabels(KS); a.minorticks_off(); a.set_xlim(8, 380); a.set_ylim(0.47, 0.66); a.set_xlabel("twin queries from the target system"); a.set_ylabel(r"$R^2$ (median, {} systems)".format(len(ids)) + r""); grid(a); a.legend(loc="lower right", fontsize=6.5, bbox_to_anchor=(1.0, 0.22)); letter(a, "a", "Accuracy against target twins", dx=0.05)
 a = ax[1]
 def sci(fn, nb=500):
     tk = sorted({TASK[i] for i in ids}); ix = {t: [i for i in ids if TASK[i] == t] for t in tk}; rs = np.random.default_rng(0); o = []

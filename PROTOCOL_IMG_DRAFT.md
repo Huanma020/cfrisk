@@ -1,0 +1,57 @@
+# Sealed test for image world models (DRAFT, not binding, no tag, no sealed data yet)
+
+Status 2026-12-30: draft by the assistant. Thresholds need the user's decision. Nothing below has been generated or scored.
+
+## Why
+The paper's main experiment is now the image population (CWM predictors on frozen DINOv2-S features). All of its results
+are development results; the only sealed test (PROTOCOL_POP.md, tags pop-protocol-1/1a/1b) used state models. A reviewer
+can therefore discount every image number as tuned. This series gives the image results one test on systems that did not
+exist when the method, the criteria and the scoring script were fixed.
+
+## Frozen method (trained on development systems only)
+- Development systems: the 340 image systems of data/systems_img.json (img0000-img0339), dumps as produced by
+  scripts/sysimg_ab.py with the default recipe (history 1, width 1024, three seeds).
+- TwinPrior: learner, twelve query inputs, clipping to [0, 1.5] exactly as in scripts/sysimg_main.py, with the system-level
+  context of A96 (SYSCTX=1: medians of the six scale inputs over a system's queries, per family). The version without the
+  context is scored too and reported, without a threshold.
+- Unseen tasks: the five task folds of the development analysis are reused. A sealed system of task T is scored with the
+  models trained on the development systems of the four folds that do not contain T. No sealed system is ever a source.
+- Comparators, same folds: residual reuse, model prediction, two source constants, learned beta only, learned alpha only,
+  ART (scripts/sys_art.py), best constants on the target's own twins (reference).
+- Gain level: gain head as in scripts/sysimg_gain.py (cost = distance to the final state of the episode).
+- Primary space: readout coordinates (`physd`). Feature space is secondary.
+
+## Sealed systems (to be generated after the tag; random seed 20270105, simulator seeds 7000+i)
+S3: 120 Meta-World image systems, tasks cycled over the 50 tasks.
+- i < 60 "same values": behaviour, disturbance, strength as in data/make_systems.py; H drawn uniformly from {1, 4, 8, 16, 32}.
+- i >= 60 "new values": H drawn from {2, 12, 24}; disturbance strength in {0.2, 0.45} (0 if none); behaviour and
+  disturbance type as before.
+Everything else as for the development systems (400 episodes of 120 steps, 2,000 queries, four families, 224x224 frames,
+observation noise 0). A system counts if its replay check is exact (replay_maxdiff = 0); failed systems are reported.
+
+## Criteria (PROPOSED; development values in brackets are for unseen tasks on the 340 systems, results/sysimg_main340c.jsonl)
+- I1 Readout coordinates, all 120: median over systems of (TwinPrior - residual reuse) >= +0.03, and TwinPrior above
+  residual reuse on >= 85 % of systems. [dev: +0.081; 330/340 = 97 %]
+- I2 Readout coordinates, all 120: TwinPrior above two source constants on >= 70 % of systems, and the 95 % task-clustered
+  interval of the median difference excludes zero. [dev: 307/340 = 90 %; +0.031, interval +0.025 to +0.037]
+- I3 Readout coordinates, the 60 "new values" systems: TwinPrior above residual reuse on >= 80 % and median difference
+  >= +0.02. [dev, leave-one-block-length-out: 315/340 = 93 %; +0.073]
+- I4 Feature space, all 120: TwinPrior above residual reuse on >= 95 % and above two source constants on >= 85 %.
+  [dev: 340/340; 339/340]
+- I5 Gap closed: median over systems of (TwinPrior - reuse) / (best constants - reuse), systems with a denominator
+  above 0.01, >= 60 %. [dev: 93 %]
+- I6 Gain head: share of the oracle's gain realised by action selection above that of residual reuse on >= 65 % of
+  systems. [dev: 92 % of 340 systems; share 0.20 against 0.10]
+Reported without thresholds: learned alpha only, learned beta only, ART, TwinPrior without system context, the state-model
+(MLP) version on the same sealed episodes, mean-gain error ratio, results by block length.
+
+## Rules
+- The protocol, the specification script, the scoring script (rehearsed on development data: sealed mode must reproduce
+  the development numbers when pointed at development systems) and the criteria are committed and tagged before any sealed
+  system is simulated.
+- One scoring run. No threshold, input, learner setting or system list changes after the tag. A failed criterion is
+  reported as failed.
+- Deviations forced by errors are written into this file as amendments with a new tag before the scoring.
+
+## Cost
+About 4 hours on three nodes (collection is CPU-bound; 120 systems x 3 predictor seeds).

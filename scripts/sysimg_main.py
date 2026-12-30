@@ -20,6 +20,10 @@ def pop(base, sysfile, ab):
     ns = {"__file__": os.path.join(HERE, "sys_gain.py")}; exec(s, ns); exec(w_src, ns)
     for v in ns["ALL"].values():      # an ensemble spread of exactly 0 gives log 0 in the inputs: floor at -30 (as scripts/sysimg_eval.py)
         for f in FAMS: v["fam"][f]["X"] = np.nan_to_num(np.asarray(v["fam"][f]["X"], dtype=np.float32), neginf=-30.0, posinf=30.0)
+    SC = int(os.environ.get("SYSCTX", 0))      # A96: system-level context = medians over the system's queries of the six scale inputs of each family (factual logs and model only); 2 adds log2 H
+    for sid, v in (ns["ALL"].items() if SC else ()):
+        for f in FAMS:
+            X = v["fam"][f]["X"]; c = np.nanmedian(X[:, :6], 0); c = np.concatenate([c, [np.log2(ns["SP"][sid]["H"])]]) if SC == 2 else c; v["fam"][f]["X"] = np.concatenate([X, np.tile(c.astype(np.float32), (len(X), 1))], 1)
     return ns
 def extra(ns, sid, F, K1=3.0, KS=(10, 30, 100)):
     """control alpha = 0 (beta learned with alpha = 0: first step of the alternating fit) and target twins, as scripts/pop_score.py"""

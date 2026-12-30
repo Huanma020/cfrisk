@@ -1224,8 +1224,8 @@ Diagnosis on the 240 image systems (scripts/sysimg_diag_effect.py -> results/sys
 correlates with the true effect (twin minus logged outcome) at 0.07-0.40 for the image predictors and 0.26-0.60 for the state MLPs
 on the same data; even on hand position the image residual is about 0.8 sd of the logged increment. Two candidate fixes were
 tested on 24 systems (every tenth), official recipe otherwise, paired with the A93 fits (scripts/sysimg_hist_cmp.py):
-- longer predictor history (2, 4, 8 consecutive frame/action tokens; sysimg_ab.py HIST): held-out error ratio 0.99 (h2, n=24) and
-  0.98 (h4, n=12); model-alone R2 and best constants unchanged. NEGATIVE.
+- longer predictor history (2, 4, 8 consecutive frame/action tokens; sysimg_ab.py HIST): held-out error ratio 0.99 (h2), 0.97 (h4)
+  and 0.96 (h8), n=24 each; model-alone R2 and best constants unchanged. NEGATIVE.
 - narrower predictor (width 256 instead of 1024; HID): ratio 1.01, later checkpoint (1800 vs 550), nothing else changes. NEGATIVE.
   (width 64 was started and stopped by me after one system; h8 results are in results/sysimg_ab_h8.jsonl.)
 So the weakness is not history or capacity. It follows block length: model-alone R2 (uniform + sign flip) is -0.02 at H=1 and 4 and
@@ -1237,3 +1237,24 @@ predict within float16 rounding at history 1).
 data/make_systems_img_h.py: every task once with H=16 and once with H=32, other axes drawn as before, simulator seeds 6000+i,
 appended to data/systems_img.json (first 240 entries unchanged). Collection, encoding, state models on rn04 (sysimg240_node.sh);
 CWM fits shared between rn04, rn05 and rn03 (scripts/aux/sysimg_fit_extra.sh, shared claims). These are development systems.
+
+Result of A95 (340 systems, readout coordinates, unseen tasks; results/sysimg_main340.jsonl, reports/sysimg_main340_tables.md):
+model alone 0.044, reuse 0.507, constants 0.553, beta-only 0.551, alpha-only 0.571, TwinPrior 0.594, best 0.607; above reuse 325/340,
+above constants 302. Model-alone R2 by block length (family mean, median over systems): -0.01, -0.01, 0.14, 0.26, 0.36 for H = 1, 4, 8,
+16, 32; beta* 0.20, 0.47, 0.69, 0.92, 0.95; alpha* 0.86, 0.76, 0.68, 0.61, 0.54. The claim "above residual reuse on every system"
+of A93 does not survive the extension; the exceptions are long-block systems, mostly expert data.
+
+## A96 System-level context inputs for the image population (2026-12-30, my decision, development data)
+scripts/sysimg_main.py SYSCTX=1 appends, per system and family, the medians over the system's queries of the six scale inputs
+(log n_c, log n_r, log e_c, log e_a, log e_c/n_c, log n_r/n_c); SYSCTX=2 also log2 H. Test on 340 systems (scripts/sysimg_ctx.py,
+results/sysimg_ctx.jsonl): unseen tasks above reuse 325 -> 330 (ctx1) / 331 (ctx2); leave-one-H-out above reuse 288 -> 321 / 317,
+above constants 237 -> 295 / 285, median 0.575 -> 0.594 / 0.591. Adopted SYSCTX=1 (H itself adds nothing) for the image experiments.
+This is a change of the inputs relative to the method frozen for the state-model sealed series; that series is not affected and not
+rerun. Full analysis with SYSCTX=1: results/sysimg_main340c.jsonl, reports/sysimg_main340c_tables.md (reuse 0.507, constants 0.553,
+alpha-only 0.570, TwinPrior 0.596, best 0.607; above reuse 330/340 (+0.081 [0.065, 0.097]), above constants 307 (+0.031 [0.025,
+0.037]), above alpha-only 241 (+0.005); leave-one-value-out above reuse on 1294/1360; ART 0.475; feature space 340/340 and 339/340;
+state MLPs on the same data: reuse 0.566, constants 0.311, beta-only 0.706, TwinPrior 0.714). Gains (results/sysimg_gain.jsonl,
+n_sys 340, sysctx true): gain head best on every measure; selection 0.201 vs 0.102 on unseen tasks (92 %), mean-gain ratio 0.67;
+exception one-step blocks (ratio 1.52). Benchmarks (scripts/cwm_prior_img.py, results/cwm_prior_img.jsonl): image-trained prior
+0.89 / 0.78 / 0.58 in readout coordinates against residual reuse 0.91 / 0.97 / 0.94: still below. Paper rewritten for the 340
+systems (main text 9 pages). PROTOCOL_IMG_DRAFT.md proposes a sealed image series; thresholds await the user.
