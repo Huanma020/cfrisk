@@ -1286,3 +1286,12 @@ closed 88 %; gain-head selection 117/120. Honest notes: alpha-only 0.576 is with
 ART 0.502 below residual reuse; sealed tasks are the development tasks. Paper: abstract, contributions, Section 5.5 (new
 paragraph "Sealed test"), limitations, conclusion, new Appendix "Sealed image series" (Table tab:sealedimg); main text 9 pages.
 Sealed dumps: rn03 /scratch/hmn2q_cfrisk/s3 (8.9 GB, no fits); rn05 and rn04 /var/tmp/cfrisk/s3 (with fits; node-local).
+
+## A100 (2026-12-30) Is there headroom above two scalar coefficients? (diagnostic, development systems)
+scripts/sysimg_headroom.py, scripts/sysimg_headroom_nl.py (results/sysimg_headroom_*.json). Per system and family, richer maps
+from (r, c) to the twin increment fitted on half of the target's twins (~1,000) and scored on the other half. Readout: scalar
+pair 0.611, per-coordinate pairs 0.629 (median gain 0.008; 279/340), full linear map 0.663 (+0.019; 250/340); boosted trees on
+the remainder of the scalar fit (85 systems): +0.010 median, 46/85 higher, 10th-90th percentile -0.035 to +0.196. Feature space:
+per-coordinate +0.001, full map overfits. State models: +0.020 and +0.043. Conclusion: for the median system the two scalars are
+close to the ceiling of what r and c carry even with 1,000 target twins; a richer transport is not pursued. Paper: Appendix F
+paragraph "Is there more than two numbers?".
