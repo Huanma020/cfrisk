@@ -85,3 +85,8 @@ image-trained prior still below residual reuse on the three clean published benc
   55/60; feature space 120/120; gap closed 88 %; gain-head selection 117/120). This closes the remaining part of W4 for images.
 - Still true and stated in the paper: alpha-only is within 0.004 of the full prior on image models; no new tasks in either
   sealed series; residual reuse stays best on the clean CWM benchmarks without twins (30 target twins beat it).
+
+## Added 2026-12-30 (late): headroom (A100) and a second engine with image models (A101)
+- W6 / generality: 84 image systems in ManiSkill; the prior trained on Meta-World only is above residual reuse on 84/84
+  (0.213 -> 0.390; constants 0.304; best 0.430). One evaluation, not sealed. Alpha-only does as well there.
+- "Why two numbers": richer maps fitted on 1,000 target twins gain a median 0.008-0.019 (linear) and 0.010 (trees).

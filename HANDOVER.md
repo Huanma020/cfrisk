@@ -211,3 +211,7 @@ All data for the 340 systems: rn03 /scratch/hmn2q_cfrisk/sysimg240 (use as SYSIM
 symlink to /scratch/hmn2q_cfrisk/cwm. User released all 12 GPUs and wants iteration to continue without stopping (target >= 5).
 DONE 2026-12-30: sealed image series scored once, I1-I6 all pass (PROTOCOL_IMG.md Outcome, results/img_score.jsonl - never rerun or delete; report reports/A99_sealed_image_series_report.md). Sealed dumps: rn03 /scratch/hmn2q_cfrisk/s3.
 scripts/img_score.py (rehearse on dev), tag, generate 120 systems (data/make_systems_img_s3.py to be written), score once.
+
+2026-12-30 late: A100 headroom diagnostic and A101 ManiSkill image population done (reports/A101_second_engine_and_headroom_report.md).
+Cross-engine with image models: prior 0.390 vs reuse 0.213 on 84/84. Data: rn05 /var/tmp/cfrisk/msimg, rn03 /scratch/hmn2q_cfrisk/msimg.
+Nothing running. Open ideas: gain head on ManiSkill image systems; state models on the ManiSkill image episodes; sealed criteria for a second ManiSkill draw.

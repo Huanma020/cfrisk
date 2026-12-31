@@ -1295,3 +1295,17 @@ the remainder of the scalar fit (85 systems): +0.010 median, 46/85 higher, 10th-
 per-coordinate +0.001, full map overfits. State models: +0.020 and +0.043. Conclusion: for the median system the two scalars are
 close to the ceiling of what r and c carry even with 1,000 target twins; a richer transport is not pursued. Paper: Appendix F
 paragraph "Is there more than two numbers?".
+
+## A101 (2026-12-30) Image systems in a second engine (ManiSkill) and cross-engine transfer of the image-trained prior
+data/make_systems_msimg.py (84 systems msi000-083: 7 tasks x 12, H in {1,4,8,16}, seeds 3000+i), data/collect_sysmsimg.py
+(collect_sysms.py + frames; factual start/outcome of each query rendered through the same restore as the twins, because PhysX
+restores differ from continued stepping; replay exact on 84/84; stepped-vs-restored median 1e-4 sd, q90 over systems 0.045),
+driver scripts/aux/sysimg_spec_node.sh with COLPY/COLSCRIPT/NOSTATE (no state models), fits by scripts/sysimg_ab.py (two
+default-preserving changes: state dimension from the data; factual features from cf_fact0/1 when present).
+Evaluation scripts/msimg_eval.py, run once (results/msimg_eval.jsonl); no criteria fixed in advance, so not a sealed test.
+Readout, prior trained on 340 Meta-World image systems: model 0.282, reuse 0.213, MW constants 0.304, beta-only 0.216, alpha-only
+0.396, TwinPrior 0.390, best 0.430; above reuse 84/84 (+0.174 [+0.162, +0.197]), above model 81, above constants 78 (+0.088),
+above alpha-only 28 (so the effect coefficient adds nothing there); gap closed 81 %. Feature space: reuse -0.06, constants 0.17,
+prior 0.27 (84/84 twice). Within ManiSkill (leave one task out) 0.428 (constants 0.399); both populations 0.414.
+Data: rn05 /var/tmp/cfrisk/msimg (all dumps; feats of 42), rn04 the other feats (gone Jan 1), rn03 /scratch/hmn2q_cfrisk/msimg
+(dumps + meta). Paper: abstract, contributions, Section 5.5 "Another engine", Appendix F paragraph; main text 9 pages.
