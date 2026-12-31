@@ -37,7 +37,7 @@ for seed in ([] if REDUMP else range(3)):
     fits.append(dict(meta=dict(history=HIST, hidden=HID, seed=seed, selected_step=run["selected_step"]), cm=cm, cs=cs, scale=scale, predictor=m.state_dict()))
 if REDUMP: fits = torch.load(f"{S}/fits/{sid}/fits.pt", weights_only=False)["fits"]; held_mse = None
 elif os.environ.get("SAVEFIT", "1") == "1": torch.save(dict(fits=fits, spec=spec), f"{S}/fits/{sid}/fits.pt")
-ev = D["ev"]; ze = z0[ev]; ae = act[ev]; qa = torch.stack([ae] + [torch.tensor(D[f"{f}_ap"]).float() for f in FAMS], 1)           # (n, 5, a): logged action, then the four alternatives
+ev = D["ev"]; ze = F["cf_fact0"].float() if "cf_fact0" in F else z0[ev]; z1e = F["cf_fact1"].float() if "cf_fact1" in F else z1[ev]; ae = act[ev]; qa = torch.stack([ae] + [torch.tensor(D[f"{f}_ap"]).float() for f in FAMS], 1)           # (n, 5, a): logged action, then the four alternatives
 def predict_h(f):      # as cwm.predictor.predict, with the episode history of each query taken from the bank of logged tokens
     mm = predictor.HistoryPredictor(d, act.shape[1], HID, HIST, bank).to(dev).eval(); mm.load_state_dict(f["predictor"]); a_ = (qa - cm[d:]) / cs[d:]
     x = torch.cat((hidx[ev].float()[:, None].expand(len(ev), qa.shape[1], -1), a_), -1).reshape(len(ev) * qa.shape[1], -1)
@@ -46,12 +46,12 @@ def predict_h(f):      # as cwm.predictor.predict, with the episode history of e
 P = torch.stack([predictor.predict(f, ze[:, None], ae[:, None], qa, dev) if HIST == 1 and os.environ.get("PH") != "1" else predict_h(f) for f in fits])                                              # (3, n, 5, d)
 # readout to the simulator coordinates (training frames; selection on the validation episodes)
 st = torch.tensor(D["state"]).float(); ep_tr = torch.tensor(sorted(set(tr_d.tolist()) - val_d)); ep_va = torch.tensor(sorted(val_d)); T1 = st.shape[1]
-xf, xv, yf, yv = Z[ep_tr].reshape(-1, d), Z[ep_va].reshape(-1, d), st[ep_tr].reshape(-1, 18), st[ep_va].reshape(-1, 18); inc = (D["nxt"] - D["obs"])[is_tr.numpy()]; active = inc.std(0) > 1e-6; pa = int(active.sum())
+xf, xv, yf, yv = Z[ep_tr].reshape(-1, d), Z[ep_va].reshape(-1, d), st[ep_tr].reshape(-1, st.shape[-1]), st[ep_va].reshape(-1, st.shape[-1]); inc = (D["nxt"] - D["obs"])[is_tr.numpy()]; active = inc.std(0) > 1e-6; pa = int(active.sum())
 xm, xs, ym, ys = xf.mean(0), xf.std(0).clamp_min(1e-4), yf[:, active].mean(0), yf[:, active].std(0).clamp_min(1e-6); torch.manual_seed(0); ro = spt.backbone.MLP(d, [1024, 1024, 1024, pa]).to(dev)
 if REDUMP: RO = torch.load(f"{S}/fits/{sid}/readout.pt", weights_only=False); ro.load_state_dict(RO["state_dict"]); xm, xs, ym, ys = RO["xm"], RO["xs"], RO["ym"], RO["ys"]; assert (RO["active"] == active).all()
 else: train.fit(ro, torch.cat(((xf - xm) / xs, (xv - xm) / xs)), torch.cat(((yf[:, active] - ym) / ys, (yv[:, active] - ym) / ys)), rows=torch.arange(len(xf)), held=torch.arange(len(xf), len(xf) + len(xv)), steps=int(os.environ.get("RSTEPS", 10000)), batch_size=256, lr=3e-4, weight_decay=1e-4, seed=0, out=f"{S}/fits/{sid}/readout", device=dev, validation_interval=500)
 ro.cpu().eval(); dec = lambda x: (ro((x.reshape(-1, d) - xm) / xs) * ys + ym).reshape(*x.shape[:-1], pa)
-with torch.no_grad(): pv = dec(xv); ro_r2 = (1 - ((pv - yv[:, active]) ** 2).sum(0) / ((yv[:, active] - yv[:, active].mean(0)) ** 2).sum(0)).numpy(); Pp = dec(P); zp = dec(ze); ynp = dec(z1[ev])
+with torch.no_grad(): pv = dec(xv); ro_r2 = (1 - ((pv - yv[:, active]) ** 2).sum(0) / ((yv[:, active] - yv[:, active].mean(0)) ** 2).sum(0)).numpy(); Pp = dec(P); zp = dec(ze); ynp = dec(z1e)
 if not REDUMP: torch.save(dict(state_dict=ro.state_dict(), xm=xm, xs=xs, ym=ym, ys=ys, active=active, held_r2=ro_r2), f"{S}/fits/{sid}/readout.pt")
 # action coverage features, as in scripts/sys_ab.py
 A = D["act"]; trn = is_tr.numpy(); asd = A[trn].std(0) + 1e-6; ref = torch.tensor(A[trn][np.random.default_rng(0).choice(int(trn.sum()), min(8000, int(trn.sum())), replace=False)] / asd, dtype=torch.float32, device=dev)
@@ -73,7 +73,7 @@ def dump(space, sd, base, mu, obs_next, cf):   # mu (3, n, 5, D): predictions; a
     os.makedirs(f"{S}/ab_{space}", exist_ok=True); np.savez_compressed(f"{S}/ab_{space}/{sid}.tmp.npz", **out); os.replace(f"{S}/ab_{space}/{sid}.tmp.npz", f"{S}/ab_{space}/{sid}.npz"); return res
 sd_f = (z1[rows] - z0[rows]).std(0).clamp_min(1e-6); sd_p = torch.tensor(inc[:, active].std(0)).float(); cfz = {f: F[f"cf_{f}"].float() for f in FAMS}; cfs = {f: torch.tensor(D[f"{f}_y_cf"][:, active]).float() for f in FAMS}
 with torch.no_grad(): cfd = {f: dec(cfz[f]) for f in FAMS}
-res = dict(feat=dump("feat", sd_f, ze, P, z1[ev], cfz), phys=dump("phys", sd_p, zp, Pp, ynp, cfs), physd=dump("physd", sd_p, zp, Pp, ynp, cfd))
+res = dict(feat=dump("feat", sd_f, ze, P, z1e, cfz), phys=dump("phys", sd_p, zp, Pp, ynp, cfs), physd=dump("physd", sd_p, zp, Pp, ynp, cfd))
 git = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 line = dict(exp="sysimg_ab", hist=HIST, hid=HID[0], wd=WD, tag=TAG, redump=REDUMP, **spec, n_fit=int(len(rows)), n_events=len(ev), held_mse=held_mse, selected_steps=[f["meta"]["selected_step"] for f in fits], readout_r2_median=float(np.median(ro_r2)), readout_r2_min=float(ro_r2.min()), D_phys=pa, res=res, wall_s=round(time.time() - t0, 1), gpu=torch.cuda.get_device_name(), host=socket.gethostname(), git=git)
 open(f"{ROOT}/results/sysimg_ab{TAG}.jsonl", "a").write(json.dumps(line) + "\n"); print(json.dumps(line), flush=True)

@@ -67,7 +67,7 @@ class ManiSkillEnv:
         torch.set_num_threads(1)
         self.task, self.torch = task, torch
         self.env = gym.make(TASKS.get(task, task), obs_mode="state", control_mode="pd_ee_delta_pose",
-                            sim_backend="physx_cpu", render_mode=None, max_episode_steps=10_000)
+                            sim_backend="physx_cpu", render_mode="rgb_array" if os.environ.get("CFRISK_MS_RENDER") == "1" else None, max_episode_steps=10_000)
         self.u = self.env.unwrapped
         self.use_pack = os.environ.get("CFRISK_MS_PACK", "1") == "1"
         self.env.reset(seed=0)

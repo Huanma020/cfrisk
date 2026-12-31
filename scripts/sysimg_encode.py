@@ -11,10 +11,10 @@ for sid in sys.argv[1:]:
     try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: continue
     if os.path.exists(f"{F}/{sid}.pt"): continue
-    enc = enc or encoders.load("dinov2s_cls", "cuda"); fr = np.load(f"{d}/frames.npy", mmap_mode="r"); cf = {f: np.load(f"{d}/cf_{f}.npy", mmap_mode="r") for f in FAMS}
-    out = dict(z=encoders.encode(enc, fr.reshape(-1, *fr.shape[2:]), 256).reshape(*fr.shape[:2], -1), encoder="dinov2s_cls", **{f"cf_{f}": encoders.encode(enc, cf[f], 256) for f in FAMS})
+    enc = enc or encoders.load("dinov2s_cls", "cuda"); fr = np.load(f"{d}/frames.npy", mmap_mode="r"); XF = [x for x in ("fact0", "fact1") if os.path.exists(f"{d}/cf_{x}.npy")]; cf = {f: np.load(f"{d}/cf_{f}.npy", mmap_mode="r") for f in list(FAMS) + XF}
+    out = dict(z=encoders.encode(enc, fr.reshape(-1, *fr.shape[2:]), 256).reshape(*fr.shape[:2], -1), encoder="dinov2s_cls", **{f"cf_{f}": encoders.encode(enc, cf[f], 256) for f in list(FAMS) + XF})
     assert all(torch.isfinite(v.float()).all() for v in out.values() if torch.is_tensor(v)) and int((np.asarray(fr[:, ::40, ::16, ::16]).reshape(-1, 14 * 14 * 3).max(1) == 0).sum()) == 0
     np.savez_compressed(f"{F}/{sid}_sample.npz", frames=np.asarray(fr[:2, ::20]), **{f"cf_{f}": np.asarray(cf[f][:8]) for f in FAMS})
     torch.save(out, f"{F}/{sid}.tmp"); os.replace(f"{F}/{sid}.tmp", f"{F}/{sid}.pt"); del fr, cf
-    for n in ["frames.npy"] + [f"cf_{f}.npy" for f in FAMS]: os.remove(f"{d}/{n}")
+    for n in ["frames.npy"] + [f"cf_{f}.npy" for f in list(FAMS) + XF]: os.remove(f"{d}/{n}")
     print("encoded", sid, tuple(out["z"].shape), flush=True)
