@@ -1312,3 +1312,18 @@ Data: rn05 /var/tmp/cfrisk/msimg (all dumps; feats of 42), rn04 the other feats 
 A101 addendum: gain level on ManiSkill with everything trained on Meta-World (scripts/msimg_gain.py, results/msimg_gain.json):
 selection share 0.102 (reuse) / 0.114 (model) / 0.131 (sampled transport) / 0.232 (gain head; above reuse on 84/84); RMSE 0.84
 vs 0.93 (96 %); rank correlation 0.59 vs 0.40; mean-gain error ratio 1.00 (51 %): not improved.
+
+## A102 (2026-12-31) A second encoder (DINOv2-B) on new systems; paired with DINOv2-S on the same episodes
+data/make_systems_img_enc.py (60 systems enc0000-0059, seeds 8000+i, axes as development with H in {1,4,8,16,32});
+scripts/sysimg_encode.py with ENC (primary encoder) and ENC2 (further encoders of the same frames into <base>_<encoder>);
+bases rn05 /var/tmp/cfrisk/encb (DINOv2-B) and /var/tmp/cfrisk/encb_dinov2s_cls (DINOv2-S), dumps also on rn03
+/scratch/hmn2q_cfrisk/{encb,encb_dinov2s_cls}; 0 failures. Evaluation scripts/pop_transfer_eval.py (prior of the 340 DINOv2-S
+development systems, task folds without the target's task; run once per version; no criteria fixed in advance).
+DINOv2-B readout: model 0.205, reuse 0.583, constants 0.572, beta-only 0.605, alpha-only 0.635, prior 0.638, best 0.643; above
+reuse 56/60 (+0.053 [+0.040, +0.077]), above constants 55 (+0.052 [+0.023, +0.072]); feature space 0.381 vs 0.151 / 0.310 (60, 59).
+DINOv2-S same episodes: 0.167 / 0.580 / 0.581 / 0.604 / 0.626 / 0.624 / 0.639; above reuse 57, constants 53; feature 0.387 vs
+0.142 / 0.306. Other encoder families (MAE, SigLIP, CLIP...) need a download of weights and were not tested.
+Paper: Section 5.5 "Another encoder, another engine", Appendix F "A second encoder"; contributions and "One coefficient or two"
+now state that which coefficient matters depends on the world model and the prior over both matches the better one
+(sealed: images 0.576 / 0.553 / 0.584; state models on the same episodes 0.599 / 0.654 / 0.676). Conclusion folded into the
+last section. Main text 9 pages.
