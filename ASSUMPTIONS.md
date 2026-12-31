@@ -1309,3 +1309,6 @@ above alpha-only 28 (so the effect coefficient adds nothing there); gap closed 8
 prior 0.27 (84/84 twice). Within ManiSkill (leave one task out) 0.428 (constants 0.399); both populations 0.414.
 Data: rn05 /var/tmp/cfrisk/msimg (all dumps; feats of 42), rn04 the other feats (gone Jan 1), rn03 /scratch/hmn2q_cfrisk/msimg
 (dumps + meta). Paper: abstract, contributions, Section 5.5 "Another engine", Appendix F paragraph; main text 9 pages.
+A101 addendum: gain level on ManiSkill with everything trained on Meta-World (scripts/msimg_gain.py, results/msimg_gain.json):
+selection share 0.102 (reuse) / 0.114 (model) / 0.131 (sampled transport) / 0.232 (gain head; above reuse on 84/84); RMSE 0.84
+vs 0.93 (96 %); rank correlation 0.59 vs 0.40; mean-gain error ratio 1.00 (51 %): not improved.

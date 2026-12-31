@@ -35,6 +35,10 @@
 - 在 ManiSkill 内部留一任务：0.428（常数 0.399）；两个群体合并训练：0.414。
 照实说明：只学 α 与完整先验相当甚至略高（先验仅在 28/84 上更高），即跨引擎时效应系数没有贡献；只学 β 无效。
 
+增益层（传输先验、预测散布、增益头全部只在 Meta-World 上训练）：选择实现的 oracle 增益份额 0.102（残差复用）/ 0.114（模型）/
+0.131（采样传输）/ 0.232（增益头，84/84 高于残差复用）；逐查询 RMSE 0.84 对 0.93（96%）；秩相关 0.59 对 0.40；
+平均增益误差比 1.00（51%），没有改善——照实写入论文。脚本 scripts/msimg_gain.py，结果 results/msimg_gain.json。
+
 ## 5. 文件
 - 结果：results/msimg_eval.jsonl、results/sysmsimg_collect.jsonl、results/sysimg_headroom_*.json。
 - 数据：rn05 `/var/tmp/cfrisk/msimg`；rn03 `/scratch/hmn2q_cfrisk/msimg`（转储与 meta）。
