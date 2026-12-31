@@ -1327,3 +1327,10 @@ Paper: Section 5.5 "Another encoder, another engine", Appendix F "A second encod
 now state that which coefficient matters depends on the world model and the prior over both matches the better one
 (sealed: images 0.576 / 0.553 / 0.584; state models on the same episodes 0.599 / 0.654 / 0.676). Conclusion folded into the
 last section. Main text 9 pages.
+
+## A103 (2026-12-31) Transfer to other predictor recipes (existing dumps of A94)
+scripts/pop_transfer_eval.py on the A94 variants (24 development systems each; history 2 / 4 / 8, width 256; same episodes as the
+default-recipe systems, which are excluded as sources through the task folds): readout prior 0.548 / 0.527 / 0.509 / 0.548,
+reuse 0.470 / 0.445 / 0.418 / 0.453, constants 0.481 / 0.459 / 0.464 / 0.491; above reuse 24/24 for all four; above constants
+24 / 24 / 22 / 22; gap closed 0.94 / 0.92 / 0.89 / 0.95; feature space above both on 24/24 each. results/pop_transfer.jsonl
+(names recipe_h2, recipe_h4, recipe_h8, recipe_w256). Paper: Appendix F "Other predictor recipes", one clause in Section 5.5.
