@@ -1374,3 +1374,16 @@ prior 0.648, above reuse 131, above alpha-only 119 (+0.049); 0-0.1 (66): 0.464/0
 "our earlier work" removed (anonymity). Still open from the reading: Appendices B and G are in the notation of earlier versions;
 state-model numbers (0.71 / 0.78 / 0.772 / 0.779) come from different populations and are not disentangled in one place;
 benchmark residual-reuse numbers differ between Table 5 and Appendix F text; simulator-state target only in the appendix.
+
+## A106 (2026-12-31) Four times the logged data (development; asked by the outside reading: "under-trained models")
+data/make_systems_img_big.py: 40 new specifications (seeds 8200+i, random seed 20270109), each realised with 400 (sml) and
+1,600 (big) logged episodes via the optional spec field "episodes" (data/collect_sysimg.py); rn05 + rn04, 80 fits, 0 failures;
+prior of the 340 development systems unchanged (scripts/pop_transfer_eval.py, name bigdata, one evaluation, no criteria).
+Fit rows 32.5k -> 130k; selected step median 800 -> 3,750; held-out factual MSE 0.055 -> 0.045; readout R2 0.969 -> 0.987.
+Readout (model / reuse / constants / beta-only / alpha-only / prior / best): 400 episodes 0.065 / 0.549 / 0.559 / 0.570 / 0.592 /
+0.593 / 0.611, above reuse 39/40 (+0.050), constants 36, alpha-only 25; 1,600 episodes 0.056 / 0.505 / 0.552 / 0.552 / 0.559 /
+0.573 / 0.612, above reuse 38/40 (+0.050), constants 37, alpha-only 28. Paired (big - sml): model -0.002 (19/40), reuse -0.021
+(17/40), prior -0.009 (18/40). Feature space: model 0.053 -> 0.090 (32/40 higher), prior 0.402 / 0.398, above reuse 40/40 both.
+-> More data improves the factual fit but NOT the model prediction on twin queries; the population's weak model predictions are
+not an artefact of short training. It does not produce a strong-model regime either; for that see the grouping of A105 (2).
+Dumps: rn05 /var/tmp/cfrisk/imgbig (until Jan 3), ab_phys and ab_physd also rn03 /scratch/hmn2q_cfrisk/imgbig.

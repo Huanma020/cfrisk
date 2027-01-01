@@ -10,7 +10,7 @@ import numpy as np
 FAMS = ("support", "local", "uniform", "flip"); OUT = os.environ.get("CFRISK_SYSIMG", "/var/tmp/cfrisk/sysimg/data")
 BEH = {"low": [(0.0, 0), (0.1, 0)], "mixed": [(0.0, 0), (0.1, 0), (0.25, 0), (0.5, 0), (1.0, 0)], "high": [(0.5, 0), (1.0, 0)], "rand": [(1.0, 0), (1.0, 1)]}   # (sigma, uniform-random policy)
 ap = argparse.ArgumentParser(); ap.add_argument("--sys", required=True); ap.add_argument("--episodes", type=int, default=400); ap.add_argument("--T", type=int, default=120); ap.add_argument("--n_events", type=int, default=4000); a = ap.parse_args()
-S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, os.environ.get("IMGFILE", "data/systems_img.json"))))}[a.sys]; H, T = S["H"], a.T; t0 = time.time()
+S = {s["id"]: s for s in json.load(open(os.path.join(ROOT, os.environ.get("IMGFILE", "data/systems_img.json"))))}[a.sys]; a.episodes = int(S.get("episodes", a.episodes)); H, T = S["H"], a.T; t0 = time.time()      # optional spec field "episodes" (A106)
 from envs.metaworld_env import MetaWorldEnv
 import mujoco
 E = MetaWorldEnv(S["task"]); R = mujoco.Renderer(E.env.model, 224, 224); OD = f"{OUT}/{a.sys}"; os.makedirs(OD, exist_ok=True)
