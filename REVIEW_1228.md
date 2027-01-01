@@ -96,3 +96,4 @@ image-trained prior still below residual reuse on the three clean published benc
 - 2027-01-01 A107: Table 5 vs Appendix F mismatch explained (two normalisations) and unified; Appendices B/G reworded.
 - 2027-01-01 A108: log-only baselines on images added (reviewer point on thin baselines).
 - 2027-01-01 A109: benchmark weakness addressed by a log-only coverage check (post hoc, disclosed).
+- 2027-01-01 A110: second independent reading 3/6; simpler-rule baselines and K curve added; coupling caveat stated.

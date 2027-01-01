@@ -1429,3 +1429,24 @@ The check is NOT part of the frozen method of the sealed series; it is reported 
 "Published benchmarks", abstract (last sentence), limitations ("post hoc"), Appendix F "Coverage check".
 Main-text trims to stay at 9 pages (no content removed from the appendix); Figure 3 at 0.9 linewidth.
 Addendum A109: prior scored on all eleven benchmark dumps (results/cwm_prior_img.jsonl, name img340_ctx_all): check fires on 8 (prior below reuse on all 8, by 0.018-0.486), silent on 3 (affine50 +0.038, affine100 +0.202, load -0.040 = one miss).
+
+## A110 (2027-01-01) Second outside reading (3/6 again); simpler rules; number of source systems (reanalysis)
+Second fresh reviewer agent (tex only): overall 3/6. New main point: Proposition 1 is about the coupling of noise between
+branches, but in all our systems the hidden disturbance is shared, so alpha* < 1 mostly reflects model and readout error;
+theory and experiments concern different quantities. Also: weak models; small margin over simple rules; decisions; Prop. 3
+untested for TwinPrior; presentation of appendices.
+scripts/sysimg_simple.py (results/sysimg_simple.json), 340 development systems, unseen tasks, readout (TwinPrior 0.599 in this
+run; Table 2 has 0.596 from another subsample of source queries):
+ constants for the target's block length 0.567 (above reuse 314; prior above them on 271, +0.016);
+ trees on the eight system-level inputs only (one pair per system and family) 0.597 (above reuse 332; full prior above on 182,
+ +0.001) -> PER-QUERY INPUTS ADD NOTHING on image models; the prior is a map from a system's log signature to coefficients;
+ full prior averaged per system and family 0.593.
+ Sources subsampled to K = 17 / 34 / 68 / 136 (three draws): prior 0.580 / 0.581 / 0.590 / 0.595, above reuse 300-316 / 311-313 /
+ 319-324 / 326; constants 0.549-0.554 at every K. (Proposition 3 checked for TwinPrior.)
+Paper: Section 5.2 "Constants and where they stop" (two sentences), contribution 3, limitations (shared disturbances: alpha* < 1
+reflects model and readout error; gain-fault 0.35 vs 0.58 own twins), Appendix F "Simpler rules and the number of source
+systems". Conclusion folded into the last paragraph. Removed from the main text for space: the "ten exceptions" sentence, the
+state-trained constants sentence (0.37 / 0.58), the alpha = 0 control sentence (all still in the appendices).
+Open from the second reading: varied-coupling population; strong-model regime; closed-loop selection; appendix restructuring
+(App. F subsections, App. G shortening); several small number mismatches listed in the agent's report (mean-gain ratio 1.52 vs
+1.63; alpha=0 control populations; Table tab:axes_mlp header).

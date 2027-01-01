@@ -227,3 +227,4 @@ Open: other encoder families (MAE / SigLIP / CLIP specs exist in the CWM repo; w
 2027-01-01: A107 text pass (Table 5 normalisation unified; Appendices B and G wording). rn04 job 19831 was cancelled at 03:39; features/checkpoints that were only on rn04 are gone, all dumps are on rn05 (+ rn03).
 2027-01-01: A108 log-only baselines on 296 image systems (calibration slope 0.518, persistence 0.115; prior 0.596) in Table 2 and Appendix F.
 2027-01-01: A109 coverage check (abstain to residual reuse outside the source range of six system-level medians): fires on the three clean benchmarks, not on gain-fault variants, 10/340 dev, 0/84 ManiSkill. Post hoc; optional; in paper.
+2027-01-01: A110 second outside review 3/6; system-level-only prior equals the full prior on images (0.597 vs 0.599); K curve; limitations now state that alpha*<1 is mostly model/readout error (disturbances are shared by design).
