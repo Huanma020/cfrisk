@@ -1465,3 +1465,17 @@ User: the method is too incremental; wants a new method or a new question. Tests
 Observation for a possible new question (existing results): by behaviour data, factual held-out R2 / counterfactual model-alone
 R2 / beta* (support family): expert-like "low" 0.54 / -0.11 / 0.19; mixed 0.50 / 0.07 / 0.72; high noise 0.35 / 0.09 / 0.86;
 random 0.21 / 0.14 / 0.92. The better the predictor fits its logs, the less of its predicted action effect holds.
+
+## A111 (2027-01-01) Varied coupling: twin branches that share only part of the step disturbance (development)
+data/make_systems_img_cpl.py (20 specifications with step disturbances x unshared share 0 / 0.5 / 1; identical factual logs
+within a specification), field "unshared" in data/collect_sysimg.py (twin branch: sqrt(1 - l^2) xi + l xi'); rn05
+/var/tmp/cfrisk/imgcpl, 60 fits, 0 failures; prior of the 340 development systems unchanged (pop_transfer, name coupling).
+Medians over 20 systems per level (alpha* / beta* / model / reuse / constants / alpha-only / prior / best):
+ share 0:   0.78 / 0.72 / 0.097 / 0.587 / 0.618 / 0.636 / 0.641 / 0.668; prior above reuse 19/20
+ share 0.5: 0.78 / 0.71 / 0.142 / 0.572 / 0.628 / 0.629 / 0.630 / 0.656; 19/20
+ share 1:   0.70 / 0.73 / 0.135 / 0.459 / 0.531 / 0.531 / 0.568 / 0.587; 20/20
+Paired alpha*(0) - alpha*(1): median 0.095 (range -0.03 to 0.28); at strength 0.6: 0.78 -> 0.67, reuse 0.608 -> 0.398.
+-> Removing ALL sharing of the step disturbance lowers alpha* by about 0.1 only: in these systems the surprise that carries
+over is mostly model error common to the two actions, not exogenous noise (the second outside reading was right). The prior,
+whose inputs are identical for the three versions, stays within 0.02 of the best constants. Not yet in the paper (the user is
+deciding on the direction of the project).
