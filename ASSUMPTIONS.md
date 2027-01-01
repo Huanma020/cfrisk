@@ -1401,3 +1401,13 @@ ranking study" / "six earlier tasks" / "within-file" reworded. Defined: harm AUR
 rn04 job 19831 was cancelled 2027-01-01 03:39 (before its 06:08 end); features and predictor checkpoints that existed only on
 rn04 (42 ManiSkill image systems with odd index; 30 systems each of encb*/encmae*; 40 of imgbig) are gone; all evaluation dumps
 (ab_*) are complete on rn05, ab_phys/ab_physd also on rn03.
+
+## A108 (2027-01-01) Log-only baselines on the image systems (asked by the outside reading: "no log-only estimator on images")
+scripts/sysimg_factual.py on rn03 (/scratch/hmn2q_cfrisk/sysimg240; the 296 of 340 development systems whose predictor
+ensembles are stored there; the other 44 have dumps only), results/sysimg_factual.jsonl, run once. From held-out logged
+episodes, readout coordinates: calibration slope (observed on predicted block increments; median 0.85, q10-q90 0.56-0.99) and
+persistence (correlation of residuals of consecutive blocks; median 0.07, -0.10 to 0.27). Scores on the twin queries (median
+over 296): model 0.021, reuse 0.506, (1, slope) 0.518 (above reuse 242), (persist, 1) 0.115, (persist, slope) 0.153; on the same
+systems constants 0.558, alpha-only 0.570, TwinPrior 0.596, best 0.608. TwinPrior above the three rules on 288 / 293 / 293.
+corr(slope, beta*) 0.36; corr(persist, alpha*) 0.17. Paper: two rows in Table 2 (dagger: 296 systems), one sentence in
+"Adaptive residual transport", Appendix F "Log-only rules". Also: input counts worded uniformly in Section 3.
