@@ -1450,3 +1450,18 @@ state-trained constants sentence (0.37 / 0.58), the alpha = 0 control sentence (
 Open from the second reading: varied-coupling population; strong-model regime; closed-loop selection; appendix restructuring
 (App. F subsections, App. G shortening); several small number mismatches listed in the agent's report (mean-gain ratio 1.52 vs
 1.63; alpha=0 control populations; Table tab:axes_mlp header).
+
+## A112 (2027-01-01) Is there a richer cross-system method? Two exploratory tests, both NEGATIVE
+User: the method is too incremental; wants a new method or a new question. Tests on the 340 development systems, feature space:
+(1) A linear operator shared by all systems, t ~ A r + B c (768 -> 384, ridge, fitted on source-system twins, five task folds;
+    scratchpad script, not kept): median 0.324-0.327 for ridge 1e-3..1e-1, two source constants from the same rows 0.327,
+    residual reuse 0.168. No directional structure in what is shared.
+(2) scripts/twin_head.py (results/twin_head.jsonl), rn03: an MLP head shared by all systems trained on source twins,
+    t_hat = r + c + g(z, a, a', logged increment, model predictions); fold 0 (65 targets, 231 sources, 370k rows, 20 epochs):
+    held-out tasks 0.229 (full inputs), 0.229 (no actions), 0.227 (no state features), 0.213 (r and c only) against residual
+    reuse 0.161 and two source constants 0.326 on the same fold; training loss fell to 0.28 (reuse 0.73): it fits the source
+    tasks and does not transfer. With A100 (richer maps with the target's own twins: +0.01 to +0.02) three checks now say the
+    two scalars are close to what transfers in this setting.
+Observation for a possible new question (existing results): by behaviour data, factual held-out R2 / counterfactual model-alone
+R2 / beta* (support family): expert-like "low" 0.54 / -0.11 / 0.19; mixed 0.50 / 0.07 / 0.72; high noise 0.35 / 0.09 / 0.86;
+random 0.21 / 0.14 / 0.92. The better the predictor fits its logs, the less of its predicted action effect holds.

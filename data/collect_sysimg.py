@@ -33,8 +33,10 @@ for ep in range(a.episodes):
         out["obs"].append(ob[t]); out["nxt"].append(ob[t + H]); out["act"].append(np.concatenate(acts[t:t + H])); out["demo"].append(ep); out["t"].append(t); out["sigma"].append(sig); out["rnd"].append(rnd); out["success"].append(ok)
         states.append(st[t]); hid.append((kap, bias, xi[t:t + H]))
 D = {k: np.array(v) for k, v in out.items()}; N = len(D["t"])
-def branch(j, A, fresh=None, img=False):   # restore transition j and execute chunk A (H,4) under j's hidden disturbance; fresh=(sig, rnd, rng): closed-loop policy chunk
+LAM = float(S.get("unshared", 0.0))      # A111: share of the step disturbance that is redrawn in a twin branch (same marginal law; the factual logs do not change)
+def branch(j, A, fresh=None, img=False, twin=None):   # restore transition j and execute chunk A (H,4) under j's hidden disturbance; fresh=(sig, rnd, rng): closed-loop policy chunk; twin: seed of the redrawn share
     kap, bias, xi = hid[j]; E.restore(states[j]); acts = []
+    if twin is not None and LAM > 0 and S["disturbance"] == "step": xi = np.sqrt(1 - LAM ** 2) * xi + LAM * np.random.RandomState(twin).randn(*xi.shape) * S["strength"]
     for k in range(H):
         act = policy(*fresh) if fresh is not None else A[k]; acts.append(act); E.step(exec_a(act, kap, bias, xi[k]))
     return E.obs(), np.concatenate(acts), (shot() if img else None)
@@ -47,7 +49,7 @@ APs = {"local": np.clip(A + 0.3 * sd * rs.randn(*A.shape), -1, 1).astype(np.floa
 for f in FAMS:
     Y, AP = [], []; CF = np.lib.format.open_memmap(f"{OD}/cf_{f}.npy", mode="w+", dtype=np.uint8, shape=(len(keep), 224, 224, 3))
     for n_, i in enumerate(keep):
-        e = ev[i]; y, apc, CF[n_] = branch(e, None, (float(D["sigma"][e]), int(D["rnd"][e]), np.random.RandomState(S["seed"] * 7919 + int(e))), img=True) if f == "support" else branch(e, APs[f][i].reshape(H, 4), img=True); Y.append(y); AP.append(apc)
+        e = ev[i]; y, apc, CF[n_] = branch(e, None, (float(D["sigma"][e]), int(D["rnd"][e]), np.random.RandomState(S["seed"] * 7919 + int(e))), img=True, twin=S["seed"] * 104729 + 4 * int(e)) if f == "support" else branch(e, APs[f][i].reshape(H, 4), img=True, twin=S["seed"] * 104729 + 4 * int(e) + 1 + FAMS.index(f)); Y.append(y); AP.append(apc)
     CF.flush()
     Q[f"{f}_y_cf"] = np.stack(Y); Q[f"{f}_ap"] = np.stack(AP).astype(np.float32)
 assert S["obs_noise"] == 0; FR.flush(); ev = ev[keep]
