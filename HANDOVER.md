@@ -222,3 +222,4 @@ Appendix F; conclusion folded into "Limitations and conclusion". rn04 has expire
 msimg,s3,sysimg340,sysimg_hist} (gone Jan 3), rn03 /scratch/hmn2q_cfrisk/{sysimg240,s3,msimg,encb,encb_dinov2s_cls}.
 Open: other encoder families (MAE / SigLIP / CLIP specs exist in the CWM repo; weights need a download = needs the user's approval).
 2026-12-31: A104 (MAE and SigLIP 2 encoders, 60 new systems, DINOv2-S on the same episodes) done: above reuse 55/60, 58/60, 57/60; paper Appendix F 'Encoders of other families', Figure 3 row pooled (169/180). rn04 (job 19831) ends 2027-01-01 06:08; nothing of ours is only there.
+2026-12-31: A105 outside review 3/6; gain head without transport inputs is level with the full head (negative for the coefficients; in the paper); model-strength grouping added. Open text items listed in ASSUMPTIONS A105 (3).

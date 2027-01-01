@@ -91,3 +91,4 @@ image-trained prior still below residual reuse on the three clean published benc
   (0.213 -> 0.390; constants 0.304; best 0.430). One evaluation, not sealed. Alpha-only does as well there.
 - "Why two numbers": richer maps fitted on 1,000 target twins gain a median 0.008-0.019 (linear) and 0.010 (trees).
 - 2026-12-31 A104: encoder-family limitation closed (MAE 55/60, SigLIP 2 58/60 above residual reuse; see ASSUMPTIONS A104).
+- 2026-12-31 A105: independent reading 3/6; gain-head ablation (negative) and model-strength analysis added; see ASSUMPTIONS A105.

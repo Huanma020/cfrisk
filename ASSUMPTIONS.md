@@ -1355,3 +1355,22 @@ DINOv2-S 0.165 / 0.329 / 0.413 (60, 60).
 Figure 3 row "Other encoders" now pools DINOv2-B, MAE and SigLIP 2: 169/180 above reuse, +0.058 [+0.043,+0.077].
 Paper: Section 5.5, Appendix F "Encoders of other families", limitation "one encoder family" removed, refs he2022masked,
 tschannen2025siglip. Dumps: rn05 /var/tmp/cfrisk/encmae* (until Jan 3), ab_phys and ab_physd also rn03 /scratch/hmn2q_cfrisk/encmae*.
+
+## A105 (2026-12-31) Outside reading of the draft; gain head without transport (NEGATIVE for the coefficients); model strength
+A fresh reviewer agent read paper/main.tex only and rated the draft 3/6 (borderline reject). Main points: the prior wins where
+models are weak; on images alpha alone does the work; the decision-level result is not attributable to the coefficients;
+number inconsistencies between text and appendices; pasted earlier drafts in Appendices B and G.
+(1) Gain head ablation, scripts/sysimg_gain.py with GHABL=1 (inputs: reuse gain, model gain, logged cost, query inputs; plug-in
+and sampled transport gains removed), 340 development systems, SYSCTX=1, same splits, run once (results/sysimg_gain.jsonl,
+ablation="notransport"). Leave-one-value-out (1,020, weighted as Table 3): RMSE 0.90 (full 0.89), mean-gain ratio 0.81 (0.80),
+rank corr. 0.421 (0.424), selection 0.234 (0.236), selection or keep 0.288 (0.285). Unseen tasks: 0.90 (0.90), 0.70 (0.67),
+0.421 (0.423), 0.208 (0.201), 0.258 (0.251). -> The gain head does NOT need the transported predictions; the decision-level
+improvement comes from gain-level supervision by source twins. Written as such in abstract, contributions, Section 5.4, Table 3.
+(2) By model strength (results/sysimg_coef_physd340c.json, unseen tasks): model R2 < 0 (131): reuse 0.495, alpha-only 0.561,
+prior 0.648, above reuse 131, above alpha-only 119 (+0.049); 0-0.1 (66): 0.464/0.552/0.564, 66, 48; 0.1-0.3 (50):
+0.438/0.518/0.534, 50, 28; 0.3-0.5 (43): 0.500/0.570/0.577, 38, 22; > 0.5 (50): 0.650/0.704/0.706, 45, 24. Improvement over reuse
++0.116 -> +0.039, positive in every group; beta adds only in the weakest group. Paper: "One coefficient or two", Appendix F.
+(3) Text: abstract shortened and restated; Proposition 2 remark (sampling removes the bias only if the law is right);
+"our earlier work" removed (anonymity). Still open from the reading: Appendices B and G are in the notation of earlier versions;
+state-model numbers (0.71 / 0.78 / 0.772 / 0.779) come from different populations and are not disentangled in one place;
+benchmark residual-reuse numbers differ between Table 5 and Appendix F text; simulator-state target only in the appendix.
