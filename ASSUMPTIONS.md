@@ -1411,3 +1411,20 @@ over 296): model 0.021, reuse 0.506, (1, slope) 0.518 (above reuse 242), (persis
 systems constants 0.558, alpha-only 0.570, TwinPrior 0.596, best 0.608. TwinPrior above the three rules on 288 / 293 / 293.
 corr(slope, beta*) 0.36; corr(persist, alpha*) 0.17. Paper: two rows in Table 2 (dagger: 296 systems), one sentence in
 "Adaptive residual transport", Appendix F "Log-only rules". Also: input counts worded uniformly in Section 3.
+
+## A109 (2027-01-01) Coverage check: the prior abstains outside the source range (development, POST HOC w.r.t. the benchmarks)
+scripts/sysimg_gate.py (results/sysimg_gate.json). Signature of a system = median over its queries of the six scale inputs
+(logs and model only). If any of the six is outside the [min, max] of the source systems' signatures, residual reuse is used for
+that system. No tuned threshold; the rule was written after the benchmark results were known, and after seeing that the
+benchmarks sit at the 0th percentile of log(e_c/n_c) among the sources.
+Benchmarks (range of all 340): fires on hand (-1.74), fetch (-2.04), cup (-1.98) and the iid variants (-1.78 to -2.06); source
+minimum -1.72, so HandReach is outside by 0.02 only. Does not fire on hand_affine50 (-1.66), hand_affine100 (-1.64), hand_load
+(-1.56). With the check: clean benchmarks = residual reuse (0.906 / 0.966 / 0.940 instead of 0.887 / 0.778 / 0.577); gain-fault
+variants keep the prior (0.766 vs 0.728, 0.352 vs 0.151).
+Cost: unseen tasks fires on 10/340 (all ten were improved by the prior, median +0.039): median 0.594 (0.596), above reuse 320
+(330); worst loss unchanged (-0.233). ManiSkill 0/84. DINOv2-B 1/60, MAE 8/60, SigLIP 2 7/60 (medians 0.631 / 0.667 / 0.619 vs
+0.638 / 0.674 / 0.623). Leave-one-value-out: H=1 53/77 (prior improves 45 of them; median 0.719 vs 0.730), H=32 8/50,
+behaviour=low 10/97, disturbance=none 9/81, others <= 6.
+The check is NOT part of the frozen method of the sealed series; it is reported as an optional safeguard. Paper: Section 5.5
+"Published benchmarks", abstract (last sentence), limitations ("post hoc"), Appendix F "Coverage check".
+Main-text trims to stay at 9 pages (no content removed from the appendix); Figure 3 at 0.9 linewidth.
