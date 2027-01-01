@@ -1334,3 +1334,24 @@ default-recipe systems, which are excluded as sources through the task folds): r
 reuse 0.470 / 0.445 / 0.418 / 0.453, constants 0.481 / 0.459 / 0.464 / 0.491; above reuse 24/24 for all four; above constants
 24 / 24 / 22 / 22; gap closed 0.94 / 0.92 / 0.89 / 0.95; feature space above both on 24/24 each. results/pop_transfer.jsonl
 (names recipe_h2, recipe_h4, recipe_h8, recipe_w256). Paper: Appendix F "Other predictor recipes", one clause in Section 5.5.
+
+## A104 (2026-12-31) Encoders of other families: MAE and SigLIP 2 (user approved the weight download)
+Weights timm/vit_base_patch16_224.mae and timm/vit_base_patch16_siglip_224.v2_webli (specs mae_cls, siglipb_global, 768-d) in
+the HF cache of rn05, copied to rn04 and rn03. data/make_systems_img_enc2.py: 60 new Meta-World image systems enc1000-1059
+(seeds 8100+i, random seed 20270108, axes as A102). scripts/aux/enc2_node.sh on rn05 and rn04 (30 systems each): frames encoded
+with MAE (base encmae), SigLIP 2 (encmae_siglipb_global) and DINOv2-S (encmae_dinov2s_cls); own predictor and readout per
+version (median held-out readout R2 0.987 MAE, 0.981 SigLIP 2); 180 fits, 0 failures, replay exact. Evaluation
+scripts/pop_transfer_eval.py (prior of the 340 DINOv2-S development systems, folds without the target's task), run once per
+version, no criteria fixed in advance (names enc_mae, enc_siglip2, enc2_dinov2s in results/pop_transfer.jsonl).
+Readout (model / reuse / constants / beta-only / alpha-only / prior / best):
+MAE 0.144 / 0.622 / 0.624 / 0.659 / 0.670 / 0.674 / 0.695; above reuse 55/60 (+0.052 [+0.039,+0.074]), constants 54
+(+0.024 [+0.018,+0.044]), alpha-only 40; gap 88%.
+SigLIP 2 0.069 / 0.556 / 0.568 / 0.593 / 0.613 / 0.623 / 0.632; above reuse 58 (+0.064 [+0.046,+0.094]), constants 53
+(+0.023 [+0.017,+0.050]), alpha-only 44; gap 92%.
+DINOv2-S same episodes 0.053 / 0.578 / 0.598 / 0.622 / 0.634 / 0.649 / 0.658; above reuse 57 (+0.060 [+0.049,+0.103]),
+constants 53, alpha-only 47.
+Feature space (reuse / constants / prior): MAE 0.294 / 0.393 / 0.475 (above 58, 57); SigLIP 2 0.088 / 0.279 / 0.359 (60, 60);
+DINOv2-S 0.165 / 0.329 / 0.413 (60, 60).
+Figure 3 row "Other encoders" now pools DINOv2-B, MAE and SigLIP 2: 169/180 above reuse, +0.058 [+0.043,+0.077].
+Paper: Section 5.5, Appendix F "Encoders of other families", limitation "one encoder family" removed, refs he2022masked,
+tschannen2025siglip. Dumps: rn05 /var/tmp/cfrisk/encmae* (until Jan 3), ab_phys and ab_physd also rn03 /scratch/hmn2q_cfrisk/encmae*.

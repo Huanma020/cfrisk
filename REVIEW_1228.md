@@ -90,3 +90,4 @@ image-trained prior still below residual reuse on the three clean published benc
 - W6 / generality: 84 image systems in ManiSkill; the prior trained on Meta-World only is above residual reuse on 84/84
   (0.213 -> 0.390; constants 0.304; best 0.430). One evaluation, not sealed. Alpha-only does as well there.
 - "Why two numbers": richer maps fitted on 1,000 target twins gain a median 0.008-0.019 (linear) and 0.010 (trees).
+- 2026-12-31 A104: encoder-family limitation closed (MAE 55/60, SigLIP 2 58/60 above residual reuse; see ASSUMPTIONS A104).

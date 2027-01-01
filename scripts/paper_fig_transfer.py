@@ -1,6 +1,6 @@
 """Figure fig_transfer_cwm: every test of the image-trained TwinPrior on systems it was not developed on, in one view
-(readout coordinates). Rows: unseen tasks (development, 340), sealed series (120) and its new-values half (60), DINOv2-B
-encoder (60), other predictor recipes (4 x 24), ManiSkill (84). (a) medians of residual reuse, source constants, TwinPrior and
+(readout coordinates). Rows: unseen tasks (development, 340), sealed series (120) and its new-values half (60), other
+encoders (DINOv2-B, MAE, SigLIP 2; 3 x 60), other predictor recipes (4 x 24), ManiSkill (84). (a) medians of residual reuse, source constants, TwinPrior and
 best constants; (b) median improvement over residual reuse with task-clustered 95% intervals and the count of systems above it.
 Reads results/sysimg_coef_physd340c.json, img_score.jsonl, pop_transfer.jsonl, msimg_eval.jsonl."""
 import json, os, sys
@@ -17,7 +17,10 @@ C = json.load(open(f"{ROOT}/results/sysimg_coef_physd340c.json")); add("Unseen t
 S = rd("img_score.jsonl")[-1]["per_sys"]; T = sorted(S); add("Sealed systems", "scored once", [S[i]["physd"] for i in T], [S[i]["spec"]["task"] for i in T])
 N = [i for i in T if S[i]["spec"]["group"] == "new"]; add("Sealed, new axis values", "block length, disturbance", [S[i]["physd"] for i in N], [S[i]["spec"]["task"] for i in N])
 PT = {(r["name"], r["version"]): r for r in rd("pop_transfer.jsonl")}; SPE = {s["id"]: s for s in json.load(open(f"{ROOT}/data/systems_img_enc.json"))}; SPD = {s["id"]: s for s in json.load(open(f"{ROOT}/data/systems_img.json"))}
-B = PT[("dinov2b", "physd")]["per_sys"]; add("Another encoder", "DINOv2-B", [B[i] for i in sorted(B)], [SPE[i]["task"] for i in sorted(B)])
+SPE.update({s["id"]: s for s in json.load(open(f"{ROOT}/data/systems_img_enc2.json"))}); P, tk = [], []
+for v in ("dinov2b", "enc_mae", "enc_siglip2"):
+    q = PT[(v, "physd")]["per_sys"]; P += [q[i] for i in sorted(q)]; tk += [SPE[i]["task"] for i in sorted(q)]
+add("Other encoders", "DINOv2-B, MAE, SigLIP 2", P, tk)
 P, tk = [], []
 for v in ("h2", "h4", "h8", "w256"):
     q = PT[(f"recipe_{v}", "physd")]["per_sys"]; P += [q[i] for i in sorted(q)]; tk += [SPD[i]["task"] for i in sorted(q)]
