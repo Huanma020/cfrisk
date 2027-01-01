@@ -1428,3 +1428,4 @@ behaviour=low 10/97, disturbance=none 9/81, others <= 6.
 The check is NOT part of the frozen method of the sealed series; it is reported as an optional safeguard. Paper: Section 5.5
 "Published benchmarks", abstract (last sentence), limitations ("post hoc"), Appendix F "Coverage check".
 Main-text trims to stay at 9 pages (no content removed from the appendix); Figure 3 at 0.9 linewidth.
+Addendum A109: prior scored on all eleven benchmark dumps (results/cwm_prior_img.jsonl, name img340_ctx_all): check fires on 8 (prior below reuse on all 8, by 0.018-0.486), silent on 3 (affine50 +0.038, affine100 +0.202, load -0.040 = one miss).
