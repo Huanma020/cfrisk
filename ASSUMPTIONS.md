@@ -1387,3 +1387,17 @@ Readout (model / reuse / constants / beta-only / alpha-only / prior / best): 400
 -> More data improves the factual fit but NOT the model prediction on twin queries; the population's weak model predictions are
 not an artefact of short training. It does not produce a strong-model regime either; for that see the grouping of A105 (2).
 Dumps: rn05 /var/tmp/cfrisk/imgbig (until Jan 3), ab_phys and ab_physd also rn03 /scratch/hmn2q_cfrisk/imgbig.
+
+## A107 (2027-01-01) Text: benchmark normalisation, Appendices B and G (no new results)
+Table 5 (benchmarks) was in the benchmark paper's normalisation (1 - SSE / Var(y_cf), "R2_cf" in results/cwm_*.jsonl) while the
+text of Appendix F and Section 5.5 used ours (1 - SSE / sum t^2, "R2_t"); hence residual reuse 0.886 / 0.966 / 0.925 in the table
+against 0.906 / 0.966 / 0.940 in the text. Table 5 and its paragraph are now in our normalisation throughout (model 0.537 / 0.468 /
+0.564; reuse 0.906 / 0.966 / 0.940; constants own twins 0.940 / 0.976 / 0.970; other simulators 0.937 / 0.972 / 0.970; tree prior
+0.891 / 0.954 / 0.950; state prior 0.726 / 0.698 / 0.471; gain fault rows likewise); the caption gives the other normalisation's
+residual-reuse values. The "0.86, 0.96, 0.92" reproduction line is the official script (their scoring) and is kept.
+Appendix B: opening no longer refers to an "earlier version"; stale sentence on 48 image systems removed. Appendix G: opening
+states how the pilot relates to the main text (gain level only, task as unit, T_R / T_O in main-text notation); "earlier
+ranking study" / "six earlier tasks" / "within-file" reworded. Defined: harm AUROC, parents, K_1.
+rn04 job 19831 was cancelled 2027-01-01 03:39 (before its 06:08 end); features and predictor checkpoints that existed only on
+rn04 (42 ManiSkill image systems with odd index; 30 systems each of encb*/encmae*; 40 of imgbig) are gone; all evaluation dumps
+(ab_*) are complete on rn05, ab_phys/ab_physd also on rn03.
