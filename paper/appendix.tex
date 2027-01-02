@@ -422,7 +422,7 @@ State model & other tasks & 0.057 & 0.586 & 0.532 & \textbf{0.779} & $+0.120$ $[
 
 \paragraph{Gain head.} The five task folds on the 340 systems are in Table~\ref{tab:gain}; here we split the 240 systems by block length. At one step, selection realises 0.12 against 0.04 for residual reuse (74 of 77 systems). At four steps it realises 0.23 against 0.11 (84 of 91), and at eight steps 0.33 against 0.31 (44 of 72). The mean-gain error ratio is 1.63, 0.74 and 2.44. With state models on the same data the gain head selects 0.36 against 0.31 (187 of 240 systems) with a mean-gain error ratio of 0.57.
 
-\paragraph{Reading.} Together with Table~\ref{tab:cwm}, these results say that residual reuse is not the right default outside clean shared-noise benchmarks. A population-level correction is needed with image models, but one learned coefficient gives nearly all of it: in readout coordinates learned $\alpha$ only is a median 0.005 below the full prior per system (Table~\ref{tab:main}), and as physical increments learned $\beta$ only is at least as good as the full prior (0.713 against 0.688, Appendix~\ref{app:image-outcome}). The full prior adds to $\alpha$ only where the model prediction scores below zero (Appendix~\ref{app:image-bystrength}). A query-level prior adds much with state models and nothing measurable with image models (Appendix~\ref{app:image-simpler}). On the benchmarks of Table~\ref{tab:cwm} every prior of ours is below residual reuse on the three clean datasets; on the two gain-fault variants the prior trained on the image population is above it (0.77 against 0.73 and 0.35 against 0.15, Appendix~\ref{app:image-benchprior}) and the prior trained on the state population is not.
+\paragraph{Reading.} Together with Table~\ref{tab:cwm}, these results say that residual reuse is not the right default outside clean shared-noise benchmarks. A population-level correction is needed with image models, but one learned coefficient gives nearly all of it: in readout coordinates learned $\alpha$ only is a median 0.005 below the full prior per system (Table~\ref{tab:main}), and as physical increments learned $\beta$ only is level with the full prior (0.661 against 0.659 on the 338 systems, Appendix~\ref{app:image-outcome}). The full prior adds to $\alpha$ only where the model prediction scores below zero (Appendix~\ref{app:image-bystrength}). A query-level prior adds much with state models and nothing measurable with image models (Appendix~\ref{app:image-simpler}). On the benchmarks of Table~\ref{tab:cwm} every prior of ours is below residual reuse on the three clean datasets; on the two gain-fault variants the prior trained on the image population is above it (0.77 against 0.73 and 0.35 against 0.15, Appendix~\ref{app:image-benchprior}) and the prior trained on the state population is not.
 
 \subsection{Predictor strength, long blocks and system-level inputs}
 \label{app:image-strength}
@@ -674,6 +674,32 @@ These are upper references that use a thousand twins of the target; none of them
 \paragraph{Variants of the sources.} Without the system-level medians the readout scores are 0.82, 0.66 and 0.43. With sources restricted to blocks of 16 and 32 steps, a choice made after seeing these numbers, they are 0.83, 0.80 and 0.81 with the medians and 0.80, 0.91 and 0.87 without. No variant reaches residual reuse on the three clean benchmarks.
 
 \paragraph{Benchmark datasets as additional sources.} Adding the benchmark datasets of the other two environments to the sources (each resampled 20 times; the target environment contributes nothing) brings the readout scores to 0.89, 0.95 and 0.90, within 0.01 to 0.04 of residual reuse, and keeps the advantage on the gain-fault variants (0.76 and 0.31). The prior then predicts $\alpha$ of 0.6 to 0.75, still short of the best value. This was run after the numbers above were known.
+
+\paragraph{Physical increments.} Scored as physical increments the benchmarks barely change: best coefficients $(0.93,1.28)$, $(0.99,1.16)$ and $(0.98,1.27)$ for HandReach, FetchReach and Ball-in-Cup, residual reuse 0.909, 0.971 and 0.945. The prior trained on the 338 development systems scores 0.886, 0.861 and 0.657 (system-level map 0.837, 0.862, 0.668); it is below residual reuse on the same nine of eleven datasets and above on the two gain-fault variants (0.776 against 0.738, 0.303 against 0.129). It predicts $\alpha$ of 0.58 to 0.78 where the best value is 0.93 to 0.99. The system-level medians of the benchmarks lie inside the source range on most datasets, so the coverage check below does not explain the loss. With the other two simulators' benchmark datasets added to the sources the scores are 0.881, 0.969 and 0.856 for the prior and 0.872, 0.976 and 0.922 for the system-level map. These runs were made after the readout results were known.
+
+\subsection{Pre-registered external test on BlueROV}
+\label{app:ext}
+
+\paragraph{Protocol.} BlueROV is a fourth simulator of the published benchmark that we had not run before the protocol was fixed (\texttt{PROTOCOL\_EXT.md}, tagged before data collection). The rule under test is the system-level map trained on the 338 development systems and the eleven datasets of the other three simulators; outcomes are physical increments. Criteria: E1, the map is not more than 0.01 below residual reuse; E2, it is above the model prediction; E3, it is not below the same map trained without the benchmark datasets. The predictors on the smallest dataset (8,192 episodes) stopped early with a held-out loss near one, so before any scoring we added the benchmark's two larger datasets of the same system; the criteria apply to each of the three. There was one scoring run.
+
+\begin{table}[h]
+\caption{External test on BlueROV, $R^2$ as physical increments. ``+bench'' adds the eleven datasets of the other three published simulators to the sources. Best constants are cross-fitted on the target's own twins. The last column is post hoc.}
+\label{tab:ext}
+\centering\small
+\begin{tabular}{lcccccccc}
+\toprule
+Episodes & model & reuse & map +bench & prior +bench & map & prior & best const. & bench const.\\
+\midrule
+8{,}192 & 0.463 & 0.815 & 0.659 & 0.696 & 0.662 & 0.649 & 0.914 & 0.884\\
+32{,}768 & 0.548 & 0.908 & 0.825 & 0.827 & 0.843 & 0.847 & 0.960 & 0.951\\
+131{,}072 & 0.584 & 0.945 & 0.907 & 0.927 & 0.916 & 0.866 & 0.975 & 0.969\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.} E1 fails on all three datasets: the map is below residual reuse by 0.156 $[0.148,0.163]$, 0.083 $[0.080,0.086]$ and 0.039 $[0.037,0.041]$. E3 fails on all three (the benchmark sources change the map by $-0.004$, $-0.018$ and $-0.010$). E2 holds. The best coefficients are $(0.92,1.55)$, $(0.95,1.35)$ and $(0.96,1.25)$; the map predicts an effect coefficient of 0.61 to 0.91 and a surprise coefficient of 0.72 to 0.91. Eleven benchmark datasets among 349 sources do not move the trees away from the coefficients of our population.
+
+\paragraph{Post hoc.} After the scoring we fitted two constants on the eleven datasets of the other three simulators, $(0.85,1.23)$. They score 0.884, 0.951 and 0.969 on BlueROV, above residual reuse on each dataset (last column of Table~\ref{tab:ext}). Leaving one simulator out among the nine datasets without a gain fault, the other simulators' constants are above residual reuse on nine of ten target datasets (HandReach 0.944 against 0.909, Ball-in-Cup 0.977 against 0.945, FetchReach 0.976 against 0.971; one FetchReach noise variant 0.962 against 0.967). This was not a test and is one family of simulators; it suggests that calibration by twins transfers within a kind of system and that one map over both kinds needs more systems of each.
 
 \subsection{Coverage check}
 \label{app:image-coverage}
