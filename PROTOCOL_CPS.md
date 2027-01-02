@@ -47,3 +47,27 @@ Group-conditional coverage on new groups (2306.06342), intervals for a fixed wor
 (2610.35877) and per-action prediction sets for decisions (2607.02206) exist. What would be new here is only: the width is
 decided by log statistics of the target system, and the calibration uses twins of other systems. 2605.05051 (no finite
 valid interval for individual effects from observational data without structure) is cited only after its conditions are checked.
+
+## Literature check (2027-01-02, abstract and HTML pages read by a fetch agent; the HTML of 2605.05051 was read only in part)
+- 2605.05051 (Tao, Zhou, Yang): estimand is the individual treatment effect Y(1) - Y(0) with a binary treatment, under strong
+  ignorability and overlap, real-valued outcomes; any set with marginal coverage uniformly over that class has infinite
+  expected length, because the coupling of the two potential outcomes is free. It applies to our setting only as motivation:
+  our action is continuous, outcomes are physically bounded (with bounded outcomes a finite trivial set exists), and the
+  statement is uniform over a class, not about one known law. Cite with these caveats, not as a theorem about our problem.
+- 2306.06342 (Lee, Barber, Willett): distribution-free inference with hierarchical data (repeated measurements per group).
+- 2610.35877 (Mittal, Gupta): weighted conformal calibration of a fixed world model under a change of policy; one robot system.
+- 2607.02206 (Zheng, Jin): prediction sets for counterfactual decisions with policy-coupled coverage.
+
+## Result (2027-01-02, single run, no rerun; results/cps_check.json, logs/cps_check.log): NOT ALL FOUR -> dropped
+| criterion | threshold | observed | |
+|---|---|---|---|
+| a) coverage on unseen tasks | mean >= 0.88; >= 85% of systems with >= 0.80 | mean 0.894; 88.8% of systems (minimum over systems 0.18) | pass |
+| b) log-only set (model centre, radius from the target's factual residuals) | mean coverage < 0.80 | 0.801 | **fail** (by 0.001) |
+| c) median radius against constant-width reuse set | at least 15% smaller | 0.94 against 3.13 (70% smaller; constant set covers 0.903) | pass |
+| d) adopt when the lower bound > 0 instead of the point estimate > 0 | harmful share down by >= 1/3 and realised gain >= half | harmful share 0.426 -> 0.162 (down 62%); realised gain 0.110 -> 0.033 (30%) | **fail** (gain) |
+Further numbers: the log-only radius around the TwinPrior centre covers 0.887 with a median radius of 1.13 (ours 0.94): the
+target's own factual residual quantile is nearly sufficient for the width, so twins add little there. One-sided gain bound
+covers 0.904. Triangle-inequality bound from the state set: 6,482 adoptions of 2.7 million pairs, harmful share 0.079,
+realised gain 0.005. At 80%: coverage 0.793, 66% of systems with >= 0.80. Coverage by behaviour 0.876-0.924, by block
+length 0.868-0.907, by disturbance 0.880-0.916.
+Decision by the rule fixed beforehand: the prediction sets do not go into the paper. Thresholds were not changed.

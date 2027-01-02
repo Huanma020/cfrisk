@@ -1495,3 +1495,11 @@ nothing at H <= 4. 80 new systems with H in {16, 32} (data/make_systems_img_str.
 drawn as before, official recipe. Evaluation, once, no thresholds: the prior trained on all 340 development systems, unchanged
 (scripts/pop_transfer_eval.py); reported against the model, residual reuse, source constants, alpha-only and the target's best
 coefficients, overall and by model-alone R2 (< 0.2, 0.2-0.4, 0.4-0.6, > 0.6). Whatever comes out is reported.
+
+A113 final (24 systems): effect correlation 0.374 official, 0.347 linear+network, 0.341 both, 0.339 linear only; model-alone
+increment R2 0.127 / 0.097 / 0.080 / 0.108. No variant strengthens the predictor. Negative.
+
+## A115 (2027-01-02) Counterfactual prediction sets (user's candidate method part): keep/drop check, DROPPED
+PROTOCOL_CPS.md (criteria committed in 9450d35 before the run). Two of four criteria fail: the log-only set already covers
+0.801 (threshold < 0.80), and deciding with the lower bound keeps only 30% of the realised gain (threshold 50%), although the
+harmful share falls from 0.43 to 0.16. Coverage (0.894) and width (70% below a constant-width reuse set) pass. Not in the paper.
