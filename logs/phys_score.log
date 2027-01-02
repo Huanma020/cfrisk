@@ -1,0 +1,26 @@
+left out []
+338 systems
+100 systems
+inc   all        n=100 oi +0.085 rr +0.641 dis_beta +0.643 const +0.599 const_H +0.614 sys8 +0.679 alpha_only +0.678 beta_only +0.675 full +0.684 oracle +0.708 | prior above: oi 96 rr 75 dis_beta 78 const 80 const_H 77 sys8 55 alpha_only 67 beta_only 53
+inc   H=1        n= 20 oi -0.039 rr +0.896 dis_beta +0.922 const +0.915 const_H +0.905 sys8 +0.968 alpha_only +0.920 beta_only +0.971 full +0.951 oracle +0.972 | prior above: oi 20 rr 17 dis_beta 16 const 17 const_H 16 sys8 1 alpha_only 17 beta_only 0
+inc   H=4        n= 20 oi +0.043 rr +0.805 dis_beta +0.803 const +0.803 const_H +0.801 sys8 +0.821 alpha_only +0.822 beta_only +0.830 full +0.815 oracle +0.829 | prior above: oi 20 rr 12 dis_beta 14 const 16 const_H 15 sys8 12 alpha_only 12 beta_only 9
+inc   H=8        n= 20 oi +0.113 rr +0.524 dis_beta +0.543 const +0.604 const_H +0.608 sys8 +0.604 alpha_only +0.563 beta_only +0.601 full +0.607 oracle +0.628 | prior above: oi 20 rr 15 dis_beta 16 const 15 const_H 14 sys8 11 alpha_only 15 beta_only 13
+inc   H=16       n= 20 oi +0.237 rr +0.464 dis_beta +0.475 const +0.413 const_H +0.512 sys8 +0.528 alpha_only +0.520 beta_only +0.516 full +0.507 oracle +0.573 | prior above: oi 18 rr 16 dis_beta 16 const 15 const_H 15 sys8 16 alpha_only 10 beta_only 14
+inc   H=32       n= 20 oi +0.422 rr +0.443 dis_beta +0.442 const +0.319 const_H +0.285 sys8 +0.537 alpha_only +0.556 beta_only +0.492 full +0.552 oracle +0.569 | prior above: oi 18 rr 15 dis_beta 16 const 17 const_H 17 sys8 15 alpha_only 13 beta_only 17
+inc   model>=0.4 n= 16 oi +0.516 rr +0.638 dis_beta +0.630 const +0.379 const_H +0.394 sys8 +0.618 alpha_only +0.654 beta_only +0.631 full +0.615 oracle +0.661 | prior above: oi 14 rr 12 dis_beta 12 const 16 const_H 15 sys8 13 alpha_only 9 beta_only 14
+338 systems
+100 systems
+physd all        n=100 oi +0.129 rr +0.546 dis_beta +0.543 const +0.565 const_H +0.596 sys8 +0.611 alpha_only +0.603 beta_only +0.576 full +0.607 oracle +0.628 | prior above: oi 98 rr 90 dis_beta 91 const 88 const_H 73 sys8 60 alpha_only 62 beta_only 86
+physd H=1        n= 20 oi -0.028 rr +0.709 dis_beta +0.720 const +0.738 const_H +0.752 sys8 +0.757 alpha_only +0.741 beta_only +0.739 full +0.754 oracle +0.758 | prior above: oi 20 rr 20 dis_beta 19 const 19 const_H 10 sys8 5 alpha_only 18 beta_only 15
+physd H=4        n= 20 oi +0.044 rr +0.464 dis_beta +0.467 const +0.542 const_H +0.538 sys8 +0.561 alpha_only +0.549 beta_only +0.499 full +0.565 oracle +0.564 | prior above: oi 20 rr 20 dis_beta 20 const 18 const_H 17 sys8 13 alpha_only 9 beta_only 19
+physd H=8        n= 20 oi +0.171 rr +0.405 dis_beta +0.409 const +0.466 const_H +0.466 sys8 +0.490 alpha_only +0.486 beta_only +0.449 full +0.502 oracle +0.503 | prior above: oi 19 rr 19 dis_beta 19 const 16 const_H 16 sys8 9 alpha_only 12 beta_only 20
+physd H=16       n= 20 oi +0.412 rr +0.530 dis_beta +0.525 const +0.514 const_H +0.574 sys8 +0.532 alpha_only +0.578 beta_only +0.544 full +0.561 oracle +0.592 | prior above: oi 20 rr 15 dis_beta 16 const 17 const_H 15 sys8 18 alpha_only 9 beta_only 16
+physd H=32       n= 20 oi +0.649 rr +0.641 dis_beta +0.639 const +0.624 const_H +0.701 sys8 +0.716 alpha_only +0.711 beta_only +0.657 full +0.709 oracle +0.740 | prior above: oi 19 rr 16 dis_beta 17 const 18 const_H 15 sys8 15 alpha_only 14 beta_only 16
+physd model>=0.4 n= 32 oi +0.580 rr +0.627 dis_beta +0.624 const +0.608 const_H +0.663 sys8 +0.684 alpha_only +0.681 beta_only +0.637 full +0.690 oracle +0.702 | prior above: oi 31 rr 24 dis_beta 25 const 29 const_H 23 sys8 24 alpha_only 17 beta_only 26
+Q1 PASS {"median_diff": 0.03197249677400665, "ci": [0.017040720612471343, 0.04849084876437987], "share": 0.75, "ok": true}
+Q2 PASS {"against": "const", "median_diff": 0.033823793744601094, "ci": [0.023007285321307348, 0.04512328051629444], "share": 0.8, "ok": true}
+Q3 PASS {"against": "const_H", "median_diff": 0.03122677740954577, "ci": [0.015095742492468922, 0.04699660691553398], "share": 0.77, "ok": true}
+Q4 PASS {"against": "dis_beta", "median_diff": 0.02719328695430051, "ci": [0.013601458089988805, 0.0407476190545093], "share": 0.78, "ok": true}
+Q5 PASS {"n": 60, "median_diff": 0.03518367433758429, "share": 0.7666666666666667, "ok": true}
+Q6 PASS {"n_long": 40, "share_above_beta_only_long": 0.775, "n_short": 40, "share_above_alpha_only_short": 0.725, "ok": true}
+all pass: True

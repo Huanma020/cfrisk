@@ -54,3 +54,20 @@ full prior (0.694 against 0.683).
 ## Rules
 One scoring run. No threshold, input, learner setting or system list changes after the tag. A failed criterion is reported as
 failed, in the paper too. Deviations forced by errors are written into this file as amendments with a new tag before the scoring.
+
+## Result (2027-01-02, one scoring run, `results/phys_score.jsonl`, log `logs/phys_score.log`)
+100 systems, none left out (replay exact on all 100, dumps finite). Development base: 338 systems. No amendment was needed.
+Physical increments, medians: model 0.085, residual reuse 0.641, disagreement rule 0.643, two source constants 0.599, constants per
+block length 0.614, system-level inputs only 0.679, learned alpha only 0.678, learned beta only 0.675, TwinPrior 0.684, best
+constants 0.708.
+- Q1 PASS: median difference to residual reuse +0.032 [0.017, 0.048]; above on 75/100 (threshold 75 %, met exactly).
+- Q2 PASS: above two source constants on 80/100; +0.034 [0.023, 0.045].
+- Q3 PASS: above constants per block length on 77/100; +0.031 [0.015, 0.047].
+- Q4 PASS: above the log-only disagreement rule on 78/100; +0.027 [0.014, 0.041].
+- Q5 PASS: blocks of 8, 16, 32 steps: above residual reuse on 46/60; median +0.035.
+- Q6 PASS: above learned beta only on 31/40 systems with 16 or 32 steps; above learned alpha only on 29/40 with 1 or 4 steps.
+Without thresholds: TwinPrior above system-level inputs only on 55, above alpha only on 67, above beta only on 53 (all systems).
+By block length (1, 4, 8, 16, 32), residual reuse / TwinPrior: 0.896/0.951 (17/20), 0.805/0.815 (12/20), 0.524/0.607 (15/20),
+0.464/0.507 (16/20), 0.443/0.552 (15/20). Learned beta only: 0.971, 0.830, 0.601, 0.516, 0.492 (prior above on 0, 9, 13, 14, 17).
+Systems whose model alone explains >= 0.4 (16): residual reuse 0.638, TwinPrior 0.615 in median, TwinPrior above on 12 of 16.
+Readout coordinates: residual reuse 0.546, TwinPrior 0.607 (above on 90), two constants 0.565 (88), per block 0.596 (73).
