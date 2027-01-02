@@ -1503,3 +1503,23 @@ increment R2 0.127 / 0.097 / 0.080 / 0.108. No variant strengthens the predictor
 PROTOCOL_CPS.md (criteria committed in 9450d35 before the run). Two of four criteria fail: the log-only set already covers
 0.801 (threshold < 0.80), and deciding with the lower bound keeps only 30% of the realised gain (threshold 50%), although the
 harmful share falls from 0.43 to 0.16. Coverage (0.894) and width (70% below a constant-width reuse set) pass. Not in the paper.
+
+## A116 (2027-01-02) Is the carried-over surprise mainly readout error? Outcome definitions (development; reviewer point)
+scripts/sysimg_clean.py, sysimg_rho0.py, sysimg_clean_inc.py; task folds with seed 0; same learner; inputs recomputed per version.
+Versions (median R2 model / reuse / source constants / alpha-only / beta-only / prior / best):
+- physd (readout of logged and twin frame; paper's space), 338: 0.049 / 0.509 / 0.554 / 0.572 / 0.553 / 0.601 / 0.608; prior > reuse 328, > constants 301.
+- phys (logged outcome read out, twin = simulator state), 338: 0.002 / 0.109 / 0.174 / 0.148 / 0.162 / 0.177 / 0.206; 310, 249.
+- clean (logged and twin = simulator state, prediction = readout of the predicted frame), 338: 0.002 / 0.747 / 0.762 / 0.757 / 0.799 / 0.781 / 0.810;
+  237, 235. Here the surprise is dominated by the readout error of the starting frame, which both branches share (its power is 3.5 times
+  the readout-space surprise at H=1), so reuse is nearly perfect (0.995 at H=1): not a fair physical test.
+- inc (PHYSICAL INCREMENTS: predicted change = readout(predicted frame) - readout(starting frame); logged and twin outcome = true change
+  of the simulator state), 296 systems with a stored readout: 0.012 / 0.613 / 0.633 / 0.657 / 0.713 / 0.688 / 0.733; prior > reuse 252
+  (median +0.038), > constants 244 (+0.029), > alpha-only 215; alpha* 0.92 (0.99 at H=1), beta* 0.52 (0.18 expert-like data).
+  By block length reuse -> prior: 0.948 -> 0.964 (59/77), 0.616 -> 0.734 (85/91), 0.514 -> 0.596 (64/72), 0.470 -> 0.555 (38/49), 0.372 -> 0.430 (6/7).
+  Expert-like data: 0.312 -> 0.588 (79/85). Learned beta alone (0.713) is above the full prior (0.688).
+Reading: in readout coordinates part of alpha* < 1 is measurement (readout) error of the outcome frames (alpha* 0.75 vs 0.92 in physical
+increments). The improvement over reuse and over constants survives in physical increments, where it comes from the effect coefficient.
+Two systems (img0330, img0331) are left out of the simulator-coordinate versions: float16 overflow in their stored dumps.
+
+A114 addendum (written 2027-01-02 before any A114 fit finished evaluation): the 80 long-block systems are also scored in physical
+increments with the prior trained on the 296 development systems in that space, once, no thresholds.
