@@ -25,7 +25,6 @@
 \newcommand{\TO}{T_{\mathrm{O}}}
 \newcommand{\muh}{\hat\mu}
 \newcommand{\ap}{a'}
-\newcommand{\err}{e_{\mathrm{RR}}}
 
 \title{Calibrating Counterfactual Transport of World Models Across Systems}
 
@@ -61,7 +60,7 @@ We build a population of 340 systems (50 Meta-World tasks crossed with behaviour
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_plane_cwm.pdf}
-\caption{\textbf{The two coefficients, measured and predicted.} (a) Best coefficients of 340 systems with image world models for four families of alternative actions, computed from exact twin outcomes. The model prediction and residual reuse fix one point each for every system; the best values lie below both, in the surprise coefficient and in the effect coefficient. (b, c) TwinPrior predicts the coefficients of systems whose task was never seen in training from factual logs only (five task folds; each point is one system and family).}
+\caption{\textbf{The two coefficients, measured and predicted.} (a) Best coefficients of 340 systems with image world models for four families of alternative actions, computed from exact twin outcomes (readout coordinates). The model prediction and residual reuse fix one point each for every system; the best values lie below both, in the surprise coefficient and in the effect coefficient. (b, c) TwinPrior predicts the coefficients of systems whose task was never seen in training from factual logs only (five task folds; each point is one system and family).}
 \label{fig:plane}
 \end{figure}
 
@@ -82,7 +81,7 @@ We build a population of 340 systems (50 Meta-World tasks crossed with behaviour
 t-\alpha r-\beta\hat c \;=\; u_{\ap}-\alpha\,u_a+(1-\beta)\,\hat c ,
 \label{eq:carry}
 \end{equation}
-and at $\beta=1$ the best surprise coefficient is the share of the unexplained part that carries over from one action to the other, $\E\langle u_a,u_{\ap}\rangle/\E\|u_a\|^2$. The unexplained part has two sources. Let $Y(b)=m(z,b)+\varepsilon_b$ with $\E[\varepsilon_b\mid z]=0$, so that $u_b=\varepsilon_b+e_b$ with the model error $e_b=m(z,b)-\muh(z,b)$. Let $\sigma^2$ and $\omega^2$ be the powers of the disturbance and of the model error on logged actions, and $\rho$ and $\kappa$ their correlations between the two actions. If disturbance and model error are uncorrelated and have the same power under both actions,
+and at $\beta=1$ the best surprise coefficient is the share of the unexplained part that carries over from one action to the other, $\E\langle u_a,u_{\ap}\rangle/\E\|u_a\|^2$. The unexplained part has two sources. Let $Y(b)=m(z,b)+\varepsilon_b$ with $\E[\varepsilon_b\mid z]=0$, so that $u_b=\varepsilon_b+\eta_b$ with the model error $\eta_b=m(z,b)-\muh(z,b)$. Let $\sigma^2$ and $\omega^2$ be the powers of the disturbance and of the model error on logged actions, and $\rho$ and $\kappa$ their correlations between the two actions. If disturbance and model error are uncorrelated and have the same power under both actions,
 \begin{equation}
 \alpha^\star\big|_{\beta=1}=\frac{\rho\,\sigma^2+\kappa\,\omega^2}{\sigma^2+\omega^2}.
 \label{eq:decomp}
@@ -101,13 +100,13 @@ Appendix~\ref{app:proofs} adds two statements: mean values under a convex cost d
 \section{TwinPrior}
 \label{sec:method}
 
-\paragraph{Inputs.} For a query with $D$ active coordinates let $n_r=\|r\|/\sqrt D$, $n_c=\|\hat c\|/\sqrt D$, and let $e_c$ and $e_a$ be the ensemble's standard deviation of the predicted effect and of the factual prediction in the same normalisation. TwinPrior reads ten dimensionless numbers per query: $\log n_c$, $\log n_r$, $\log e_c$, $\log e_a$, $\log(e_c/n_c)$, $\log(n_r/n_c)$, the cosine between $r$ and $\hat c$, the distance between $\ap$ and $a$ per action dimension, and the distance from $\ap$ and from $a$ to the nearest logged action in units of the logged action spread. Eight system-level numbers are appended: the median and the 90th percentile of the last quantity over the system's logged test transitions (with the ten above, the \emph{twelve query inputs}), and the medians of the first six inputs over the system's queries (the \emph{six system-level medians}), which tell the prior how strong the model of this system is. With image models these system-level numbers carry the whole effect (Section~\ref{sec:results}): the prior is in effect a map from a system's log statistics to one pair of coefficients per query family. None of them uses an outcome of an alternative action, the dimension of the state or its units.
+\paragraph{Inputs.} For a query with $D$ active coordinates let $n_r=\|r\|/\sqrt D$, $n_c=\|\hat c\|/\sqrt D$, and let $e_c$ and $e_a$ be the ensemble's standard deviation of the predicted effect and of the factual prediction in the same normalisation. TwinPrior reads ten dimensionless numbers per query: $\log n_c$, $\log n_r$, $\log e_c$, $\log e_a$, $\log(e_c/n_c)$, $\log(n_r/n_c)$, the cosine between $r$ and $\hat c$, the distance between $\ap$ and $a$ per action dimension, and the distance from $\ap$ and from $a$ to the nearest logged action in units of the logged action spread. Eight system-level numbers are appended: the median and the 90th percentile, over the system's held-out logged transitions, of the distance from a logged action to the nearest other logged action (with the ten above, the \emph{twelve query inputs}), and the medians of the first six inputs over the system's queries (the \emph{six system-level medians}), which tell the prior how strong the model of this system is. With image models these system-level numbers carry the whole effect (Section~\ref{sec:results}): the prior is in effect a map from a system's log statistics to one pair of coefficients per query family. The medians are taken over the queries to be answered; none of the inputs uses an outcome of an alternative action, the dimension of the state or its units.
 
 \paragraph{Training.} Two gradient-boosted tree models~\citep{chen2016xgboost} give $\alpha(x)$ and $\beta(x)$. They are fitted by alternating weighted least squares on the source systems: with $\alpha$ fixed, $\beta$ regresses $\langle\hat c,t-\alpha r\rangle/\|\hat c\|^2$ with weights $\|\hat c\|^2$, and symmetrically for $\alpha$; three rounds suffice. Each system is weighted by the inverse of its mean $\|t\|^2$, so that systems count equally. At test time the coefficients are clipped to $[0,1.5]$. Settings are library-style defaults (300 trees of depth 6, learning rate 0.05) and the same everywhere.
 
 \paragraph{Gains.} For decisions we evaluate a predictive spread around $\alpha r+\beta\hat c$ and a \emph{gain head} that maps the gains estimated by residual reuse, by the model and by the transport to the true gain, both trained on the source systems (Appendix~\ref{app:image-gainhead}).
 
-\paragraph{With target twins.} If $k$ twin queries of the target exist, the two constants per family are fitted by least squares shrunk towards the prior's constants with a weight of three pseudo-queries.
+\paragraph{With target twins.} If $k$ twin queries of the target exist, two constants per family of alternative actions (Section~\ref{sec:setup}) are fitted by least squares shrunk towards the prior's constants with a weight of three pseudo-queries.
 
 \section{A population of systems}
 \label{sec:setup}
