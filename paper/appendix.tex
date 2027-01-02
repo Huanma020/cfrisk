@@ -11,11 +11,24 @@ Throughout, the behaviour policy and the rule that chooses $\ap$ may depend on $
 \]
 error of the model shared by the two actions pulls $\alpha^\star$ towards one, so $\alpha^\star$ is no longer the coupling alone.
 
-\paragraph{Proposition~\ref{prop:split}.} Let $H=\nabla^2c(\bar y)$ and $g=\nabla c(\bar y)$ at $\bar y=m(z,\ap)$, functions of $q$. The twin outcome is $Y(\ap)=\bar y+\varepsilon_{\ap}$ and the prediction $\hat Y=\bar y+d+\alpha\varepsilon_a$ with $d=\beta\hat c-\delta$, since $\muh(z,a)+r=m(z,a)+\varepsilon_a$ for a model exact on logged actions. A second-order expansion around $\bar y$ gives $\E\,c(Y(\ap))=\E\,c(\bar y)+\tfrac12\E\tr(H\Sigma)+R_1$ and
+\begin{proposition}[What each coefficient is needed for]
+\label{prop:split}
+In the additive model above with exact $\muh$ on logged actions, let $c(\cdot)$ be a twice differentiable cost and $\Sigma$ the common covariance of $\varepsilon_a$ and $\varepsilon_{\ap}$. For $\alpha\in[0,1]$, to second order in the noise and first order in the mean error $d=\beta\hat c-\delta$ (the term $\tfrac12\E\,d^\top\nabla^2c\,d$ is dropped),
 \[
-\E\,c(\hat Y)=\E\,c(\bar y)+\E\langle g,d\rangle+\tfrac12\E\,d^\top Hd+\alpha\,\E\,d^\top H\varepsilon_a+\tfrac12\alpha^2\E\tr(H\Sigma)+R_2 ,
+\E\,c(\hat Y(\ap))-\E\,c(Y(\ap)) \;\approx\; \E\langle\nabla c,\;\beta\hat c-\delta\rangle+\tfrac12(\alpha^2-1)\,\E\tr(\nabla^2 c\,\Sigma).
 \]
-where the linear terms in $\varepsilon_a$ vanish by conditioning on $q$, the cross term $\alpha\E\,d^\top H\varepsilon_a$ vanishes for the same reason, and $\operatorname{Cov}(\varepsilon_a\mid q)=\Sigma$ by the equal-covariance assumption. The term $\tfrac12\E\,d^\top Hd$ is the one dropped in the statement: it is of second order in the mean error, negligible when $\|d\|=O(\sigma^2)$ with $\sigma^2=\tr\Sigma$, and otherwise it adds to the right-hand side. With bounded third derivatives of $c$, $R_1$ and $R_2$ are $O(\E\|\varepsilon\|^3+\E\|d\|^3)$; for a merely twice differentiable $c$ the statement is the formal second-order expansion. Subtracting gives the stated expression for every $\alpha$, and no term contains $\rho$. The restriction $\alpha\in[0,1]$ concerns the remedy: adding independent noise of covariance $(1-\alpha^2)\Sigma$ to $\hat Y$ restores the trace term, which is possible only for $\alpha\le1$; for $\alpha>1$ the plug-in spread is too large and no added noise corrects it.
+\end{proposition}
+
+\begin{remark}[Systems, not labels]
+\label{prop:systems}
+Let systems have coefficients $\theta_k=(\alpha^\star_k,\beta^\star_k)=h(x_k)+\eta_k$ with system-level inputs $x_k$, $\E\eta_k=0$, $\E\|\eta_k\|^2=\tau^2$, and let each source system supply an estimate of $\theta_k$ with error variance $\sigma_\theta^2/n$ from $n$ twin queries. Averaging over $K_x$ comparable source systems gives $\E\|\hat\theta-\theta_{\mathrm{new}}\|^2=\tau^2+\tau^2/K_x+\sigma_\theta^2/(K_x n)$, while $k$ twin queries of the target alone give $\sigma_\theta^2/k$. In this idealised random-effects account more twins per source system stop helping once $n$ exceeds $\sigma_\theta^2/\tau^2$, more systems keep helping, and the prior is worth $k^\star\approx\sigma_\theta^2/\tau^2$ target twins.
+\end{remark}
+
+\paragraph{Proposition~\ref{prop:split}.} Let $B=\nabla^2c(\bar y)$ and $g=\nabla c(\bar y)$ at $\bar y=m(z,\ap)$, functions of $q$. The twin outcome is $Y(\ap)=\bar y+\varepsilon_{\ap}$ and the prediction $\hat Y=\bar y+d+\alpha\varepsilon_a$ with $d=\beta\hat c-\delta$, since $\muh(z,a)+r=m(z,a)+\varepsilon_a$ for a model exact on logged actions. A second-order expansion around $\bar y$ gives $\E\,c(Y(\ap))=\E\,c(\bar y)+\tfrac12\E\tr(B\Sigma)+R_1$ and
+\[
+\E\,c(\hat Y)=\E\,c(\bar y)+\E\langle g,d\rangle+\tfrac12\E\,d^\top Bd+\alpha\,\E\,d^\top B\varepsilon_a+\tfrac12\alpha^2\E\tr(B\Sigma)+R_2 ,
+\]
+where the linear terms in $\varepsilon_a$ vanish by conditioning on $q$, the cross term $\alpha\E\,d^\top B\varepsilon_a$ vanishes for the same reason, and $\operatorname{Cov}(\varepsilon_a\mid q)=\Sigma$ by the equal-covariance assumption. The term $\tfrac12\E\,d^\top Bd$ is the one dropped in the statement: it is of second order in the mean error, negligible when $\|d\|=O(\sigma^2)$ with $\sigma^2=\tr\Sigma$, and otherwise it adds to the right-hand side. With bounded third derivatives of $c$, $R_1$ and $R_2$ are $O(\E\|\varepsilon\|^3+\E\|d\|^3)$; for a merely twice differentiable $c$ the statement is the formal second-order expansion. Subtracting gives the stated expression for every $\alpha$, and no term contains $\rho$. The restriction $\alpha\in[0,1]$ concerns the remedy: adding independent noise of covariance $(1-\alpha^2)\Sigma$ to $\hat Y$ restores the trace term, which is possible only for $\alpha\le1$; for $\alpha>1$ the plug-in spread is too large and no added noise corrects it.
 
 \paragraph{Remark~\ref{prop:systems}.} This is an idealised random-effects analysis. It assumes that the $K_x$ comparable source systems have the target's input value, $h(x_k)=h(x_{\mathrm{new}})$, that $\eta_k$, $\eta_{\mathrm{new}}$ and the estimation errors $\xi_k$ are independent with mean zero, and that $\theta_k$ is the per-system best constant, so that $\theta_{\mathrm{new}}$ minimises the target's state error. It does not describe boosted trees, which share information across inputs, or the alternating fit of Section~\ref{sec:method}. The estimate is $\hat\theta=K_x^{-1}\sum_k\hat\theta_k$ with $\hat\theta_k=h(x)+\eta_k+\xi_k$, $\E\|\xi_k\|^2=\sigma_\theta^2/n$. Then $\hat\theta-\theta_{\mathrm{new}}=K_x^{-1}\sum_k(\eta_k+\xi_k)-\eta_{\mathrm{new}}$, whose expected squared norm is $\tau^2/K_x+\sigma_\theta^2/(K_xn)+\tau^2$. The state error of coefficients $\theta$ on the target, $\sum\|t-\theta_1r-\theta_2\hat c\|^2$, is a quadratic in $\theta$ with Hessian $2G$, $G$ the Gram matrix of $(r,\hat c)$ over the target's queries, minimised at $\theta_{\mathrm{new}}$; it therefore exceeds its minimum by $(\theta-\theta_{\mathrm{new}})^\top G(\theta-\theta_{\mathrm{new}})$, and $\hat\theta$ is independent of the target's queries. An unbiased fit on $k$ target twins has error $\sigma_\theta^2/k$ and is better than the prior when $k>\sigma_\theta^2/(\tau^2(1+1/K_x)+\sigma_\theta^2/(K_xn))\approx\sigma_\theta^2/\tau^2$.
 
@@ -128,7 +141,7 @@ Best constants & \multicolumn{2}{c}{0.801} & \multicolumn{3}{c}{0.639} \\
 \label{fig:fewshot_mlp}
 \end{figure}
 
-A deployed system has no twins, but a simulator of the target could supply a few (Figure~\ref{fig:fewshot_mlp}). With no twins the prior scores 0.75 against 0.56 for residual reuse and 0.80 for the best constants: it closes a median 92\% of the gap. Two constants per family fitted on ten twin queries of the target alone reach 0.78, already above the prior on 59\% of systems, and thirty reach 0.79. Shrinking towards the prior beats twins alone on 69\% of systems at ten queries and makes no difference from one hundred on; starting from residual reuse instead needs about three hundred queries to come within 0.02. In the terms of Proposition~\ref{prop:systems}, $k^\star$ is about ten twin queries, or forty simulator restores: the prior matters when the target cannot be branched at all, and little once it can.
+A deployed system has no twins, but a simulator of the target could supply a few (Figure~\ref{fig:fewshot_mlp}). With no twins the prior scores 0.75 against 0.56 for residual reuse and 0.80 for the best constants: it closes a median 92\% of the gap. Two constants per family fitted on ten twin queries of the target alone reach 0.78, already above the prior on 59\% of systems, and thirty reach 0.79. Shrinking towards the prior beats twins alone on 69\% of systems at ten queries and makes no difference from one hundred on; starting from residual reuse instead needs about three hundred queries to come within 0.02. In the terms of Remark~\ref{prop:systems}, $k^\star$ is about ten twin queries, or forty simulator restores: the prior matters when the target cannot be branched at all, and little once it can.
 
 \subsection{Gains and decisions}
 \label{sec:gainlevel_mlp}
@@ -344,6 +357,8 @@ State model & other tasks & 0.057 & 0.586 & 0.532 & \textbf{0.779} & $+0.120$ $[
 
 \paragraph{System-level inputs.} On the 340 systems, the six system-level medians of Section~\ref{sec:method} change little for unseen tasks: TwinPrior is above residual reuse on 330 instead of 325 systems and above two constants on 307 instead of 302. They change more when a block length is left out: above residual reuse on 315 instead of 288, above constants on 290 instead of 237, median 0.59 instead of 0.58. Adding the block length itself as an input gives nothing further. At the gain level they make no difference (selection 0.20 with, 0.21 without). The system-level medians were chosen on these systems, which is why the results on these 340 systems count as development results; the sealed series of Appendix~\ref{app:sealedimg} was generated afterwards.
 
+\paragraph{Changes of the recipe.} On 25 development systems (every twelfth with a stored fit, one seed, same data, split and checkpoint selection) we compared the official recipe with three log-only changes: weight decay 0.01 instead of 0.3; a linear map of features and action block fitted in closed form, with the official network trained on what it leaves; and both. The correlation between predicted and true action effect is 0.37, 0.37 (weight decay; same selected checkpoints), 0.35 and 0.34 (medians over the 24 systems that completed all variants), and the linear map alone gives 0.34. Validation selects checkpoints after 400 to 3{,}000 steps, with a held-out loss of 0.4 to 0.85 of the displacement variance. No variant strengthens the predictor.
+
 \subsection{Other encoders}
 \label{app:image-encoders}
 
@@ -410,6 +425,30 @@ above 0.5 & 50 & 0.650 & 0.704 & 0.706 & 45 & 24 \\
 
 \paragraph{More logged data.} More logged data does not make these predictors stronger on counterfactual queries. We drew 40 further specifications and realised each twice, with the default 400 logged episodes and with 1,600 (same seeds; prior applied unchanged, one evaluation, no criteria fixed in advance). With four times the data the validation loss selects later checkpoints (median step 3,750 against 800) and the held-out factual error falls by a fifth. The model prediction on the twin queries stays at 0.06 (0.07 with 400 episodes) and residual reuse at 0.51 (0.55). TwinPrior scores 0.573 and is above residual reuse on 38 of 40 systems (median $+0.050$), against 0.593 and 39 of 40 with 400 episodes (median $+0.050$). The weakness of the model prediction on these queries is therefore not a matter of training length or sample size.
 
+\subsection{Outcome definitions and readout error}
+\label{app:image-outcome}
+The main text scores outcomes in readout coordinates: the logged outcome is the readout of the logged next frame and the twin outcome the readout of the rendered twin frame. The readout errs on both frames, and that error is part of the surprise. Table~\ref{tab:outcome} compares four definitions on the development systems (five task folds, inputs recomputed from each definition's surprise; two systems whose stored simulator-coordinate dumps overflow are left out).
+
+\begin{table}[h]
+\caption{Outcome definitions (development systems, unseen tasks): median $R^2$; in the last columns, systems on which TwinPrior is above residual reuse and above two source constants.}
+\label{tab:outcome}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+Logged / twin outcome & $n$ & Model & Reuse & Const. & $\alpha$ only & $\beta$ only & TwinPrior & Best & $>$ reuse & $>$ const. \\
+\midrule
+Readout / readout (main text) & 338 & 0.049 & 0.509 & 0.554 & 0.572 & 0.553 & 0.601 & 0.608 & 328 & 301 \\
+Readout / simulator state & 338 & 0.002 & 0.109 & 0.174 & 0.148 & 0.162 & 0.177 & 0.206 & 310 & 249 \\
+State / state, absolute & 338 & 0.002 & 0.747 & 0.762 & 0.757 & 0.799 & 0.781 & 0.810 & 237 & 235 \\
+State / state, increments & 296 & 0.012 & 0.613 & 0.633 & 0.657 & 0.713 & 0.688 & 0.733 & 252 & 244 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When only the twin outcome is the simulator state, the readout error of the logged frame has no counterpart in the target and every rule is poor. When both outcomes are the simulator state and the prediction is the readout of the predicted frame (absolute), the surprise is dominated by the readout error of the starting frame, which both branches share (at one-step blocks its power is 3.5 times that of the readout-coordinate surprise), so residual reuse is nearly exact there (0.995 at one step) and this is not a test of the transport. The last row is the physical version used in the main text: the predicted change is the readout of the predicted frame minus the readout of the starting frame, and the logged and twin outcomes are true changes of the simulator state (systems whose readout was stored). There the median $\alpha^\star$ is 0.92 (0.75 in readout coordinates) and the median $\beta^\star$ 0.52. By block length, residual reuse and TwinPrior score 0.948 and 0.964 at one step (prior above on 59 of 77 systems), 0.616 and 0.734 at four (85 of 91), 0.514 and 0.596 at eight (64 of 72), 0.470 and 0.555 at sixteen (38 of 49) and 0.372 and 0.430 at thirty-two (6 of 7). For expert behaviour data they score 0.312 and 0.588 (79 of 85). Learned $\beta$ alone (0.713) is level with the full prior (median per-system difference 0.002).
+
 \subsection{Simpler rules and the number of source systems}
 \label{app:image-simpler}
 
@@ -417,7 +456,7 @@ This is a reanalysis of the 340 development systems on unseen tasks with the sam
 
 \paragraph{Simpler rules.} Two constants fitted on the source systems with the target's block length score 0.567 and are above residual reuse on 314 systems; TwinPrior is above them on 271 (median $+0.016$). The same trees with the eight system-level inputs only (the two coverage numbers and the six medians) give one coefficient pair per system and family. They score 0.597 and are above residual reuse on 332; the full prior is above them on 182 of 340 (median $+0.001$). The full prior's coefficients averaged per system and family score 0.593. On image models the prior is therefore a map from a system's log signature to two coefficients per family, and the per-query inputs do not add to it.
 
-\paragraph{Number of source systems.} With the sources subsampled to 17, 34, 68 and 136 systems (three draws each) TwinPrior scores 0.580, 0.581, 0.590 and 0.595 and is above residual reuse on 300 to 316, 311 to 313, 319 to 324 and 326 systems. Two constants stay at 0.55 for every size. The error falls with the number of source systems, as Proposition~\ref{prop:systems} says, and most of the benefit is reached with a few tens of systems.
+\paragraph{Number of source systems.} With the sources subsampled to 17, 34, 68 and 136 systems (three draws each) TwinPrior scores 0.580, 0.581, 0.590 and 0.595 and is above residual reuse on 300 to 316, 311 to 313, 319 to 324 and 326 systems. Two constants stay at 0.55 for every size. The error falls with the number of source systems, as Remark~\ref{prop:systems} says, and most of the benefit is reached with a few tens of systems.
 
 \subsection{Log-only rules}
 \label{app:image-logonly}

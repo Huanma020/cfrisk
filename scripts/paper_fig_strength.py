@@ -17,7 +17,7 @@ P = []
 for v in ("dinov2b", "enc_mae", "enc_siglip2"): q = PT[(v, "physd")]["per_sys"]; P += [q[i] for i in sorted(q)]
 G.append(("other encoders (180)", TEAL, P))
 A = [p for _, _, P in G for p in P]; x = np.array([p["oi"] for p in A]); d = np.array([p["full"] - p["rr"] for p in A]); ED = [-np.inf, 0, 0.2, 0.4, 0.6, np.inf]; LAB = ["< 0", "0 to 0.2", "0.2 to 0.4", "0.4 to 0.6", "> 0.6"]
-fig, ax = plt.subplots(1, 2, figsize=(7.0, 1.75), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.24)); a = ax[0]
+fig, ax = plt.subplots(1, 2, figsize=(7.0, 1.62), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.24)); a = ax[0]
 for name, col, P in G: a.scatter([max(p["oi"], -0.6) for p in P], [p["full"] - p["rr"] for p in P], s=5, color=col, alpha=0.55, lw=0, label=name, zorder=3 if col != G2 else 2)
 a.axhline(0, color=INK2, lw=0.7); a.set_xlim(-0.62, 0.95); a.set_ylim(-0.12, 0.45); a.set_xlabel(r"$R^2$ of the system's model prediction alone"); a.set_ylabel("TwinPrior $-$ residual reuse"); grid(a)
 xm, ym = [], []
