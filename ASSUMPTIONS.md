@@ -1538,3 +1538,22 @@ A114 result (2027-01-02; one evaluation, no thresholds, prior frozen and trained
   +0.107, +0.084, +0.066, +0.058, +0.035. Counting sets of episodes once: model R2 >= 0.4 on 150 systems, prior above reuse on 128.
 Reading (mine): the improvement over residual reuse survives with competent predictors but is smaller, and on these systems
 learning alpha alone is as good as the full prior (0.599 vs 0.591); the paper says both.
+
+## A117 (2027-01-02) Log-only rules from the readout error of the logged frame (review round 1)
+Development image systems, readout coordinates, 338 systems (`scripts/wiener_logonly.py`, `results/wiener_logonly.json`). The logged
+state is in the logs, so rho = readout(logged next frame) - logged state is factual. Rules without twins: (i) alpha = clip(1 -
+|rho|^2/|r|^2, 0, 1), beta = 1; (ii) surprise against the logged state, alpha = beta = 1; (iii) as (ii) with alpha = projection of the
+readout surprise on the state surprise. Result: the readout-error power is a median 1.66 times the surprise power (the readout errors
+of the logged frame and of the predicted frame largely cancel in r), so rule (i) sets alpha = 0 on 226 systems and scores a median
+0.077; (ii) -0.463; (iii) 0.227; residual reuse 0.509, source constants 0.554, prior 0.601. Above residual reuse on 74, 10 and 81
+systems. Reading (mine): the part of the surprise that fails to carry over is the part of the readout error NOT shared by the logged
+and the twin frame, and the logged frame alone does not say how large that part is.
+
+## A118 (2027-01-02) Physical increments on all development systems (written before the run)
+Review round 1: the 296 systems with a stored readout miss 43 of the 50 systems with 32 steps per block (their readouts were on
+rn04, cancelled early on 2027-01-01). Features and episodes of all 340 exist. Plan: refit predictor ensemble and readout for these 44
+systems with the unchanged script and seeds (`data/systems_img_refit44.json`, bases rn05 /var/tmp/cfrisk/img44_{a,b}), compute the
+starting-frame readout error with the new readout, and report physical increments on all systems (the two systems whose simulator-
+coordinate dumps overflow float16 stay out unless the refit avoids it). The readout-coordinate column keeps the original dumps. No
+thresholds; one evaluation; whatever comes out replaces the 296-system column. Extra rows computed in the same run: constants per
+block length, system-level inputs only.
