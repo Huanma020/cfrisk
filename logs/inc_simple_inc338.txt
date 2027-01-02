@@ -1,0 +1,84 @@
+--- inc338 all: n=338
+oi         median +0.025 above reuse  18 | prior above it 322 (median diff +0.561) | system-inputs-only above it 322
+rr         median +0.581 above reuse   0 | prior above it 286 (median diff +0.042) | system-inputs-only above it 297
+dis_beta   median +0.597 above reuse 229 | prior above it 276 (median diff +0.036) | system-inputs-only above it 303
+dis_both   median +0.584 above reuse 195 | prior above it 306 (median diff +0.050) | system-inputs-only above it 305
+const      median +0.588 above reuse 166 | prior above it 278 (median diff +0.032) | system-inputs-only above it 292
+const_H    median +0.601 above reuse 176 | prior above it 270 (median diff +0.030) | system-inputs-only above it 274
+sys8       median +0.667 above reuse 297 | prior above it 168 (median diff -0.000) | system-inputs-only above it   0
+alpha_only median +0.625 above reuse 312 | prior above it 240 (median diff +0.009) | system-inputs-only above it 212
+beta_only  median +0.661 above reuse 305 | prior above it 168 (median diff -0.000) | system-inputs-only above it 172
+full       median +0.659 above reuse 286 | prior above it   0 (median diff +0.000) | system-inputs-only above it 170
+oracle     median +0.688 above reuse 338 | prior above it  56 (median diff -0.010) | system-inputs-only above it   0
+--- inc338 model>=0.4: n=30
+oi         median +0.556 above reuse   3 | prior above it  28 (median diff +0.090) | system-inputs-only above it  26
+rr         median +0.623 above reuse   0 | prior above it  25 (median diff +0.047) | system-inputs-only above it  23
+dis_beta   median +0.620 above reuse   2 | prior above it  25 (median diff +0.053) | system-inputs-only above it  25
+dis_both   median +0.622 above reuse  17 | prior above it  24 (median diff +0.046) | system-inputs-only above it  24
+const      median +0.432 above reuse   0 | prior above it  30 (median diff +0.220) | system-inputs-only above it  30
+const_H    median +0.472 above reuse   1 | prior above it  28 (median diff +0.154) | system-inputs-only above it  28
+sys8       median +0.653 above reuse  23 | prior above it  24 (median diff +0.011) | system-inputs-only above it   0
+alpha_only median +0.668 above reuse  27 | prior above it  20 (median diff +0.004) | system-inputs-only above it   6
+beta_only  median +0.636 above reuse  23 | prior above it  27 (median diff +0.023) | system-inputs-only above it  22
+full       median +0.675 above reuse  25 | prior above it   0 (median diff +0.000) | system-inputs-only above it   6
+oracle     median +0.684 above reuse  30 | prior above it  12 (median diff -0.005) | system-inputs-only above it   0
+--- inc338 H=1: n=77
+oi         median -0.012 above reuse   3 | prior above it  74 (median diff +0.976) | system-inputs-only above it  74
+rr         median +0.948 above reuse   0 | prior above it  60 (median diff +0.010) | system-inputs-only above it  67
+dis_beta   median +0.954 above reuse  71 | prior above it  51 (median diff +0.005) | system-inputs-only above it  69
+dis_both   median +0.886 above reuse  13 | prior above it  77 (median diff +0.078) | system-inputs-only above it  75
+const      median +0.932 above reuse  32 | prior above it  70 (median diff +0.031) | system-inputs-only above it  70
+const_H    median +0.910 above reuse  27 | prior above it  69 (median diff +0.039) | system-inputs-only above it  70
+sys8       median +0.974 above reuse  67 | prior above it  10 (median diff -0.007) | system-inputs-only above it   0
+alpha_only median +0.951 above reuse  69 | prior above it  55 (median diff +0.004) | system-inputs-only above it  64
+beta_only  median +0.978 above reuse  74 | prior above it   3 (median diff -0.010) | system-inputs-only above it  20
+full       median +0.964 above reuse  60 | prior above it   0 (median diff +0.000) | system-inputs-only above it  67
+oracle     median +0.978 above reuse  77 | prior above it   0 (median diff -0.012) | system-inputs-only above it   0
+--- inc338 H=4: n=91
+oi         median -0.005 above reuse   3 | prior above it  88 (median diff +0.737) | system-inputs-only above it  88
+rr         median +0.616 above reuse   0 | prior above it  85 (median diff +0.055) | system-inputs-only above it  88
+dis_beta   median +0.646 above reuse  76 | prior above it  85 (median diff +0.043) | system-inputs-only above it  89
+dis_both   median +0.641 above reuse  62 | prior above it  88 (median diff +0.049) | system-inputs-only above it  90
+const      median +0.695 above reuse  70 | prior above it  73 (median diff +0.020) | system-inputs-only above it  83
+const_H    median +0.717 above reuse  68 | prior above it  69 (median diff +0.014) | system-inputs-only above it  74
+sys8       median +0.755 above reuse  88 | prior above it  46 (median diff +0.000) | system-inputs-only above it   0
+alpha_only median +0.643 above reuse  87 | prior above it  77 (median diff +0.030) | system-inputs-only above it  77
+beta_only  median +0.758 above reuse  89 | prior above it  41 (median diff -0.001) | system-inputs-only above it  44
+full       median +0.727 above reuse  85 | prior above it   0 (median diff +0.000) | system-inputs-only above it  45
+oracle     median +0.759 above reuse  91 | prior above it  13 (median diff -0.008) | system-inputs-only above it   0
+--- inc338 H=8: n=72
+oi         median +0.126 above reuse   3 | prior above it  71 (median diff +0.408) | system-inputs-only above it  71
+rr         median +0.514 above reuse   0 | prior above it  64 (median diff +0.047) | system-inputs-only above it  65
+dis_beta   median +0.529 above reuse  42 | prior above it  64 (median diff +0.042) | system-inputs-only above it  66
+dis_both   median +0.535 above reuse  49 | prior above it  65 (median diff +0.046) | system-inputs-only above it  67
+const      median +0.492 above reuse  36 | prior above it  52 (median diff +0.034) | system-inputs-only above it  53
+const_H    median +0.500 above reuse  38 | prior above it  53 (median diff +0.029) | system-inputs-only above it  51
+sys8       median +0.600 above reuse  65 | prior above it  47 (median diff +0.005) | system-inputs-only above it   0
+alpha_only median +0.564 above reuse  68 | prior above it  48 (median diff +0.005) | system-inputs-only above it  40
+beta_only  median +0.581 above reuse  68 | prior above it  52 (median diff +0.008) | system-inputs-only above it  42
+full       median +0.594 above reuse  64 | prior above it   0 (median diff +0.000) | system-inputs-only above it  25
+oracle     median +0.614 above reuse  72 | prior above it  14 (median diff -0.014) | system-inputs-only above it   0
+--- inc338 H=16: n=50
+oi         median +0.284 above reuse   1 | prior above it  45 (median diff +0.172) | system-inputs-only above it  46
+rr         median +0.469 above reuse   0 | prior above it  40 (median diff +0.043) | system-inputs-only above it  40
+dis_beta   median +0.464 above reuse  22 | prior above it  39 (median diff +0.031) | system-inputs-only above it  42
+dis_both   median +0.464 above reuse  35 | prior above it  42 (median diff +0.039) | system-inputs-only above it  40
+const      median +0.429 above reuse  17 | prior above it  43 (median diff +0.079) | system-inputs-only above it  45
+const_H    median +0.474 above reuse  30 | prior above it  39 (median diff +0.026) | system-inputs-only above it  39
+sys8       median +0.522 above reuse  40 | prior above it  33 (median diff +0.007) | system-inputs-only above it   0
+alpha_only median +0.531 above reuse  45 | prior above it  32 (median diff +0.004) | system-inputs-only above it  21
+beta_only  median +0.494 above reuse  39 | prior above it  36 (median diff +0.014) | system-inputs-only above it  33
+full       median +0.528 above reuse  40 | prior above it   0 (median diff +0.000) | system-inputs-only above it  17
+oracle     median +0.552 above reuse  50 | prior above it  17 (median diff -0.006) | system-inputs-only above it   0
+--- inc338 H=32: n=48
+oi         median +0.279 above reuse   8 | prior above it  44 (median diff +0.087) | system-inputs-only above it  43
+rr         median +0.361 above reuse   0 | prior above it  37 (median diff +0.047) | system-inputs-only above it  37
+dis_beta   median +0.351 above reuse  18 | prior above it  37 (median diff +0.051) | system-inputs-only above it  37
+dis_both   median +0.360 above reuse  36 | prior above it  34 (median diff +0.046) | system-inputs-only above it  33
+const      median +0.286 above reuse  11 | prior above it  40 (median diff +0.118) | system-inputs-only above it  41
+const_H    median +0.283 above reuse  13 | prior above it  40 (median diff +0.121) | system-inputs-only above it  40
+sys8       median +0.423 above reuse  37 | prior above it  32 (median diff +0.011) | system-inputs-only above it   0
+alpha_only median +0.427 above reuse  43 | prior above it  28 (median diff +0.002) | system-inputs-only above it  10
+beta_only  median +0.384 above reuse  35 | prior above it  36 (median diff +0.024) | system-inputs-only above it  33
+full       median +0.430 above reuse  37 | prior above it   0 (median diff +0.000) | system-inputs-only above it  16
+oracle     median +0.452 above reuse  48 | prior above it  12 (median diff -0.009) | system-inputs-only above it   0

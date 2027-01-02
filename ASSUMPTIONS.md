@@ -1557,3 +1557,23 @@ starting-frame readout error with the new readout, and report physical increment
 coordinate dumps overflow float16 stay out unless the refit avoids it). The readout-coordinate column keeps the original dumps. No
 thresholds; one evaluation; whatever comes out replaces the 296-system column. Extra rows computed in the same run: constants per
 block length, system-level inputs only.
+- 2027-01-02: model-alone R2 by block length in the main text (0.14/0.26/0.36 at 8/16/32 steps) did not match results/sysimg_coef_physd340c.json (pooled over families, readout coordinates: -0.008, -0.008, 0.192, 0.430, 0.488 for 1/4/8/16/32 steps; 68 systems >= 0.4); corrected to 0.19/0.43/0.49. Origin of the old numbers not found.
+
+A118 result (2027-01-02): all 44 systems refitted (0 failures); two (img0330, img0331) still overflow float16 in simulator
+coordinates and stay out -> 338 development systems in physical increments (base rn05 /var/tmp/cfrisk/devinc; 296 original dumps +
+42 refits). Unseen tasks, five folds, `scripts/inc_simple.py`, `results/inc_simple.json` (names inc338, physd338):
+- Physical increments, medians: model 0.025, reuse 0.581, log-only disagreement rule 0.597, two source constants 0.588, constants
+  per block length 0.601, (1,0) 0.439, (1,0.5) 0.565, alpha-only 0.625, beta-only 0.661, system-level inputs only 0.667, TwinPrior
+  0.659, best constants 0.688. TwinPrior above reuse 286/338 (+0.042 [0.030, 0.053]), above constants 278 (+0.032 [0.024, 0.036]),
+  above per-block constants 270 (+0.030 [0.023, 0.035]), above the disagreement rule 276 (+0.036 [0.024, 0.048]), above alpha-only 240
+  (+0.009), above beta-only 168 (0.000 [-0.002, 0.002]), above system-inputs-only 168 (0.000).
+- By block length (1, 4, 8, 16, 32): reuse 0.948, 0.616, 0.514, 0.469, 0.361; prior 0.964, 0.727, 0.594, 0.528, 0.430 (above reuse
+  60/77, 85/91, 64/72, 40/50, 37/48); beta-only 0.978, 0.758, 0.581, 0.494, 0.384 (prior above it on 3, 41, 52, 36, 36); alpha-only
+  0.951, 0.643, 0.564, 0.531, 0.427 (prior above it on 55, 77, 48, 32, 28). Best constants of each system: median alpha* 0.99, 0.93,
+  0.85, 0.76, 0.61 and beta* 0.24, 0.47, 0.77, 0.94, 1.02. Model alone >= 0.4 (30 systems): reuse 0.623, prior 0.675 (25/30).
+- Readout coordinates on the same 338: reuse 0.509, disagreement rule 0.511, constants 0.554, per block 0.567, system inputs only
+  0.596, alpha-only 0.572, beta-only 0.553, prior 0.600, best 0.608; alpha*, beta* by block length 0.86/0.23, 0.76/0.49, 0.68/0.74,
+  0.61/0.93, 0.54/0.96.
+Reading (mine): in physical increments too the share of the surprise that carries over falls with the block length (0.99 -> 0.61)
+while the predicted effect becomes trustworthy (0.24 -> 1.02), so beta-only wins on short blocks and alpha-only on long ones; the
+two-coefficient prior is level with the better of the two overall and is not above the system-level-inputs-only map.
