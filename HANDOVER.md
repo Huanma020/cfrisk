@@ -1,3 +1,35 @@
+# Handover 2027-01-01 (branch `pseudotwin`): take-over on another machine
+
+Written from rn05 (job 19891). Nothing is running on any node. No scheduled task is active.
+
+## Allocations (squeue, 2027-01-01 18:13 CST)
+- rn05 job 19891: ends 2027-01-03 17:47:02 (the Claude session runs inside it). rn05 job 19849: ends 2027-01-03 08:55:54; its GPUs are lent to another project.
+- rn03 job 19943: ends 2027-01-04 22:46:27. Use from a login shell: `srun --jobid=19943 --overlap -N1 -n1 -c N bash -c "..."`.
+- job 19993: pending (ReqNodeNotAvail, maintenance reservation), 4 GPUs, 7-day limit. rn04 (19831) was cancelled on 2027-01-01 03:39.
+
+## Branches
+- `main` (dcfb118, pushed): the TwinPrior paper as it stands, 9 pages of main text; fallback. Do not change it until the user decides. A111 (coupling) and A112 (shared twin head, negative) are recorded in ASSUMPTIONS.md but are not in the paper.
+- `pseudotwin`: keep/drop test of "learn the action effect from near-state pairs in existing logs". Everything is under `pt/`. Step 2a failed (pt/REPORT_step2.md); step 3 was not started; no thresholds were committed.
+
+## What lives where
+Home (shared by all nodes; quota 51.2 GB, about 0.25 GB free on 2027-01-01: write nothing large to home): repository `~/cfrisk`, environments `~/envs/cfrisk-gbdt` (xgboost, matplotlib, fitz), `~/envs/cfrisk-mw` (collector), `~/envs/cfrisk-sim`; deploy key `~/.ssh/cfrisk_deploy` (never regenerate).
+rn03, survives rn05 (`/scratch/hmn2q_cfrisk`, about 4 GB free; rn03 `/var/tmp` is full):
+- `sysimg240`: the complete development base: `data/<id>/meta.npz` (340), `feat` (340), `fits` (296, with fits.pt and readout.pt), `ab_feat`, `ab_phys`, `ab_physd` (340), `state`.
+- `s3` (sealed 120), `msimg`, `encb*`, `encmae*`, `imgbig`: `ab_phys` and `ab_physd` dumps; `sysimg_hist`.
+- `imgcpl` (A111): `ab_feat`, `ab_phys`, `ab_physd` (60 each), `data` (120 files), copied 2027-01-01, file counts and bytes equal to rn05. Its `fits` (9.7 GB) and `feat` (2.6 GB) did not fit and exist only on rn05.
+- CWM venv with torch: `/scratch/hmn2q_cfrisk/cwm/venv` (`/var/tmp/cfrisk/cwm` links to it), HF cache `cwm/hf`, run with `HF_HUB_OFFLINE=1`. TeX: rn03 `/var/tmp/cfrisk/texenv`.
+rn05 only, lost on 2027-01-03 (`/var/tmp/cfrisk`): `ab_feat` dumps of encb*, encmae*, imgbig, msimg, s3 (1-2 GB each); `imgcpl/{fits,feat}`; the second TeX toolchain `texenv`. Everything the paper's tables read (`ab_phys`, `ab_physd`, `results/*.jsonl`) is on rn03 or in the repository. rn03 has no room for the rest; copying it needs the user's decision on where.
+
+## Rerun commands
+- Paper: `bash paper/check.sh` (prints `endmain page: N`, must be <= 9).
+- Step 2 checks: 2b on any node with the dumps: `SYSIMG=<dir with ab_physd> ~/envs/cfrisk-gbdt/bin/python pt/scripts/check2b.py`; 2a on rn03: `CUDA_VISIBLE_DEVICES=g /var/tmp/cfrisk/cwm/venv/bin/python pt/scripts/check2a.py g 4` for g = 0..3, then `cat pt/results/check2a.part*.jsonl > pt/results/check2a.jsonl` and `python pt/scripts/check2a_report.py`.
+- Fitting predictors for a spec file: `IMGFILE=<spec> S=<base> bash scripts/aux/sysimg_spec_node.sh "GPUS" K NN` (details in the sections below).
+
+## Rules that stay in force
+One-shot sealed results (`results/pop_score.jsonl`, `results/img_score.jsonl`) are never rerun or deleted; no gate threshold changes after results; no installs without the user's approval; other projects' directories are not touched (rn05 /var/tmp/{wav,cfwm,wav_research,hmn2q,mllm_baselines}; rn03 /var/tmp/mi3dr_* and /scratch/mi3dr_*).
+
+---
+
 # Handover: rn00 expires 2026-12-28 16:13 CST (written 12:20 CST from rn00)
 
 The Claude session that wrote this ran on rn00 (job 19816). Everything below was launched from rn00 with
