@@ -110,3 +110,31 @@ Earlier single readings (before the three-reviewer rule): 2026-12-31 3/6; 2027-0
   is not mainly readout error) and on competent short-block predictors; say plainly the prior is a system-level alpha map that is
   worse on clean benchmarks.
 Fixed reviewer prompt for all later rounds: the prompt of round 0, stored in reports/review_prompt.txt.
+
+### Round 1 (2027-01-02, commit 86143ea, prompt `reports/review_prompt.txt` unchanged, three independent reviewers)
+
+| reviewer | overall | soundness | presentation | contribution | confidence |
+|---|---|---|---|---|---|
+| R1-A | 3 | 3 | 2 | 2 | 4 |
+| R1-B | 3 | 3 | 2 | 2 | 4 |
+| R1-C | 3 | 3 | 2 | 2 | 4 |
+
+**Median 3. Target (4) not reached.**
+
+Points raised by all three:
+1. The headline (readout coordinates) is partly readout-error correction; as physical increments the gain halves and learned beta only
+   (0.713) is above the full prior (0.688). Physical increments should be the headline, on all 340 systems (44 are missing, 43 of
+   them at 32 steps, the strongest models).
+2. The learned per-query prior is not needed (system-level inputs only 0.597 vs 0.596; one coefficient within 0.005); margin over
+   source constants 0.03. Present the method as a system-level calibration map.
+3. The prior loses on the published benchmarks with competent models (beta* > 1 is outside the population); the abstention
+   check is post hoc. Wanted: source systems with strong predictors and beta* > 1, a pre-fixed external test.
+4. Theory is about disturbance coupling, which the experiments barely exercise (alpha* 0.78 -> 0.70 when all disturbance is redrawn).
+5. Log-only baselines are weak or missing: readout-noise Wiener alpha, disagreement shrinkage, ART with N from the readout
+   residuals. The claim "log-only rules do not reach residual reuse" is wrong as written (calibration slope 0.518 > 0.507).
+6. Inconsistent numbers between runs (0.596/0.599/0.601/0.602), stale appendix wording, the 296 subset described three ways.
+
+Plan for round 2 (no threshold changes, negative results stay): A117 log-only readout rules; physical increments for the
+missing 44 systems if their features survive; extra comparators in physical increments (per-block constants, system-inputs-only,
+disagreement shrinkage); reframe text around physical increments and the system-level map; correct the claims listed under (c)
+and the inconsistencies under (d) of the three reports.
