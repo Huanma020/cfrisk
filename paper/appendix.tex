@@ -483,7 +483,7 @@ $\ell$ & $\alpha^\star$ & $\beta^\star$ & \shortstack{Model\\$(0,1)$} & \shortst
 
 \subsection{Outcome definitions and readout error}
 \label{app:image-outcome}
-The main text scores outcomes in readout coordinates: the logged outcome is the readout of the logged next frame and the twin outcome the readout of the rendered twin frame. The readout errs on both frames, and that error is part of the surprise. Table~\ref{tab:outcome} compares four definitions on the development systems (five task folds, inputs recomputed from each definition's surprise; two systems whose stored simulator-coordinate dumps overflow are left out).
+The published benchmark scores outcomes in readout coordinates: the logged outcome is the readout of the logged next frame and the twin outcome the readout of the rendered twin frame. The readout errs on both frames, and that error is part of the surprise. Table~\ref{tab:outcome} compares four definitions on the development systems (five task folds, inputs recomputed from each definition's surprise; two systems whose stored simulator-coordinate dumps overflow are left out).
 
 \begin{table}[h]
 \caption{Outcome definitions (development systems, unseen tasks): median $R^2$; in the last columns, systems on which TwinPrior is above residual reuse and above two source constants.}
@@ -495,18 +495,44 @@ The main text scores outcomes in readout coordinates: the logged outcome is the 
 \toprule
 Logged / twin outcome & $n$ & Model & Reuse & Const. & $\alpha$ only & $\beta$ only & TwinPrior & Best & $>$ reuse & $>$ const. \\
 \midrule
-Readout / readout (main text) & 338 & 0.049 & 0.509 & 0.554 & 0.572 & 0.553 & 0.601 & 0.608 & 328 & 301 \\
+Readout / readout & 338 & 0.049 & 0.509 & 0.554 & 0.572 & 0.553 & 0.601 & 0.608 & 328 & 301 \\
 Readout / simulator state & 338 & 0.002 & 0.109 & 0.174 & 0.148 & 0.162 & 0.177 & 0.206 & 310 & 249 \\
 State / state, absolute & 338 & 0.002 & 0.747 & 0.762 & 0.757 & 0.799 & 0.781 & 0.810 & 237 & 235 \\
-State / state, increments & 296 & 0.012 & 0.613 & 0.633 & 0.657 & 0.713 & 0.688 & 0.733 & 252 & 244 \\
+State / state, increments (main text) & 338 & 0.025 & 0.581 & 0.588 & 0.625 & 0.661 & 0.659 & 0.688 & 286 & 278 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 When only the twin outcome is the simulator state, the readout error of the logged frame has no counterpart in the target and every rule is poor. When both outcomes are the simulator state and the prediction is the readout of the predicted frame (absolute), the surprise is dominated by the readout error of the starting frame, which both branches share (at one-step blocks its power is 3.5 times that of the readout-coordinate surprise), so residual reuse is nearly exact there (0.995 at one step) and this is not a test of the transport. The last row is the physical version used in the main text: the predicted change is the readout of the predicted frame minus the readout of the starting frame, and the logged and twin outcomes are true changes of the simulator state.
-% A118-PLACEHOLDER
-This row covers the 296 systems whose fitted predictors and readout were stored: 77, 91, 72, 49 and 7 systems with blocks of 1, 4, 8, 16 and 32 steps. Of the 44 missing systems, 43 have 32 steps and one has 16, because their fits were on a machine whose allocation ended early; blocks of 32 steps are therefore nearly absent from this row.
-There the median $\alpha^\star$ is 0.92 (0.75 in readout coordinates) and the median $\beta^\star$ 0.52. By block length, residual reuse and TwinPrior score 0.948 and 0.964 at one step (prior above on 59 of 77 systems), 0.616 and 0.734 at four (85 of 91), 0.514 and 0.596 at eight (64 of 72), 0.470 and 0.555 at sixteen (38 of 49) and 0.372 and 0.430 at thirty-two (6 of 7). For expert behaviour data they score 0.312 and 0.588 (79 of 85). Learned $\beta$ alone (0.713) is level with the full prior (median per-system difference 0.002).
+This row covers 338 of the 340 development systems (two overflow the stored number format in simulator coordinates). The fitted predictors and readout of 296 systems had been stored; those of the other 44 (43 with 32 steps, one with 16), which were on a machine whose allocation ended early, were refitted with the unchanged script and seeds, and their physical increments use the refitted models. On the 296 systems alone the medians were 0.613 for residual reuse, 0.688 for TwinPrior and 0.713 for learned $\beta$ only.
+
+Table~\ref{tab:incH} gives the physical increments by block length. The median $\alpha^\star$ over all systems is 0.90 (0.73 in readout coordinates) and the median $\beta^\star$ 0.59. Learned $\beta$ alone is the best rule for one and four steps and loses to the prior for 16 and 32; learned $\alpha$ alone behaves the other way; the map with the eight system-level inputs only is level with the full prior at every block length. On the 30 systems whose model alone explains at least 0.4, residual reuse scores 0.623, the disagreement rule 0.620, two source constants 0.432, learned $\alpha$ only 0.668, learned $\beta$ only 0.636 and TwinPrior 0.675 (above residual reuse on 25, above $\beta$ only on 27).
+
+\begin{table}[h]
+\caption{Physical increments by block length (338 development systems, unseen tasks): median best coefficients of each system and median $R^2$; in parentheses, systems on which TwinPrior is above the row.}
+\label{tab:incH}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Steps per block & 1 & 4 & 8 & 16 & 32 \\
+Systems & 77 & 91 & 72 & 50 & 48 \\
+\midrule
+$\alpha^\star$ / $\beta^\star$ & 0.99 / 0.24 & 0.93 / 0.47 & 0.85 / 0.77 & 0.76 / 0.94 & 0.61 / 1.02 \\
+Model prediction & $-0.012$ (74) & $-0.005$ (88) & 0.126 (71) & 0.284 (45) & 0.279 (44) \\
+Residual reuse & 0.948 (60) & 0.616 (85) & 0.514 (64) & 0.469 (40) & 0.361 (37) \\
+Disagreement shrinkage (log-only) & 0.954 (51) & 0.646 (85) & 0.529 (64) & 0.464 (39) & 0.351 (37) \\
+Two source constants & 0.932 (70) & 0.695 (73) & 0.492 (52) & 0.429 (43) & 0.286 (40) \\
+Source constants per block length & 0.910 (69) & 0.717 (69) & 0.500 (53) & 0.474 (39) & 0.283 (40) \\
+Learned $\alpha$ only & 0.951 (55) & 0.643 (77) & 0.564 (48) & 0.531 (32) & 0.427 (28) \\
+Learned $\beta$ only & 0.978 (3) & 0.758 (41) & 0.581 (52) & 0.494 (36) & 0.384 (36) \\
+System-level inputs only & 0.974 (10) & 0.755 (46) & 0.600 (47) & 0.522 (33) & 0.423 (32) \\
+TwinPrior & 0.964 & 0.727 & 0.594 & 0.528 & 0.430 \\
+Best constants (target twins) & 0.978 (0) & 0.759 (13) & 0.614 (14) & 0.552 (17) & 0.452 (12) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Simpler rules and the number of source systems}
 \label{app:image-simpler}
@@ -523,6 +549,10 @@ This is a reanalysis of the 340 development systems on unseen tasks with the sam
 For the 296 systems whose fitted predictors and readout were stored (Appendix~\ref{app:image-outcome}), two coefficients were computed from the held-out logged episodes alone, in readout coordinates. The first is the calibration slope $\hat\beta=\sum p\cdot o/\sum p\cdot p$ of observed block increments $o$ on predicted ones $p$ (median 0.85, 10th to 90th percentile 0.56 to 0.99). The second is the persistence $\hat\alpha$, the correlation between the residuals $o-p$ of consecutive blocks of an episode (median 0.07, $-0.10$ to 0.27). Both are clipped to $[0,1.5]$.
 
 On these systems residual reuse scores 0.506, $(1,\hat\beta)$ 0.518 (above residual reuse on 242), $(\hat\alpha,1)$ 0.115, $(\hat\alpha,\hat\beta)$ 0.153, two source constants 0.558 and TwinPrior 0.596. TwinPrior is above the three log-only rules on 288, 293 and 293 systems. Across systems $\hat\beta$ correlates with $\beta^\star$ at 0.36 and $\hat\alpha$ with $\alpha^\star$ at 0.17. What the logs show about on-support effects and about persistence in time says little about off-support effects and about sharing between actions, as Proposition~\ref{prop:nonid} states.
+
+\paragraph{Disagreement shrinkage.} A rule that needs no twins shrinks the predicted effect by the ensemble's disagreement on it: $\alpha=1$ and $\beta=\mathrm{clip}(1-e_c^2/n_c^2,0,1)$ per query. As physical increments it scores 0.597 against 0.581 for residual reuse (above it on 229 of 338 systems; TwinPrior is above it on 276, median difference $0.036$ $[0.024,0.048]$), and in readout coordinates 0.511 against 0.509 (above on 240). Shrinking $\alpha$ in the same way by the disagreement on the factual prediction as well gives 0.584 and 0.520. Table~\ref{tab:incH} lists the rule by block length: it helps at four and eight steps and not at 16 and 32.
+
+\paragraph{Rules from the readout error.} The logs contain the simulator state of the logged next frame, so the readout error $\varrho$ of that frame is a factual quantity. Three rules use it, in readout coordinates on 338 systems: $\alpha=\mathrm{clip}(1-\|\varrho\|^2/\|r\|^2,0,1)$ per system with $\beta=1$; the surprise taken against the logged state instead of its readout, with $\alpha=\beta=1$; and the latter with $\alpha$ set to the projection of the readout surprise on the state surprise. They score 0.077, $-0.463$ and 0.227 against 0.509 for residual reuse (above it on 74, 10 and 81 systems). The power of $\varrho$ is a median 1.66 times the power of the surprise, because the readout errors of the logged frame and of the predicted frame largely cancel in $r$; the first rule therefore sets $\alpha=0$ on 226 systems. What should not be carried over is the part of the readout error that the logged and the twin frame do not share, and the logged frame alone does not show how large that part is.
 
 \subsection{The gain head without transport}
 \label{app:image-gainhead}
