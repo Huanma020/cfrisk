@@ -1,3 +1,38 @@
+# Handover 2027-01-02 (branch `paper-v2`): take over on rn03
+
+Written from rn05 (job 19891, ends 2027-01-03 17:47:02). A new session should work from rn03.
+
+## Allocations (squeue 2027-01-02)
+- rn05: 19891 to 2027-01-03 17:47:02; 19849 to 2027-01-03 08:55:54 (usable again since 2027-01-02).
+- rn03: 19943 to 2027-01-04 22:46:27. From a login shell: `srun --jobid=19943 --overlap -N1 -n1 -c N bash -c "..."`; inside an rn03 session commands run directly.
+- 19993: pending, `squeue --start -j 19993` gives no start time (ReqNodeNotAvail, reserved for maintenance). After 2027-01-04 there may be no GPU: run GPU work first.
+
+## Branches (all pushed to origin)
+- `main` (dcfb118): paper before 2027-01-02; fallback, untouched.
+- `paper-v2`: current work. Paper = `paper/main.tex` + `paper/appendix.tex` (appendix in its own file). Build: `bash paper/check.sh` (main text must end on page 9). On rn03 the TeX toolchain is at `/var/tmp/cfrisk/texenv` (same path as rn05).
+- `pseudotwin`: dropped keep/drop test (pt/REPORT_step2.md).
+
+## What paper-v2 changed (ASSUMPTIONS.md A113-A116, REVIEW_1228.md, PROTOCOL_CPS.md)
+- Theory: alpha* = share of the unexplained part (disturbance + model error + readout error) common to the two actions; Prop. 2 and the random-effects remark moved to the appendix.
+- A116 (key): outcome definitions. In physical increments (true state change for logged and twin outcome; 296 systems) reuse 0.613, constants 0.633, prior 0.688, best 0.733; prior > reuse 252/296; alpha* 0.92, beta* 0.52; beta-only 0.713. In readout coordinates part of alpha* < 1 is readout error.
+- A111 coupling experiment and a model-strength figure (scripts/paper_fig_strength.py) are in the main text; decisions demoted; old pilot appendix cut to half a page.
+- A113 recipe pilot: negative. A115 prediction sets (user's candidate): two of four pre-committed criteria failed, dropped (PROTOCOL_CPS.md).
+- A114 long-block systems (80, data/systems_img_str.json): see "Running" below.
+- Reviews: rule from 2027-01-02 = three independent reviewers per round with the fixed prompt `reports/review_prompt.txt`, median counts, target median >= 4; every score goes into REVIEW_1228.md.
+
+## Data
+Home is nearly full (quota 51.2 GB; about 1.2 GB free after compressing logs/sysimg/*.log to .gz). Write nothing large to home.
+rn03 `/scratch/hmn2q_cfrisk` (about 4 GB free; `/var/tmp` on rn03 is full): `sysimg240` = complete development base (data, feat, fits with readout for 296, ab_feat/ab_phys/ab_physd for 340); `s3`, `msimg`, `encb*`, `encmae*`, `imgbig` (ab_phys, ab_physd); `imgcpl` (dumps and logs); CWM venv `cwm/venv`, HF cache `cwm/hf` (`HF_HUB_OFFLINE=1`).
+rn05 only, lost on 2027-01-03 unless copied (rn03 has no room for all of it):
+- `/var/tmp/cfrisk/imgstr_a`, `imgstr_b` (A114: data, feat, fits, dumps; about 20 GB) -> copy at least `ab_phys`, `ab_physd`, `ab_feat`, `rho0`, `data/*/meta.npz` to rn03 (small).
+- `/var/tmp/cfrisk/sysimg340_clean`, `sysimg340_clean_inc` (A116 derived dumps; can be rebuilt on rn03 with `SYSIMG=/scratch/hmn2q_cfrisk/sysimg240 SYSDATA=/scratch/hmn2q_cfrisk/sysimg240/data CLEAN_OUT=/scratch/hmn2q_cfrisk/clean python scripts/sysimg_clean.py`, then `SYSBASE=/scratch/hmn2q_cfrisk/sysimg240 CLEAN_OUT=... python scripts/sysimg_rho0.py` (CWM venv) and `scripts/sysimg_clean_inc.py`; about 1 GB).
+- `ab_feat` dumps of encb*, encmae*, imgbig, msimg, s3; `imgcpl/{fits,feat}`.
+
+## Rules in force
+Sealed results (`results/pop_score.jsonl`, `results/img_score.jsonl`) are never rerun or deleted and sealed data are not used for new analyses; thresholds are never changed after results; no installs without approval; other projects' directories untouched; negative results are written down.
+
+---
+
 # Handover: rn00 expires 2026-12-28 16:13 CST (written 12:20 CST from rn00)
 
 The Claude session that wrote this ran on rn00 (job 19816). Everything below was launched from rn00 with
