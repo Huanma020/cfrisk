@@ -271,6 +271,51 @@ I6 & gain head: selection above that of reuse & $\ge 65\%$ & 98\% (117) \\
 
 \paragraph{Deviations.} None in method, criteria or systems. Generating the systems appended run records to two tracked log files, so the scoring run recorded a modified working tree; the code and the protocol were identical to the tag. As in the state series, the sealed systems reuse the development tasks.
 
+\section{Pre-registered series in physical increments}
+\label{app:phys}
+
+\paragraph{Protocol.} After the development analysis of physical increments on 338 systems (Appendix~\ref{app:image-outcome}) and before any system of this series was specified, we committed and tagged the outcome definition, the frozen method (TwinPrior with all inputs, unchanged settings, fitted on the development systems in physical increments; a target of task $T$ is scored with the models of the four development task folds without $T$), the comparators, the scoring script and six criteria. The thresholds were chosen from development values. The series has 100 Meta-World image systems with new simulator seeds: the 50 tasks twice, 20 systems for each block length of 1, 4, 8, 16 and 32 steps, behaviour data and disturbances drawn as in development. The replay check is exact on all 100 and none was left out. The series was scored once. The earlier sealed image series (Appendix~\ref{app:sealedimg}) was not re-analysed.
+
+\begin{table}[h]
+\caption{Pre-registered series in physical increments (100 systems). Left: criteria and outcomes. Right: median $R^2$ by block length; in parentheses, systems (of 20) on which TwinPrior is above the row.}
+\label{tab:phys}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcl}
+\toprule
+ & Criterion (TwinPrior against) & Threshold & Outcome \\
+\midrule
+Q1 & residual reuse, all systems & median $\geq+0.02$, $\geq75\%$ & $+0.032$ $[0.017,0.048]$, 75\% \\
+Q2 & two source constants & $\geq65\%$, interval $>0$ & 80\%, $+0.034$ $[0.023,0.045]$ \\
+Q3 & source constants per block length & $\geq60\%$, interval $>0$ & 77\%, $+0.031$ $[0.015,0.047]$ \\
+Q4 & log-only disagreement rule & $\geq65\%$, interval $>0$ & 78\%, $+0.027$ $[0.014,0.041]$ \\
+Q5 & residual reuse, blocks of 8, 16, 32 steps & median $\geq+0.02$, $\geq70\%$ & $+0.035$, 77\% (46 of 60) \\
+Q6 & $\beta$ only (16, 32 steps); $\alpha$ only (1, 4 steps) & $\geq60\%$ each & 78\% (31 of 40); 73\% (29 of 40) \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Steps per block & all & 1 & 4 & 8 & 16 & 32 \\
+\midrule
+Model prediction & 0.085 (96) & $-0.039$ (20) & 0.043 (20) & 0.113 (20) & 0.237 (18) & 0.422 (18) \\
+Residual reuse & 0.641 (75) & 0.896 (17) & 0.805 (12) & 0.524 (15) & 0.464 (16) & 0.443 (15) \\
+Disagreement shrinkage (log-only) & 0.643 (78) & 0.922 (16) & 0.803 (14) & 0.543 (16) & 0.475 (16) & 0.442 (16) \\
+Two source constants & 0.599 (80) & 0.915 (17) & 0.803 (16) & 0.604 (15) & 0.413 (15) & 0.319 (17) \\
+Source constants per block length & 0.614 (77) & 0.905 (16) & 0.801 (15) & 0.608 (14) & 0.512 (15) & 0.285 (17) \\
+Learned $\alpha$ only & 0.678 (67) & 0.920 (17) & 0.822 (12) & 0.563 (15) & 0.520 (10) & 0.556 (13) \\
+Learned $\beta$ only & 0.675 (53) & 0.971 (0) & 0.830 (9) & 0.601 (13) & 0.516 (14) & 0.492 (17) \\
+System-level inputs only & 0.679 (55) & 0.968 (1) & 0.821 (12) & 0.604 (11) & 0.528 (16) & 0.537 (15) \\
+TwinPrior & 0.684 & 0.951 & 0.815 & 0.607 & 0.507 & 0.552 \\
+Best constants (target twins) & 0.708 & 0.972 & 0.829 & 0.628 & 0.573 & 0.569 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.} All six criteria hold (Table~\ref{tab:phys}); Q1 meets its share threshold exactly (75 of 100). What the criteria do not cover is reported as in development: over all systems learned $\beta$ only and the map with system-level inputs only are level with the full prior (it is above them on 53 and 55 systems), and for one-step blocks learned $\beta$ only is above the prior on all 20 systems. On the 16 systems whose model alone explains at least 0.4 of the counterfactual increment the prior is above residual reuse on 12, with a lower median (0.615 against 0.638). In readout coordinates the same systems give 0.546 for residual reuse and 0.607 for TwinPrior (above on 90, above two source constants on 88 and above constants per block length on 73).
+
 \section{Image world models and the benchmarks of counterfactual world models}
 \label{app:image}
 
@@ -291,6 +336,7 @@ State population & 240 & MLP ensembles on simulator state; two more axes (Table~
 ManiSkill state systems & 63 & second engine and robot, state models & no & Appendix~\ref{sec:xeng_mlp} \\
 Sealed state series & 148 & 120 Meta-World systems with new seeds (60 with unused values), 28 ManiSkill systems & yes, P1--P7 & Appendix~\ref{app:sealed} \\
 Sealed image series & 120 & new seeds; 60 with unused block lengths and disturbance strengths & yes, I1--I6 & Section~\ref{sec:xeng}, Appendix~\ref{app:sealedimg} \\
+Pre-registered physical-increment series & 100 & 20 per block length, new seeds & six criteria, scored once & Section~\ref{sec:xeng}, Appendix~\ref{app:phys} \\
 Long-block systems & 80 & blocks of 16 and 32 steps (36 and 44), new seeds & evaluation written beforehand, no thresholds & Section~\ref{sec:xeng}, Appendix~\ref{app:image-bystrength} \\
 ManiSkill image systems & 84 & second engine and robot, seven tasks & no & Section~\ref{sec:xeng}, Appendix~\ref{app:image-engine} \\
 Other encoders & 60 + 60 sets of episodes, 180 evaluations & DINOv2-B on the first set, MAE and SigLIP~2 on the second; DINOv2-S on both for reference & no & Section~\ref{sec:xeng}, Appendix~\ref{app:image-encoders} \\
