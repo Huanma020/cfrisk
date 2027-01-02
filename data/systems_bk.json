@@ -1,0 +1,226 @@
+[
+ {
+  "name": "bk_hand_d05_i100_n2k",
+  "simulator": "hand",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 1.0,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_hand_d05_i100_n8k",
+  "simulator": "hand",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 1.0,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_hand_d05_i050_n2k",
+  "simulator": "hand",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 0.5,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_hand_d05_i050_n8k",
+  "simulator": "hand",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 0.5,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_hand_d20_i100_n2k",
+  "simulator": "hand",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 1.0,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_hand_d20_i100_n8k",
+  "simulator": "hand",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 1.0,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_hand_d20_i050_n2k",
+  "simulator": "hand",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 0.5,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_hand_d20_i050_n8k",
+  "simulator": "hand",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 0.5,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_fetch_d05_i100_n2k",
+  "simulator": "fetch",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 1.0,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_fetch_d05_i100_n8k",
+  "simulator": "fetch",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 1.0,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_fetch_d05_i050_n2k",
+  "simulator": "fetch",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 0.5,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_fetch_d05_i050_n8k",
+  "simulator": "fetch",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 0.5,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_fetch_d20_i100_n2k",
+  "simulator": "fetch",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 1.0,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_fetch_d20_i100_n8k",
+  "simulator": "fetch",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 1.0,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_fetch_d20_i050_n2k",
+  "simulator": "fetch",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 0.5,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_fetch_d20_i050_n8k",
+  "simulator": "fetch",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 0.5,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_cup_d05_i100_n2k",
+  "simulator": "cup",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 1.0,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_cup_d05_i100_n8k",
+  "simulator": "cup",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 1.0,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_cup_d05_i050_n2k",
+  "simulator": "cup",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 0.5,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_cup_d05_i050_n8k",
+  "simulator": "cup",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 0.5,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_cup_d20_i100_n2k",
+  "simulator": "cup",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 1.0,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_cup_d20_i100_n8k",
+  "simulator": "cup",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 1.0,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_cup_d20_i050_n2k",
+  "simulator": "cup",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 0.5,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_cup_d20_i050_n8k",
+  "simulator": "cup",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 0.5,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_bluerov_d05_i100_n2k",
+  "simulator": "bluerov",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 1.0,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_bluerov_d05_i100_n8k",
+  "simulator": "bluerov",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 1.0,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_bluerov_d05_i050_n2k",
+  "simulator": "bluerov",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 0.5,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_bluerov_d05_i050_n8k",
+  "simulator": "bluerov",
+  "disturbance_mult": 0.5,
+  "iid_fraction": 0.5,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_bluerov_d20_i100_n2k",
+  "simulator": "bluerov",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 1.0,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_bluerov_d20_i100_n8k",
+  "simulator": "bluerov",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 1.0,
+  "episodes": 8192
+ },
+ {
+  "name": "bk_bluerov_d20_i050_n2k",
+  "simulator": "bluerov",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 0.5,
+  "episodes": 2048
+ },
+ {
+  "name": "bk_bluerov_d20_i050_n8k",
+  "simulator": "bluerov",
+  "disturbance_mult": 2.0,
+  "iid_fraction": 0.5,
+  "episodes": 8192
+ }
+]
