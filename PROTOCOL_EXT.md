@@ -38,3 +38,10 @@ Expectation stated in advance (mine): E1 is uncertain; on HandReach with four be
 ## Rules
 One scoring run; no change of method, sources or thresholds after the tag; a failed criterion is reported as failed in the paper.
 One system is one data point: whatever the outcome, the paper must not present it as more than that.
+
+## Amendment 1 (2027-01-02, before any scoring; tag ext-protocol-1a)
+The three predictors of `bluerov` (8,192 episodes) stopped at steps 300-400 with a held-out loss of 1.04 in standardised units
+(fit logs, seen before scoring): on this dataset the published recipe learns almost nothing, as for our short-block systems.
+The benchmark also defines `bluerov32k` and `bluerov128k` (same population and readout, 4 and 16 times the factual data), which are
+cheap to generate. All three are scored in the single run. Criteria E1-E3 are unchanged and are now evaluated on each of the three
+datasets separately; the paper reports all three lines. Nothing else changes.
