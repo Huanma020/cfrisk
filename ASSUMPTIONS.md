@@ -1523,3 +1523,18 @@ Two systems (img0330, img0331) are left out of the simulator-coordinate versions
 
 A114 addendum (written 2027-01-02 before any A114 fit finished evaluation): the 80 long-block systems are also scored in physical
 increments with the prior trained on the 296 development systems in that space, once, no thresholds.
+
+A114 result (2027-01-02; one evaluation, no thresholds, prior frozen and trained on the development systems only):
+80 fits, 0 failures (36 systems with H=16, 44 with H=32).
+- Readout coordinates (`results/pop_transfer.jsonl`, name `longblock`): medians model 0.484, reuse 0.511, source constants 0.511,
+  beta-only 0.533, alpha-only 0.599, TwinPrior 0.591, best constants 0.615. Prior above reuse 72/80 (+0.059 [+0.044,+0.093]),
+  above constants 74, above alpha-only 45. Model R2 >= 0.4 on 49 systems; prior above reuse on 41 of them. Feature space: prior
+  0.337 vs reuse 0.096 (80/80).
+- Physical increments (`results/str_inc_eval.json`, `scripts/str_inc_eval.py`; prior trained on the 296 development systems in
+  that space): model 0.243, reuse 0.348, constants 0.285, alpha-only 0.384, beta-only 0.398, prior 0.428, best 0.451; prior above
+  reuse 66/80 (+0.033), above constants 67, above alpha-only 45; model >= 0.4 subset (18): 0.623 -> 0.661 (16/18).
+- Pooled strength figure (`scripts/paper_fig_strength.py`, 720 systems, the 180 other-encoder systems reuse 120 sets of episodes):
+  prior above reuse 233/233, 166/167, 108/112, 94/112, 83/96 for model R2 <0, 0-0.2, 0.2-0.4, 0.4-0.6, >0.6; median differences
+  +0.107, +0.084, +0.066, +0.058, +0.035. Counting sets of episodes once: model R2 >= 0.4 on 150 systems, prior above reuse on 128.
+Reading (mine): the improvement over residual reuse survives with competent predictors but is smaller, and on these systems
+learning alpha alone is as good as the full prior (0.599 vs 0.591); the paper says both.
