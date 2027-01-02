@@ -169,3 +169,35 @@ Points raised by all three:
 Stated route to 4 (all three): pre-registered win in physical increments on competent models (>= 0.4 alone), no loss on the
 published benchmarks after widening the sources, paper reframed around the eight-input map and paired effect sizes, robustness
 series rescored in physical increments.
+
+## Round 3 (2027-01-02, commit 5969878; three independent reviewers, same prompt `reports/review_prompt.txt`)
+
+| Reviewer | Overall | Soundness | Presentation | Contribution | Confidence |
+|---|---|---|---|---|---|
+| R3-A | 3 | 3 | 2 | 2 | 4 |
+| R3-B | 3 | 3 | 2 | 2 | 4 |
+| R3-C | 3 | 3 | 2 | 2 | 4 |
+
+**Median 3. Target (4) not reached.**
+
+Changes since round 2: failed external BlueROV test and benchmarks in physical increments written into abstract, Section 5,
+limitations and appendix; strength paragraph qualified with the unfavourable P4 subgroup; paired differences in the abstract.
+The reviewers credit the disclosure; scores unchanged.
+
+Points raised by all three:
+1. The population is dominated by world models that have not learned the action effect (model alone 0.025, below zero on 131
+   systems, checkpoints at step 800 of 20,000, 400 episodes against 8k-131k in the benchmark recipe). On competent models the
+   method loses: benchmarks 9 of 11, BlueROV failed, P4 model >= 0.4 subgroup 0.615 vs 0.638.
+2. Margin +0.03 over source constants; the eight-input system-level map, beta alone and (P4) alpha alone are level. Wanted: the
+   system-level map as the method; ridge/linear on the eight inputs; a one-feature map (factual held-out R2 or log H).
+3. Transfer series (leave-one-value-out, sealed 120, encoders, ManiSkill, coupling) only in readout coordinates.
+4. "Most of the surprise is model error" is not measured (App. says the disturbance share was not measured); coupling varied
+   only for per-step noise on 20 systems.
+5. ART with N=0 is handicapped; "logs support none of alpha" too strong. No decision benefit. Theory thin.
+6. Title "Across Systems" not supported (cross-kind test fails). Q1 met exactly at threshold: say so in the abstract.
+7. Inconsistencies: appendix intro "Their fourth simulator is not included"; tab:runs omits BlueROV; beta* 1.16-1.27 vs 1.26 vs
+   1.28; "9 of 10" vs "nine datasets"; "18 among 80 long-block systems" not traceable in the appendix; "150 ... 128" not
+   derivable; state-model prior 0.772/0.78/0.75; few-shot 0.59 vs 0.585; abstract 340 vs 338; input naming; H=32 50 vs 48.
+Stated route to 4 (all three): a pre-registered demonstration on competent models (published-simulator kind, model alone >= 0.4)
+that the system-level map beats residual reuse, source constants and trivial one-feature/linear baselines, leave-one-simulator-
+out; paper rescoped to the system-level map and to what survives.
