@@ -1,0 +1,12 @@
+Act as an independent, sceptical NeurIPS reviewer (main track). Read the full LaTeX source of a submission: /home/hmn2q/cfrisk/paper/main.tex (main text, 9 pages) and /home/hmn2q/cfrisk/paper/appendix.tex (appendix, \input by main.tex). Read both files completely. You may also look at the figures in /home/hmn2q/cfrisk/paper/figures/ if you can render PDFs; otherwise rely on captions. Do not modify any file and do not run experiments. Do not read anything else in the repository (no notes, no logs, no review files): judge only what a reviewer would receive.
+
+Write a review in the NeurIPS format:
+- Summary (3-5 sentences)
+- Strengths
+- Weaknesses, most costly first, each with the specific evidence (quote numbers, table/section) and the concrete fix that would remove it
+- Questions
+- Ratings: Overall on the NeurIPS 2025 six-point scale (6 strong accept, 5 accept, 4 borderline accept, 3 borderline reject, 2 reject, 1 strong reject), plus Soundness, Presentation, Contribution (1-4 each) and Confidence (1-5)
+- Then four lists: (a) the five text-only changes that would raise your score most; (b) up to three experiments (each feasible in about one day on 8 GPUs with an existing simulator pipeline) that would raise it most; (c) claims in the title, abstract or introduction that the evidence does not support as stated; (d) inconsistencies: numbers that disagree between text, tables and appendix, undefined terms, stale wording.
+- Finally one line: "What would make this a 4" or, if already at 4 or more, "What would make this a 5".
+
+Be specific and do not be generous: give the score you would actually defend in a committee. Keep the report under 1,500 words.

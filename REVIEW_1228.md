@@ -97,3 +97,16 @@ image-trained prior still below residual reuse on the three clean published benc
 - 2027-01-01 A108: log-only baselines on images added (reviewer point on thin baselines).
 - 2027-01-01 A109: benchmark weakness addressed by a log-only coverage check (post hoc, disclosed).
 - 2027-01-01 A110: second independent reading 3/6; simpler-rule baselines and K curve added; coupling caveat stated.
+
+## 2027-01-02 Branch paper-v2: review log (user rule from this date: each round = three independent reviewers, one fixed prompt, median counts; target median >= 4; no prompt changes, no picking reviewers, no deleting negatives)
+Earlier single readings (before the three-reviewer rule): 2026-12-31 3/6; 2027-01-01 3/6.
+- Round 0 (single reviewer, before the rule arrived; paper-v2 at 0b0d... "carry-over theory, strength figure, coupling, decisions
+  demoted, appendix restructured"): **3/6** (soundness 3, presentation 2, contribution 2, confidence 4). Main points: (1) the target
+  is the readout of the twin frame; against simulator state the prior has no advantage over constants; (2) worse than residual reuse
+  on the published benchmarks; (3) model strength confounded with block length, predictors near-useless at short blocks; (4) the method
+  is a system-level map to mostly one coefficient, +0.016 over block-length constants; (5) theory stresses coupling, evidence is model
+  error; (6) unclear use case; (7) sealed test is in-distribution; (8) encoder robustness weak through the readout; (9) no pooled
+  counterfactual predictor baseline. Stated route to 4: survive against the simulator-state target (or show the carried-over surprise
+  is not mainly readout error) and on competent short-block predictors; say plainly the prior is a system-level alpha map that is
+  worse on clean benchmarks.
+Fixed reviewer prompt for all later rounds: the prompt of round 0, stored in reports/review_prompt.txt.
