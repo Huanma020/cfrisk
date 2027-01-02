@@ -1479,3 +1479,19 @@ Paired alpha*(0) - alpha*(1): median 0.095 (range -0.03 to 0.28); at strength 0.
 over is mostly model error common to the two actions, not exogenous noise (the second outside reading was right). The prior,
 whose inputs are identical for the three versions, stays within 0.02 of the best constants. Not yet in the paper (the user is
 deciding on the direction of the project).
+
+## A113 (2027-01-02) Pilot: can log-only changes of the recipe strengthen the image predictors? (negative)
+Reviewer point "weak world models". 25 development systems (every 12th with a stored fit), one seed, same data, split and
+checkpoint selection as A93 (scripts/strong_pilot.py, rn03): official recipe; weight decay 0.01; a closed-form linear map of
+(features, action block) with the official network on its residual; both. First 8 systems complete at the time of writing:
+effect correlation 0.389 / 0.38 / 0.385 (official / linear+network / both), model-alone increment R2 0.21 / 0.18 / 0.18; weight
+decay changes nothing (same selected step). Checkpoints are selected at step 400-3000 of 20,000 with held-out loss 0.4-0.85
+of the displacement variance: the predictors are limited by what 360 episodes determine in feature space, not by the recipe.
+Decision (mine): no recipe change; address the point with systems in which the official predictor is informative (A114).
+
+## A114 (2027-01-02) Long-block systems: the regime where the predictor is informative (design written before the run)
+In the development population the predictor alone explains a median 0.34-0.6 of the counterfactual increment at H >= 16 and about
+nothing at H <= 4. 80 new systems with H in {16, 32} (data/make_systems_img_str.py, seeds 8400+i, random seed 20270109), other axes
+drawn as before, official recipe. Evaluation, once, no thresholds: the prior trained on all 340 development systems, unchanged
+(scripts/pop_transfer_eval.py); reported against the model, residual reuse, source constants, alpha-only and the target's best
+coefficients, overall and by model-alone R2 (< 0.2, 0.2-0.4, 0.4-0.6, > 0.6). Whatever comes out is reported.
