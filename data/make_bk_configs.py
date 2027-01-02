@@ -23,6 +23,7 @@ for si, sim in enumerate(["hand", "fetch", "cup", "bluerov"]):
                 if "controller" in c: c["controller"]["controller_bias_scale"] = b["disturbance_scale"]; c["controller"]["innovation_variance"] = iid
                 c["collection"]["seed"] = 3100000000 + 10000000 * si + 100000 * k; c["collection"]["parents"] = n
                 c["population"]["seed"] = 3100000000 + 10000000 * si + 100000 * k + 50000
+                c["population"]["parents"] = 128      # amendment 1: 128 evaluation parents for every variant (disk)
                 p = os.path.join(C, "sims", name + ".json")
                 if not os.path.exists(p): json.dump(c, open(p, "w"), indent=2)
                 if ("\n" + name + ":") not in yml and (name + ":") not in add: add += f"{name}: {base_entry[sim]}\n"

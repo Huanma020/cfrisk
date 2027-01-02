@@ -48,3 +48,9 @@ visible in logs (Proposition 1); variants with fresh share 0.5 are included on p
 One scoring run (`results/bk_score.jsonl`, never rerun or deleted); no change of method, sources or thresholds after the tag; failed
 criteria are reported as failed in the paper. The four simulators are one family of one benchmark: the paper must not present the
 result as more than that.
+
+## Amendment 1 (2027-01-02, before any variant was scored or dumped; tag `bk-protocol-1a`)
+The evaluation set of every variant has 128 parents (the published sets have 128, 256, 512 and 512 for HandReach, FetchReach,
+Ball-in-Cup and BlueROV). Reason: with 512 parents one evaluation set needs 69 GB of temporary frames and the collection would have
+filled the node's disk; six such collections had just started and were stopped, their partial files are regenerated from scratch.
+Nothing else changes. Consequence: per-target R2 is noisier for Ball-in-Cup and BlueROV variants than for the published datasets.
