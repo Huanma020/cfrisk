@@ -138,3 +138,34 @@ Plan for round 2 (no threshold changes, negative results stay): A117 log-only re
 missing 44 systems if their features survive; extra comparators in physical increments (per-block constants, system-inputs-only,
 disagreement shrinkage); reframe text around physical increments and the system-level map; correct the claims listed under (c)
 and the inconsistencies under (d) of the three reports.
+
+### Round 2 (2027-01-02, commit f9b57dd, same prompt, three new independent reviewers)
+
+| reviewer | overall | soundness | presentation | contribution | confidence |
+|---|---|---|---|---|---|
+| R2-A | 3 | 3 | 2 | 2 | 4 |
+| R2-B | 3 | 3 | 2 | 2 | 4 |
+| R2-C | 3 | 3 | 2 | 2 | 4 |
+
+**Median 3. Target (4) not reached.**
+
+Changes since round 1: physical increments as the primary outcome on 338 development systems (A118), log-only rules (A117 and
+disagreement shrinkage), pre-registered series P4 (100 new systems, Q1-Q6 all pass; PROTOCOL_PHYS.md), reframing, appendix
+consistency pass. The reviewers acknowledge the protocol and the disclosure; the scores did not move.
+
+Points raised by all three:
+1. The only externally built, competent models (published benchmarks) contradict the method: below residual reuse on 9 of 11
+   datasets. The stated reason (beta* > 1) is wrong; the error is an under-predicted alpha (0.56-0.75 against 0.93-0.99).
+2. Competent models in the primary metric: thin and not favourable. P4, model alone >= 0.4 (16 systems): prior median 0.615 below
+   residual reuse 0.638 (above on 12 of 16); the main text answered "No" to "only shrinkage for weak models?" without this number.
+3. The method is not the best row in its own column: the eight-input system-level map and one-coefficient rules are level
+   (P4: 0.684 vs 0.679 / 0.678 / 0.675). Wanted: the eight-input map as the method, ridge / one-feature baselines.
+4. All robustness series (leave-one-value-out, sealed 120, encoders, ManiSkill, coupling, few-shot, strength figure) are in readout
+   coordinates only.
+5. Headline should be paired differences (+0.04, +0.03), not differences of medians; Q1 met its share threshold exactly.
+6. Coupling barely exercised; disturbance share not measured; theory adds little.
+7. Remaining inconsistencies: stale 296-system numbers in one appendix paragraph, margin over the disagreement rule quoted as
+   0.03 / 0.04 / 0.027, input naming, "lost" vs "allocation ended".
+Stated route to 4 (all three): pre-registered win in physical increments on competent models (>= 0.4 alone), no loss on the
+published benchmarks after widening the sources, paper reframed around the eight-input map and paired effect sizes, robustness
+series rescored in physical increments.
