@@ -12,24 +12,49 @@ Written from rn05 (job 19891, ends 2027-01-03 17:47:02). A new session should wo
 - `paper-v2`: current work. Paper = `paper/main.tex` + `paper/appendix.tex` (appendix in its own file). Build: `bash paper/check.sh` (main text must end on page 9). On rn03 the TeX toolchain is at `/var/tmp/cfrisk/texenv` (same path as rn05).
 - `pseudotwin`: dropped keep/drop test (pt/REPORT_step2.md).
 
-## What paper-v2 changed (ASSUMPTIONS.md A113-A116, REVIEW_1228.md, PROTOCOL_CPS.md)
-- Theory: alpha* = share of the unexplained part (disturbance + model error + readout error) common to the two actions; Prop. 2 and the random-effects remark moved to the appendix.
-- A116 (key): outcome definitions. In physical increments (true state change for logged and twin outcome; 296 systems) reuse 0.613, constants 0.633, prior 0.688, best 0.733; prior > reuse 252/296; alpha* 0.92, beta* 0.52; beta-only 0.713. In readout coordinates part of alpha* < 1 is readout error.
-- A111 coupling experiment and a model-strength figure (scripts/paper_fig_strength.py) are in the main text; decisions demoted; old pilot appendix cut to half a page.
-- A113 recipe pilot: negative. A115 prediction sets (user's candidate): two of four pre-committed criteria failed, dropped (PROTOCOL_CPS.md).
-- A114 long-block systems (80, data/systems_img_str.json): see "Running" below.
-- Reviews: rule from 2027-01-02 = three independent reviewers per round with the fixed prompt `reports/review_prompt.txt`, median counts, target median >= 4; every score goes into REVIEW_1228.md.
+## State of the paper (2027-01-02 evening; details in ASSUMPTIONS.md A113-A120, REVIEW_1228.md)
+- Title "Calibrating Counterfactual Transport of World Models Across Systems". Primary outcome = physical increments (338 development
+  systems: model 0.025, residual reuse 0.581, TwinPrior 0.659, best constants 0.688; prior above reuse on 286, paired median +0.04).
+  The map with the eight system-level inputs alone is level with the full prior (0.667); one learned coefficient is level within one
+  block-length regime. All of this is said in the paper.
+- P4 pre-registered series in physical increments (PROTOCOL_PHYS.md, tag phys-protocol-1, `results/phys_score.jsonl`, ONE-SHOT, never
+  rerun): all six criteria hold (prior above reuse on 75/100, exactly the threshold). Unfavourable parts are in the paper (model>=0.4:
+  0.615 vs 0.638).
+- External pre-registered test on BlueROV (PROTOCOL_EXT.md, tags ext-protocol-1/1a, `results/ext_score.jsonl`, ONE-SHOT, never rerun):
+  FAILED E1 and E3 at all three data sizes. Written into abstract, Section 5 "Published benchmarks: where the calibration stops",
+  limitations and Appendix "Pre-registered external test on BlueROV". Post hoc (labelled as such): two constants fitted on the other
+  three published simulators are above residual reuse on BlueROV.
+- A117 log-only readout-error rules: fail. A119 benchmarks in physical increments: prior below reuse on 9/11; cause = under-predicted
+  alpha. A115 prediction sets and the pseudotwin test: dropped (criteria failed).
+- Reviews: three reviewers, fixed prompt `reports/review_prompt.txt`, median counts, target median >= 4, every score in REVIEW_1228.md.
+  Rounds 1 and 2: 3/3/3. Round 3 (commit 5969878): see REVIEW_1228.md. Do not change the prompt, pick reviewers or delete negatives.
+- Build: `bash paper/check.sh` must print "endmain page: 9". Python for scripts: `~/envs/cfrisk-gbdt/bin/python`.
 
 ## Data
-Home is nearly full (quota 51.2 GB; about 1.2 GB free after compressing logs/sysimg/*.log to .gz). Write nothing large to home.
-rn03 `/scratch/hmn2q_cfrisk` (about 4 GB free; `/var/tmp` on rn03 is full): `sysimg240` = complete development base (data, feat, fits with readout for 296, ab_feat/ab_phys/ab_physd for 340); `s3`, `msimg`, `encb*`, `encmae*`, `imgbig` (ab_phys, ab_physd); `imgcpl` (dumps and logs); CWM venv `cwm/venv`, HF cache `cwm/hf` (`HF_HUB_OFFLINE=1`).
-rn05 only, lost on 2027-01-03 unless copied (rn03 has no room for all of it):
-- `/var/tmp/cfrisk/imgstr_a`, `imgstr_b` (A114: data, feat, fits, dumps; about 20 GB) -> copy at least `ab_phys`, `ab_physd`, `ab_feat`, `rho0`, `data/*/meta.npz` to rn03 (small).
-- `/var/tmp/cfrisk/sysimg340_clean`, `sysimg340_clean_inc` (A116 derived dumps; can be rebuilt on rn03 with `SYSIMG=/scratch/hmn2q_cfrisk/sysimg240 SYSDATA=/scratch/hmn2q_cfrisk/sysimg240/data CLEAN_OUT=/scratch/hmn2q_cfrisk/clean python scripts/sysimg_clean.py`, then `SYSBASE=/scratch/hmn2q_cfrisk/sysimg240 CLEAN_OUT=... python scripts/sysimg_rho0.py` (CWM venv) and `scripts/sysimg_clean_inc.py`; about 1 GB).
-- `ab_feat` dumps of encb*, encmae*, imgbig, msimg, s3; `imgcpl/{fits,feat}`.
+Home is nearly full (quota 51.2 GB, about 1 GB free). Write nothing large to home.
+rn03 `/scratch/hmn2q_cfrisk` (shared disk, only about 1.2 GB free on 2027-01-02; `/var/tmp` on rn03 about 1.5 GB free; nothing large
+fits, and nothing may be deleted to make room without the user):
+- `sysimg240` = development base (data, feat, fits with readout for 296, ab_feat/ab_phys/ab_physd for 340); `s3`, `msimg`, `encb*`,
+  `encmae*`, `imgbig` (ab_phys, ab_physd); `imgcpl`; CWM venv `cwm/venv`, HF cache `cwm/hf` (`HF_HUB_OFFLINE=1`).
+- `a114_a116` (2,382 files): long-block systems' dumps and the A116 derived dumps.
+- `p4_a118` (770 files): P4 and the 44 refits (ab_phys, ab_physd, rho0) and `devinc/ab_inc` = the 338 development systems in physical
+  increments. With these every number of the physical-increment tables can be recomputed on rn03 (`scripts/inc_simple.py`; do NOT
+  rerun `scripts/phys_score.py` or `scripts/ext_score.py`).
+Lost with rn05 on 2027-01-03 (not copied, no room): features, fits and episode data of P4, the 44 refits, the long-block systems and
+BlueROV; CWM outputs incl. `ab_inc` of the benchmarks (`results/cwm_ab_inc.jsonl`, `results/cwm_prior_inc.jsonl` keep the numbers).
+New GPU experiments on rn03 therefore have to regenerate data, and disk is the limit before GPUs are.
+
+## Open items
+- Reviewer requests not done: ManiSkill/encoders/coupling rescored in physical increments (their fits are on rn03 for msimg/enc*,
+  the coupling fits are not); ridge or one-feature baselines on the eight system-level inputs; effect-level R2.
+- Racetrack, Push-T and PassWater of the published benchmark need installs/downloads: ask the user first.
+- rn03 ends 2027-01-04 22:46; job 19993 is pending with no start estimate (`squeue --start -j 19993`). GPU work first.
 
 ## Rules in force
-Sealed results (`results/pop_score.jsonl`, `results/img_score.jsonl`) are never rerun or deleted and sealed data are not used for new analyses; thresholds are never changed after results; no installs without approval; other projects' directories untouched; negative results are written down.
+One-shot results (`results/pop_score.jsonl`, `results/img_score.jsonl`, `results/phys_score.jsonl`, `results/ext_score.jsonl`) are
+never rerun or deleted and sealed data are not used for new analyses; thresholds are never changed after results; no installs or
+downloads without approval; other projects' directories untouched (on rn03: `/var/tmp/mi3dr_*`, `/scratch/mi3dr_*`); only copy, never
+delete to make room; negative results are written down; main text at most 9 pages; `main` stays as the fallback.
 
 ---
 
