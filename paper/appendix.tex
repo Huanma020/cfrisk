@@ -319,7 +319,7 @@ Best constants (target twins) & 0.708 & 0.972 & 0.829 & 0.628 & 0.573 & 0.569 \\
 \section{Image world models and the benchmarks of counterfactual world models}
 \label{app:image}
 
-The image world models of the main text follow \citet{balestriero2026counterfactual}: $224\times224$ images, a frozen DINOv2-S encoder~\citep{oquab2023dinov2}, and their predictor in feature space, with their released code and settings (one-frame history, three seeds, which serve as the ensemble). This appendix gives the measurements on their own benchmarks and further results on our image population. Results on the 340 systems and on the benchmarks are development results; the sealed image series is in Appendix~\ref{app:sealedimg}. Their fourth simulator is not included. Table~\ref{tab:runs} lists every set of systems used in the paper.
+The image world models of the main text follow \citet{balestriero2026counterfactual}: $224\times224$ images, a frozen DINOv2-S encoder~\citep{oquab2023dinov2}, and their predictor in feature space, with their released code and settings (one-frame history, three seeds, which serve as the ensemble). This appendix gives the measurements on their own benchmarks and further results on our image population. Results on the 340 systems and on the benchmarks are development results; the sealed image series is in Appendix~\ref{app:sealedimg}. The fourth simulator we ran, BlueROV, is in Appendix~\ref{app:ext}. Table~\ref{tab:runs} lists every set of systems used in the paper.
 
 \begin{table}[h]
 \caption{Populations and runs. ``Criteria'': whether criteria were fixed before the systems were generated.}
@@ -344,6 +344,7 @@ Other predictor recipes & 24, four variants each & development episodes, predict
 Coupling systems & 20, three versions each & twin branch redraws none, part or all of the per-step disturbance; identical logs & no & Section~\ref{sec:xeng}, Appendix~\ref{app:image-coupling} \\
 Systems with four times the data & 40, two versions each & 400 or 1{,}600 logged episodes & no & Appendix~\ref{app:image-bystrength} \\
 Published benchmarks & 11 datasets & models and data of \citet{balestriero2026counterfactual}: three clean, five noise variants, two gain-fault variants, one load variant & no; several analyses post hoc & Section~\ref{sec:xeng}, Appendices~\ref{app:image-bench},~\ref{app:image-benchprior}--\ref{app:image-benchtwins} \\
+External simulator (BlueROV) & 3 datasets & fourth published simulator, 8{,}192 to 131{,}072 episodes & yes, E1--E3, scored once & Section~\ref{sec:xeng}, Appendix~\ref{app:ext} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -429,7 +430,7 @@ State model & other tasks & 0.057 & 0.586 & 0.532 & \textbf{0.779} & $+0.120$ $[
 
 \paragraph{Predictor strength.} Table~\ref{tab:img} and Appendix~\ref{app:image-pop} cover the first 240 image systems, which have blocks of up to eight steps, with the ten query inputs and two coverage numbers. On those systems the predicted effect correlates with the true effect (twin minus logged outcome) at 0.07 to 0.40 across families, against 0.26 to 0.60 for state models on the same data. Two changes of the predictor were tried on 24 systems (every tenth), paired with the original fits. A history of 2, 4 and 8 frame--action tokens changes the held-out error by factors of 0.99, 0.97 and 0.96 and the model-alone $R^2$ from 0.00 to at most 0.02. A width of 256 instead of 1024 gives a factor of 1.01.
 
-\paragraph{Long blocks.} Predictor strength follows the block length instead (Section~\ref{sec:coef}), so we added 100 systems with 16 and 32 steps per block and kept the recipe.
+\paragraph{Long blocks.} Predictor strength follows the block length instead (Section~\ref{sec:coef}), so we added 100 systems with 16 and 32 steps per block and kept the recipe. As physical increments, 18 of the 80 systems that were scored have a model prediction of at least 0.4; on these the prior is above residual reuse on 16 (medians 0.66 and 0.62). The 150 strong systems of Figure~\ref{fig:strength} are 68 development systems, 33 sealed systems and 49 of these long-block systems, all in readout coordinates.
 
 \paragraph{System-level inputs.} On the 340 systems, the six system-level medians of Section~\ref{sec:method} change little for unseen tasks: TwinPrior is above residual reuse on 330 instead of 325 systems and above two constants on 307 instead of 302. They change more when a block length is left out: above residual reuse on 315 instead of 288, above constants on 290 instead of 237, median 0.59 instead of 0.58. Adding the block length itself as an input gives nothing further. At the gain level they make no difference (selection 0.20 with, 0.21 without). The system-level medians were chosen on these systems, which is why the results on these 340 systems count as development results; the sealed series of Appendix~\ref{app:sealedimg} was generated afterwards.
 
