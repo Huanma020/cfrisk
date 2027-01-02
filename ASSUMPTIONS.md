@@ -1591,3 +1591,13 @@ two-coefficient prior is level with the better of the two overall and is not abo
   fetch (+9) 0.969 / 0.976 vs 0.971; cup (+9) 0.856 / 0.922 vs 0.945. Narrows the loss, does not remove it.
 Reading (mine): our population has no system with a competent one-step model whose surprise is mostly a shared disturbance; the
 benchmarks are exactly that, and there the coupling (rho) decides alpha* (0.93 on hand, 0.00 on its gain-fault variant).
+
+## A120 (2027-01-02) External test on BlueROV: FAILED; post hoc observation on constants between benchmark simulators
+Pre-registered in PROTOCOL_EXT.md (tags ext-protocol-1, 1a). Result: the system-level map trained on our 338 systems plus the eleven
+HandReach/FetchReach/Ball-in-Cup datasets is below residual reuse on BlueROV at all three data sizes (-0.156, -0.083, -0.039); E1
+and E3 fail, E2 passes. Numbers in PROTOCOL_EXT.md.
+Post hoc (after the scoring; not a test): two constants fitted on the other benchmark simulators transfer to BlueROV (0.815 -> 0.884,
+0.908 -> 0.951, 0.945 -> 0.969) and, leaving one simulator out, to 9 of 10 datasets of the three earlier simulators.
+Reading (mine): calibration by twins transfers between systems of the same kind (the published simulators among themselves; our
+Meta-World systems among themselves), and the learned map does not bridge the two kinds: with 11 benchmark-type systems among 349
+sources the trees still answer with the coefficients of our population. The paper's claim must be limited accordingly.

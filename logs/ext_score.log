@@ -1,0 +1,19 @@
+338 systems
+bluerov_dinov2s_cls.npz model 0.463 reuse 0.815 map8 0.659 prior 0.696 map8_dev 0.662 prior_dev 0.649 best_const_cv 0.914
+  best constants [0.916 1.553] | coefficients {'map8': [0.91, 0.61], 'prior': [0.32, 0.63], 'map8_dev': [0.9, 0.61], 'prior_dev': [0.27, 0.58]}
+  map8 - reuse CI [-0.163 -0.148]
+   E1 FAIL {'map8_minus_reuse': -0.15594930801310425, 'ok': False}
+   E2 PASS {'map8_minus_model': 0.19610337214421347, 'ok': True}
+   E3 FAIL {'map8_minus_map8_dev': -0.0038121040961227592, 'ok': False}
+bluerov32k_dinov2s_cls.npz model 0.548 reuse 0.908 map8 0.825 prior 0.827 map8_dev 0.843 prior_dev 0.847 best_const_cv 0.960
+  best constants [0.946 1.353] | coefficients {'map8': [0.87, 0.76], 'prior': [0.22, 0.75], 'map8_dev': [0.75, 0.81], 'prior_dev': [0.25, 0.78]}
+  map8 - reuse CI [-0.086 -0.08 ]
+   E1 FAIL {'map8_minus_reuse': -0.08279874802095588, 'ok': False}
+   E2 PASS {'map8_minus_model': 0.2776207636141068, 'ok': True}
+   E3 FAIL {'map8_minus_map8_dev': -0.01769375503355386, 'ok': False}
+bluerov128k_dinov2s_cls.npz model 0.584 reuse 0.945 map8 0.907 prior 0.927 map8_dev 0.916 prior_dev 0.866 best_const_cv 0.975
+  best constants [0.964 1.248] | coefficients {'map8': [0.72, 0.91], 'prior': [0.28, 0.89], 'map8_dev': [0.72, 0.95], 'prior_dev': [0.23, 0.79]}
+  map8 - reuse CI [-0.041 -0.037]
+   E1 FAIL {'map8_minus_reuse': -0.038759875590859805, 'ok': False}
+   E2 PASS {'map8_minus_model': 0.3228428717049602, 'ok': True}
+   E3 FAIL {'map8_minus_map8_dev': -0.00951857445375659, 'ok': False}

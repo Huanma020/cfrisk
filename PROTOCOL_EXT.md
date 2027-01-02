@@ -45,3 +45,22 @@ The three predictors of `bluerov` (8,192 episodes) stopped at steps 300-400 with
 The benchmark also defines `bluerov32k` and `bluerov128k` (same population and readout, 4 and 16 times the factual data), which are
 cheap to generate. All three are scored in the single run. Criteria E1-E3 are unchanged and are now evaluated on each of the three
 datasets separately; the paper reports all three lines. Nothing else changes.
+
+## Result (2027-01-02, one scoring run; `results/ext_score.jsonl`, `logs/ext_score.log`)
+Physical increments, R2 (model / residual reuse / system-level map with benchmark sources / full prior with benchmark sources /
+map, development sources only / prior, development sources only / best constants on the target's twins, cross-fitted):
+- bluerov (8,192 episodes): 0.463 / 0.815 / 0.659 / 0.696 / 0.662 / 0.649 / 0.914. Best coefficients (0.92, 1.55).
+- bluerov32k: 0.548 / 0.908 / 0.825 / 0.827 / 0.843 / 0.847 / 0.960. Best (0.95, 1.35).
+- bluerov128k: 0.584 / 0.945 / 0.907 / 0.927 / 0.916 / 0.866 / 0.975. Best (0.96, 1.25).
+- E1 (no loss) FAIL on all three: map - residual reuse = -0.156 [-0.163, -0.148], -0.083 [-0.086, -0.080], -0.039 [-0.041, -0.037].
+- E2 (above the model prediction) PASS on all three.
+- E3 (widening helps) FAIL on all three (-0.004, -0.018, -0.010).
+The map predicts an effect coefficient of 0.61-0.91 where the best one is 1.25-1.55, and a surprise coefficient of 0.72-0.91 where
+the best one is 0.92-0.96. The external test is failed; the paper says so.
+
+Post hoc, computed after the scoring and therefore not a test (inline analysis recorded in ASSUMPTIONS A120): two constants fitted
+on the eleven datasets of the other three benchmark simulators, (0.85, 1.23), score 0.884 / 0.951 / 0.969 on the three BlueROV
+datasets, above residual reuse on each; fitted on the nine datasets without a gain fault, (0.95, 1.24): 0.883 / 0.955 / 0.975.
+Leave one simulator out among HandReach, FetchReach and Ball-in-Cup (nine datasets without gain fault): the other simulators'
+constants are above residual reuse on 9 of 10 datasets (hand 0.944 vs 0.909, cup 0.977 vs 0.945, fetch 0.976 vs 0.971; fetch_iid50
+0.962 vs 0.967).
