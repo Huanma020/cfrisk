@@ -1577,3 +1577,17 @@ coordinates and stay out -> 338 development systems in physical increments (base
 Reading (mine): in physical increments too the share of the surprise that carries over falls with the block length (0.99 -> 0.61)
 while the predicted effect becomes trustworthy (0.24 -> 1.02), so beta-only wins on short blocks and alpha-only on long ones; the
 two-coefficient prior is level with the better of the two overall and is not above the system-level-inputs-only map.
+
+## A119 (2027-01-02) Published benchmarks in physical increments; widening the sources (development, post hoc)
+`scripts/cwm_ab_inc.py` (dumps rn05 /var/tmp/cfrisk/cwm/outputs/ab_inc), `scripts/cwm_prior_inc.py`, `scripts/cwm_prior_inc_loso.py`,
+`results/cwm_ab_inc.jsonl`, `results/cwm_prior_inc.jsonl`.
+- Benchmarks scored as physical increments: best coefficients and residual reuse barely change (hand a* 0.93 b* 1.28 reuse 0.909;
+  fetch 0.99 / 1.16 / 0.971; cup 0.98 / 1.27 / 0.945; affine50 a* 0.73, affine100 a* 0.00).
+- Prior trained on the 338 development systems in physical increments, zero-shot: hand 0.886, fetch 0.861, cup 0.657 (system-level
+  map 0.837, 0.862, 0.668); below residual reuse on the same 9 of 11 datasets; above on the two gain-fault variants (0.776 vs 0.738,
+  0.303 vs 0.129). Predicted alpha 0.58-0.78 against a* 0.93-0.99: the loss is an under-predicted surprise coefficient. The system-
+  level medians of the benchmarks are inside the source range on most datasets, so the range check does not explain it.
+- Leave one simulator out, other simulators' benchmark datasets added as sources: hand (+4) prior 0.881 / map 0.872 vs reuse 0.909;
+  fetch (+9) 0.969 / 0.976 vs 0.971; cup (+9) 0.856 / 0.922 vs 0.945. Narrows the loss, does not remove it.
+Reading (mine): our population has no system with a competent one-step model whose surprise is mostly a shared disturbance; the
+benchmarks are exactly that, and there the coupling (rho) decides alpha* (0.93 on hand, 0.00 on its gain-fault variant).
